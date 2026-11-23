@@ -139,32 +139,27 @@
   .incl .note{margin:1.75rem 0 0;font-size:.95rem;font-weight:600;border-top:2px solid var(--negro);padding-top:1rem}
   @media (min-width:700px){.incl{padding:3rem}.incl ul{grid-template-columns:1fr 1fr}}
 
-  /* fotos debajo de "En todas las habitaciones": 2 horizontales + 3 verticales */
-  .strip{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:3rem}
+  /* fotos debajo de "En todas las habitaciones": jenga vertical alta + 4 horizontales + 1 ancha */
+  .strip{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:calc((100vw - 2.5rem - .5rem) / 2 / 1.3);grid-auto-flow:dense;gap:.5rem;margin-top:3rem}
   .strip img{width:100%;height:100%;object-fit:cover}
-  .strip .l{grid-column:span 2;aspect-ratio:3/2}
-  .strip .p{aspect-ratio:3/4}
-  .strip .p:last-child{grid-column:span 2;aspect-ratio:4/3;object-position:50% 60%}
+  .strip .p{grid-row:span 2}
+  .strip .w{grid-column:span 2}
   @media (min-width:700px){
-    .strip{grid-template-columns:repeat(6,1fr)}
-    .strip .l{grid-column:span 3}
-    .strip .p,.strip .p:last-child{grid-column:span 2;aspect-ratio:3/4}
+    .strip{grid-template-columns:repeat(4,1fr);grid-auto-rows:calc((min(1180px,100vw - 2.5rem) - 1.5rem) / 4 / 1.45)}
   }
 
   /* espacios compartidos */
   .spaces{background:var(--negro);color:var(--blanco)}
   .spaces .lead{color:#dcdadb}
-  .mosaic{display:grid;gap:.6rem;grid-template-columns:1fr 1fr}
+  .mosaic{display:grid;gap:.6rem;grid-template-columns:1fr 1fr;grid-auto-rows:calc((100vw - 2.5rem - .6rem) / 2 / 1.1)}
   .mosaic figure{margin:0;position:relative;overflow:hidden}
-  .mosaic img{width:100%;height:100%;object-fit:cover;aspect-ratio:1;transition:transform .5s ease}
+  .mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
   .mosaic figure:hover img{transform:scale(1.04)}
   .mosaic figcaption{position:absolute;left:0;bottom:0;padding:.45rem .7rem;font-weight:800;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--negro);background:var(--c)}
-  .mosaic .big{grid-column:span 2}
-  .mosaic .big img{aspect-ratio:16/9}
+  .mosaic .tall{grid-row:span 2}
+  .mosaic .wide{grid-column:span 2}
   @media (min-width:900px){
-    .mosaic{grid-template-columns:repeat(4,1fr);grid-auto-rows:240px}
-    .mosaic img,.mosaic .big img{aspect-ratio:auto}
-    .mosaic .big{grid-row:span 2}
+    .mosaic{grid-template-columns:repeat(4,1fr);grid-auto-rows:250px}
   }
 
   /* servicios */
@@ -307,7 +302,7 @@
       </article>
       <article class="room rv" style="--c:var(--cian)">
         <div class="room__img">
-          <img src="img/hab-compartida.webp" alt="Habitación compartida con cuchetas y puerta con una hormiga pintada" loading="lazy">
+          <img src="img/hab-compartida.webp" alt="Habitación compartida con cuchetas y puerta amarilla con una hormiga" loading="lazy">
           <span class="tag" style="background:var(--cian)">Compartida</span>
         </div>
         <div class="room__body">
@@ -334,11 +329,12 @@
     </div>
 
     <div class="strip rv">
-      <img class="l" src="img/huespedes-habitacion.webp" alt="Dos huéspedes charlando en una habitación compartida" loading="lazy">
-      <img class="l" src="img/jardin-nevado.webp" alt="Jardín del hostel nevado con mesa y sillas" loading="lazy">
-      <img class="p" src="img/fogon-grupo.webp" alt="Grupo de huéspedes alrededor del fogonero en el jardín" loading="lazy">
       <img class="p" src="img/jenga.webp" alt="Huéspedes jugando al jenga frente a la pared de hormigas" loading="lazy">
-      <img class="p" src="img/fogon-guitarra.webp" alt="Huéspedes tocando la guitarra y el djembe junto al fuego" loading="lazy">
+      <img src="img/sala-hormiga.webp" alt="Living con sillones, guitarra y una hormiga negra en la pared" loading="lazy">
+      <img src="img/galeria.webp" alt="Galería vidriada con mesa amarilla que da al jardín" loading="lazy">
+      <img class="w" src="img/mural-bariloche.webp" alt="Salón con mesas turquesa y el mural de Bariloche" loading="lazy">
+      <img src="img/recepcion.webp" alt="Recepción con la pared de hormigas de colores" loading="lazy">
+      <img src="img/jardin-flores.webp" alt="Jardín con reposeras, parrilla y flores rojas" loading="lazy">
     </div>
   </div>
 </section>
@@ -353,11 +349,11 @@
       <p class="lead">Desayunás mirando el Nahuel Huapi, cocinás lo tuyo cuando quieras y a la noche hay bar o fogón en el jardín. Todo a dos pasos de la costanera.</p>
     </div>
     <div class="mosaic">
-      <figure class="big rv" style="--c:var(--lima)"><img src="img/sala-estar.webp" alt="Sala de estar con sillones, mural de hormigas y ventanales al lago" loading="lazy"><figcaption>Sala de estar</figcaption></figure>
-      <figure class="rv" style="--c:var(--oro)"><img src="img/bar.webp" alt="Bar con heladera de bebidas y cartel de neón" loading="lazy" style="object-position:50% 30%"><figcaption>Bar</figcaption></figure>
+      <figure class="tall rv" style="--c:var(--lima)"><img src="img/sala-estar.webp" alt="Sala de estar con sillón fucsia y una hormiga negra en la pared" loading="lazy"><figcaption>Sala de estar</figcaption></figure>
+      <figure class="tall rv" style="--c:var(--oro)"><img src="img/bar.webp" alt="Bar con heladera de bebidas y cartel de neón" loading="lazy"><figcaption>Bar</figcaption></figure>
+      <figure class="wide rv" style="--c:var(--rosa-claro)"><img src="img/jardin-fondo.webp" alt="Jardín del fondo con reposeras, parrilla y fogonero" loading="lazy"><figcaption>Jardín con fogonero</figcaption></figure>
       <figure class="rv" style="--c:var(--cian)"><img src="img/cocina.webp" alt="Cocina equipada para huéspedes" loading="lazy"><figcaption>Cocina</figcaption></figure>
       <figure class="rv" style="--c:var(--celeste)"><img src="img/jardin-delantero.webp" alt="Terraza del frente con mesas, mural de hormiga y vista al lago" loading="lazy"><figcaption>Jardín delantero</figcaption></figure>
-      <figure class="rv" style="--c:var(--rosa-claro)"><img src="img/jardin-fondo.webp" alt="Jardín del fondo con césped, árboles y fogonero" loading="lazy"><figcaption>Jardín con fogonero</figcaption></figure>
     </div>
   </div>
 </section>
