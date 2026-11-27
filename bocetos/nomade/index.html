@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Parada Nómade · Lofts de campo en Los Cardales</title>
-<meta name="description" content="Dos lofts de campo en Los Cardales, Exaltación de la Cruz. Piscina con climatización solar, parque, fogoneros y desayuno casero. Si sos nómade, tenés dónde parar.">
+<meta name="description" content="Tres lofts de campo en Los Cardales, Exaltación de la Cruz. Piscina con climatización solar, parque, fogoneros y desayuno casero. Si sos nómade, tenés dónde parar.">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -112,6 +112,18 @@ html[data-sky="noche"] .sello-noche{display:block}
 .loft-meta{display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; color:var(--muted); font-size:.95rem}
 .loft-meta b{color:var(--ink); font-weight:600}
 .loft .btn{justify-self:start; margin-top:.3rem}
+
+/* loft superior: ficha destacada a todo el ancho */
+.loft.superior{gap:1.6rem; padding-top:clamp(40px, 6vw, 64px); border-top:1px solid var(--line)}
+.superior-texto{display:grid; gap:1rem; align-content:start}
+.superior-texto .nuevo{justify-self:start; font-size:.72rem; font-weight:600; letter-spacing:.16em; text-transform:uppercase; padding:.4em .85em; border-radius:999px; background:var(--accent); color:var(--on-accent); transition:background-color 1.2s ease, color 1.2s ease}
+.superior-texto p.intro{color:var(--muted); max-width:32em}
+.superior-texto .chips{margin:0}
+.tira{display:grid; grid-template-columns:repeat(3, 1fr); gap:8px}
+.tira img{aspect-ratio:3/4; object-fit:cover; width:100%; border-radius:4px}
+@media (min-width:820px){
+  .loft.superior{grid-column:1 / -1; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center}
+}
 
 /* servicios */
 .servicios{display:grid; gap:40px}
@@ -268,7 +280,7 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
     <div class="hero-texto">
       <p class="eyebrow">Lofts de campo · Los Cardales</p>
       <h1>Si sos nómade, <em>tenés dónde parar.</em></h1>
-      <p class="hero-lead">Silencios de autor y turismo rural en Exaltación de la Cruz. Dos lofts para 2 o 3 personas, piscina con climatización solar, parque, fogoneros y desayuno casero.</p>
+      <p class="hero-lead">Silencios de autor y turismo rural en Exaltación de la Cruz. Tres lofts de campo, piscina con climatización solar, parque, fogoneros y desayuno casero.</p>
       <div class="hero-ctas">
         <a class="btn btn-accent" href="#reservar">Consultar fechas</a>
         <a class="btn btn-line" href="https://wa.me/541134190859" target="_blank" rel="noopener">Escribir por WhatsApp</a>
@@ -280,8 +292,8 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
     <div class="wrap">
       <div class="cabecera">
         <p class="eyebrow">Nuestros lofts</p>
-        <h2>Dos lofts, nada más.</h2>
-        <p>Por eso acá hay silencio. Cada loft es para 2 o 3 personas, con cama doble, cama de día y baño propio.</p>
+        <h2>Tres lofts, nada más.</h2>
+        <p>Por eso acá hay silencio. Los lofts de la Piscina y del Jardín son para 2 o 3 personas, con cama doble, cama de día y baño propio. El Nórdico Superior suma cama queen, TV y baño completo.</p>
       </div>
       <div class="lofts">
         <article class="loft">
@@ -301,6 +313,27 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
           <h3>Loft del Jardín</h3>
           <p class="loft-meta"><span><b>2 o 3</b> personas</span><span>Cama doble + cama de día</span></p>
           <a class="btn btn-line" href="#reservar" data-loft="Loft del Jardín">Consultar este loft</a>
+        </article>
+        <article class="loft superior">
+          <div class="loft-fotos">
+            <img class="principal" src="img/nordico-cama.jpg" alt="Dormitorio del Loft Nórdico Superior, revestido en madera, con cama queen y ventanas al parque" loading="lazy" width="1200" height="1600">
+            <img class="detalle" src="img/nordico-cocina.jpg" alt="Kitchenette con anafe de inducción, horno eléctrico y alacenas negras" loading="lazy" width="1200" height="1600">
+          </div>
+          <div class="superior-texto">
+            <span class="nuevo">Nuevo</span>
+            <h3>Loft Nórdico Superior</h3>
+            <p class="loft-meta"><span><b>Cama queen</b></span><span>Baño completo con antebaño</span></p>
+            <p class="intro">Todo en madera, con luz de parque entrando por tres ventanas. A los servicios de la parada les suma:</p>
+            <ul class="chips">
+              <li>TV</li><li>Baño completo con bidet</li><li>Antebaño</li><li>Kitchenette con anafe y horno</li><li>Aire acondicionado</li><li>Deck propio con pérgola</li>
+            </ul>
+            <div class="tira">
+              <img src="img/nordico-ducha.jpg" alt="Ducha con lluvia y mampara de vidrio" loading="lazy" width="1200" height="1600">
+              <img src="img/nordico-antebano.jpg" alt="Antebaño con bacha de apoyo y estantes de madera iluminados" loading="lazy" width="1200" height="1600">
+              <img src="img/nordico-dormitorio.jpg" alt="Vista amplia del dormitorio con piso de cemento alisado" loading="lazy" width="1200" height="1600">
+            </div>
+            <a class="btn btn-line" href="#reservar" data-loft="Loft Nórdico Superior">Consultar este loft</a>
+          </div>
         </article>
       </div>
     </div>
@@ -455,10 +488,11 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
           <div class="campo">
             <label for="loft">Loft</label>
             <select id="loft" name="loft">
-              <option>Cualquiera de los dos</option>
+              <option>Cualquiera</option>
               <option>Loft de la Piscina</option>
               <option>Loft del Jardín</option>
-              <option>Los dos lofts</option>
+              <option>Loft Nórdico Superior</option>
+              <option>Más de un loft</option>
             </select>
           </div>
         </div>
@@ -474,7 +508,7 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
         </div>
         <p class="form-msg" id="form-msg" aria-live="polite"></p>
         <button class="btn btn-accent" type="submit">Consultar por WhatsApp</button>
-        <p class="form-nota">Cada loft es para hasta 3 personas. Para 4 o más, elegí los dos lofts.</p>
+        <p class="form-nota">Los lofts de la Piscina y del Jardín son para hasta 3 personas, y el Nórdico Superior para 2. Si son más, elegí «Más de un loft».</p>
       </form>
     </div>
   </section>
@@ -601,7 +635,8 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
     if (!ci || !co) { (ci ? inp('checkout') : inp('checkin')).focus(); return error('Elegí la fecha de check-in y la de check-out.'); }
     if (ci < hoy) { inp('checkin').focus(); return error('El check-in tiene que ser hoy o una fecha futura.'); }
     if (co <= ci) { inp('checkout').focus(); return error('El check-out tiene que ser posterior al check-in.'); }
-    if (personas > 3 && loft !== 'Los dos lofts') { inp('loft').focus(); return error('Cada loft es para hasta 3 personas. Para 4 o más, elegí "Los dos lofts".'); }
+    const capacidad = { 'Loft de la Piscina': 3, 'Loft del Jardín': 3, 'Loft Nórdico Superior': 2, 'Cualquiera': 3 };
+    if (loft in capacidad && personas > capacidad[loft]) { inp('loft').focus(); return error(`${loft === 'Cualquiera' ? 'Cada loft es' : 'Ese loft es'} para hasta ${capacidad[loft]} personas. Si son más, elegí «Más de un loft».`); }
     const noches = Math.round((new Date(co + 'T12:00') - new Date(ci + 'T12:00')) / 864e5);
     const texto =
       `¡Hola Parada Nómade! Quiero consultar disponibilidad.\n` +
