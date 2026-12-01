@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Simulador Árbitro FIDE</title>
+<meta name="description" content="Simulador de examen para árbitros de ajedrez que están sacando norma FIDE: preguntas de opción múltiple y casos de desarrollo, actualizados a los reglamentos FIDE 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=JetBrains+Mono:wght@500;700&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+/* Layout: una columna de 760px tipo "mesa de examen"; barra superior con reloj de ajedrez digital y planilla de progreso hecha de casillas de tablero de torneo. */
+:root{
+  --bg:#F1F4F8; --surface:#FFFFFF; --surface-2:#E8EDF3; --ink:#131A25; --muted:#556275; --line:#D5DCE6;
+  --accent:#1E3E6D; --accent-ink:#FFFFFF; --accent-soft:#DDE6F3;
+  --sq-dark:#6C8A4C; --sq-light:#E3DFC0;
+  --ok:#2A7A39; --ok-bg:#E3F1E5; --bad:#B42318; --bad-bg:#FBE8E5;
+  --lcd-bg:#16202C; --lcd-fg:#E9F2D8; --lcd-dim:#6E7C69;
+  --f-display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-body:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D121A; --surface:#151C27; --surface-2:#1C2533; --ink:#E6ECF4; --muted:#98A5B8; --line:#2A3546;
+  --accent:#93B6EA; --accent-ink:#0D121A; --accent-soft:#1E2D45;
+  --sq-dark:#55703B; --sq-light:#A9A585;
+  --ok:#72C482; --ok-bg:#15301C; --bad:#F28B7E; --bad-bg:#3A1713;
+  --lcd-bg:#05080C; --lcd-fg:#D9EBC0; --lcd-dim:#56614F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D121A; --surface:#151C27; --surface-2:#1C2533; --ink:#E6ECF4; --muted:#98A5B8; --line:#2A3546;
+  --accent:#93B6EA; --accent-ink:#0D121A; --accent-soft:#1E2D45;
+  --sq-dark:#55703B; --sq-light:#A9A585;
+  --ok:#72C482; --ok-bg:#15301C; --bad:#F28B7E; --bad-bg:#3A1713;
+  --lcd-bg:#05080C; --lcd-fg:#D9EBC0; --lcd-dim:#56614F; color-scheme:dark}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--accent)}
+
+/* tira de tablero */
+.strip{height:10px;background:repeating-linear-gradient(90deg,var(--sq-dark) 0 10px,var(--sq-light) 10px 20px)}
+.mast{padding-block:28px 20px}
+.mast .eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.mast h1{font-family:var(--f-display);font-weight:800;font-size:clamp(40px,8vw,64px);line-height:.95;letter-spacing:.01em;text-transform:uppercase;margin-top:6px}
+.mast h1 span{color:var(--accent)}
+.mast .lede{margin-top:12px;color:var(--muted);max-width:62ch}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:22px}
+.stack{display:flex;flex-direction:column;gap:22px}
+.field{display:flex;flex-direction:column;gap:8px}
+.label{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.hint{font-size:14px;color:var(--muted)}
+input[type=text]{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 12px;width:100%}
+textarea{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 12px;width:100%;min-height:120px;resize:vertical}
+
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.chip-t{border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:8px 12px;font-size:15px;font-weight:500}
+.seg button[aria-pressed=true],.chip-t[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip-t small{font-family:var(--f-mono);font-size:12px;opacity:.75;margin-left:4px}
+.row-between{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;font-size:14px}
+
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);border-radius:4px;padding:12px 20px;font-weight:700;font-size:16px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+
+.sources{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);padding-top:16px;display:flex;flex-direction:column;gap:6px}
+.sources b{color:var(--ink);font-weight:600}
+.last{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.err{color:var(--bad);font-size:14px;font-weight:600}
+
+/* barra del examen */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.bar-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.counter{font-family:var(--f-display);font-weight:800;font-size:26px;text-transform:uppercase;letter-spacing:.02em}
+.counter small{font-family:var(--f-mono);font-weight:500;font-size:13px;color:var(--muted);text-transform:none;letter-spacing:0;margin-left:6px}
+.clock{font-family:var(--f-mono);font-weight:700;font-size:22px;background:var(--lcd-bg);color:var(--lcd-fg);padding:6px 12px;border-radius:4px;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px;min-width:112px;justify-content:center}
+.clock .flag{width:10px;height:14px;display:inline-block;background:var(--lcd-dim);clip-path:polygon(0 0,100% 25%,0 50%)}
+.clock.low{color:#FFB4A8}
+.clock.low .flag{background:#FFB4A8}
+.squares{display:flex;flex-wrap:wrap;gap:0;margin-top:10px}
+.sq{width:16px;height:16px;border:0;padding:0;background:var(--sq-light)}
+.sq:nth-child(odd){background:var(--sq-dark)}
+.sq.ans{background:var(--accent)}
+.sq.ok{background:var(--ok)}
+.sq.bad{background:var(--bad)}
+.sq.cur{outline:2px solid var(--ink);outline-offset:-2px;position:relative;z-index:1}
+.sq[disabled]{cursor:default}
+
+/* pregunta */
+.qcard{margin-top:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.tag{font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;padding:3px 8px;border-radius:3px;background:var(--surface-2);color:var(--muted)}
+.tag.off{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.tag.pts{background:var(--surface-2);color:var(--ink)}
+.qtext{font-size:18px;line-height:1.5;display:flex;flex-direction:column;gap:12px}
+.qtext p{max-width:66ch}
+.tbl-wrap{overflow-x:auto}
+.tbl{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;min-width:280px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:5px 10px;text-align:left}
+.tbl th{background:var(--surface-2);font-family:var(--f-mono);font-size:12px;font-weight:500;color:var(--muted)}
+.tbl td.n{text-align:right;font-family:var(--f-mono)}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:12px 14px;font-size:16px;width:100%}
+.opt .k{font-family:var(--f-mono);font-weight:700;font-size:14px;width:24px;height:24px;flex:none;display:grid;place-items:center;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .k{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .k{background:var(--ok);color:var(--surface);border-color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .k{background:var(--bad);color:var(--surface);border-color:var(--bad)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:16px;border-left:4px solid var(--line);padding:4px 0 4px 14px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.fb.ok{border-color:var(--ok)}
+.fb.bad{border-color:var(--bad)}
+.fb .verdict{font-weight:700}
+.fb.ok .verdict{color:var(--ok)}
+.fb.bad .verdict{color:var(--bad)}
+.ref{font-family:var(--f-mono);font-size:13px;color:var(--accent)}
+.sol{margin-top:16px;background:var(--surface-2);border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:10px;font-size:15px}
+.sol h3{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.sol ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.grade{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.grade .seg button{font-family:var(--f-mono);font-size:14px;padding:6px 10px;min-width:44px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+
+/* acta */
+.acta{position:relative;overflow:hidden}
+.acta-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}
+.acta-head h2{font-family:var(--f-display);font-weight:800;font-size:34px;text-transform:uppercase;letter-spacing:.02em;line-height:1}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-weight:600}
+.score{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding-block:18px}
+.score .big{font-family:var(--f-display);font-weight:800;font-size:84px;line-height:.9;font-variant-numeric:tabular-nums}
+.score .sub{font-family:var(--f-mono);font-size:14px;color:var(--muted)}
+.stamp{font-family:var(--f-display);font-weight:800;font-size:30px;text-transform:uppercase;letter-spacing:.06em;border:4px double currentColor;padding:6px 14px;transform:rotate(-7deg);border-radius:4px;line-height:1;opacity:.9}
+.stamp.pass{color:var(--ok)}
+.stamp.fail{color:var(--bad)}
+@media (prefers-reduced-motion:no-preference){.stamp{animation:stamp .35s cubic-bezier(.2,1.6,.4,1) both}@keyframes stamp{from{transform:rotate(-7deg) scale(1.8);opacity:0}to{transform:rotate(-7deg) scale(1);opacity:.9}}}
+.areas{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.arow{display:grid;grid-template-columns:minmax(0,1fr) 120px 64px;gap:12px;align-items:center;font-size:14px}
+.arow .track{height:8px;background:var(--surface-2);border-radius:2px;overflow:hidden}
+.arow .fill{height:100%;background:var(--ok)}
+.arow .fill.low{background:var(--bad)}
+.arow .num{font-family:var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+.review{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.ritem{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:4px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ritem.ok{border-left-color:var(--ok)}
+.ritem.bad{border-left-color:var(--bad)}
+.ritem .q{font-weight:600}
+.ritem .yours{color:var(--bad)}
+.ritem .good{color:var(--ok)}
+.sec-title{font-family:var(--f-display);font-weight:800;font-size:24px;text-transform:uppercase;letter-spacing:.02em;margin-top:26px;margin-bottom:8px}
+
+/* banner autor + footer */
+.author{margin-top:56px;background:var(--accent);color:var(--accent-ink);padding-block:36px}
+.author .inner{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.author .eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.author h2{font-family:var(--f-display);font-weight:800;font-size:clamp(28px,5vw,40px);text-transform:uppercase;line-height:1}
+.author p{max-width:56ch;opacity:.92}
+.author a.cta{margin-top:6px;display:inline-block;background:var(--accent-ink);color:var(--accent);text-decoration:none;font-weight:700;padding:11px 18px;border-radius:4px}
+footer{padding-block:22px 32px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-direction:column;gap:6px}
+@media (max-width:520px){
+  .panel{padding:16px}
+  .arow{grid-template-columns:minmax(0,1fr) 70px 56px}
+  .score .big{font-size:64px}
+  .qtext{font-size:17px}
+}
+</style>
+</head>
+<body>
+<div class="strip" aria-hidden="true"></div>
+<header class="wrap mast">
+  <div class="eyebrow">Mesa de examen · Seminario de árbitros FIDE</div>
+  <h1>Simulador <span>Árbitro FIDE</span></h1>
+  <p class="lede">Práctica para árbitros que están sacando sus normas. Las preguntas siguen las Leyes del Ajedrez vigentes y los reglamentos FIDE actualizados en 2026.</p>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<section class="author" aria-labelledby="author-t">
+  <div class="wrap inner">
+    <div class="eyebrow">Diseño web</div>
+    <h2 id="author-t">Este boceto lo diseñó Teo Cicciari</h2>
+    <p>¿Querés una página o una herramienta a medida para tu club, academia o federación? Pedí la tuya.</p>
+    <a class="cta" href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Ver referencias y precios</a>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <span>Fuentes: Manual del Árbitro FIDE 2026 (cap. 12, preguntas de muestra) · FIDE Handbook: Leyes del Ajedrez (1/1/2023), C.04 Suizo (1/2/2026), C.07 Desempates (1/3/2026), B.06.1 Títulos de árbitro (1/3/2026), B01 y B02.</span>
+    <span>Boceto diseñado por Teo Cicciari — <a href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Mirá más referencias y precios</a></span>
+    <span>© <span id="yr"></span> · <span id="today"></span></span>
+  </div>
+</footer>
+
+<script>
+const AREAS = {
+  leyes:'Leyes del Ajedrez', rapidas:'Rápidas y blitz', fairplay:'Fair play', suizo:'Sistema suizo',
+  desempates:'Desempates', elo:'Elo y normas de jugadores', competencia:'Reglas de competencia', arbitros:'Títulos de árbitro'
+};
+
+/* ---------- Opción múltiple: la primera opción es la correcta (se mezclan al mostrar) ---------- */
+const MC = [
+/* LEYES */
+{a:'leyes',of:1,q:'Cae la bandera de las negras (les tocaba mover). Material en el tablero: blancas, rey y caballo; negras, rey y un peón. ¿Cuál es el resultado?',
+ o:['Ganan las blancas','Tablas: rey y caballo no alcanzan para dar mate','Tablas por material insuficiente, sin importar la posición','La partida sigue y el árbitro suma 2 minutos a las negras'],
+ e:'Solo son tablas si el rival no puede dar mate con ninguna serie de jugadas legales. Con R+C contra R+P existe un mate posible (por ejemplo, con el propio peón negro tapando la salida de su rey), aunque sea improbable. Con que exista alcanza.',r:'Art. 6.9'},
+{a:'leyes',q:'Cae la bandera de las blancas. A las negras les quedan rey y alfil; las blancas tienen rey, torre y dos peones.',
+ o:['Ganan las negras','Tablas: un alfil solo no puede dar mate','Ganan las blancas por tener más material','El árbitro decide según quién estaba mejor'],
+ e:'Con piezas blancas que bloqueen la salida de su propio rey, el alfil negro puede dar mate. Como el mate es posible, la caída de bandera pierde.',r:'Art. 6.9'},
+{a:'leyes',q:'Quedan en el tablero solo los reyes y un alfil por bando, ambos alfiles en casillas del mismo color. Unas jugadas después cae la bandera de las negras.',
+ o:['Tablas: la partida ya había terminado al producirse una posición muerta','Ganan las blancas por tiempo','Tablas solo si las negras lo reclaman','Ganan las blancas, salvo que el reglamento diga otra cosa'],
+ e:'Con alfiles del mismo color nadie puede dar mate: es una posición muerta, y la partida termina en tablas en el momento en que se produce.',r:'Art. 5.2.2'},
+{a:'leyes',q:'El reglamento del torneo no dice nada sobre el tiempo de espera (default time). ¿Cuál es?',
+ o:['Cero: quien no está en el tablero al comenzar la sesión pierde, salvo que el árbitro decida otra cosa','15 minutos','30 minutos','60 minutos'],
+ r:'Art. 6.7.1'},
+{a:'leyes',of:3,q:'La ronda estaba programada a las 15:00, pero el árbitro la inició a las 15:10. El tiempo de espera es de 30 minutos. Un jugador llega a su tablero a las 15:35 y el rival reclama la victoria.',
+ o:['La partida se juega: el tiempo de espera cuenta desde el inicio real de la sesión','Pierde: pasaron 35 minutos desde la hora programada','Pierde, pero puede apelar','Se juega, descontándole 35 minutos'],
+ e:'El tiempo de espera se cuenta desde que el árbitro anuncia el comienzo de la sesión, no desde la hora publicada. Entre las 15:10 y las 15:35 pasaron 25 minutos.',r:'Art. 6.7'},
+{a:'leyes',q:'El reglamento fija un tiempo de espera distinto de cero y, al comenzar la ronda, no está ninguno de los dos jugadores. Salvo otra indicación del reglamento o del árbitro:',
+ o:['Las blancas pierden todo el tiempo que pase hasta que lleguen','Se descuenta el mismo tiempo a los dos','Pierden ambos por incomparecencia','El árbitro detiene el reloj hasta que lleguen'],r:'Art. 6.7.2'},
+{a:'leyes',q:'Partida estándar 90\'+30\'\'. Una jugadora completa su primer movimiento ilegal (apretó el reloj). ¿Qué hace el árbitro?',
+ o:['Repone la posición anterior a la irregularidad y suma 2 minutos a la rival','Declara perdida la partida','Suma 1 minuto a la rival','Advierte a la jugadora, sin tocar los relojes'],
+ e:'El segundo ilegal completado por la misma jugadora pierde la partida. El Manual recomienda además quitar el incremento que ganó al apretar el reloj.',r:'Art. 7.5.1 y 7.5.5'},
+{a:'leyes',q:'Con el reloj en marcha, un jugador aprieta el reloj sin haber hecho ninguna jugada.',
+ o:['Se considera y sanciona como un movimiento ilegal','Es una distracción: corresponde solo una advertencia','No pasa nada si el rival no reclama','Pierde la partida automáticamente'],r:'Art. 7.5.3'},
+{a:'leyes',of:5,q:'Partida 60\'+30\'\', sin irregularidades previas. Un jugador corona usando las dos manos (levanta con una la torre rival de b8 y con la otra su peón de c7), juega cxb8, aprieta el reloj y deja el peón en b8 sin cambiarlo.',
+ o:['Cuenta como un solo movimiento ilegal: el peón se cambia por una dama y el rival recibe 2 minutos','Son dos movimientos ilegales: pierde la partida','El jugador elige ahora la pieza y el rival recibe 2 minutos','No es ilegal porque el peón quedó en una casilla correcta'],
+ e:'Coronar sin cambiar el peón (7.5.2) y usar las dos manos (7.5.4) son irregularidades, pero en una misma acción cuentan como un solo ilegal. El peón se reemplaza por una dama del mismo color.',r:'Art. 7.5.2, 7.5.4 y 7.5.5'},
+{a:'leyes',of:6,q:'Apurado de tiempo, un jugador corona en g8 y coloca una torre dada vuelta. Dice «dama» y aprieta el reloj. El rival responde con una jugada que es mate porque esa pieza es una torre.',
+ o:['La torre dada vuelta cuenta como torre: el mate vale','Es una dama porque el jugador la anunció','Es un movimiento ilegal: se repone y +2 minutos al rival','El árbitro pregunta a ambos jugadores qué pieza era'],
+ e:'Una torre invertida no es un movimiento ilegal: es una torre. Lo que se dice en voz alta no cambia la pieza colocada.',r:'Art. 4.7.3 · Manual 2026, preg. 6'},
+{a:'leyes',of:7,q:'Las blancas coronan en f8 y la posición resultante es ahogado. Inmediatamente después, las negras declaran que abandonan.',
+ o:['Tablas: el ahogado terminó la partida','Ganan las blancas por abandono','Se repone la posición y se sigue jugando','Ganan las blancas porque el abandono tiene prioridad'],
+ e:'El ahogado termina la partida en el acto. Además, las blancas no podían ganar con ninguna serie de jugadas legales, así que el abandono no es aceptable.',r:'Art. 5.2.1'},
+{a:'leyes',q:'Las negras abandonan. En el tablero, a las blancas solo les queda el rey.',
+ o:['Tablas','Ganan las blancas','Ganan las negras','El árbitro anula el abandono y se sigue jugando'],
+ e:'El abandono pierde, salvo que el rival no pueda dar mate con ninguna serie de jugadas legales: en ese caso el resultado es tablas.',r:'Art. 5.1.2'},
+{a:'leyes',of:8,q:'Una jugadora va a producir por tercera vez la misma posición con su próxima jugada. ¿Cómo reclama correctamente?',
+ o:['Escribe la jugada en la planilla sin hacerla en el tablero y declara al árbitro su intención de hacerla','Hace la jugada en el tablero, aprieta el reloj y llama al árbitro','Hace la jugada y le ofrece tablas a la rival','Detiene el reloj y le pide a la rival que acepte la repetición'],
+ e:'La jugada anotada ya no puede cambiarse. Luego se verifica bajo supervisión del árbitro (en otro tablero o con la herramienta de verificación).',r:'Art. 9.2.1'},
+{a:'leyes',q:'Le toca mover a la jugadora. Toca una de sus piezas con intención de moverla y recién después reclama tablas por triple repetición.',
+ o:['Pierde el derecho a reclamar en esa jugada; no se sanciona como reclamo incorrecto','El reclamo es válido y se verifica','Reclamo incorrecto: +2 minutos a la rival','Pierde la partida'],
+ e:'Recupera el derecho a reclamar en la jugada siguiente. El árbitro puede dar tiempo extra a la rival por la molestia.',r:'Art. 9.4'},
+{a:'leyes',q:'Un reclamo de tablas basado en una jugada anunciada resulta incorrecto.',
+ o:['El rival recibe 2 minutos y la jugada anunciada debe jugarse','El rival recibe 2 minutos y el reclamante puede jugar otra cosa','Se considera un movimiento ilegal','Se advierte al reclamante, sin sanción de tiempo'],
+ e:'Si la jugada anunciada es ilegal, debe jugarse otra con la misma pieza (regla de pieza tocada).',r:'Art. 9.5.3'},
+{a:'leyes',q:'La misma posición aparece por quinta vez (no de forma consecutiva). Ningún jugador reclama.',
+ o:['El árbitro interviene y declara tablas','La partida sigue porque nadie reclamó','Tablas solo si ambos jugadores están de acuerdo','Solo serían tablas si las cinco repeticiones fueran consecutivas'],r:'Art. 9.6.1'},
+{a:'leyes',q:'Se completaron 75 jugadas de cada jugador sin capturas ni movimientos de peón, y la jugada 75 de las blancas da jaque mate.',
+ o:['Ganan las blancas: el mate tiene prioridad','Tablas por la regla de las 75 jugadas','Tablas solo si las negras lo reclaman','Decide el árbitro'],r:'Art. 9.6.2'},
+{a:'leyes',q:'Control 90\'+30\'\' desde la jugada 1. A una jugadora le quedan 2 minutos. ¿Tiene que seguir anotando?',
+ o:['Sí: con un incremento de 30 segundos o más la obligación de anotar se mantiene','No: con menos de 5 minutos nunca es obligatorio','No: con menos de 2 minutos ya no se anota','Solo si el árbitro se lo pide'],r:'Art. 8.4'},
+{a:'leyes',q:'¿Cuál es la secuencia correcta para ofrecer tablas?',
+ o:['Hacer la jugada, ofrecer tablas y apretar el reloj','Ofrecer tablas, hacer la jugada y apretar el reloj','Apretar el reloj y ofrecer mientras piensa el rival','Detener el reloj y ofrecer'],
+ e:'Una oferta en otro momento sigue siendo válida, pero se considera el art. 11.5 (molestar al rival). Ambos anotan la oferta con el símbolo (=).',r:'Art. 9.1.2.1'},
+{a:'leyes',q:'Después de 1.e4, y antes de que juegue el negro, los jugadores acuerdan tablas.',
+ o:['No es válido: ambos jugadores deben haber hecho al menos una jugada','Es válido si el reglamento no prohíbe las ofertas','Es válido si el árbitro lo autoriza','Es válido, pero la partida no se evalúa para Elo'],r:'Art. 5.2.3'},
+{a:'leyes',q:'Una jugadora tiene que coronar y no hay ninguna dama disponible junto al tablero.',
+ o:['Puede detener el reloj y pedirle la pieza al árbitro','Debe coronar con la pieza que tenga a mano y avisar','Debe apretar el reloj y esperar al árbitro con su propio tiempo','Debe poner una torre dada vuelta, que vale como dama'],r:'Art. 6.11.2'},
+{a:'leyes',q:'¿Quién puede acomodar piezas en sus casillas durante la partida?',
+ o:['Solo el jugador que tiene la jugada, avisando antes («compongo» / «j\'adoube»)','Cualquiera de los dos, en cualquier momento','Solo el árbitro','El jugador que tiene la jugada, sin necesidad de avisar'],r:'Art. 4.2.1'},
+{a:'leyes',q:'Con intención de jugar, un jugador toca primero su caballo y después un alfil rival que ese caballo puede capturar.',
+ o:['Debe capturar el alfil con el caballo','Debe mover el caballo a cualquier casilla','Debe capturar el alfil con cualquier pieza','Puede jugar lo que quiera porque tocó piezas de los dos colores'],r:'Art. 4.3.3'},
+{a:'leyes',q:'Un jugador mueve una pieza violando la regla de pieza tocada. Su rival, antes de reclamar, toca una pieza con intención de moverla.',
+ o:['El rival perdió el derecho a reclamar','El rival todavía puede reclamar hasta apretar el reloj','El árbitro debe intervenir igual y sumar 2 minutos','Se repone la posición sin sanción'],r:'Art. 4.8'},
+{a:'leyes',q:'Partida estándar sin incremento, con las guías de «quickplay finish» anunciadas y relojes digitales disponibles. Al jugador que tiene la jugada le quedan menos de 2 minutos y pide que se agregue un incremento de 5 segundos. El rival rechaza las tablas y el árbitro acepta el pedido.',
+ o:['Se agregan 5 segundos por jugada a ambos y el rival recibe 2 minutos extra','Se agregan 5 segundos solo a quien lo pidió','Se declaran tablas','Se agregan 5 segundos a ambos, sin tiempo extra para el rival'],
+ e:'El pedido de incremento constituye una oferta de tablas.',r:'Guías III.4'},
+{a:'leyes',q:'Partida sin incremento, en el último período. Cayeron las dos banderas y no se puede establecer cuál cayó primero.',
+ o:['Tablas','La partida sigue','Pierde el jugador que tiene la jugada','Pierden los dos'],
+ e:'Si pasa en un período que no es el último, la partida continúa.',r:'Guías III.3.1'},
+{a:'leyes',q:'¿Cuál de estas NO figura entre las sanciones que el árbitro puede aplicar según el art. 12.9?',
+ o:['Descontarle puntos de Elo al infractor','Aumentar el tiempo del rival','Una multa anunciada de antemano','Expulsar al jugador de la competencia'],r:'Art. 12.9'},
+
+/* RÁPIDAS Y BLITZ */
+{a:'rapidas',q:'¿Cuál de estos ritmos es blitz?',
+ o:['5 minutos + 5 segundos por jugada','10 minutos + 5 segundos por jugada','3 minutos + 10 segundos por jugada','15 minutos sin incremento'],
+ e:'Se suma el tiempo base más 60 veces el incremento. 5+5 da 10 minutos: blitz (10 o menos). 10+5 da 15 y 3+10 da 13: son rápidas. 15 sin incremento también es rápida.',r:'Ap. A.1 y B.1'},
+{a:'rapidas',q:'Un torneo se juega a 30 minutos + 30 segundos por jugada. ¿Qué tipo de partida es?',
+ o:['Estándar','Rápida','Blitz','Depende de lo que diga el reglamento'],
+ e:'30 + 60 × 0,5 = 60 minutos. Rápida es más de 10 y menos de 60: con 60 justos ya es estándar.',r:'Ap. A.1'},
+{a:'rapidas',q:'Rápidas sin reglas de competencia (A.5). El árbitro ve que un jugador completó un movimiento ilegal y el rival todavía no jugó.',
+ o:['Interviene: repone la posición y suma 1 minuto al rival','Espera a que el rival reclame','Suma 2 minutos al rival','Declara perdida la partida'],
+ e:'En rápidas y blitz las sanciones de los arts. 7 y 9 son de 1 minuto en lugar de 2. El segundo ilegal pierde, igual que en estándar.',r:'Ap. A.3 y A.5.2'},
+{a:'rapidas',q:'Blitz. El jugador de blancas completa su segundo movimiento ilegal. Al negro solo le queda el rey.',
+ o:['Tablas','Ganan las negras','Se repone la posición y +1 minuto a las negras','Ganan las blancas'],
+ e:'El segundo ilegal pierde, salvo que el rival no pueda dar mate con ninguna serie de jugadas legales: entonces son tablas.',r:'Art. 7.5.5 y Ap. B.3'},
+{a:'rapidas',q:'Rápidas (A.5). Cuando se descubre que la jugada anterior fue ilegal, el rival ya hizo la suya. Nadie reclamó a tiempo.',
+ o:['El ilegal queda firme y la partida sigue','El árbitro repone la posición y suma 1 minuto','El árbitro repone la posición sin sanción','Pierde el infractor'],
+ e:'Una vez que el rival jugó, el ilegal solo puede corregirse si los jugadores lo acuerdan sin intervención del árbitro.',r:'Ap. A.5.2'},
+{a:'rapidas',of:9,q:'Rápidas 15\'+10\'\'. El árbitro, desde lejos, ve que las negras juegan fxe1 sin cambiar el peón y aprietan el reloj. Antes de que llegue al tablero, las blancas responden c8=D.',
+ o:['Espera a que se complete la jugada siguiente; si la posición ilegal sigue en el tablero, declara tablas','Repone la posición y suma 1 minuto a las blancas','Cambia el peón de e1 por una dama negra y se sigue','Declara perdida la partida de las negras'],r:'Ap. A.5.4'},
+{a:'rapidas',q:'¿Cuándo se aplican en rápidas las reglas de competencia (como en estándar)?',
+ o:['Cuando un árbitro supervisa como máximo tres partidas y cada partida queda registrada','Siempre que el torneo se evalúe para Elo','Cuando un árbitro supervisa una sola partida','Solo en la ronda final'],
+ e:'En blitz el requisito es un árbitro por partida. Si se aplican, valen para todas las rondas.',r:'Ap. A.4 y B.2'},
+{a:'rapidas',q:'Rápidas (A.5). Después de que cada jugador hizo 10 jugadas, se descubre que el rey blanco empezó en una casilla equivocada.',
+ o:['La partida sigue, pero ese rey no puede enrocar','Se reinicia la partida','Se corrige la posición del rey y se sigue','Pierde el blanco'],r:'Ap. A.5.1.2'},
+{a:'rapidas',q:'Con reglas de competencia en rápidas, ¿cuántas veces puede un jugador pedir ver la planilla?',
+ o:['Hasta 5 veces por partida','Hasta 3 veces','Sin límite','Ninguna'],
+ e:'Más pedidos se consideran una distracción del rival. El reloj no se detiene.',r:'Ap. A.4.3'},
+{a:'rapidas',q:'Rápidas (A.5). Ambos relojes muestran 0:00 y el reloj indica que la bandera de las negras cayó primero.',
+ o:['Ganan las blancas, salvo que no puedan dar mate con ninguna serie de jugadas legales','Tablas porque ambos relojes marcan cero','Nadie puede reclamar y la partida sigue','Pierde quien tenía la jugada'],
+ e:'Con ambos relojes en cero los jugadores no pueden reclamar: el árbitro decide por la indicación de bandera.',r:'Ap. A.5.3'},
+{a:'rapidas',q:'Rápidas (A.5): si el árbitro ve una caída de bandera, ¿debe señalarla?',
+ o:['Sí','No, solo puede reclamarla el jugador','Solo en blitz','Solo si el reglamento lo indica'],r:'Ap. A.5.5'},
+
+/* FAIR PLAY */
+{a:'fairplay',of:25,q:'Rápidas 25\'+10\'\'. Se comprueba que el blanco tiene un celular en el bolsillo (se olvidó de entregarlo). El blanco argumenta que las negras no pueden ganar con ninguna serie de jugadas legales y pide tablas.',
+ o:['0-1: quien tiene el dispositivo pierde y el rival gana','Tablas, porque las negras no pueden dar mate','La partida sigue y se le retiene el celular','Pierde el blanco y el negro no suma puntos'],
+ e:'En los casos de dispositivos electrónicos no se aplica la excepción del mate imposible: el infractor pierde y el rival gana.',r:'Art. 11.3.2.2'},
+{a:'fairplay',q:'Durante la partida aparece un celular apagado en el bolsillo de una jugadora. El reglamento del torneo no dice nada especial.',
+ o:['Pierde la partida y la rival gana','Advertencia, porque estaba apagado','Se le descuentan 2 minutos','Se le retiene el teléfono hasta el final'],
+ e:'No importa si está apagado. El reglamento del evento puede prever una sanción menor, o permitir guardarlo apagado en un bolso ubicado donde acuerde el árbitro.',r:'Art. 11.3.2'},
+{a:'fairplay',of:26,q:'El reglamento dice que quien use reloj inteligente pierde. El árbitro sospecha de uno durante la partida pero no puede confirmarlo hasta que terminan en tablas por acuerdo. Ahí verifica que sí era inteligente y declara perdida la partida.',
+ o:['Es correcto: el reloj pudo usarse durante la partida','Es incorrecto: debió verificarlo durante la partida','El resultado se mantiene y se aplica una multa','Ambos jugadores reciben cero'],r:'Art. 11.3.2 · Manual 2026, preg. 26'},
+{a:'fairplay',q:'El árbitro necesita revisar la ropa y el bolso de un jugador. ¿Cómo debe hacerse?',
+ o:['En privado, por el árbitro o una persona autorizada del mismo género que el jugador','Frente al rival, para que haya testigos','Solo con autorización del organizador','No puede hacerse sin el consentimiento del jugador'],
+ e:'Si el jugador se niega a colaborar, el árbitro toma medidas según el art. 12.9.',r:'Art. 11.3.3'},
+{a:'fairplay',of:24,q:'En un torneo internacional, un jugador le dice al árbitro que cree que su rival está haciendo trampa. ¿Qué corresponde?',
+ o:['Registrar la denuncia por escrito (formulario de queja), preguntar en qué se basa y vigilar discretamente al acusado','Detener la partida y revisar al acusado delante de todos','Ignorarla si no hay pruebas','Anunciarlo en la sala para disuadir'],
+ e:'Después: controlar la partida y al rival, anotar si se levanta del tablero, y eventualmente escanear o enviar el PGN para su análisis.',r:'Reglamento antitrampas (A09) · Manual 2026, preg. 24'},
+{a:'fairplay',q:'Durante la partida, un jugador consulta un papel con apuntes de aperturas.',
+ o:['Está prohibido: no se pueden usar notas ni fuentes de información','Está permitido si son sus propios apuntes','Está permitido hasta la jugada 10','Solo está prohibido en partidas estándar'],r:'Art. 11.3.1'},
+
+/* SUIZO */
+{a:'suizo',q:'Con las reglas vigentes desde el 1/2/2026, ¿puede el reglamento de un suizo fijar que el bye por número impar (PAB) valga medio punto?',
+ o:['Sí, si se anuncia antes; vale lo mismo para todos los PAB y no puede cambiarse durante el torneo','No, siempre vale un punto','Sí, y el árbitro puede ajustarlo ronda a ronda','Solo en torneos de menos de 20 jugadores'],
+ e:'El PAB no tiene rival ni color, y por defecto vale lo mismo que una victoria.',r:'C.04.1, art. 3'},
+{a:'suizo',q:'¿Quién NO puede recibir el bye por número impar (PAB)?',
+ o:['Quien ya ganó una ronda sin jugar (por ejemplo, por incomparecencia del rival)','Quien pidió un bye de medio punto en una ronda anterior','Quien pidió dos byes de medio punto','El jugador de menor ranking del grupo de puntaje más bajo'],
+ e:'No reciben PAB quienes ya recibieron uno o ya sumaron sin jugar los puntos de una victoria (incluye ganar por incomparecencia y, desde 2026, el bye de punto completo). Los byes pedidos no lo impiden.',r:'C.04.1, art. 4'},
+{a:'suizo',q:'Reglas básicas del suizo sobre colores. ¿Cuál es correcta?',
+ o:['La diferencia entre partidas con negras y con blancas no puede pasar de ±2, y nadie recibe el mismo color tres veces seguidas (salvo excepciones de cada sistema)','Nunca se puede repetir color dos veces seguidas','La diferencia de colores puede llegar a ±3 en la última ronda','El color se sortea en cada ronda'],
+ e:'El sistema holandés admite excepciones a estas dos reglas solo en la última ronda.',r:'C.04.1, arts. 6 y 7'},
+{a:'suizo',q:'¿Cuál es el único principio del suizo al que un sistema aprobado por FIDE no puede renunciar (salvo que sea inevitable)?',
+ o:['Dos participantes no juegan entre sí más de una vez','Los jugadores se emparejan con otros del mismo puntaje','Nadie recibe el mismo color tres veces seguidas','El bye vale un punto'],r:'C.04.1, art. 2'},
+{a:'suizo',of:17,q:'Sistema holandés. Dos jugadores del mismo grupo van a jugar entre sí. Los dos tienen preferencia de blancas, de la misma fuerza, y la misma historia de colores.',
+ o:['Se respeta la preferencia del jugador de ranking más alto','Se respeta la del jugador de ranking más bajo','Se sortea','Recibe blancas quien tenga más desempate'],r:'C.04.3 (asignación de colores)'},
+{a:'suizo',of:18,q:'Tras 3 rondas, cinco jugadores (números 1 a 5) tienen 3 puntos. El 2 prefiere negras; los demás, blancas (todas con la misma fuerza). Ninguno bajó antes. Con el holandés, ¿cuáles son los emparejamientos?',
+ o:['1-3, 4-2, y baja el 5','1-4, 2-5, y baja el 3','1-2, 3-4, y baja el 5','1-5, 2-3, y baja el 4'],
+ e:'S1 = {1, 2}, S2 = {3, 4, 5}. En 1-3 el 3 no recibe su color (el 1 tiene mayor ranking); 4-2 cumple ambas preferencias; el 5 baja. Como hay un solo jugador que prefiere negras, una de las dos parejas va a tener un conflicto de color sí o sí.',r:'C.04.3 · Manual 2026, preg. 18'},
+
+/* DESEMPATES */
+{a:'desempates',of:22,q:`<p>Suizo de 6 rondas. Un jugador terminó con 4,5 puntos. Ganó la ronda 4 por incomparecencia del jugador D, que siguió en el torneo y terminó con 3 puntos. ¿Cuál es su Buchholz según el reglamento vigente desde el 1/3/2026?</p>
+<div class="tbl-wrap"><table class="tbl"><tr><th>Ronda</th><th>Rival</th><th>Pts rival</th><th>Res.</th></tr>
+<tr><td>1</td><td>A</td><td class="n">5</td><td class="n">1</td></tr><tr><td>2</td><td>B</td><td class="n">5</td><td class="n">1</td></tr>
+<tr><td>3</td><td>C</td><td class="n">6,5</td><td class="n">0</td></tr><tr><td>4</td><td>D (no jugada)</td><td class="n">3</td><td class="n">+</td></tr>
+<tr><td>5</td><td>E</td><td class="n">4,5</td><td class="n">1</td></tr><tr><td>6</td><td>F</td><td class="n">6</td><td class="n">½</td></tr></table></div>`,
+ o:['30','31,5','27','32'],
+ e:'La ronda no jugada se evalúa contra un rival ficticio con el puntaje propio (4,5), pero desde marzo de 2026 ese valor no puede superar el puntaje ajustado del rival programado (D: 3). 5 + 5 + 6,5 + 3 + 4,5 + 6 = 30. Con la regla anterior daba 31,5.',r:'C.07, art. 16.4.1'},
+{a:'desempates',q:'Suizo de 9 rondas. Una jugadora terminó con 6 puntos y recibió el bye por número impar en la ronda 1. Para su propio Buchholz, ¿cuánto aporta esa ronda?',
+ o:['4,5','6','0','1'],
+ e:'Se evalúa contra un rival ficticio con su propio puntaje (6), sin superar el valor de unas tablas multiplicado por las rondas: 0,5 × 9 = 4,5.',r:'C.07, art. 16.4.2'},
+{a:'desempates',q:'¿Cómo se calcula el Sonneborn-Berger de un jugador?',
+ o:['Suma de los puntos de los rivales a los que les ganó, más la mitad de los puntos de los rivales con los que empató','Suma de los puntos de todos sus rivales','Suma de los puntos de los rivales, descartando el más bajo','Suma de los puntos acumulados ronda a ronda'],r:'C.07, art. 9.1'},
+{a:'desempates',q:'Buchholz Cut-1 de un jugador que tuvo una ronda no jugada voluntaria (un bye pedido o una derrota por incomparecencia). ¿Qué valor se descarta?',
+ o:['El aporte de la ronda no jugada voluntaria, siempre que no sea menor que el valor más bajo','Siempre el valor más bajo de todos','El valor más alto','Ninguno: el Cut-1 no se aplica si hay rondas no jugadas'],r:'C.07, art. 16.5.1'},
+
+/* ELO Y NORMAS */
+{a:'elo',of:14,q:`<p>Alex (2460, K = 10) jugó un suizo de 7 rondas. ¿Cuál es su variación de Elo?</p>
+<div class="tbl-wrap"><table class="tbl"><tr><th>Rival</th><th>Elo</th><th>Res. de Alex</th></tr>
+<tr><td>Steve</td><td class="n">2095</td><td class="n">1</td></tr><tr><td>Tina</td><td class="n">2254</td><td class="n">1</td></tr>
+<tr><td>Usher</td><td class="n">2415</td><td class="n">½</td></tr><tr><td>Victor</td><td class="n">2488</td><td class="n">0</td></tr>
+<tr><td>Will</td><td class="n">2310</td><td class="n">1</td></tr><tr><td>Xavier</td><td class="n">2570</td><td class="n">½</td></tr>
+<tr><td>Yuri</td><td class="n">2673</td><td class="n">½</td></tr></table></div>`,
+ o:['+5,4','+10,8','+2,7','−5,4'],
+ e:'Por partida (resultado − esperado): +0,10, +0,24, −0,06, −0,46, +0,30, +0,15, +0,27. Suma: +0,54. Con K = 10: +5,4.',r:'B02, tabla 8.1.1'},
+{a:'elo',of:15,q:`<p>Un jugador sin Elo juega su primer torneo evaluado. ¿Cuál será su Elo inicial?</p>
+<div class="tbl-wrap"><table class="tbl"><tr><th>Rd</th><th>Elo rival</th><th>Res.</th></tr>
+<tr><td>1</td><td class="n">1726</td><td class="n">0</td></tr><tr><td>2</td><td class="n">1415</td><td class="n">1</td></tr><tr><td>3</td><td class="n">1424</td><td class="n">½</td></tr>
+<tr><td>4</td><td class="n">1625</td><td class="n">0</td></tr><tr><td>5</td><td class="n">1502</td><td class="n">1</td></tr><tr><td>6</td><td class="n">1980</td><td class="n">+ (incomp.)</td></tr>
+<tr><td>7</td><td class="n">1628</td><td class="n">½</td></tr><tr><td>8</td><td class="n">1740</td><td class="n">0</td></tr></table></div>`,
+ o:['1586','1629','1672','1543'],
+ e:'La partida ganada por incomparecencia no cuenta. Quedan 3 puntos en 7 partidas, y se agregan dos rivales hipotéticos de 1800 con tablas: 4 puntos en 9. Promedio: 14660 / 9 = 1629. Con 4/9 = 0,44, dp = −43. Elo inicial: 1629 − 43 = 1586.',r:'B02 (Elo inicial)'},
+{a:'elo',q:'Para calcular la variación de Elo, una diferencia de 447 puntos con el rival se toma como:',
+ o:['400','447','350','No se calcula: esa partida no se evalúa'],r:'B02, art. 8.3.1'},
+{a:'elo',q:'¿Qué partidas NO se evalúan para el Elo?',
+ o:['Las ganadas o perdidas por incomparecencia','Las que terminan en tablas antes de la jugada 10','Las que duran menos de 30 minutos','Las jugadas contra rivales sin Elo'],
+ e:'Salvo fuerza mayor, se evalúa toda partida en la que ambos jugadores hicieron al menos una jugada (salvo lo que dispongan las reglas de fair play).',r:'B02, art. 5.1'},
+{a:'elo',of:12,q:`<p>Suizo de 9 rondas. Un jugador de GEO terminó así. ¿Hace norma de GM?</p>
+<div class="tbl-wrap"><table class="tbl"><tr><th>Título</th><th>Elo</th><th>Fed</th><th>Res.</th></tr>
+<tr><td>GM</td><td class="n">2700</td><td>ITA</td><td class="n">½</td></tr><tr><td>IM</td><td class="n">2393</td><td>NZL</td><td class="n">½</td></tr>
+<tr><td>GM</td><td class="n">2592</td><td>USA</td><td class="n">½</td></tr><tr><td>–</td><td class="n">2345</td><td>NED</td><td class="n">1</td></tr>
+<tr><td>FM</td><td class="n">2380</td><td>IND</td><td class="n">1</td></tr><tr><td>GM</td><td class="n">2450</td><td>GEO</td><td class="n">½</td></tr>
+<tr><td>GM</td><td class="n">2685</td><td>GER</td><td class="n">½</td></tr><tr><td>–</td><td class="n">2149</td><td>FRA</td><td class="n">1</td></tr>
+<tr><td>GM</td><td class="n">2559</td><td>ESP</td><td class="n">½</td></tr></table></div>`,
+ o:['Sí: subiendo el 2149 a 2200 el promedio es 2478 y con 6 puntos alcanza','No: el promedio es 2473 y no alcanza','No: no tiene suficientes rivales GM','No: necesita 6,5 puntos'],
+ e:'Federaciones: 8 distintas de la propia. Titulados: 7 de 9. GM: 5 (hacen falta 3). El rival de menor Elo se sube al piso de 2200: 22304 / 9 = 2478. Con 9 partidas necesita 6 puntos y tiene 6. Error típico: no aplicar el piso.',r:'B01, art. 1.4'},
+{a:'elo',of:13,q:`<p>Jugador de NED, suizo de 9 rondas, antes de la última ronda (rival: MI 2426, ESP). ¿Qué necesita para hacer norma de MI?</p>
+<div class="tbl-wrap"><table class="tbl"><tr><th>Título</th><th>Elo</th><th>Fed</th><th>Res.</th></tr>
+<tr><td>IM</td><td class="n">2416</td><td>IND</td><td class="n">½</td></tr><tr><td>–</td><td class="n">2201</td><td>USA</td><td class="n">1</td></tr>
+<tr><td>–</td><td class="n">1900</td><td>FRA</td><td class="n">1</td></tr><tr><td>–</td><td class="n">2256</td><td>GER</td><td class="n">½</td></tr>
+<tr><td>IM</td><td class="n">2495</td><td>RUS</td><td class="n">½</td></tr><tr><td>FM</td><td class="n">2302</td><td>GER</td><td class="n">1</td></tr>
+<tr><td>FM</td><td class="n">2316</td><td>AUT</td><td class="n">1</td></tr><tr><td>GM</td><td class="n">2634</td><td>GER</td><td class="n">0</td></tr></table></div>`,
+ o:['Le alcanza con tablas','Necesita ganar','No puede hacer norma: le faltan titulados','Ya la tiene aunque pierda'],
+ e:'El 1900 se sube al piso de 2050 (norma de MI). Con el rival de la última ronda: 21096 / 9 = 2344. Con 9 partidas necesita 6 puntos y tiene 5,5. Error típico: no aplicar el piso y concluir que necesita ganar.',r:'B01, art. 1.4.6'},
+{a:'elo',q:'Al calcular el promedio para una norma, el rival de menor Elo que esté por debajo del piso se sube a:',
+ o:['2200 para norma de GM y 2050 para norma de MI','2300 para GM y 2200 para MI','2000 para GM y 1800 para MI','No se ajusta'],
+ e:'El ajuste se aplica a un solo rival: el de menor Elo.',r:'B01, art. 1.4.6'},
+{a:'elo',q:'Requisitos de rivales para una norma de GM:',
+ o:['Al menos 1/3 GM (mínimo 3), al menos 50% titulados y al menos 2 federaciones distintas de la propia','Al menos la mitad GM y 3 federaciones','Al menos 3 GM, sin requisito de titulados','Al menos 1/3 GM y todos de federaciones distintas'],
+ e:'CM y WCM no cuentan como titulados.',r:'B01, art. 1.4'},
+
+/* COMPETENCIA */
+{a:'competencia',of:19,q:'Sección sub-2400 con dos rondas por día. ¿Cuál de estos ritmos NO es válido para Elo estándar?',
+ o:['20 jugadas en 90\' + 30\' a finish, con 30\'\' desde la jugada 1','30 jugadas en 90\' + 30\' a finish, sin incremento','90\' a finish con 30\'\' desde la jugada 1','40 jugadas en 90\' + 30\' a finish, con 30\'\' desde la jugada 1'],
+ e:'Si el primer control fija un número de jugadas, tiene que ser de al menos 30.',r:'B02, art. 1.2'},
+{a:'competencia',of:19,q:'Dos rondas por día con 120 minutos para 30 jugadas + 40 minutos a finish + 30 segundos desde la jugada 1. ¿Es válido?',
+ o:['No: calculando 60 jugadas son 6 h 20 por partida y se superan las 12 horas de juego por día','Sí, si hay una hora de descanso entre rondas','Sí, porque el incremento no se cuenta','No, porque el incremento debe empezar en la jugada 31'],
+ e:'Por jugador: 120 + 40 + 30 (60 × 30\'\') = 190 minutos. Por partida: 380 minutos. Dos partidas: 12 h 40.',r:'B02, art. 3.1'},
+{a:'competencia',of:20,q:'Torneo de 9 rondas con 4 días de doble ronda. El reglamento dice que las apelaciones se presentan en forma oral dentro de las 24 horas. ¿Qué problema tiene?',
+ o:['24 horas es demasiado (pueden jugarse dos rondas en el medio) y, sin forma escrita, el comité no sabe con certeza qué se reclama','Ninguno: es el estándar FIDE','Debería ser dentro de las 48 horas','Solo el capitán puede apelar'],r:'Manual 2026, preg. 20'},
+
+/* TÍTULOS DE ÁRBITRO (B.06.1, vigente desde el 1/3/2026) */
+{a:'arbitros',q:'¿Qué incluye una solicitud del título de Árbitro FIDE (AF)?',
+ o:['4 normas: el seminario de AF aprobado y 3 normas de torneos','3 normas de torneos','5 normas: el seminario y 4 torneos','4 normas de torneos, sin seminario'],r:'B.06.1, arts. 2.2 y 5.4.4'},
+{a:'arbitros',q:'¿Qué incluye una solicitud del título de Árbitro Internacional (AI)?',
+ o:['5 normas: el seminario de certificación de AI y 4 normas de torneos','4 normas de torneos','3 normas y un examen','6 normas de torneos'],r:'B.06.1, arts. 2.2 y 5.5.4'},
+{a:'arbitros',q:'¿Qué porcentaje hay que sacar en el examen del seminario de Árbitro FIDE?',
+ o:['Al menos 80%','Al menos 60%','Al menos 70%','Al menos 50%'],r:'B.06.1, art. 3.7'},
+{a:'arbitros',q:'Un suizo para norma de AF: ¿cuántos jugadores con Elo FIDE tiene que tener como mínimo?',
+ o:['20','10','30','50'],
+ e:'Round robin: 8 con Elo. Doble round robin: 6. Por equipos: 20. Eliminación directa: 20.',r:'B.06.1, art. 3.8'},
+{a:'arbitros',q:'Un round robin para norma de AF: mínimo de jugadores con Elo FIDE.',
+ o:['8','10','6','12'],e:'En doble round robin alcanza con 6.',r:'B.06.1, art. 3.8.2'},
+{a:'arbitros',q:'¿Cuántas rondas deben tener los torneos para normas de AF?',
+ o:['Al menos 7; se acepta un solo torneo de 5 o 6 rondas','Al menos 9; se acepta uno de 7 u 8','Al menos 5','Al menos 7, sin excepciones'],r:'B.06.1, art. 3.10'},
+{a:'arbitros',q:'¿Cuántas rondas deben tener los torneos para normas de AI?',
+ o:['Al menos 9; se acepta un solo torneo de 7 u 8 rondas','Al menos 7','Al menos 11','Al menos 9, sin excepciones'],r:'B.06.1, art. 4.10'},
+{a:'arbitros',of:27,q:'Una árbitra nacional ya aprobó el seminario de AF y tiene dos normas de suizos internacionales de 7 rondas (76 y 88 jugadores). ¿Qué tiene que cumplir el torneo de su última norma?',
+ o:['Ser de otro sistema (round robin, equipos, eliminación…), o un suizo internacional de al menos 100 jugadores, 30% con Elo FIDE y 7 rondas','Cualquier suizo con 20 jugadores con Elo','Tiene que ser un torneo de rápidas de 9 rondas','Tiene que tener jugadores de al menos 3 federaciones'],
+ e:'Las normas deben incluir dos sistemas distintos. Una solicitud solo con suizos individuales se acepta si al menos uno es internacional con 100+ jugadores, 30%+ con Elo FIDE y 7+ rondas.',r:'B.06.1, arts. 2.5 y 2.5.1'},
+{a:'arbitros',q:'¿Sirve un torneo de rápidas o blitz para una norma de AF?',
+ o:['Sí, una sola vez: torneo evaluado con al menos 30 jugadores con Elo y 9 rondas','No, solo sirven torneos estándar','Sí, sin límite, si tiene 9 rondas','Sí, una vez, con 20 jugadores y 7 rondas'],r:'B.06.1, art. 3.9.2'},
+{a:'arbitros',q:'La máxima división del campeonato nacional por equipos, como norma de AF. ¿Qué hace falta?',
+ o:['Arbitrar al menos 5 rondas; 4 tableros o más; 10 equipos o más (6 si es doble round robin); 60% de jugadores con Elo FIDE','Arbitrar 3 rondas, con 6 equipos','Arbitrar 7 rondas, con 8 equipos y 50% con Elo','Alcanza con cualquier liga evaluada por FIDE'],
+ e:'Se puede usar una sola vez en la solicitud. Para AI, el mismo caso exige al menos 7 rondas.',r:'B.06.1, art. 3.9.1'},
+{a:'arbitros',q:'Edades según el reglamento vigente desde el 1/3/2026:',
+ o:['Normas de AF desde los 18; solicitud de AF desde los 19; solicitud de AI desde los 21','Normas de AF desde los 16; solicitud de AF desde los 18','Solicitud de AF desde los 21','No hay requisitos de edad'],
+ e:'Para registrarse como árbitro nacional hacen falta 16 años.',r:'B.06.1, arts. 2.9.3, 5.1.1, 5.4.2 y 5.5.2'},
+{a:'arbitros',q:'Vigencia de las normas al presentar la solicitud:',
+ o:['Normas de torneo: hasta 6 años; norma de seminario: hasta 4 años; la solicitud, dentro del año del último torneo','Todas las normas: hasta 4 años','Torneos: hasta 4 años; seminario: hasta 2','No vencen'],
+ e:'Además, la solicitud se presenta recién cuando todos los torneos ya fueron evaluados.',r:'B.06.1, art. 5.3'},
+{a:'arbitros',q:'Suizo de 76 jugadores. ¿Cuántos certificados de norma de árbitro pueden emitirse como máximo?',
+ o:['4','3','2','Sin límite'],
+ e:'Uno cada 25 jugadores o fracción: 76 / 25 = 3,04 → 4. En round robin (simple o doble) el máximo es 2. Los eventos mundiales y continentales no tienen límite.',r:'B.06.1, art. 2.7'},
+{a:'arbitros',q:'Para contar el mínimo de jugadores de un torneo individual, un jugador cuenta si:',
+ o:['Faltó como máximo a una ronda (sin contar el bye por número impar)','Jugó todas las rondas','Jugó al menos la mitad de las rondas','Está inscripto, aunque no haya jugado'],
+ e:'En torneos por equipos, el jugador tiene que haber jugado al menos una ronda.',r:'B.06.1, art. 2.4.1'},
+{a:'arbitros',q:'Una árbitra figura como árbitra asistente (Assistant Arbiter) en el informe del torneo. ¿Le sirve como norma?',
+ o:['No: no se cuenta','Sí, si arbitró todas las rondas','Sí, con la firma del árbitro principal','Solo para AF'],r:'B.06.1, art. 2.4.4'},
+{a:'arbitros',q:'Un árbitro dirige dos torneos de un mismo festival, en fechas distintas. ¿Cuántas normas puede sacar?',
+ o:['Una sola','Una por torneo','Dos como máximo','Las que quiera si las fechas no se superponen'],
+ e:'Además, las fechas de los torneos no deben superponerse ni estar pegadas, salvo torneos de más de 30 días.',r:'B.06.1, art. 2.10'},
+{a:'arbitros',q:'El aspirante a la norma de AF es el árbitro principal del torneo. ¿Quién firma su certificado?',
+ o:['Un supervisor presente (organizador o dirigente de la federación) con título AF o AI, después de verificar su desempeño','Él mismo','Cualquier jugador titulado','Nadie: el árbitro principal no puede sacar norma'],
+ e:'Para una norma de AI, ese supervisor tiene que ser AI.',r:'B.06.1, art. 2.8.1'},
+{a:'arbitros',q:'¿Cuándo se emite el certificado de norma?',
+ o:['Inmediatamente después del torneo, por el árbitro principal','Cuando el aspirante lo pida, sin plazo','A fin de año','Cuando se publica la lista de Elo'],r:'B.06.1, art. 2.1.2'},
+{a:'arbitros',q:'Una árbitra quiere pedir el título de AF, pero tiene la licencia de árbitro nacional hace 8 meses.',
+ o:['Puede, si tiene al menos un torneo evaluado por FIDE adicional en su registro que no forme parte de la solicitud','No puede hasta cumplir 2 años','Puede, sin requisitos extra','Tiene que rendir otro examen'],r:'B.06.1, art. 5.4.3'},
+{a:'arbitros',q:'En un torneo, los árbitros no pagaron la cuota de registro a FIDE.',
+ o:['El torneo puede no evaluarse y no se aceptan sus normas de árbitro','Se acepta la norma con una multa','Solo afecta el Elo de los jugadores','No tiene consecuencias para las normas'],r:'B.06.1, arts. 6.1 y 6.2'},
+{a:'arbitros',q:'Las normas para el título de AI, respecto del título AF:',
+ o:['Deben ser distintas de las usadas para el AF y obtenidas después de recibirlo','Pueden reutilizarse dos normas del AF','Deben estar firmadas todas por la misma persona','Deben ser todas de torneos con 5 federaciones'],
+ e:'Además, no pueden estar todas firmadas por la misma persona.',r:'B.06.1, arts. 4.12 y 4.13.1'},
+{a:'arbitros',q:'Para que un torneo internacional sirva como norma de AI, debe tener jugadores de al menos:',
+ o:['3 federaciones','2 federaciones','5 federaciones','10 federaciones'],r:'B.06.1, art. 2.6.2'},
+{a:'arbitros',q:'Salvo que el reglamento diga otra cosa, ¿qué ritmo tienen que tener los torneos para normas de árbitro?',
+ o:['Estándar','Cualquiera evaluado por FIDE','Rápidas o estándar','Estándar o blitz'],
+ e:'Las rápidas y el blitz entran solo por la excepción del art. 3.9.2 (AF) o por los campeonatos mundiales y continentales (AI, art. 4.8.4).',r:'B.06.1, art. 2.4.2'}
+];
+
+/* ---------- Casos de desarrollo (formato del examen escrito, con puntaje oficial sugerido) ---------- */
+const CASES = [
+{a:'leyes',of:2,pts:2,q:'<p>A los 20 minutos de partida, tras 12 jugadas, el reloj digital deja de funcionar. Un jugador dice que solo usó 5 minutos. El rival no está de acuerdo, pero admite que usó un poco más de tiempo. ¿Qué hace el árbitro?</p>',
+ sol:'<ul><li>El árbitro usa su mejor criterio (1).</li><li>Se recomienda una hoja de control de tiempos. Si no hay, una estimación razonable sería descontar 8 o 9 minutos al reloj de las blancas y 11 o 12 al de las negras (1).</li></ul>'},
+{a:'leyes',of:3,pts:2,q:'<p>La ronda está programada a las 15:00 y el reglamento dice que quien llegue más de 30 minutos después del horario programado pierde. Por una demora, la ronda empieza a las 15:10. Un jugador llega a las 15:35; su rival reclama la victoria. El jugador dice que su reloj marca solo 25 minutos consumidos. ¿Qué decide el árbitro?</p>',
+ sol:'<ul><li>La partida se juega (1).</li><li>El tiempo de espera se cuenta desde el inicio real de la sesión, no desde el horario publicado (1).</li></ul><p class="ref">Art. 6.7</p>'},
+{a:'leyes',of:5,pts:4,q:'<p>Ritmo 60\'+30\'\' desde la jugada 1, sin ilegales previos. Con una mano el blanco levanta la torre negra de b8 y con la otra su peón de c7, juega cxb8 y aprieta el reloj sin cambiar el peón por otra pieza. El árbitro lo vio. ¿Qué hace?</p>',
+ sol:'<ul><li>Hizo un movimiento ilegal y además movió con las dos manos, que también se sanciona como ilegal (1).</li><li>Dos ilegales en una misma acción cuentan como uno solo (1).</li><li>El peón se reemplaza por una dama del mismo color, porque la elección queda limitada a la dama (1).</li><li>El árbitro suma 2 minutos al reloj de las negras (1).</li></ul><p class="ref">Art. 7.5.2, 7.5.4 y 7.5.5</p>'},
+{a:'leyes',of:7,pts:2,q:'<p>Ritmo 90\'/30 + 30\' + 30\'\'. Las blancas juegan 50.f8=D y aprietan el reloj; la posición es ahogado. El rival declara inmediatamente que abandona. ¿Cómo reacciona el árbitro y cuál es el resultado?</p>',
+ sol:'<ul><li>El ahogado termina la partida: después de 50.f8=D la partida terminó en tablas (1).</li><li>El abandono no es aceptable: las blancas no podían ganar con ninguna serie de jugadas legales (1).</li></ul><p class="ref">Art. 5.2.1 y 5.1.2</p>'},
+{a:'rapidas',of:9,pts:2,q:'<p>Rápidas 15\'+10\'\'. El árbitro ve desde lejos que las negras juegan 45…fxe1 y aprietan el reloj sin cambiar el peón. Mientras se acerca, las blancas responden 46.c8=D. ¿Cómo debe reaccionar? Justificá.</p>',
+ sol:'<ul><li>Espera a que se complete la jugada siguiente (1).</li><li>Si la posición ilegal sigue en el tablero, declara tablas (1).</li></ul><p class="ref">Ap. A.5.4</p>'},
+{a:'elo',of:12,pts:5,q:`<p>Suizo de 9 rondas. Al terminar, un jugador de GEO tiene estos resultados. ¿Hace norma de GM? Explicá.</p>
+<div class="tbl-wrap"><table class="tbl"><tr><th>Título</th><th>Elo</th><th>Fed</th><th>Res.</th></tr>
+<tr><td>GM</td><td class="n">2700</td><td>ITA</td><td class="n">½</td></tr><tr><td>IM</td><td class="n">2393</td><td>NZL</td><td class="n">½</td></tr>
+<tr><td>GM</td><td class="n">2592</td><td>USA</td><td class="n">½</td></tr><tr><td>–</td><td class="n">2345</td><td>NED</td><td class="n">1</td></tr>
+<tr><td>FM</td><td class="n">2380</td><td>IND</td><td class="n">1</td></tr><tr><td>GM</td><td class="n">2450</td><td>GEO</td><td class="n">½</td></tr>
+<tr><td>GM</td><td class="n">2685</td><td>GER</td><td class="n">½</td></tr><tr><td>–</td><td class="n">2149</td><td>FRA</td><td class="n">1</td></tr>
+<tr><td>GM</td><td class="n">2559</td><td>ESP</td><td class="n">½</td></tr></table></div>`,
+ sol:'<ul><li>Federaciones: al menos dos distintas de la del aspirante. Enfrentó a 8 (art. 1.4.3).</li><li>Titulados: al menos 50%. Tuvo 7 de 9 (art. 1.4.4).</li><li>Para GM, al menos 1/3 GM con un mínimo de 3. Tuvo 5 (2).</li><li>Piso de 2200 para el rival de menor Elo: (2700+2393+2592+2345+2380+2450+2685+2200+2559) / 9 = 22304 / 9 = 2478,2 (2).</li><li>Tabla para 9 partidas: necesita 6 puntos y tiene 6. Sí, es norma de GM (1).</li></ul><p class="hint">Si el candidato no sube el 2149 a 2200 y el resto es correcto, concluye que no hay norma: se le asignan 4 de 5.</p>'},
+{a:'elo',of:13,pts:5,q:`<p>Un jugador de NED, en un suizo de 9 rondas, tiene estos resultados antes de la última ronda (su rival será un MI 2426 de ESP). Pregunta si puede hacer norma de MI y cuántos puntos necesita. Respondé con los cálculos.</p>
+<div class="tbl-wrap"><table class="tbl"><tr><th>Título</th><th>Elo</th><th>Fed</th><th>Res.</th></tr>
+<tr><td>IM</td><td class="n">2416</td><td>IND</td><td class="n">½</td></tr><tr><td>–</td><td class="n">2201</td><td>USA</td><td class="n">1</td></tr>
+<tr><td>–</td><td class="n">1900</td><td>FRA</td><td class="n">1</td></tr><tr><td>–</td><td class="n">2256</td><td>GER</td><td class="n">½</td></tr>
+<tr><td>IM</td><td class="n">2495</td><td>RUS</td><td class="n">½</td></tr><tr><td>FM</td><td class="n">2302</td><td>GER</td><td class="n">1</td></tr>
+<tr><td>FM</td><td class="n">2316</td><td>AUT</td><td class="n">1</td></tr><tr><td>GM</td><td class="n">2634</td><td>GER</td><td class="n">0</td></tr>
+<tr><td>IM</td><td class="n">2426</td><td>ESP</td><td class="n">–</td></tr></table></div>`,
+ sol:'<ul><li>Requisitos de norma de MI: 3 federaciones, al menos 50% titulados, al menos 33% MI (2).</li><li>Piso de 2050 para el rival de menor Elo: (2416+2201+2050+2256+2495+2302+2316+2634+2426) / 9 = 21096 / 9 = 2344 (2).</li><li>Tabla para 9 partidas: necesita 6 puntos. Tiene 5,5, así que le alcanzan unas tablas en la última ronda (1).</li></ul><p class="hint">Si no aplica el piso de 2050 y el resto es correcto, concluye que necesita ganar: se le asignan 4 de 5.</p>'},
+{a:'elo',of:14,pts:4,q:`<p>Suizo de 7 rondas. Alex (2460) obtuvo estos resultados. Calculá su variación de Elo.</p>
+<div class="tbl-wrap"><table class="tbl"><tr><th>Partida</th><th>Res.</th></tr>
+<tr><td>Alex (2460) – Steve (2095)</td><td>1-0</td></tr><tr><td>Tina (2254) – Alex (2460)</td><td>0-1</td></tr>
+<tr><td>Alex (2460) – Usher (2415)</td><td>½-½</td></tr><tr><td>Victor (2488) – Alex (2460)</td><td>1-0</td></tr>
+<tr><td>Will (2310) – Alex (2460)</td><td>0-1</td></tr><tr><td>Alex (2460) – Xavier (2570)</td><td>½-½</td></tr>
+<tr><td>Yuri (2673) – Alex (2460)</td><td>½-½</td></tr></table></div>`,
+ sol:'<p>Con la tabla 8.1.1 (descontar ½ por cada error):</p><ul><li>Steve: dif. 365, +0,10 · Tina: dif. 206, +0,24 · Usher: dif. 45, −0,06</li><li>Victor: dif. 28, −0,46 · Will: dif. 150, +0,30 · Xavier: dif. 110, +0,15 · Yuri: dif. 213, +0,27</li><li>K = 10 (Elo publicado de 2400 o más). Suma = +0,54. Variación = 10 × 0,54 = +5,4 (1).</li></ul>'},
+{a:'elo',of:15,pts:3,q:`<p>Un jugador sin Elo juega su primer torneo evaluado (suizo). ¿Cuál será su Elo inicial?</p>
+<div class="tbl-wrap"><table class="tbl"><tr><th>Rd</th><th>Elo rival</th><th>Res.</th></tr>
+<tr><td>1</td><td class="n">1726</td><td class="n">0</td></tr><tr><td>2</td><td class="n">1415</td><td class="n">1</td></tr><tr><td>3</td><td class="n">1424</td><td class="n">½</td></tr>
+<tr><td>4</td><td class="n">1625</td><td class="n">0</td></tr><tr><td>5</td><td class="n">1502</td><td class="n">1</td></tr><tr><td>6</td><td class="n">1980</td><td class="n">+</td></tr>
+<tr><td>7</td><td class="n">1628</td><td class="n">½</td></tr><tr><td>8</td><td class="n">1740</td><td class="n">0</td></tr></table></div>`,
+ sol:'<ul><li>Las partidas no jugadas no cuentan: se quita la ronda 6 (1).</li><li>Quedan 3 puntos en 7 partidas. Se agregan dos rivales hipotéticos de 1800 con resultado de tablas: Ra = (1726+1415+1424+1625+1502+1628+1740+1800+1800) / 9 = 14660 / 9 = 1628,9 → 1629 (1).</li><li>Puntaje 4/9 = 0,44 → dp = −43. Ru = 1629 − 43 = 1586 (1).</li></ul>'},
+{a:'suizo',of:16,pts:5,q:`<p>Suizo (holandés) de 7 rondas. Después de la ronda 6, este es el grupo de 3,5 puntos. Ya se jugaron 16-29, 17-42 y 26-54, y ninguno de estos jugadores flotó antes. ¿Cuáles son los emparejamientos de la ronda 7 (última)? Indicá colores.</p>
+<div class="tbl-wrap"><table class="tbl"><tr><th>Nº</th><th>Historia de colores</th></tr>
+<tr><td class="n">7</td><td>W W B W B B</td></tr><tr><td class="n">16</td><td>W B B W B W</td></tr><tr><td class="n">17</td><td>B W B W B B</td></tr>
+<tr><td class="n">21</td><td>B W B W W B</td></tr><tr><td class="n">26</td><td>W W B W B B</td></tr><tr><td class="n">29</td><td>B W W B W W</td></tr>
+<tr><td class="n">42</td><td>B W W B B W</td></tr><tr><td class="n">54</td><td>W B W B W B</td></tr><tr><td class="n">68</td><td>W B B W B W</td></tr></table></div>`,
+ sol:'<ul><li>Buscan blancas: 7, 17, 21, 26, 54. Buscan negras: 16, 29, 42, 68 (2 puntos; descontar ½ por cada color mal).</li><li>Baja el 54: el de menor ranking del grupo de color más grande.</li><li>Emparejamiento inicial: 7-29, 26-16, 17-42, 21-68 (2). Como 17-42 ya se jugó, se transponen 42 y 68 (1).</li><li>Resultado (blancas primero): <b>7-29, 26-16, 17-68, 21-42</b>; baja el 54.</li></ul><p class="hint">Si se baja (por error) al 68 por ser el de menor ranking, queda 7-29, 26-16, 17-54, 21-42: vale 2. Un emparejamiento correcto con los colores iniciales mal vale 2.</p>'},
+{a:'competencia',of:19,pts:3,q:'<p>Para una sección sub-2400 evaluada por FIDE con dos partidas por día, decí si cada ritmo está permitido y por qué:</p><p>a) 30 jugadas en 90 minutos + 30 minutos a finish, sin incremento.<br>b) 20 jugadas en 90 minutos + 30 minutos a finish, con 30 segundos desde la jugada 1.<br>c) 30 jugadas en 2 horas + 40 minutos a finish, con 30 segundos desde la jugada 1.</p>',
+ sol:'<ul><li>a) Sí. Cada partida dura 4 horas: 8 horas por día (1).</li><li>b) No. El primer control tiene que ser de al menos 30 jugadas (1).</li><li>c) No. Por jugador: 120 + 40 + 30 de incremento (60 jugadas) = 3 h 10. La partida dura 6 h 20: más de 12 horas de juego por día (1).</li></ul><p class="ref">B02, arts. 1.2 y 3.1</p>'},
+{a:'competencia',of:20,pts:2,q:'<p>En un torneo de 9 rondas con 4 días de doble ronda, el reglamento dice que las apelaciones se hacen en forma oral y dentro de las 24 horas. Dá dos razones por las que estas condiciones no son satisfactorias.</p>',
+ sol:'<ul><li>24 horas es demasiado: en ese lapso se pueden jugar dos rondas más (1).</li><li>Si no es por escrito, el comité de apelaciones no sabe con certeza qué se reclama, o el jugador puede cambiar su queja (1).</li></ul>'},
+{a:'desempates',of:22,pts:2,q:`<p>Suizo de 6 rondas. Un jugador suma 4,5 puntos. Ganó la ronda 4 por incomparecencia; el jugador D siguió en el torneo, perdió las dos últimas rondas y terminó con 3 puntos. ¿Cuál es el Buchholz del jugador?</p>
+<div class="tbl-wrap"><table class="tbl"><tr><th>Rival</th><th>Pts</th><th>Res.</th></tr>
+<tr><td>A</td><td class="n">5</td><td class="n">1</td></tr><tr><td>B</td><td class="n">5</td><td class="n">1</td></tr><tr><td>C</td><td class="n">6,5</td><td class="n">0</td></tr>
+<tr><td>D (incomp.)</td><td class="n">3</td><td class="n">+</td></tr><tr><td>E</td><td class="n">4,5</td><td class="n">1</td></tr><tr><td>F</td><td class="n">6</td><td class="n">½</td></tr></table></div>`,
+ sol:'<ul><li>La ronda no jugada se calcula como una partida contra un rival ficticio cuyo puntaje es el del propio jugador (4,5)…</li><li>…pero desde el 1/3/2026 no puede superar el puntaje del rival programado, que siguió disponible (D: 3).</li><li>Buchholz = 5 + 5 + 6,5 + 3 + 4,5 + 6 = <b>30</b>. Con la regla anterior a marzo de 2026 daba 31,5.</li></ul><p class="ref">C.07, art. 16.4</p>'},
+{a:'fairplay',of:24,pts:4,q:'<p>En un torneo internacional, un jugador le dice al árbitro que cree que su rival está haciendo trampa. ¿Qué pasos debe seguir el árbitro? Explicá.</p>',
+ sol:'<ul><li>El jugador completa el formulario de queja (o se le indica que debe hacerlo después de la partida) y se averigua por qué cree que hay trampa (1).</li><li>Vigilar la partida y al rival (1).</li><li>Anotar cuándo y si el rival se levanta del tablero (1).</li><li>Eventualmente, escanear o enviar el PGN (1).</li></ul><p class="hint">Otras respuestas razonables pueden sumar puntos hasta el máximo.</p>'},
+{a:'fairplay',of:25,pts:2,q:'<p>Rápidas 25\'+10\'\'. El negro avisa al árbitro que su rival tiene un celular en el bolsillo; el blanco lo confirma (se olvidó de entregarlo). El blanco argumenta que el negro no puede ganar con ninguna serie de jugadas legales y que el resultado debe ser tablas. ¿Qué decide y qué hace el árbitro?</p>',
+ sol:'<ul><li>El resultado es 0-1 (1).</li><li>En los casos de fair play, quien tiene un dispositivo electrónico pierde y su rival gana. El celular ya estaba en el bolsillo durante la partida (1).</li></ul><p class="ref">Art. 11.3.2.2</p>'},
+{a:'fairplay',of:26,pts:2,q:'<p>El reglamento dice que quien use reloj inteligente pierde. El árbitro sospechaba de uno durante la partida, pero la manga lo tapaba. Cuando terminan en tablas por acuerdo, lo revisa y confirma que es inteligente: declara perdida la partida. El jugador dice que el resultado no debía cambiarse y que tendría que haberlo revisado durante la partida. ¿Es correcta la decisión?</p>',
+ sol:'<ul><li>Sí, la decisión es correcta (1).</li><li>El reloj pudo usarse durante la partida, así que corresponde la sanción (1). Si hubiera sido un reloj común, quizás el jugador no habría querido que lo molestaran para revisarlo.</li></ul>'},
+{a:'arbitros',of:27,pts:2,q:'<p>Una árbitra nacional ya aprobó el seminario de AF y tiene dos normas de suizos internacionales de 7 rondas, con 76 y 88 participantes. Está buscando un torneo para su última norma. ¿Qué requisitos tiene que cumplir? (Reglamento vigente desde el 1/3/2026.)</p>',
+ sol:'<ul><li>Como sus dos torneos son suizos, necesita un torneo de otro sistema: round robin, equipos, eliminación directa, etc. (1).</li><li>O bien un suizo internacional evaluado por FIDE con al menos 100 jugadores, al menos 30% con Elo FIDE y al menos 7 rondas (1).</li></ul><p class="ref">B.06.1, arts. 2.5 y 2.5.1</p>'}
+];
+
+/* ---------- utilidades ---------- */
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const store = {
+  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const strip = h => h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+const fmt = n => (Math.round(n*10)/10).toString().replace('.',',');
+const mmss = s => {s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+const LETTERS='ABCD';
+MC.forEach((q,i)=>q.id='m'+i); CASES.forEach((q,i)=>q.id='c'+i);
+
+let cfg = Object.assign({name:'',mode:'mc',areas:Object.keys(AREAS),count:20,feedback:'end',clock:'none'}, store.get('arb.cfg',{}));
+let run = null, timer = null;
+
+const CLOCKS = {mc:{none:0,tight:60,loose:120}, cases:{none:0,tight:300,loose:600}};
+const pool = () => (cfg.mode==='mc'?MC:CASES).filter(q=>cfg.areas.includes(q.a));
+
+/* ---------- pantalla inicial ---------- */
+function renderSetup(msg){
+  clearInterval(timer); run=null;
+  const src = cfg.mode==='mc'?MC:CASES;
+  const counts = {}; src.forEach(q=>counts[q.a]=(counts[q.a]||0)+1);
+  const avail = pool().length;
+  const per = CLOCKS[cfg.mode];
+  const n = cfg.count==='all'?avail:Math.min(cfg.count,avail);
+  const last = store.get('arb.last',null);
+  const segBtn = (key,val,label) => `<button type="button" data-k="${key}" data-v="${val}" aria-pressed="${String(cfg[key])===String(val)}">${label}</button>`;
+  app.innerHTML = `
+  <div class="panel stack">
+    <div class="field">
+      <label class="label" for="cand">Candidato/a</label>
+      <input type="text" id="cand" placeholder="Nombre (aparece en el acta)" value="${esc(cfg.name)}" autocomplete="off">
+    </div>
+    <div class="field">
+      <span class="label">Formato</span>
+      <div class="seg">${segBtn('mode','mc','Opción múltiple ('+MC.length+')')}${segBtn('mode','cases','Casos de desarrollo ('+CASES.length+')')}</div>
+      <p class="hint">${cfg.mode==='mc'?'Corrección automática, con el artículo de referencia en cada respuesta.':'Como el examen escrito: respondés con tus palabras, ves la solución oficial y te ponés el puntaje según la grilla del Manual.'}</p>
+    </div>
+    <div class="field">
+      <div class="row-between"><span class="label">Áreas</span><button type="button" class="linkbtn" id="allAreas">${cfg.areas.length===Object.keys(AREAS).length?'Quitar todas':'Marcar todas'}</button></div>
+      <div class="seg">${Object.entries(AREAS).filter(([k])=>counts[k]).map(([k,v])=>`<button type="button" class="chip-t" data-area="${k}" aria-pressed="${cfg.areas.includes(k)}">${v}<small>${counts[k]}</small></button>`).join('')}</div>
+    </div>
+    <div class="field">
+      <span class="label">Cantidad</span>
+      <div class="seg">${(cfg.mode==='mc'?[10,20,40]:[5,10]).map(v=>segBtn('count',v,v)).join('')}${segBtn('count','all','Todas ('+avail+')')}</div>
+    </div>
+    ${cfg.mode==='mc'?`<div class="field">
+      <span class="label">Corrección</span>
+      <div class="seg">${segBtn('feedback','end','Al final (simulacro)')}${segBtn('feedback','instant','Al instante (práctica)')}</div>
+    </div>`:''}
+    <div class="field">
+      <span class="label">Reloj</span>
+      <div class="seg">${segBtn('clock','none','Sin reloj')}${segBtn('clock','tight',mmss(per.tight*n)+' en total')}${segBtn('clock','loose',mmss(per.loose*n)+' en total')}</div>
+      <p class="hint">${cfg.mode==='mc'?'1 o 2 minutos por pregunta.':'5 o 10 minutos por caso. El examen real dura 4 horas.'} Si cae la bandera, el examen se cierra con lo respondido.</p>
+    </div>
+    ${msg?`<p class="err">${msg}</p>`:''}
+    <div class="row-between">
+      <button type="button" class="btn" id="go" ${avail?'':'disabled'}>Empezar examen</button>
+      ${last?`<span class="last">Último: ${esc(last.txt)}</span>`:''}
+    </div>
+    <div class="sources">
+      <span><b>Actualizado a diciembre de 2026.</b> Leyes del Ajedrez FIDE vigentes desde el 1/1/2023; reglas del sistema suizo (C.04) desde el 1/2/2026; desempates (C.07) y títulos de árbitro (B.06.1) desde el 1/3/2026.</span>
+      <span>Las preguntas marcadas como <span class="tag off">Muestra oficial</span> salen del capítulo 12 del Manual del Árbitro FIDE 2026; el resto se armó a partir del texto de los reglamentos. Aprobado: 80% o más, como en el examen del seminario de Árbitro FIDE.</span>
+    </div>
+  </div>`;
+  app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.k; let v=b.dataset.v; if(k==='count'&&v!=='all')v=+v;
+    cfg[k]=v;
+    if(k==='mode'){cfg.count=v==='mc'?20:5}
+    save(); renderSetup();
+  });
+  app.querySelectorAll('[data-area]').forEach(b=>b.onclick=()=>{
+    const a=b.dataset.area; cfg.areas=cfg.areas.includes(a)?cfg.areas.filter(x=>x!==a):cfg.areas.concat(a); save(); renderSetup();
+  });
+  $('#allAreas').onclick=()=>{cfg.areas=cfg.areas.length===Object.keys(AREAS).length?[]:Object.keys(AREAS);save();renderSetup()};
+  $('#cand').oninput=e=>{cfg.name=e.target.value;save()};
+  $('#go').onclick=()=>start();
+}
+function save(){store.set('arb.cfg',cfg)}
+
+/* ---------- examen ---------- */
+function start(items){
+  let list = items;
+  if(!list){
+    const p = shuffle(pool());
+    if(!p.length){renderSetup('Elegí al menos un área.');return}
+    list = p.slice(0,cfg.count==='all'?p.length:cfg.count);
+  }
+  const mode = cfg.mode;
+  run = {
+    mode, feedback: mode==='mc'?cfg.feedback:'instant', i:0, started:Date.now(),
+    items: list.map(q=>mode==='mc'?{q,opts:shuffle(q.o.map((t,k)=>({t,ok:k===0})))}:{q}),
+    ans: list.map(()=>null), notes: list.map(()=>''), shown: list.map(()=>false),
+    limit: CLOCKS[mode][cfg.clock]*list.length
+  };
+  clearInterval(timer); timer=setInterval(tick,1000);
+  renderQ(); window.scrollTo(0,0);
+}
+function remaining(){return run.limit?run.limit-(Date.now()-run.started)/1000:(Date.now()-run.started)/1000}
+function tick(){
+  if(!run||run.done)return;
+  const el=$('#clock'); if(!el)return;
+  const r=remaining(); $('#clockv').textContent=mmss(r);
+  if(run.limit){el.classList.toggle('low',r<=60); if(r<=0)finish(true)}
+}
+function sqClass(k){
+  const a=run.ans[k]; let c='sq';
+  if(run.mode==='mc'){
+    if(a!==null){c+= run.feedback==='instant'?(run.items[k].opts[a].ok?' ok':' bad'):' ans'}
+  } else if(a!==null){c+= a>=run.items[k].q.pts?' ok':(a===0?' bad':' ans')}
+  if(k===run.i)c+=' cur';
+  return c;
+}
+function renderQ(){
+  const it=run.items[run.i], q=it.q, n=run.items.length, mc=run.mode==='mc';
+  const a=run.ans[run.i];
+  const locked = mc && run.feedback==='instant' && a!==null;
+  let body='';
+  if(mc){
+    body = `<div class="opts" role="group" aria-label="Opciones">${it.opts.map((o,k)=>{
+      let c='opt'; if(a===k)c+=' sel';
+      if(locked){ if(o.ok)c+=' right'; else if(a===k)c+=' wrong'; }
+      return `<button type="button" class="${c}" data-o="${k}" ${locked?'disabled':''}><span class="k">${LETTERS[k]}</span><span>${esc(o.t)}</span></button>`}).join('')}</div>`;
+    if(locked){
+      const ok=it.opts[a].ok;
+      body += `<div class="fb ${ok?'ok':'bad'}" role="status"><span class="verdict">${ok?'Correcto':'Incorrecto'}</span>${ok?'':`<span>Respuesta correcta: ${esc(q.o[0])}</span>`}${q.e?`<span>${esc(q.e)}</span>`:''}<span class="ref">${esc(q.r)}</span></div>`;
+    }
+  } else {
+    body = `<div class="field" style="margin-top:16px"><label class="label" for="notes">Tu respuesta</label><textarea id="notes" placeholder="Escribí tu respuesta con los argumentos y artículos, como en el examen.">${esc(run.notes[run.i])}</textarea></div>`;
+    if(!run.shown[run.i]){
+      body += `<div class="actions" style="margin-top:12px"><button type="button" class="btn ghost" id="show">Ver solución oficial</button></div>`;
+    } else {
+      const steps=[]; for(let v=0;v<=q.pts;v+=0.5)steps.push(v);
+      body += `<div class="sol"><h3>Solución y puntaje sugerido</h3>${q.sol}
+        <div class="grade"><span class="label">¿Cuántos puntos te corresponden? (de ${q.pts})</span>
+        <div class="seg">${steps.map(v=>`<button type="button" data-g="${v}" aria-pressed="${a===v}">${fmt(v)}</button>`).join('')}</div></div></div>`;
+    }
+  }
+  const isLast = run.i===n-1;
+  app.innerHTML = `
+  <div class="bar">
+    <div class="bar-top">
+      <div class="counter">${mc?'Pregunta':'Caso'} ${run.i+1}<small>de ${n}</small></div>
+      <div class="clock" id="clock" title="${run.limit?'Tiempo restante':'Tiempo transcurrido'}"><span class="flag" aria-hidden="true"></span><span id="clockv">${mmss(remaining())}</span></div>
+    </div>
+    <div class="squares" aria-label="Progreso">${run.items.map((_,k)=>`<button type="button" class="${sqClass(k)}" data-j="${k}" aria-label="Ir a ${k+1}"></button>`).join('')}</div>
+  </div>
+  <article class="panel qcard">
+    <div class="meta"><span class="tag">${AREAS[q.a]}</span>${q.of?`<span class="tag off">Muestra oficial · preg. ${q.of}</span>`:''}${mc?'':`<span class="tag pts">${fmt(q.pts)} ${q.pts===1?'punto':'puntos'}</span>`}</div>
+    <div class="qtext">${q.q.trim().startsWith('<')?q.q:`<p>${esc(q.q)}</p>`}</div>
+    ${body}
+    <div class="nav">
+      <button type="button" class="btn ghost" id="prev" ${run.i===0?'disabled':''}>Anterior</button>
+      <div class="actions">
+        <button type="button" class="btn ghost" id="end">Entregar</button>
+        <button type="button" class="btn" id="next">${isLast?'Ver resultado':'Siguiente'}</button>
+      </div>
+    </div>
+  </article>`;
+  tick();
+  app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>choose(+b.dataset.o));
+  app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>go(+b.dataset.j));
+  app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{run.ans[run.i]=+b.dataset.g;renderQ()});
+  const t=$('#notes'); if(t)t.oninput=e=>run.notes[run.i]=e.target.value;
+  const s=$('#show'); if(s)s.onclick=()=>{run.shown[run.i]=true;renderQ()};
+  $('#prev').onclick=()=>go(run.i-1);
+  $('#next').onclick=()=>isLast?confirmEnd():go(run.i+1);
+  $('#end').onclick=confirmEnd;
+}
+function choose(k){
+  if(run.feedback==='instant'&&run.ans[run.i]!==null)return;
+  run.ans[run.i]=k; renderQ();
+}
+function go(j){if(j<0||j>=run.items.length)return;run.i=j;renderQ();$('.bar').scrollIntoView({block:'start'})}
+function confirmEnd(){
+  const pend=run.ans.filter(x=>x===null).length;
+  if(!pend){finish();return}
+  const nav=$('.nav');
+  nav.innerHTML=`<p style="flex:1 1 260px">${pend===1?'Queda 1 sin responder':'Quedan '+pend+' sin responder'}${run.mode==='mc'?'; cuentan como incorrectas.':'; cuentan como 0 puntos.'}</p>
+  <div class="actions"><button type="button" class="btn ghost" id="back">Seguir</button><button type="button" class="btn" id="sure">Entregar igual</button></div>`;
+  $('#back').onclick=renderQ; $('#sure').onclick=()=>finish();
+}
+
+/* ---------- acta ---------- */
+function finish(flag){
+  clearInterval(timer); run.done=true;
+  const mc=run.mode==='mc', items=run.items;
+  let got=0,total=0; const by={};
+  items.forEach((it,k)=>{
+    const a=run.ans[k], max=mc?1:it.q.pts;
+    const pts = mc?(a!==null&&it.opts[a].ok?1:0):(a||0);
+    got+=pts; total+=max;
+    by[it.q.a]=by[it.q.a]||{g:0,t:0}; by[it.q.a].g+=pts; by[it.q.a].t+=max;
+  });
+  const pct = total?got/total*100:0, pass = pct>=80;
+  const used = (Date.now()-run.started)/1000;
+  const date = new Date().toLocaleDateString('es-AR',{day:'numeric',month:'long',year:'numeric'});
+  const summary = `${cfg.name?cfg.name+' · ':''}${mc?'Opción múltiple':'Casos'} · ${fmt(got)}/${fmt(total)} (${Math.round(pct)}%) · ${pass?'APROBADO':'NO APROBADO'} · ${date}`;
+  store.set('arb.last',{txt:`${fmt(got)}/${fmt(total)} (${Math.round(pct)}%) · ${pass?'aprobado':'no aprobado'} · ${date}`});
+  const wrongIdx = items.map((it,k)=>k).filter(k=>mc?!(run.ans[k]!==null&&items[k].opts[run.ans[k]].ok):(run.ans[k]||0)<items[k].q.pts);
+
+  const review = items.map((it,k)=>{
+    const q=it.q, a=run.ans[k];
+    if(mc){
+      const ok=a!==null&&it.opts[a].ok;
+      return `<div class="ritem ${ok?'ok':'bad'}" data-ok="${ok}"><span class="tag">${AREAS[q.a]}</span><span class="q">${k+1}. ${esc(strip(q.q))}</span>
+      ${ok?'':`<span class="yours">Tu respuesta: ${a===null?'sin responder':esc(it.opts[a].t)}</span>`}
+      <span class="good">Correcta: ${esc(q.o[0])}</span>${q.e?`<span>${esc(q.e)}</span>`:''}<span class="ref">${esc(q.r)}</span></div>`;
+    }
+    const full=(a||0)>=q.pts;
+    return `<div class="ritem ${full?'ok':'bad'}" data-ok="${full}"><span class="tag">${AREAS[q.a]}</span><span class="q">${k+1}. ${esc(strip(q.q)).slice(0,220)}${strip(q.q).length>220?'…':''}</span>
+      <span>${a===null?'Sin calificar':'Puntaje: '+fmt(a)+' de '+fmt(q.pts)}</span>${run.notes[k]?`<span class="hint">Tu respuesta: ${esc(run.notes[k])}</span>`:''}</div>`;
+  }).join('');
+
+  app.innerHTML = `
+  <section class="panel acta" aria-labelledby="acta-t">
+    <div class="acta-head">
+      <h2 id="acta-t">Acta de examen</h2>
+      <dl class="kv">
+        <dt>Candidato/a</dt><dd>${cfg.name?esc(cfg.name):'—'}</dd>
+        <dt>Fecha</dt><dd>${date}</dd>
+        <dt>Formato</dt><dd>${mc?'Opción múltiple':'Casos de desarrollo'} · ${items.length} ${mc?'preguntas':'casos'}</dd>
+        <dt>Tiempo</dt><dd>${mmss(Math.min(used,run.limit||used))}${flag?' (cayó la bandera)':''}</dd>
+      </dl>
+    </div>
+    <div class="score">
+      <div><div class="big">${Math.round(pct)}%</div><div class="sub">${fmt(got)} de ${fmt(total)} ${mc?'correctas':'puntos'} · se aprueba con 80%</div></div>
+      <div class="stamp ${pass?'pass':'fail'}">${pass?'Aprobado':'No aprobado'}</div>
+    </div>
+    <div class="label">Por área</div>
+    <div class="areas">${Object.entries(by).map(([k,v])=>{const p=v.t?v.g/v.t*100:0;return `<div class="arow"><span>${AREAS[k]}</span><div class="track"><div class="fill ${p<80?'low':''}" style="width:${p}%"></div></div><span class="num">${fmt(v.g)}/${fmt(v.t)}</span></div>`}).join('')}</div>
+    <div class="actions" style="margin-top:22px">
+      ${wrongIdx.length?`<button type="button" class="btn" id="redo">Repasar ${wrongIdx.length===1?'la fallada':'las '+wrongIdx.length+' falladas'}</button>`:''}
+      <button type="button" class="btn ghost" id="new">Nuevo examen</button>
+      <button type="button" class="btn ghost" id="copy">Copiar resultado</button>
+    </div>
+    <p class="hint" id="copied" role="status"></p>
+  </section>
+  <div class="row-between"><h2 class="sec-title">Revisión</h2>${wrongIdx.length&&wrongIdx.length<items.length?'<button type="button" class="linkbtn" id="onlyBad" aria-pressed="false">Ver solo los errores</button>':''}</div>
+  <div class="review" id="review">${review}</div>`;
+  const redo=$('#redo'); if(redo)redo.onclick=()=>start(wrongIdx.map(k=>items[k].q));
+  $('#new').onclick=()=>{renderSetup();window.scrollTo(0,0)};
+  $('#copy').onclick=()=>{
+    const txt=summary+'\n'+Object.entries(by).map(([k,v])=>`${AREAS[k]}: ${fmt(v.g)}/${fmt(v.t)}`).join('\n');
+    const done=()=>$('#copied').textContent='Resultado copiado.';
+    try{navigator.clipboard.writeText(txt).then(done,()=>{$('#copied').textContent=txt})}catch(e){$('#copied').textContent=txt}
+  };
+  const ob=$('#onlyBad'); if(ob)ob.onclick=()=>{
+    const on=ob.getAttribute('aria-pressed')!=='true'; ob.setAttribute('aria-pressed',on);
+    ob.textContent=on?'Ver todas':'Ver solo los errores';
+    app.querySelectorAll('.ritem').forEach(r=>r.hidden=on&&r.dataset.ok==='true');
+  };
+  window.scrollTo(0,0);
+}
+
+/* teclado: A-D o 1-4 para elegir, flechas para navegar */
+document.addEventListener('keydown',e=>{
+  if(!run||run.done)return;
+  if(e.target.tagName==='TEXTAREA'||e.target.tagName==='INPUT')return;
+  const k=e.key.toUpperCase();
+  if(run.mode==='mc'){const idx='ABCD'.indexOf(k)>=0?'ABCD'.indexOf(k):'1234'.indexOf(k); if(idx>=0&&idx<run.items[run.i].opts.length){choose(idx);return}}
+  if(e.key==='ArrowRight')go(run.i+1);
+  if(e.key==='ArrowLeft')go(run.i-1);
+});
+
+/* footer con fecha dinámica */
+const now=new Date();
+$('#yr').textContent=now.getFullYear();
+$('#today').textContent=now.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+renderSetup();
+</script>
+</body>
+</html>
