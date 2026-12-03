@@ -138,29 +138,32 @@
   }
   .nav.scrolled, .nav.abierto{border-bottom-color:var(--borde); box-shadow:0 6px 20px rgba(31,32,18,.06)}
   .nav-barra{display:flex; align-items:center; justify-content:space-between; gap:.75rem; height:66px}
-  .marca{display:flex; align-items:center; gap:.6rem; text-decoration:none; min-width:0}
+  .marca{display:flex; align-items:flex-end; gap:.6rem; text-decoration:none; min-width:0}
   .marca-emblema{flex:none; display:block}
-  .marca-emblema img{height:46px; width:auto}
+  .marca-emblema img{height:40px; width:auto}
   /* Marca: logo + "Astrolabio" (IM Fell, grande) + "Huéspedes – San Carlos de Bariloche" (chico, separado) */
   .marca-texto{display:flex; flex-direction:column; white-space:nowrap}
   .marca-nombre{font-family:var(--f-marca); font-weight:400; font-size:1.4rem; line-height:1; color:var(--tinta)}
-  .marca-sub{font-family:var(--f-body); font-weight:600; font-size:.64rem; line-height:1.2; color:var(--monte); margin-top:.2rem}
+  .marca-sub{font-family:var(--f-body); font-weight:600; font-size:.64rem; line-height:1.2; color:var(--tinta); margin-top:.2rem}
   .marca-sub span{display:block}
   @media (max-width:359px){
     .marca{gap:.4rem}
     .marca-nombre{font-size:1.15rem}
-    .marca-sub{font-size:.52rem}
-    .marca-emblema img{height:38px}
+    .marca-sub{font-size:.54rem}
+    .marca-emblema img{height:34px}
   }
   @media (min-width:640px){
     .marca-nombre{font-size:1.6rem}
-    .marca-sub{font-size:.74rem; margin-top:.25rem}
+    .marca{gap:.85rem}
+    .marca-sub{font-size:.8rem; margin-top:.25rem}
     .marca-sub span{display:inline}
   }
   @media (min-width:880px){
     .marca-texto{flex-direction:row; align-items:baseline}
     .marca-nombre{font-size:2.1rem}
-    .marca-sub{font-size:.92rem; font-weight:500; margin:0 0 0 1rem; padding-left:1rem; border-left:1px solid var(--borde); line-height:1.25}
+    .marca{gap:1.15rem}
+    .marca-texto{margin-bottom:-.35rem} /* la base de "Astrolabio" apoya en la base del logo */
+    .marca-sub{font-size:1rem; font-weight:600; margin:0 0 0 1rem; padding-left:1rem; border-left:1.5px solid var(--borde); line-height:1.25}
   }
   .nav-acciones{display:flex; align-items:center; gap:.55rem; flex:none}
 
