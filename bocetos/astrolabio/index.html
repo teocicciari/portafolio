@@ -25,7 +25,7 @@
 <link rel="preload" as="image" href="img/fachada-nieve.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Montserrat:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -69,9 +69,9 @@
     --madera:#B4532A;     /* fachada laqueada */
     --madera-osc:#93401E;
 
-    --f-display:"IM Fell English", "Iowan Old Style", Georgia, serif;
+    --f-display:"Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
     --f-body:"Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --f-mono:"DM Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+    --f-mono:"Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
 
     --wrap:1180px;
     --pad:clamp(1.25rem, 5vw, 2.5rem);
@@ -90,13 +90,13 @@
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
   /* ---------- Tipografía ---------- */
-  h1,h2,h3{font-family:var(--f-display); font-weight:400; line-height:1.05; margin:0; letter-spacing:-.005em}
-  h1{font-size:clamp(2.6rem, 9vw, 4.9rem)}
-  h2{font-size:clamp(2.1rem, 6vw, 3.4rem)}
-  h3{font-size:1.75rem}
-  h1 em, h2 em, h3 em{font-style:italic; color:var(--laton-osc)}
+  h1,h2,h3{font-family:var(--f-display); font-weight:700; line-height:1.1; margin:0; letter-spacing:-.025em}
+  h1{font-size:clamp(2.1rem, 6.4vw, 3.5rem); font-weight:800}
+  h2{font-size:clamp(1.75rem, 4.6vw, 2.6rem)}
+  h3{font-size:1.3rem; letter-spacing:-.015em; line-height:1.2}
+  h1 em, h2 em, h3 em{font-style:normal; color:var(--madera)}
   .eyebrow{
-    font-family:var(--f-mono); font-size:.78rem; letter-spacing:.16em; text-transform:uppercase;
+    font-family:var(--f-mono); font-weight:600; font-size:.76rem; letter-spacing:.14em; text-transform:uppercase;
     color:var(--laton-osc); margin:0 0 1rem; display:flex; align-items:center; gap:.6rem;
   }
   .eyebrow::before{content:""; flex:none; width:.55rem; height:.55rem; border:1.5px solid currentColor; border-radius:50%}
@@ -138,9 +138,8 @@
   .marca{display:flex; align-items:center; gap:.6rem; text-decoration:none; min-width:0}
   .marca-emblema{flex:none; display:block}
   .marca-emblema img{height:46px; width:auto}
-  .marca-texto{font-family:var(--f-display); font-size:1.45rem; line-height:1; white-space:nowrap}
-  .marca-texto small{display:block; font-family:var(--f-mono); font-size:.6rem; letter-spacing:.26em; text-transform:uppercase; margin-top:.2rem; color:var(--monte)}
-  .desde-tablet{display:none}
+  .marca-texto{font-family:var(--f-display); font-weight:700; font-size:1.2rem; line-height:1.05; letter-spacing:-.02em; white-space:nowrap}
+  .marca-sub{display:block; font-size:1em; margin-top:.04em; color:var(--madera)}
   .nav-acciones{display:flex; align-items:center; gap:.55rem; flex:none}
 
   /* Selector de idioma (desplegable con banderas) */
@@ -202,7 +201,7 @@
   .astro{width:min(88vw, 460px); margin:0 auto; aspect-ratio:1; position:relative}
   .astro svg{width:100%; height:100%; overflow:visible}
   .astro .rete, .astro .alidada{transform-box:view-box; transform-origin:300px 300px; will-change:transform}
-  .astro .anillo-texto{font-family:var(--f-mono); font-size:13px; letter-spacing:.32em; fill:var(--tinta); text-transform:uppercase}
+  .astro .anillo-texto{font-family:var(--f-mono); font-weight:600; font-size:12.5px; letter-spacing:.24em; fill:var(--tinta); text-transform:uppercase}
   .astro-entra{animation:entra 1.1s cubic-bezier(.2,.7,.2,1) both}
   @keyframes entra{from{opacity:0; transform:scale(.94) rotate(-8deg)}to{opacity:1; transform:none}}
   .hero-texto .lead{margin:1.25rem 0 1rem; font-weight:500}
@@ -244,7 +243,7 @@
   .globo-foto{margin:0; aspect-ratio:16/10; border-radius:18px; overflow:hidden; border:2px solid var(--tinta); background:var(--papel-2); position:relative}
   .globo-foto img{width:100%; height:100%; object-fit:cover; display:block}
   .globo-foto .falta{position:absolute; inset:0; display:none; place-items:center; align-content:center; gap:.4rem; text-align:center; padding:1rem;
-    font-family:var(--f-mono); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--laton-osc);
+    font-family:var(--f-mono); font-weight:600; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--laton-osc);
     background:repeating-linear-gradient(-45deg, var(--papel-2) 0 12px, #ECEBDF 12px 24px)}
   .globo-foto .falta svg{width:34px; height:34px; color:var(--laton-osc)}
   .globo-foto.sin-foto .falta{display:grid}
@@ -257,8 +256,8 @@
   .lecturas ul{list-style:none; margin:0 auto; padding:0 var(--pad); display:grid}
   .lecturas li{padding:1.1rem 0; border-bottom:1px solid color-mix(in srgb, var(--tinta) 25%, transparent)}
   .lecturas li:last-child{border-bottom:0}
-  .lecturas span{display:block; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--laton-osc)}
-  .lecturas strong{font-family:var(--f-display); font-weight:400; font-size:1.45rem; line-height:1.2}
+  .lecturas span{display:block; font-family:var(--f-mono); font-weight:600; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--laton-osc)}
+  .lecturas strong{display:block; margin-top:.2rem; font-family:var(--f-display); font-weight:700; font-size:1.12rem; line-height:1.3; letter-spacing:-.01em}
 
   /* ---------- Secciones ---------- */
   section{scroll-margin-top:74px}
@@ -270,11 +269,11 @@
   .ubic .wrap > .grid{display:grid; gap:2.5rem}
   .ubicacion{display:grid; gap:1.5rem; align-content:start}
   .ubicacion .cabecera{margin-bottom:0}
-  .ubicacion address{font-style:normal; font-family:var(--f-display); font-size:clamp(1.9rem, 6vw, 2.5rem); line-height:1.1}
+  .ubicacion address{font-style:normal; font-family:var(--f-display); font-weight:700; font-size:clamp(1.5rem, 4.5vw, 2rem); line-height:1.15; letter-spacing:-.02em}
   .ubicacion address small{display:block; font-family:var(--f-body); font-size:1.05rem; margin-top:.6rem; color:var(--monte)}
   .contacto-lista{list-style:none; margin:0; padding:0; display:grid; gap:.25rem; border-top:1.5px solid var(--tinta)}
   .contacto-lista li{display:grid; grid-template-columns:7rem 1fr; gap:1rem; padding:.85rem 0; border-bottom:1px solid color-mix(in srgb, var(--tinta) 25%, transparent)}
-  .contacto-lista span{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--laton-osc); padding-top:.2rem}
+  .contacto-lista span{font-family:var(--f-mono); font-weight:600; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--laton-osc); padding-top:.2rem}
   .contacto-lista a{font-weight:600; text-decoration-color:var(--laton); text-underline-offset:3px}
   .plano{
     margin:0; position:relative; border:2px solid var(--borde); border-radius:20px; overflow:hidden;
@@ -284,7 +283,7 @@
   .plano img{width:100%; height:100%; object-fit:contain; background:var(--nieve)}
   .plano-tag{
     position:absolute; top:.8rem; right:.8rem; z-index:1; pointer-events:none;
-    font-family:var(--f-mono); font-size:.7rem; letter-spacing:.12em; text-transform:uppercase;
+    font-family:var(--f-mono); font-weight:600; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase;
     background:var(--nieve); border:1.5px solid var(--tinta); padding:.3rem .7rem; border-radius:999px;
   }
 
@@ -297,12 +296,12 @@
   }
   .unidad:hover{transform:translateY(-4px); border-color:var(--laton); box-shadow:0 16px 34px rgba(31,32,18,.12)}
   .unidad-tag{
-    align-self:flex-start; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase;
+    align-self:flex-start; font-family:var(--f-mono); font-weight:600; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase;
     background:var(--laton-claro); padding:.3rem .65rem; border-radius:999px;
   }
   .unidad h3{padding-right:3rem}
   .unidad p{margin:0}
-  .unidad .sub{font-family:var(--f-mono); font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; color:var(--madera); margin-top:-.4rem}
+  .unidad .sub{font-family:var(--f-mono); font-weight:600; font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; color:var(--madera); margin-top:-.4rem}
   .unidad ul{margin:0; padding:0; list-style:none; display:grid; gap:.4rem; font-size:.98rem}
   .unidad li{display:flex; gap:.6rem; align-items:baseline}
   .unidad li::before{content:""; flex:none; width:7px; height:7px; border-radius:50%; background:var(--laton); transform:translateY(-1px)}
@@ -326,14 +325,14 @@
   .temporada{border:1.5px solid color-mix(in srgb, var(--papel) 40%, transparent); border-radius:22px; padding:1.75rem 1.5rem}
   .modos{list-style:none; margin:.4rem 0 1.25rem; padding:0}
   .modos li{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:.3rem 1rem; padding:1rem 0; border-bottom:1px solid color-mix(in srgb, var(--papel) 22%, transparent)}
-  .modos strong{font-family:var(--f-display); font-weight:400; font-size:clamp(1.9rem, 7vw, 2.5rem); line-height:1}
-  .modos span{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--laton-claro)}
-  .temporada .cupos{margin:0; font-family:var(--f-mono); font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; color:#E9A27F}
+  .modos strong{font-family:var(--f-display); font-weight:700; font-size:clamp(1.5rem, 5vw, 2rem); line-height:1.1; letter-spacing:-.02em}
+  .modos span{font-family:var(--f-mono); font-weight:600; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--laton-claro)}
+  .temporada .cupos{margin:0; font-family:var(--f-mono); font-weight:600; font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; color:#E9A27F}
   .incluye{list-style:none; margin:1.5rem 0 2rem; padding:0; display:grid; gap:0}
   .incluye li{padding:.9rem 0; border-top:1px solid color-mix(in srgb, var(--papel) 22%, transparent); display:grid; grid-template-columns:7.5rem 1fr; gap:1rem}
   .incluye li:last-child{border-bottom:1px solid color-mix(in srgb, var(--papel) 22%, transparent)}
   .incluye b{font-weight:400}
-  .incluye span{font-family:var(--f-mono); font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; color:var(--laton-claro); padding-top:.2rem}
+  .incluye span{font-family:var(--f-mono); font-weight:600; font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; color:var(--laton-claro); padding-top:.2rem}
   .mensuales .btn-primario{background:var(--laton-claro); color:var(--tinta); border-color:var(--laton-claro)}
   .mensuales .btn-primario:hover{background:var(--papel); border-color:var(--papel)}
   .mensuales .nota{margin:1.1rem 0 0; font-size:.95rem; opacity:.8}
@@ -345,7 +344,7 @@
   .galeria img{width:100%; aspect-ratio:4/3; object-fit:cover; transition:transform .6s ease; user-select:none; -webkit-user-select:none}
   .galeria figure:hover img{transform:scale(1.05)}
   .galeria figcaption{display:none}
-  .galeria-hint{margin:.8rem 0 0; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--monte); display:flex; align-items:center; gap:.5rem}
+  .galeria-hint{margin:.8rem 0 0; font-family:var(--f-mono); font-weight:600; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--monte); display:flex; align-items:center; gap:.5rem}
   .galeria-hint svg{width:16px; height:16px; flex:none}
   .serv-caja{
     background:var(--nieve); border:2px solid var(--borde); border-radius:20px; padding:1.5rem 1.4rem 1.1rem;
@@ -355,7 +354,7 @@
   .serv-lista{list-style:none; margin:0; padding:0; display:grid; border-top:1.5px solid var(--tinta)}
   .serv-lista li{display:flex; align-items:center; gap:.7rem; padding:.72rem 0; border-bottom:1px solid color-mix(in srgb, var(--tinta) 30%, transparent); font-size:.97rem; line-height:1.3}
   .serv-lista svg{width:22px; height:22px; flex:none; color:var(--laton-osc)}
-  .serv-lista .estado{margin-left:auto; font-family:var(--f-mono); font-size:.64rem; letter-spacing:.12em; text-transform:uppercase; color:var(--laton-osc); white-space:nowrap}
+  .serv-lista .estado{margin-left:auto; font-family:var(--f-mono); font-weight:600; font-size:.64rem; letter-spacing:.12em; text-transform:uppercase; color:var(--laton-osc); white-space:nowrap}
   .serv-lista .estado.no{color:var(--madera)}
 
   /* Visor de fotos */
@@ -363,7 +362,7 @@
   .visor[hidden]{display:none}
   .visor figure{margin:0; display:grid; gap:.9rem; justify-items:center; max-width:min(1100px, 100%)}
   .visor img{max-width:100%; max-height:76vh; width:auto; border-radius:10px}
-  .visor figcaption{color:var(--papel); font-family:var(--f-mono); font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; text-align:center}
+  .visor figcaption{color:var(--papel); font-family:var(--f-mono); font-weight:600; font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; text-align:center}
   .visor button{
     position:absolute; width:48px; height:48px; border-radius:50%; border:1.5px solid var(--papel);
     background:color-mix(in srgb, var(--tinta) 70%, transparent); color:var(--papel); cursor:pointer;
@@ -382,7 +381,7 @@
     padding:1.75rem 1.4rem; display:grid; gap:1.1rem;
   }
   .campo{display:grid; gap:.4rem}
-  .campo label{font-family:var(--f-mono); font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; color:var(--laton-osc)}
+  .campo label{font-family:var(--f-mono); font-weight:600; font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; color:var(--laton-osc)}
   .campo input, .campo select{
     font:inherit; font-size:1rem; color:var(--tinta); background:var(--papel);
     border:1.5px solid color-mix(in srgb, var(--tinta) 45%, transparent); border-radius:12px;
@@ -409,10 +408,10 @@
   /* ---------- Footer ---------- */
   footer{background:var(--papel-2); color:var(--tinta); padding:3.5rem 0 2rem; font-size:.95rem; border-top:2px solid var(--borde)}
   footer .wrap{display:grid; gap:2rem}
-  .footer-marca{font-family:var(--f-display); font-size:2rem; line-height:1}
-  .footer-marca small{display:block; font-family:var(--f-mono); font-size:.7rem; letter-spacing:.28em; text-transform:uppercase; color:var(--laton-osc); margin-top:.5rem}
+  .footer-marca{font-family:var(--f-display); font-weight:700; font-size:1.6rem; line-height:1.1; letter-spacing:-.02em}
+  .footer-marca small{display:block; font-family:var(--f-mono); font-weight:600; font-size:.7rem; letter-spacing:.28em; text-transform:uppercase; color:var(--laton-osc); margin-top:.5rem}
   .footer-cols{display:grid; gap:1.5rem}
-  .footer-cols h3{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--laton-osc); margin-bottom:.6rem}
+  .footer-cols h3{font-family:var(--f-mono); font-weight:600; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--laton-osc); margin-bottom:.6rem}
   .footer-cols h3.sep{margin-top:1.4rem}
   .wa-opciones{list-style:none; margin:0; padding:0; display:grid; gap:.6rem}
   .wa-opciones li{display:flex; align-items:center; gap:.6rem; line-height:1.3}
@@ -447,7 +446,6 @@
     .idioma-label{display:inline}
   }
   @media (min-width:640px){
-    .desde-tablet{display:inline}
     .lecturas ul{grid-template-columns:repeat(3, 1fr)}
     .lecturas li{border-bottom:0; border-right:1px solid color-mix(in srgb, var(--tinta) 25%, transparent); padding:1.3rem 1.25rem}
     .lecturas li:first-child{padding-left:0}
@@ -457,7 +455,7 @@
     .serv-lista{grid-template-columns:1fr 1fr; column-gap:1.5rem}
     .galeria figcaption{
       display:block; position:absolute; left:.45rem; bottom:.45rem; max-width:calc(100% - .9rem);
-      font-family:var(--f-mono); font-size:.62rem; letter-spacing:.08em; text-transform:uppercase;
+      font-family:var(--f-mono); font-weight:600; font-size:.62rem; letter-spacing:.08em; text-transform:uppercase;
       background:color-mix(in srgb, var(--nieve) 90%, transparent); color:var(--tinta);
       padding:.25rem .55rem; border-radius:999px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
     }
@@ -477,10 +475,10 @@
     .subnav a svg{display:none}
   }
   @media (min-width:960px){
-    .hero{padding:2rem 0 4rem}
-    .hero .wrap{grid-template-columns:1fr 1fr; gap:3rem}
+    .hero{padding:1.5rem 0; min-height:calc(100svh - var(--nav-h, 145px) - var(--lect-h, 80px)); display:flex; align-items:center}
+    .hero .wrap{grid-template-columns:1fr 1fr; gap:3rem; width:100%}
     .hero-texto{order:-1}
-    .astro{width:min(46vw, 580px); margin-right:-2rem}
+    .astro{width:min(46vw, 540px, calc(100svh - var(--nav-h, 145px) - var(--lect-h, 80px) - 3rem)); min-width:300px; margin-right:-2rem}
     .ubic .wrap > .grid{grid-template-columns:.9fr 1.1fr; gap:4rem; align-items:stretch}
     .plano, .plano iframe{min-height:440px}
     .unidades{grid-template-columns:repeat(3, 1fr)}
@@ -511,7 +509,7 @@
   <div class="wrap nav-barra">
     <a href="#inicio" class="marca" data-i18n-attr="aria-label:nav.inicio" aria-label="Astrolabio Huéspedes, ir al inicio">
       <span class="marca-emblema"><img src="img/logo-nav.png" alt="" width="57" height="46"></span>
-      <span class="marca-texto">Astrolabio<small>Huéspedes<span class="desde-tablet"> · Bariloche</span></small></span>
+      <span class="marca-texto">Astrolabio<span class="marca-sub">Huéspedes</span></span>
     </a>
     <div class="nav-acciones">
       <div class="idioma" id="idioma">
@@ -605,7 +603,6 @@
     </div>
 
     <div class="hero-texto">
-      <p class="eyebrow">Astrolabio Huéspedes · San Carlos de Bariloche</p>
       <h1 id="titulo" data-i18n="hero.h1">Encontrá tu <em>lugar</em> en Bariloche Este</h1>
       <p class="lead" data-i18n="hero.lead">Estamos en tu ruta de ingreso a Bari</p>
       <ul class="llegadas">
@@ -639,7 +636,7 @@
 <div class="lecturas">
   <ul class="wrap">
     <li><span data-i18n="lect.1">Ubicación</span><strong>Almafuerte 3012, Bariloche</strong></li>
-    <li><span data-i18n="lect.2">Vista</span><strong data-i18n="lect.2v">Lago Nahuel Huapi y montañas</strong></li>
+    <li><span data-i18n="lect.2">Vista</span><strong data-i18n="lect.2v">Lago Nahuel Huapi y montañas neuquinas</strong></li>
     <li><span data-i18n="lect.3">Estadías</span><strong data-i18n="lect.3v">Por noche, mensuales y semipermanentes</strong></li>
   </ul>
 </div>
@@ -873,7 +870,7 @@
 <!-- ============ FOOTER ============ -->
 <footer>
   <div class="wrap">
-    <div class="footer-marca">Astrolabio<small>Huéspedes · Bariloche</small></div>
+    <div class="footer-marca">Astrolabio<span class="marca-sub">Huéspedes</span><small>Bariloche</small></div>
     <div class="footer-cols">
       <div>
         <h3 data-i18n="on.dir">Dirección</h3>
@@ -957,7 +954,7 @@
     "hero.cta1": "Book online",
     "lect.1": "Location",
     "lect.2": "View",
-    "lect.2v": "Lake Nahuel Huapi and the mountains",
+    "lect.2v": "Lake Nahuel Huapi and the Neuquén mountains",
     "lect.3": "Stays",
     "lect.3v": "Nightly, monthly and long-term",
     "ubic.h2": "Where <em>we are</em>",
@@ -1365,6 +1362,18 @@
     document.addEventListener("click", function(e){ if (!e.target.closest(".llegadas")) abrir(null, false); });
     document.addEventListener("keydown", function(e){ if (e.key === "Escape") abrir(null, false); });
     window.addEventListener("scroll", function(){ if (!hover) abrir(null, false); }, {passive:true});
+  })();
+
+  /* --- Alto de la barra y de la franja de datos: el hero llena la primera pantalla --- */
+  (function(){
+    var raiz = document.documentElement, lect = document.querySelector(".lecturas");
+    function medir(){
+      raiz.style.setProperty("--nav-h", document.getElementById("nav").offsetHeight + "px");
+      raiz.style.setProperty("--lect-h", lect.offsetHeight + "px");
+    }
+    medir();
+    window.addEventListener("resize", medir);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
   })();
 
   /* --- Idioma inicial: el elegido antes, o inglés si el navegador no está en español --- */
