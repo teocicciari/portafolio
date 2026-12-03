@@ -162,7 +162,7 @@
     .marca-texto{flex-direction:row; align-items:baseline}
     .marca-nombre{font-size:2.1rem}
     .marca{gap:1.15rem}
-    .marca-texto{margin-bottom:-.35rem} /* la base de "Astrolabio" apoya en la base del logo */
+    .marca-texto{margin-bottom:-.15rem} /* "Astrolabio" queda apenas por encima de la base del logo */
     .marca-sub{font-size:1rem; font-weight:600; margin:0 0 0 1rem; padding-left:1rem; border-left:1.5px solid var(--borde); line-height:1.25}
   }
   .nav-acciones{display:flex; align-items:center; gap:.55rem; flex:none}
@@ -208,15 +208,15 @@
   .subnav ul{list-style:none; margin:0 auto; padding:.8rem var(--pad) 1.2rem; display:grid; gap:.5rem}
   .subnav a{
     display:flex; align-items:center; justify-content:center; text-align:center; gap:.7rem; text-decoration:none; height:100%;
-    font-family:var(--f-body); font-weight:700; font-size:.98rem; line-height:1.15; letter-spacing:-.01em; color:var(--tinta);
+    font-family:var(--f-body); font-weight:700; font-size:.98rem; line-height:1.2; letter-spacing:.035em; color:var(--tinta);
     background:#fff; border:2px solid var(--borde); border-radius:12px; padding:.75rem .95rem;
     box-shadow:0 2px 8px rgba(31,32,18,.05);
     transition:border-color .2s, background .2s, transform .2s, box-shadow .2s;
   }
   .subnav a:hover{border-color:var(--laton); transform:translateY(-1px); box-shadow:0 8px 18px rgba(31,32,18,.1)}
   .subnav a.activo{border-color:var(--laton); background:#FBFBEC}
-  .subnav a.reservas{background:var(--madera); border-color:var(--madera); color:#fff; justify-content:center}
-  .subnav a.reservas:hover{background:var(--madera-osc); border-color:var(--madera-osc)}
+  .subnav a.reservas{background:#C8281E; border-color:#C8281E; color:#fff; justify-content:center; font-weight:800; letter-spacing:.12em; text-transform:uppercase}
+  .subnav a.reservas:hover{background:#A51F17; border-color:#A51F17}
 
   /* ---------- Hero / astrolabio ---------- */
   .hero{padding:1.5rem 0 3rem; overflow-x:clip}
