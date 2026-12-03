@@ -26,6 +26,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Tipografía de la marca: "Astrolabio" va siempre en IM Fell English (pedido de Esteban). Solo se descargan sus letras. -->
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&text=Astrolabio&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -72,6 +74,7 @@
     --f-display:"Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
     --f-body:"Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
     --f-mono:"Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --f-marca:"IM Fell English", "Iowan Old Style", Georgia, serif;
 
     --wrap:1180px;
     --pad:clamp(1.25rem, 5vw, 2.5rem);
@@ -138,10 +141,27 @@
   .marca{display:flex; align-items:center; gap:.6rem; text-decoration:none; min-width:0}
   .marca-emblema{flex:none; display:block}
   .marca-emblema img{height:46px; width:auto}
-  .marca-texto{font-family:var(--f-display); font-weight:700; font-size:1.2rem; line-height:1.05; letter-spacing:-.02em; white-space:nowrap}
-  .marca-sub{display:block; font-size:1em; margin-top:.04em; color:var(--madera)}
-  .marca-lugar{color:var(--monte); font-weight:600}
-  .desde-tablet{display:none}
+  /* Marca: logo + "Astrolabio" (IM Fell, grande) + "Huéspedes – San Carlos de Bariloche" (chico, separado) */
+  .marca-texto{display:flex; flex-direction:column; white-space:nowrap}
+  .marca-nombre{font-family:var(--f-marca); font-weight:400; font-size:1.4rem; line-height:1; color:var(--tinta)}
+  .marca-sub{font-family:var(--f-body); font-weight:600; font-size:.64rem; line-height:1.2; color:var(--monte); margin-top:.2rem}
+  .marca-sub span{display:block}
+  @media (max-width:359px){
+    .marca{gap:.4rem}
+    .marca-nombre{font-size:1.15rem}
+    .marca-sub{font-size:.52rem}
+    .marca-emblema img{height:38px}
+  }
+  @media (min-width:640px){
+    .marca-nombre{font-size:1.6rem}
+    .marca-sub{font-size:.74rem; margin-top:.25rem}
+    .marca-sub span{display:inline}
+  }
+  @media (min-width:880px){
+    .marca-texto{flex-direction:row; align-items:baseline}
+    .marca-nombre{font-size:2.1rem}
+    .marca-sub{font-size:.92rem; font-weight:500; margin:0 0 0 1rem; padding-left:1rem; border-left:1px solid var(--borde); line-height:1.25}
+  }
   .nav-acciones{display:flex; align-items:center; gap:.55rem; flex:none}
 
   /* Selector de idioma (desplegable con banderas) */
@@ -410,8 +430,8 @@
   /* ---------- Footer ---------- */
   footer{background:var(--papel-2); color:var(--tinta); padding:3.5rem 0 2rem; font-size:.95rem; border-top:2px solid var(--borde)}
   footer .wrap{display:grid; gap:2rem}
-  .footer-marca{font-family:var(--f-display); font-weight:700; font-size:1.6rem; line-height:1.1; letter-spacing:-.02em}
-  .footer-marca small{display:block; font-family:var(--f-mono); font-weight:600; font-size:.7rem; letter-spacing:.28em; text-transform:uppercase; color:var(--laton-osc); margin-top:.5rem}
+  .footer-marca .marca-nombre{display:block; font-size:2.1rem}
+  .footer-marca small{display:block; font-family:var(--f-body); font-weight:500; font-size:.85rem; color:var(--monte); margin-top:.45rem}
   .footer-cols{display:grid; gap:1.5rem}
   .footer-cols h3{font-family:var(--f-mono); font-weight:600; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--laton-osc); margin-bottom:.6rem}
   .footer-cols h3.sep{margin-top:1.4rem}
@@ -448,7 +468,6 @@
     .idioma-label{display:inline}
   }
   @media (min-width:640px){
-    .desde-tablet{display:inline}
     .lecturas ul{grid-template-columns:repeat(3, 1fr)}
     .lecturas li{border-bottom:0; border-right:1px solid color-mix(in srgb, var(--tinta) 25%, transparent); padding:1.3rem 1.25rem}
     .lecturas li:first-child{padding-left:0}
@@ -512,7 +531,7 @@
   <div class="wrap nav-barra">
     <a href="#inicio" class="marca" data-i18n-attr="aria-label:nav.inicio" aria-label="Astrolabio Huéspedes, ir al inicio">
       <span class="marca-emblema"><img src="img/logo-nav.png" alt="" width="57" height="46"></span>
-      <span class="marca-texto">Astrolabio<span class="marca-sub">Huéspedes<span class="desde-tablet marca-lugar"> · Bariloche</span></span></span>
+      <span class="marca-texto"><span class="marca-nombre">Astrolabio</span><span class="marca-sub"><span>Huéspedes – </span><span>San Carlos de Bariloche</span></span></span>
     </a>
     <div class="nav-acciones">
       <div class="idioma" id="idioma">
@@ -873,7 +892,7 @@
 <!-- ============ FOOTER ============ -->
 <footer>
   <div class="wrap">
-    <div class="footer-marca">Astrolabio<span class="marca-sub">Huéspedes</span><small>Bariloche</small></div>
+    <div class="footer-marca"><span class="marca-nombre">Astrolabio</span><small>Huéspedes – San Carlos de Bariloche</small></div>
     <div class="footer-cols">
       <div>
         <h3 data-i18n="on.dir">Dirección</h3>
