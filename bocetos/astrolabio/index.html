@@ -204,17 +204,15 @@
   .nav.abierto .subnav{display:block; border-top:1px solid color-mix(in srgb, var(--tinta) 25%, transparent)}
   .subnav ul{list-style:none; margin:0 auto; padding:.8rem var(--pad) 1.2rem; display:grid; gap:.5rem}
   .subnav a{
-    display:flex; align-items:center; gap:.7rem; text-decoration:none; height:100%;
+    display:flex; align-items:center; justify-content:center; text-align:center; gap:.7rem; text-decoration:none; height:100%;
     font-family:var(--f-body); font-weight:700; font-size:.98rem; line-height:1.15; letter-spacing:-.01em; color:var(--tinta);
     background:#fff; border:2px solid var(--borde); border-radius:12px; padding:.75rem .95rem;
     box-shadow:0 2px 8px rgba(31,32,18,.05);
     transition:border-color .2s, background .2s, transform .2s, box-shadow .2s;
   }
-  .subnav a svg{width:20px; height:20px; flex:none; color:var(--laton-osc)}
   .subnav a:hover{border-color:var(--laton); transform:translateY(-1px); box-shadow:0 8px 18px rgba(31,32,18,.1)}
   .subnav a.activo{border-color:var(--laton); background:#FBFBEC}
   .subnav a.reservas{background:var(--madera); border-color:var(--madera); color:#fff; justify-content:center}
-  .subnav a.reservas svg{color:#fff}
   .subnav a.reservas:hover{background:var(--madera-osc); border-color:var(--madera-osc)}
 
   /* ---------- Hero / astrolabio ---------- */
@@ -489,12 +487,10 @@
     .subnav, .nav.abierto .subnav{display:block; border-top:1px solid var(--borde)}
     .subnav ul{grid-template-columns:1fr 1.05fr 1.3fr 1fr .8fr; gap:.55rem; padding:.65rem var(--pad) .8rem}
     .subnav a{font-size:clamp(.82rem, 1.05vw, .95rem); padding:.6rem .85rem; gap:.55rem}
-    .subnav a svg{width:18px; height:18px}
   }
   @media (min-width:880px) and (max-width:1099px){
     .subnav ul{gap:.4rem}
     .subnav a{padding:.55rem .65rem}
-    .subnav a svg{display:none}
   }
   @media (min-width:960px){
     .hero{padding:1.5rem 0; min-height:calc(100svh - var(--nav-h, 145px) - var(--lect-h, 80px)); display:flex; align-items:center}
@@ -552,11 +548,11 @@
   </div>
   <nav class="subnav" id="menu" data-i18n-attr="aria-label:nav.secciones" aria-label="Secciones">
     <ul class="wrap">
-      <li><a href="#ubicacion" data-sec="ubicacion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="nav.ubic">Ubicación y plano</span></a></li>
-      <li><a href="#alojamiento" data-sec="alojamiento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="10.5" r="2"/></svg><span data-i18n="nav.aloj">Clase de alojamiento</span></a></li>
-      <li><a href="#reservar" data-sec="reservar" data-unidad="mens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14h2M11 14h2M14.5 14h2M7.5 17.5h2M11 17.5h2"/></svg><span data-i18n="nav.mens">Mensuales y semipermanentes</span></a></li>
-      <li><a href="#espacios" data-sec="espacios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-i18n="nav.fotos">Fotos y servicios</span></a></li>
-      <li><a href="#reservar" class="reservas" data-motor="general"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M9 15.5l2 2 4-4"/></svg><span data-i18n="nav.reservas">Reservas</span></a></li>
+      <li><a href="#ubicacion" data-sec="ubicacion"><span data-i18n="nav.ubic">Ubicación y plano</span></a></li>
+      <li><a href="#alojamiento" data-sec="alojamiento"><span data-i18n="nav.aloj">Clase de alojamiento</span></a></li>
+      <li><a href="#reservar" data-sec="reservar" data-unidad="mens"><span data-i18n="nav.mens">Mensuales y semipermanentes</span></a></li>
+      <li><a href="#espacios" data-sec="espacios"><span data-i18n="nav.fotos">Fotos y servicios</span></a></li>
+      <li><a href="#reservar" class="reservas" data-motor="general"><span data-i18n="nav.reservas">Reservas</span></a></li>
     </ul>
   </nav>
 </header>
