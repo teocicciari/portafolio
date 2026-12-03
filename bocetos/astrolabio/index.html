@@ -105,15 +105,6 @@
   .eyebrow::before{content:""; flex:none; width:.55rem; height:.55rem; border:1.5px solid currentColor; border-radius:50%}
   .lead{font-size:1.1rem; max-width:34rem}
 
-  /* Escala del limbo: regla de grados usada como cabecera de sección */
-  .escala{
-    height:14px; margin-bottom:2.2rem; opacity:.9;
-    background:
-      repeating-linear-gradient(90deg, var(--tinta) 0 1.5px, transparent 1.5px 48px) left bottom/100% 14px no-repeat,
-      repeating-linear-gradient(90deg, var(--tinta) 0 1px, transparent 1px 12px) left bottom/100% 7px no-repeat,
-      linear-gradient(var(--tinta),var(--tinta)) left bottom/100% 1.5px no-repeat;
-  }
-
   /* ---------- Botones ---------- */
   .btn{
     display:inline-flex; align-items:center; justify-content:center; gap:.55rem;
@@ -335,13 +326,6 @@
 
   /* Mensuales y semipermanentes (banda oscura) */
   .mensuales{background:var(--tinta); color:var(--papel)}
-  .mensuales .escala{
-    background:
-      repeating-linear-gradient(90deg, var(--papel) 0 1.5px, transparent 1.5px 48px) left bottom/100% 14px no-repeat,
-      repeating-linear-gradient(90deg, var(--papel) 0 1px, transparent 1px 12px) left bottom/100% 7px no-repeat,
-      linear-gradient(var(--papel),var(--papel)) left bottom/100% 1.5px no-repeat;
-    opacity:.55;
-  }
   .mensuales .eyebrow{color:var(--laton-claro)}
   .mensuales h2 em{color:var(--laton-claro)}
   .mensuales .wrap > .grid{display:grid; gap:2.5rem}
@@ -665,7 +649,6 @@
 <!-- ============ UBICACIÓN Y PLANO ============ -->
 <section class="bloque ubic" id="ubicacion" aria-labelledby="t-ubic">
   <div class="wrap">
-    <div class="escala" aria-hidden="true"></div>
     <div class="grid">
       <div class="ubicacion revela">
         <div class="cabecera">
@@ -694,7 +677,6 @@
 <!-- ============ CLASE DE ALOJAMIENTO ============ -->
 <section class="bloque" id="alojamiento" aria-labelledby="t-aloj">
   <div class="wrap">
-    <div class="escala" aria-hidden="true"></div>
     <div class="cabecera revela">
       <p class="eyebrow" data-i18n="nav.aloj">Clase de alojamiento</p>
       <h2 id="t-aloj" data-i18n="aloj.h2">Tres formas de <em>quedarte</em></h2>
@@ -749,7 +731,6 @@
 <!-- ============ MENSUALES Y SEMIPERMANENTES ============ -->
 <section class="bloque mensuales" id="mensuales" aria-labelledby="t-mens">
   <div class="wrap">
-    <div class="escala" aria-hidden="true"></div>
     <div class="grid">
       <div class="revela">
         <p class="eyebrow" data-i18n="nav.mens">Mensuales y semipermanentes</p>
@@ -782,7 +763,6 @@
 <!-- ============ FOTOS Y SERVICIOS ============ -->
 <section class="bloque" id="espacios" aria-labelledby="t-esp">
   <div class="wrap">
-    <div class="escala" aria-hidden="true"></div>
     <div class="cabecera revela">
       <p class="eyebrow" data-i18n="nav.fotos">Fotos y servicios</p>
       <h2 id="t-esp" data-i18n="fotos.h2">Ambientes cálidos y <em>luminosos</em></h2>
@@ -825,7 +805,6 @@
 <!-- ============ RESERVAS ============ -->
 <section class="bloque reservar" id="reservar" aria-labelledby="t-res">
   <div class="wrap">
-    <div class="escala" aria-hidden="true"></div>
     <div class="grid">
       <div>
         <div class="cabecera revela">
