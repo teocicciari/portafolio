@@ -140,6 +140,8 @@
   .marca-emblema img{height:46px; width:auto}
   .marca-texto{font-family:var(--f-display); font-weight:700; font-size:1.2rem; line-height:1.05; letter-spacing:-.02em; white-space:nowrap}
   .marca-sub{display:block; font-size:1em; margin-top:.04em; color:var(--madera)}
+  .marca-lugar{color:var(--monte); font-weight:600}
+  .desde-tablet{display:none}
   .nav-acciones{display:flex; align-items:center; gap:.55rem; flex:none}
 
   /* Selector de idioma (desplegable con banderas) */
@@ -446,6 +448,7 @@
     .idioma-label{display:inline}
   }
   @media (min-width:640px){
+    .desde-tablet{display:inline}
     .lecturas ul{grid-template-columns:repeat(3, 1fr)}
     .lecturas li{border-bottom:0; border-right:1px solid color-mix(in srgb, var(--tinta) 25%, transparent); padding:1.3rem 1.25rem}
     .lecturas li:first-child{padding-left:0}
@@ -509,7 +512,7 @@
   <div class="wrap nav-barra">
     <a href="#inicio" class="marca" data-i18n-attr="aria-label:nav.inicio" aria-label="Astrolabio Huéspedes, ir al inicio">
       <span class="marca-emblema"><img src="img/logo-nav.png" alt="" width="57" height="46"></span>
-      <span class="marca-texto">Astrolabio<span class="marca-sub">Huéspedes</span></span>
+      <span class="marca-texto">Astrolabio<span class="marca-sub">Huéspedes<span class="desde-tablet marca-lugar"> · Bariloche</span></span></span>
     </a>
     <div class="nav-acciones">
       <div class="idioma" id="idioma">
