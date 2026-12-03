@@ -25,7 +25,7 @@
 <link rel="preload" as="image" href="img/fachada-nieve.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Montserrat:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Montserrat:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -197,7 +197,7 @@
   .subnav a.reservas:hover{background:var(--madera-osc); border-color:var(--madera-osc)}
 
   /* ---------- Hero / astrolabio ---------- */
-  .hero{padding:1.5rem 0 3rem; overflow:hidden}
+  .hero{padding:1.5rem 0 3rem; overflow-x:clip}
   .hero .wrap{display:grid; gap:1.75rem; align-items:center}
   .astro{width:min(88vw, 460px); margin:0 auto; aspect-ratio:1; position:relative}
   .astro svg{width:100%; height:100%; overflow:visible}
@@ -206,13 +206,51 @@
   .astro-entra{animation:entra 1.1s cubic-bezier(.2,.7,.2,1) both}
   @keyframes entra{from{opacity:0; transform:scale(.94) rotate(-8deg)}to{opacity:1; transform:none}}
   .hero-texto .lead{margin:1.25rem 0 1rem; font-weight:500}
-  .llegadas{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.6rem}
-  .llegadas li{
-    display:inline-flex; align-items:center; gap:.55rem; font-weight:500; font-size:.95rem;
-    background:#fff; border:2px solid var(--borde); border-radius:12px; padding:.55rem .9rem;
-    box-shadow:0 2px 8px rgba(31,32,18,.06);
+  /* Llegadas: tres botones con globo de historieta (foto + texto) */
+  .llegadas{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3, 1fr); gap:.7rem; max-width:540px}
+  .llegadas li{position:relative}
+  .llegadas li.abierto{z-index:30}
+  .llegada{
+    width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.6rem; cursor:pointer;
+    font-family:var(--f-body); font-weight:700; font-size:1rem; line-height:1.15; color:var(--tinta); text-align:center;
+    background:linear-gradient(180deg, #fff 0%, #F6F5EC 100%);
+    border:2px solid var(--borde); border-radius:18px; padding:1.05rem .5rem .95rem;
+    box-shadow:0 5px 0 #D3D1BE, 0 14px 26px rgba(31,32,18,.10);
+    transition:transform .18s, box-shadow .18s, border-color .18s;
+    -webkit-tap-highlight-color:transparent;
   }
-  .llegadas svg{width:22px; height:22px; flex:none; color:var(--madera)}
+  .llegada .ico{
+    width:54px; height:54px; border-radius:50%; display:grid; place-items:center;
+    background:var(--madera); color:#fff; box-shadow:inset 0 -3px 0 rgba(0,0,0,.18), 0 4px 10px rgba(180,83,42,.35);
+  }
+  .llegada svg{width:28px; height:28px}
+  .llegada:hover, .llegadas li.abierto .llegada{border-color:var(--madera); transform:translateY(-3px); box-shadow:0 8px 0 #D3D1BE, 0 18px 30px rgba(31,32,18,.14)}
+  .llegada:active{transform:translateY(3px); box-shadow:0 2px 0 #D3D1BE, 0 6px 12px rgba(31,32,18,.10)}
+  .llegada:focus-visible{outline:3px solid var(--laton); outline-offset:3px}
+
+  /* El globo: aparece arriba del botón, con la cola apuntándolo */
+  .globo{
+    position:absolute; left:50%; bottom:calc(100% + 22px); z-index:30; width:min(340px, calc(100vw - 2rem));
+    background:#fff; color:var(--tinta); border:3px solid var(--tinta); border-radius:26px; padding:.7rem .7rem 1rem;
+    box-shadow:7px 7px 0 var(--tinta);
+    opacity:0; visibility:hidden; pointer-events:none;
+    transform:translateX(-50%) translateY(10px) scale(.9); transform-origin:var(--cola, 50%) 100%;
+    transition:opacity .2s, transform .25s cubic-bezier(.3,1.4,.5,1), visibility 0s .25s;
+  }
+  .globo::after, .globo::before{content:""; position:absolute; left:var(--cola, 50%); border-style:solid; transform:translateX(-50%)}
+  .globo::before{bottom:-26px; border-width:26px 16px 0 16px; border-color:var(--tinta) transparent transparent}
+  .globo::after{bottom:-19px; border-width:21px 12px 0 12px; border-color:#fff transparent transparent}
+  .llegadas li.abierto .globo{opacity:1; visibility:visible; pointer-events:auto; transform:translateX(-50%) translateY(0) scale(1); transition:opacity .2s, transform .25s cubic-bezier(.3,1.4,.5,1), visibility 0s}
+  .globo-foto{margin:0; aspect-ratio:16/10; border-radius:18px; overflow:hidden; border:2px solid var(--tinta); background:var(--papel-2); position:relative}
+  .globo-foto img{width:100%; height:100%; object-fit:cover; display:block}
+  .globo-foto .falta{position:absolute; inset:0; display:none; place-items:center; align-content:center; gap:.4rem; text-align:center; padding:1rem;
+    font-family:var(--f-mono); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--laton-osc);
+    background:repeating-linear-gradient(-45deg, var(--papel-2) 0 12px, #ECEBDF 12px 24px)}
+  .globo-foto .falta svg{width:34px; height:34px; color:var(--laton-osc)}
+  .globo-foto.sin-foto .falta{display:grid}
+  .globo-foto.sin-foto img{display:none}
+  .globo p{margin:.8rem .35rem 0; font-weight:800; font-size:1.06rem; line-height:1.25; text-transform:uppercase; letter-spacing:.01em; text-align:center}
+  @media (prefers-reduced-motion:reduce){ .globo, .llegadas li.abierto .globo{transition:none} }
 
   /* Lecturas: tres datos clave bajo el hero */
   .lecturas{border-top:1.5px solid var(--tinta); border-bottom:1.5px solid var(--tinta)}
@@ -571,9 +609,27 @@
       <h1 id="titulo" data-i18n="hero.h1">Encontrá tu <em>lugar</em> en Bariloche Este</h1>
       <p class="lead" data-i18n="hero.lead">Estamos en tu ruta de ingreso a Bari</p>
       <ul class="llegadas">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3"/><circle cx="8" cy="14.5" r="1" fill="currentColor"/><circle cx="16" cy="14.5" r="1" fill="currentColor"/></svg><span data-i18n="hero.bus">Por ómnibus</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3.5c0-.8.7-1.5 1.5-1.5s1.5.7 1.5 1.5V9l7 4v2l-7-2v4.5l2.5 2V21L12 20l-4 1v-1.5l2.5-2V13l-7 2v-2l7-4Z"/></svg><span data-i18n="hero.avion">Por avión</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15v-3l2.2-5.2A2 2 0 0 1 7 5.5h10a2 2 0 0 1 1.8 1.3L21 12v3a1 1 0 0 1-1 1h-1M5 16H4a1 1 0 0 1-1-1M9 16h6M3 12h18"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg><span data-i18n="hero.auto">En tu auto</span></li>
+        <li>
+          <button type="button" class="llegada" aria-expanded="false" aria-controls="globo-bus"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3"/><circle cx="8" cy="14.5" r="1" fill="currentColor"/><circle cx="16" cy="14.5" r="1" fill="currentColor"/></svg></span><span data-i18n="hero.bus">Por ómnibus</span></button>
+          <div class="globo" id="globo-bus" role="tooltip">
+            <figure class="globo-foto"><img src="img/llegada-omnibus.jpg" alt="Terminal de Ómnibus de Bariloche" data-i18n-attr="alt:globo.bus.alt" loading="lazy" width="640" height="400"><span class="falta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto de la Terminal</span></figure>
+            <p data-i18n="globo.bus">Estamos enfrente de la actual Terminal de Ómnibus / Trenes</p>
+          </div>
+        </li>
+        <li>
+          <button type="button" class="llegada" aria-expanded="false" aria-controls="globo-avion"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3.5c0-.8.7-1.5 1.5-1.5s1.5.7 1.5 1.5V9l7 4v2l-7-2v4.5l2.5 2V21L12 20l-4 1v-1.5l2.5-2V13l-7 2v-2l7-4Z"/></svg></span><span data-i18n="hero.avion">Por avión</span></button>
+          <div class="globo" id="globo-avion" role="tooltip">
+            <figure class="globo-foto"><img src="img/llegada-avion.jpg" alt="Aeropuerto de Bariloche" data-i18n-attr="alt:globo.avion.alt" loading="lazy" width="640" height="400"><span class="falta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto del Aeropuerto</span></figure>
+            <p data-i18n="globo.avion">Somos el primer hospedaje viniendo del aeropuerto</p>
+          </div>
+        </li>
+        <li>
+          <button type="button" class="llegada" aria-expanded="false" aria-controls="globo-auto"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15v-3l2.2-5.2A2 2 0 0 1 7 5.5h10a2 2 0 0 1 1.8 1.3L21 12v3a1 1 0 0 1-1 1h-1M5 16H4a1 1 0 0 1-1-1M9 16h6M3 12h18"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg></span><span data-i18n="hero.auto">En tu auto</span></button>
+          <div class="globo" id="globo-auto" role="tooltip">
+            <figure class="globo-foto"><img src="img/llegada-auto.jpg" alt="Ruta 40 llegando a Bariloche" data-i18n-attr="alt:globo.auto.alt" loading="lazy" width="640" height="400"><span class="falta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto de la Ruta 40</span></figure>
+            <p data-i18n="globo.auto">Antes de entrar en la vorágine de la ciudad</p>
+          </div>
+        </li>
       </ul>
     </div>
   </div>
@@ -892,6 +948,12 @@
     "hero.bus": "By bus",
     "hero.avion": "By plane",
     "hero.auto": "By car",
+    "globo.bus": "We're right across from the current bus &amp; train terminal",
+    "globo.bus.alt": "Bariloche bus terminal",
+    "globo.avion": "The first place to stay on your way from the airport",
+    "globo.avion.alt": "Bariloche airport",
+    "globo.auto": "Before you dive into the city rush",
+    "globo.auto.alt": "Route 40 on the way into Bariloche",
     "hero.cta1": "Book online",
     "lect.1": "Location",
     "lect.2": "View",
@@ -1266,6 +1328,44 @@
     var txt = ahora.toLocaleDateString(T[lang].locale, {weekday:"long", day:"numeric", month:"long", year:"numeric"});
     document.getElementById("fecha-hoy").textContent = txt.charAt(0).toUpperCase() + txt.slice(1);
   }
+
+
+  /* --- Llegadas: globo con foto y texto (hover en compu, toque en celular) --- */
+  (function(){
+    var lis = document.querySelectorAll(".llegadas li");
+    var ul = document.querySelector(".llegadas");
+    function ubicar(li){
+      /* El globo se centra sobre la fila de botones; la cola apunta al botón */
+      var g = li.querySelector(".globo");
+      var lr = li.getBoundingClientRect();
+      var ancho = g.offsetWidth, vw = document.documentElement.clientWidth;
+      var centro = lr.left + lr.width / 2;
+      var izq = Math.min(Math.max(centro - ancho / 2, 12), vw - ancho - 12);
+      g.style.left = (izq - lr.left + ancho / 2) + "px";
+      g.style.setProperty("--cola", Math.min(Math.max(centro - izq, 34), ancho - 34) + "px");
+    }
+    function abrir(li, si){
+      lis.forEach(function(o){ if (o !== li || !si){ o.classList.remove("abierto"); o.querySelector(".llegada").setAttribute("aria-expanded", "false"); } });
+      if (si){ ubicar(li); li.classList.add("abierto"); li.querySelector(".llegada").setAttribute("aria-expanded", "true"); }
+    }
+    var hover = window.matchMedia("(hover:hover)").matches;
+    lis.forEach(function(li){
+      var b = li.querySelector(".llegada");
+      var img = li.querySelector(".globo-foto img");
+      function sinFoto(){ img.parentNode.classList.add("sin-foto"); }
+      if (img.complete && img.naturalWidth === 0) sinFoto(); else img.addEventListener("error", sinFoto);
+      if (hover){
+        li.addEventListener("mouseenter", function(){ abrir(li, true); });
+        li.addEventListener("mouseleave", function(){ abrir(li, false); });
+      }
+      b.addEventListener("click", function(e){ e.stopPropagation(); abrir(li, !li.classList.contains("abierto") || hover); });
+      b.addEventListener("focus", function(){ if (b.matches(":focus-visible")) abrir(li, true); });
+      b.addEventListener("blur", function(){ if (!li.matches(":hover")) abrir(li, false); });
+    });
+    document.addEventListener("click", function(e){ if (!e.target.closest(".llegadas")) abrir(null, false); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") abrir(null, false); });
+    window.addEventListener("scroll", function(){ if (!hover) abrir(null, false); }, {passive:true});
+  })();
 
   /* --- Idioma inicial: el elegido antes, o inglés si el navegador no está en español --- */
   var guardado = null;
