@@ -183,8 +183,8 @@
   .nav.abierto .subnav{display:block; border-top:1px solid color-mix(in srgb, var(--tinta) 25%, transparent)}
   .subnav ul{list-style:none; margin:0 auto; padding:.8rem var(--pad) 1.2rem; display:grid; gap:.5rem}
   .subnav a{
-    display:flex; align-items:center; gap:.7rem; text-decoration:none; white-space:nowrap;
-    font-family:var(--f-body); font-weight:500; font-size:1rem; color:var(--tinta);
+    display:flex; align-items:center; gap:.7rem; text-decoration:none; height:100%;
+    font-family:var(--f-body); font-weight:700; font-size:.98rem; line-height:1.15; letter-spacing:-.01em; color:var(--tinta);
     background:#fff; border:2px solid var(--borde); border-radius:12px; padding:.75rem .95rem;
     box-shadow:0 2px 8px rgba(31,32,18,.05);
     transition:border-color .2s, background .2s, transform .2s, box-shadow .2s;
@@ -192,7 +192,7 @@
   .subnav a svg{width:20px; height:20px; flex:none; color:var(--laton-osc)}
   .subnav a:hover{border-color:var(--laton); transform:translateY(-1px); box-shadow:0 8px 18px rgba(31,32,18,.1)}
   .subnav a.activo{border-color:var(--laton); background:#FBFBEC}
-  .subnav a.reservas{background:var(--madera); border-color:var(--madera); color:#fff; font-weight:600; justify-content:center}
+  .subnav a.reservas{background:var(--madera); border-color:var(--madera); color:#fff; justify-content:center}
   .subnav a.reservas svg{color:#fff}
   .subnav a.reservas:hover{background:var(--madera-osc); border-color:var(--madera-osc)}
 
@@ -426,17 +426,17 @@
     .footer-cols{grid-template-columns:repeat(2, 1fr)}
   }
   @media (min-width:880px){
-    section{scroll-margin-top:136px}
+    section{scroll-margin-top:168px}
     .menu-btn{display:none}
     .subnav, .nav.abierto .subnav{display:block; border-top:1px solid var(--borde)}
-    .subnav ul{display:flex; justify-content:center; gap:.5rem; padding:.6rem var(--pad) .75rem}
-    .subnav a{font-size:.86rem; padding:.55rem .85rem; gap:.5rem}
+    .subnav ul{grid-template-columns:1fr 1.05fr 1.3fr 1fr .8fr; gap:.55rem; padding:.65rem var(--pad) .8rem}
+    .subnav a{font-size:clamp(.82rem, 1.05vw, .95rem); padding:.6rem .85rem; gap:.55rem}
     .subnav a svg{width:18px; height:18px}
   }
   @media (min-width:880px) and (max-width:1099px){
-    .subnav ul{gap:.35rem}
-    .subnav a{font-size:.78rem; padding:.5rem .6rem}
-    .subnav a:not(.reservas) svg{display:none}
+    .subnav ul{gap:.4rem}
+    .subnav a{padding:.55rem .65rem}
+    .subnav a svg{display:none}
   }
   @media (min-width:960px){
     .hero{padding:2rem 0 4rem}
