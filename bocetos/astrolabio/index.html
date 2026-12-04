@@ -253,8 +253,12 @@
   .globo::after, .globo::before{content:""; position:absolute; left:var(--cola, 50%); border-style:solid; transform:translateX(-50%)}
   .globo::before{bottom:-26px; border-width:26px 16px 0 16px; border-color:var(--tinta) transparent transparent}
   .globo::after{bottom:-19px; border-width:21px 12px 0 12px; border-color:#fff transparent transparent}
+  /* Si no hay lugar arriba (pantallas bajas), el globo se abre hacia abajo */
+  .globo.abajo{bottom:auto; top:calc(100% + 22px); transform:translateX(-50%) translateY(-10px) scale(.9); transform-origin:var(--cola, 50%) 0}
+  .globo.abajo::before{bottom:auto; top:-26px; border-width:0 16px 26px 16px; border-color:transparent transparent var(--tinta)}
+  .globo.abajo::after{bottom:auto; top:-19px; border-width:0 12px 21px 12px; border-color:transparent transparent #fff}
   .llegadas li.abierto .globo{opacity:1; visibility:visible; pointer-events:auto; transform:translateX(-50%) translateY(0) scale(1); transition:opacity .2s, transform .25s cubic-bezier(.3,1.4,.5,1), visibility 0s}
-  .globo-foto{margin:0; aspect-ratio:16/10; border-radius:18px; overflow:hidden; border:2px solid var(--tinta); background:var(--papel-2); position:relative}
+  .globo-foto{margin:0; aspect-ratio:4/3; border-radius:18px; overflow:hidden; border:2px solid var(--tinta); background:var(--papel-2); position:relative}
   .globo-foto img{width:100%; height:100%; object-fit:cover; display:block}
   .globo-foto .falta{position:absolute; inset:0; display:none; place-items:center; align-content:center; gap:.4rem; text-align:center; padding:1rem;
     font-family:var(--f-mono); font-weight:600; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--laton-osc);
@@ -264,6 +268,11 @@
   .globo-foto.sin-foto img{display:none}
   .globo p{margin:.8rem .35rem 0; font-weight:800; font-size:1.06rem; line-height:1.25; text-transform:uppercase; letter-spacing:.01em; text-align:center}
   @media (prefers-reduced-motion:reduce){ .globo, .llegadas li.abierto .globo{transition:none} }
+  /* En computadora el globo es horizontal (foto + texto) para que entre arriba de los botones */
+  @media (min-width:960px){
+    .globo{width:480px; display:grid; grid-template-columns:230px 1fr; gap:1rem; align-items:center; padding:.6rem 1.1rem .6rem .6rem}
+    .globo p{margin:0; text-align:left; font-size:1.08rem; line-height:1.3}
+  }
 
   /* Lecturas: tres datos clave bajo el hero */
   .lecturas{border-top:1.5px solid var(--tinta); border-bottom:1.5px solid var(--tinta)}
@@ -295,6 +304,9 @@
   }
   .plano iframe{display:block; width:100%; height:100%; min-height:340px; border:0; filter:saturate(.75) sepia(.12)}
   .plano img{width:100%; height:100%; object-fit:contain; background:var(--nieve)}
+  .plano-img{min-height:0; align-self:center; background:#fff}
+  .plano-img a{display:block; cursor:zoom-in}
+  .plano-img img{height:auto; display:block}
   .plano-tag{
     position:absolute; top:.8rem; right:.8rem; z-index:1; pointer-events:none;
     font-family:var(--f-mono); font-weight:600; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase;
@@ -416,15 +428,25 @@
   footer{background:var(--papel-2); color:var(--tinta); padding:3.5rem 0 2rem; font-size:.95rem; border-top:2px solid var(--borde)}
   footer .wrap{display:grid; gap:2rem}
   .footer-marca .marca-nombre{display:block; font-size:2.1rem}
-  .footer-marca small{display:block; font-family:var(--f-body); font-weight:500; font-size:.85rem; color:var(--monte); margin-top:.45rem}
+  .footer-marca small{display:block; font-family:var(--f-body); font-weight:500; font-size:.85rem; color:var(--monte); margin-top:.3rem}
+  .footer-marca .marca-nombre + small{margin-top:.5rem}
+  .footer-marca p{margin:0}
   .footer-cols{display:grid; gap:1.5rem}
-  .footer-cols h3{font-family:var(--f-mono); font-weight:600; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--laton-osc); margin-bottom:.6rem}
-  .footer-cols h3.sep{margin-top:1.4rem}
+  footer h3{font-family:var(--f-mono); font-weight:600; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--laton-osc); margin-bottom:.6rem}
+  footer h3.sep{margin-top:1.4rem}
   .wa-opciones{list-style:none; margin:0; padding:0; display:grid; gap:.6rem}
   .wa-opciones li{display:flex; align-items:center; gap:.6rem; line-height:1.3}
   .wa-opciones svg{width:20px; height:20px; flex:none; color:#1FA855}
   .wa-opciones .mail svg{color:var(--madera)}
   .wa-opciones small{display:block; font-size:.76rem; color:var(--monte)}
+  /* Tarjeta de WhatsApp: número, usuario y QR dentro de un mismo recuadro, con el logo en la esquina */
+  .wa-tarjeta{position:relative; background:#fff; border:2px solid #1FA855; border-radius:24px; padding:1.9rem 1.4rem 1.4rem 1.6rem; margin:1.6rem 0 0 1.6rem; box-shadow:0 8px 22px rgba(31,32,18,.06)}
+  .wa-insignia{position:absolute; top:-30px; left:-30px; width:64px; height:64px; border-radius:50%; background:#1FA855; color:#fff; display:grid; place-items:center; border:5px solid var(--papel-2); box-shadow:0 4px 12px rgba(31,168,85,.35)}
+  .wa-insignia svg{width:32px; height:32px}
+  .wa-numero{display:inline-block; font-weight:700; font-size:1.4rem; letter-spacing:.01em; color:var(--tinta); text-decoration:none}
+  .wa-numero:hover{color:#1FA855}
+  .wa-usuario{display:flex; align-items:center; gap:.4rem; margin:.5rem 0 1.1rem !important; font-weight:600; font-size:1.05rem}
+  .wa-usuario svg{width:20px; height:20px; color:#1FA855; flex:none}
   .qr-caja{display:flex; align-items:center; gap:1rem}
   .qr-caja a{flex:none; display:block}
   .qr-caja img{width:116px; height:116px; flex:none; background:#fff; border:2px solid var(--borde); border-radius:14px; padding:5px}
@@ -439,9 +461,11 @@
   .wa-flotante{
     position:fixed; right:1rem; bottom:1rem; z-index:50; width:58px; height:58px; border-radius:50%;
     display:grid; place-items:center; background:#25D366; color:#fff; border:2px solid var(--tinta);
-    box-shadow:0 6px 18px rgba(31,32,18,.25); transition:transform .2s;
+    box-shadow:0 6px 18px rgba(31,32,18,.25); transition:transform .2s, box-shadow .2s;
+    /* Capa propia desde el inicio: evita líneas en cruz al animar (Chrome/Edge rasterizaban el botón en mosaicos durante el zoom) */
+    transform:translateZ(0); backface-visibility:hidden; will-change:transform;
   }
-  .wa-flotante:hover{transform:scale(1.07)}
+  .wa-flotante:hover{transform:translate3d(0,-3px,0); box-shadow:0 10px 24px rgba(31,32,18,.3)}
   .wa-flotante svg{width:30px; height:30px}
 
   /* Aparición al scrollear */
@@ -485,7 +509,7 @@
     .hero-texto{order:-1}
     .astro{width:min(46vw, 540px, calc(100svh - var(--nav-h, 145px) - var(--lect-h, 80px) - 3rem)); min-width:300px; margin-right:-2rem}
     .ubic .wrap > .grid{grid-template-columns:.9fr 1.1fr; gap:4rem; align-items:stretch}
-    .plano, .plano iframe{min-height:440px}
+    .plano:not(.plano-img), .plano iframe{min-height:440px}
     .unidades{grid-template-columns:repeat(3, 1fr)}
     .mensuales .wrap > .grid{grid-template-columns:1.1fr .9fr; align-items:start; gap:4rem}
     .fotos-serv{grid-template-columns:1.15fr 1fr; align-items:stretch; gap:1.5rem}
@@ -496,7 +520,7 @@
     .form{padding:2.25rem 2rem}
     .online{padding-top:5.5rem}
     footer .wrap{grid-template-columns:.7fr 2.3fr}
-    .footer-cols{grid-template-columns:1fr 1.15fr 1.25fr}
+    .footer-cols{grid-template-columns:1fr 1.35fr; gap:2.5rem}
     .footer-base{grid-column:1 / -1; grid-template-columns:1fr auto}
   }
   @media (prefers-reduced-motion:reduce){
@@ -537,7 +561,7 @@
     <ul class="wrap">
       <li><a href="#ubicacion" data-sec="ubicacion"><span data-i18n="nav.ubic">Ubicación y plano</span></a></li>
       <li><a href="#alojamiento" data-sec="alojamiento"><span data-i18n="nav.aloj">Clase de alojamiento</span></a></li>
-      <li><a href="#reservar" data-sec="reservar" data-unidad="mens"><span data-i18n="nav.mens">Mensuales y semipermanentes</span></a></li>
+      <li><a href="#mensuales" data-sec="mensuales"><span data-i18n="nav.mens">Mensuales y semipermanentes</span></a></li>
       <li><a href="#espacios" data-sec="espacios"><span data-i18n="nav.fotos">Fotos y servicios</span></a></li>
       <li><a href="#reservar" class="reservas" data-motor="general"><span data-i18n="nav.reservas">Reservas</span></a></li>
     </ul>
@@ -614,21 +638,21 @@
         <li>
           <button type="button" class="llegada" aria-expanded="false" aria-controls="globo-bus"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3"/><circle cx="8" cy="14.5" r="1" fill="currentColor"/><circle cx="16" cy="14.5" r="1" fill="currentColor"/></svg></span><span data-i18n="hero.bus">Por ómnibus</span></button>
           <div class="globo" id="globo-bus" role="tooltip">
-            <figure class="globo-foto"><img src="img/llegada-omnibus.jpg" alt="Terminal de Ómnibus de Bariloche" data-i18n-attr="alt:globo.bus.alt" loading="lazy" width="640" height="400"><span class="falta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto de la Terminal</span></figure>
+            <figure class="globo-foto"><img src="img/llegada-omnibus.jpg" alt="Estación del Tren Patagónico, frente a la Terminal de Ómnibus de Bariloche" data-i18n-attr="alt:globo.bus.alt" loading="lazy" width="640" height="480"><span class="falta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto de la Terminal</span></figure>
             <p data-i18n="globo.bus">Estamos enfrente de la actual Terminal de Ómnibus / Trenes</p>
           </div>
         </li>
         <li>
           <button type="button" class="llegada" aria-expanded="false" aria-controls="globo-avion"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3.5c0-.8.7-1.5 1.5-1.5s1.5.7 1.5 1.5V9l7 4v2l-7-2v4.5l2.5 2V21L12 20l-4 1v-1.5l2.5-2V13l-7 2v-2l7-4Z"/></svg></span><span data-i18n="hero.avion">Por avión</span></button>
           <div class="globo" id="globo-avion" role="tooltip">
-            <figure class="globo-foto"><img src="img/llegada-avion.jpg" alt="Aeropuerto de Bariloche" data-i18n-attr="alt:globo.avion.alt" loading="lazy" width="640" height="400"><span class="falta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto del Aeropuerto</span></figure>
+            <figure class="globo-foto"><img src="img/llegada-avion.jpg" alt="Aeropuerto de Bariloche" data-i18n-attr="alt:globo.avion.alt" loading="lazy" width="640" height="480"><span class="falta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto del Aeropuerto</span></figure>
             <p data-i18n="globo.avion">Somos el primer hospedaje viniendo del aeropuerto</p>
           </div>
         </li>
         <li>
           <button type="button" class="llegada" aria-expanded="false" aria-controls="globo-auto"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15v-3l2.2-5.2A2 2 0 0 1 7 5.5h10a2 2 0 0 1 1.8 1.3L21 12v3a1 1 0 0 1-1 1h-1M5 16H4a1 1 0 0 1-1-1M9 16h6M3 12h18"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg></span><span data-i18n="hero.auto">En tu auto</span></button>
           <div class="globo" id="globo-auto" role="tooltip">
-            <figure class="globo-foto"><img src="img/llegada-auto.jpg" alt="Ruta 40 llegando a Bariloche" data-i18n-attr="alt:globo.auto.alt" loading="lazy" width="640" height="400"><span class="falta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto de la Ruta 40</span></figure>
+            <figure class="globo-foto"><img src="img/llegada-auto.jpg" alt="Cartel de la Ruta 40 en Bariloche" data-i18n-attr="alt:globo.auto.alt" loading="lazy" width="640" height="480"><span class="falta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto de la Ruta 40</span></figure>
             <p data-i18n="globo.auto">Antes de entrar en la vorágine de la ciudad</p>
           </div>
         </li>
@@ -664,11 +688,9 @@
         </ul>
       </div>
 
-      <!-- PROVISORIO: mapa de Google hasta que llegue el plano en PNG que diseña Esteban.
-           Para reemplazarlo: <img src="img/plano.png" alt="Plano de Astrolabio Huéspedes"> en lugar del iframe. -->
-      <figure class="plano revela">
-        <span class="plano-tag" data-i18n="ubic.mapa">Mapa</span>
-        <iframe src="https://www.google.com/maps?q=Almafuerte+3012,+San+Carlos+de+Bariloche,+R%C3%ADo+Negro&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-i18n-attr="title:ubic.iframe" title="Mapa: Almafuerte 3012, San Carlos de Bariloche"></iframe>
+      <!-- Plano de la Zona Este (lo mandó Esteban el 4/12/2026). Original en material/. -->
+      <figure class="plano plano-img revela">
+        <a href="img/plano.jpg" target="_blank" rel="noopener" data-i18n-attr="aria-label:ubic.plano.ver" aria-label="Ver el plano en grande"><img src="img/plano.jpg" width="1017" height="575" loading="lazy" data-i18n-attr="alt:ubic.plano.alt" alt="Plano de la Zona Este de Bariloche: Astrolabio frente a la actual Terminal de Ómnibus, sobre la Ruta 40, a 11 km del aeropuerto y a 9 km de la futura terminal"></a>
       </figure>
     </div>
   </div>
@@ -734,7 +756,7 @@
     <div class="grid">
       <div class="revela">
         <p class="eyebrow" data-i18n="nav.mens">Mensuales y semipermanentes</p>
-        <h2 id="t-mens" data-i18n="mens.h2">Tu base fija en Bariloche, <em>por mes o por temporada</em></h2>
+        <h2 id="t-mens" data-i18n="mens.h2">Tu base fija en Bariloche, <em>por mes o por más tiempo</em></h2>
         <ul class="incluye">
           <li><span data-i18n="mens.k1">Para</span><b data-i18n="mens.v1">Trabajadores remotos, profesionales y quienes están dando sus primeros pasos en la ciudad.</b></li>
           <li><span data-i18n="mens.k2">Alojamiento</span><b data-i18n="mens.v2">Habitaciones privadas o monoambientes, según disponibilidad.</b></li>
@@ -870,24 +892,25 @@
 <!-- ============ FOOTER ============ -->
 <footer>
   <div class="wrap">
-    <div class="footer-marca"><span class="marca-nombre">Astrolabio</span><small>Huéspedes – San Carlos de Bariloche</small></div>
+    <div class="footer-marca">
+      <span class="marca-nombre">Astrolabio</span><small>Huéspedes</small><small>San Carlos de Bariloche</small>
+      <h3 class="sep" data-i18n="pie.hoy">Hoy</h3>
+      <p id="fecha-hoy">San Carlos de Bariloche</p>
+    </div>
     <div class="footer-cols">
       <div>
         <h3 data-i18n="on.dir">Dirección</h3>
         <p>Almafuerte 3012<br><span data-i18n="pie.ciudad">San Carlos de Bariloche · Patagonia Argentina</span></p>
-        <h3 class="sep" data-i18n="pie.hoy">Hoy</h3>
-        <p id="fecha-hoy">San Carlos de Bariloche</p>
-      </div>
-      <div>
-        <h3 data-i18n="pie.contacto">Contacto</h3>
+        <h3 class="sep" data-i18n="pie.mail">Dirección electrónica</h3>
         <ul class="wa-opciones">
-          <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg><span><a href="https://wa.me/5492944654272" target="_blank" rel="noopener">+54 9 2944 65-4272</a><small>WhatsApp</small></span></li>
-          <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg><span>@astrolabio.huespedes<small data-i18n="pie.wa2">Usuario de WhatsApp</small></span></li>
           <li class="mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span><a href="mailto:astrolabiobcr@gmail.com">astrolabiobcr@gmail.com</a><small>Email</small></span></li>
         </ul>
       </div>
-      <div>
-        <h3 data-i18n="pie.qr">Código QR de WhatsApp</h3>
+      <div class="wa-tarjeta">
+        <span class="wa-insignia" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></span>
+        <h3 class="sr" data-i18n="pie.contacto">Contacto por WhatsApp</h3>
+        <a class="wa-numero" href="https://wa.me/5492944654272" target="_blank" rel="noopener">+54 9 2944 65-4272</a>
+        <p class="wa-usuario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.9 7.9"/></svg>astrolabio.huespedes</p>
         <div class="qr-caja">
           <a href="https://wa.me/message/4A76CQE5TJHGA1" target="_blank" rel="noopener"><img src="img/qr-whatsapp.svg" width="116" height="116" loading="lazy" data-i18n-attr="alt:pie.qralt" alt="Código QR para iniciar un chat de WhatsApp con Astrolabio Huéspedes"></a>
           <p data-i18n="pie.qrtxt">Escaneá este código con tu celular para iniciar un chat de WhatsApp con nosotros.</p>
@@ -946,11 +969,11 @@
     "hero.avion": "By plane",
     "hero.auto": "By car",
     "globo.bus": "We're right across from the current bus &amp; train terminal",
-    "globo.bus.alt": "Bariloche bus terminal",
+    "globo.bus.alt": "Tren Patagónico station, across from the Bariloche bus terminal",
     "globo.avion": "The first place to stay on your way from the airport",
     "globo.avion.alt": "Bariloche airport",
     "globo.auto": "Before you dive into the city rush",
-    "globo.auto.alt": "Route 40 on the way into Bariloche",
+    "globo.auto.alt": "Route 40 sign in Bariloche",
     "hero.cta1": "Book online",
     "lect.1": "Location",
     "lect.2": "View",
@@ -961,8 +984,9 @@
     "ubic.p": "Easy access and quick connections to all of Bariloche, with views of the lake and the mountains.",
     "ubic.ciudad": "San Carlos de Bariloche, Río Negro · Argentine Patagonia",
     "ubic.mapa": "Map",
+    "ubic.plano.ver": "View the map full size",
+    "ubic.plano.alt": "Map of East Bariloche: Astrolabio across from the current bus terminal, on Route 40, 11 km from the airport and 9 km from the future bus terminal",
     "ubic.abrir": "Open in Google Maps",
-    "ubic.iframe": "Map: Almafuerte 3012, San Carlos de Bariloche",
     "aloj.h2": "Three ways to <em>stay</em>",
     "aloj.p": "Choose how much privacy you want: a private room with shared bathroom and kitchen, a studio with everything of your own, or the whole house.",
     "u.btn": "Check availability",
@@ -986,7 +1010,7 @@
     "u3.l1": "One bedroom with a double bed, plus a sofa bed",
     "u3.l2": "On-site parking",
     "u3.l3": "Sleeps 4",
-    "mens.h2": "Your home base in Bariloche, <em>by the month or the season</em>",
+    "mens.h2": "Your home base in Bariloche, <em>by the month or longer</em>",
     "mens.k1": "For",
     "mens.v1": "Remote workers, professionals and anyone settling into the city.",
     "mens.k2": "Lodging",
@@ -1047,10 +1071,9 @@
     "on.p": "Pick your dates in our booking engine and confirm right away.",
     "on.dir": "Address",
     "pie.ciudad": "San Carlos de Bariloche · Argentine Patagonia",
-    "pie.contacto": "Contact",
+    "pie.contacto": "WhatsApp contact",
     "pie.hoy": "Today",
-    "pie.wa2": "WhatsApp username",
-    "pie.qr": "WhatsApp QR code",
+    "pie.mail": "Email address",
     "pie.qralt": "QR code to start a WhatsApp chat with Astrolabio Huéspedes",
     "pie.qrtxt": "Scan this code with your phone to start a WhatsApp chat with us.",
     "pie.derechos": "All rights reserved.",
@@ -1340,6 +1363,8 @@
       var izq = Math.min(Math.max(centro - ancho / 2, 12), vw - ancho - 12);
       g.style.left = (izq - lr.left + ancho / 2) + "px";
       g.style.setProperty("--cola", Math.min(Math.max(centro - izq, 34), ancho - 34) + "px");
+      var techo = document.getElementById("nav").getBoundingClientRect().bottom;
+      g.classList.toggle("abajo", lr.top - techo < g.offsetHeight + 34);
     }
     function abrir(li, si){
       lis.forEach(function(o){ if (o !== li || !si){ o.classList.remove("abierto"); o.querySelector(".llegada").setAttribute("aria-expanded", "false"); } });
