@@ -270,11 +270,19 @@
   .globo-foto.sin-foto .falta{display:grid}
   .globo-foto.sin-foto img{display:none}
   .globo p{margin:.8rem .35rem 0; font-weight:800; font-size:1.06rem; line-height:1.25; text-transform:uppercase; letter-spacing:.01em; text-align:center}
+  /* Segundo globo: siempre hacia abajo, solo texto (dato + distancia) */
+  .globo.globo-dato{padding:1rem 1.2rem 1.05rem; text-align:center}
+  .globo-dato p{margin:0}
+  .globo-km{display:block; margin-top:.35rem; font-weight:800; font-size:1.3rem; line-height:1.2; color:var(--madera); text-transform:uppercase; letter-spacing:.01em}
+  /* Si el de arriba tuvo que abrirse hacia abajo (celular), el de los datos va debajo de él, sin cola */
+  .globo.globo-dato.apilado::before, .globo.globo-dato.apilado::after{display:none}
   @media (prefers-reduced-motion:reduce){ .globo, .llegadas li.abierto .globo{transition:none} }
   /* En computadora el globo es horizontal (foto + texto) para que entre arriba de los botones */
   @media (min-width:960px){
     .globo{width:480px; display:grid; grid-template-columns:230px 1fr; gap:1rem; align-items:center; padding:.6rem 1.1rem .6rem .6rem}
     .globo p{margin:0; text-align:left; font-size:1.08rem; line-height:1.3}
+    .globo.globo-dato{display:block; width:420px; padding:.9rem 1.3rem 1rem}
+    .globo-dato p{text-align:center}
   }
 
   /* Lecturas: tres datos clave bajo el hero */
@@ -445,10 +453,11 @@
   /* Tarjeta de WhatsApp: número, usuario y QR dentro de un mismo recuadro, con el logo en la esquina */
   .wa-tarjeta{position:relative; background:#fff; border:4px solid #1FA855; border-radius:26px; padding:2.4rem 1.4rem 1.4rem 1.9rem; margin:2.2rem 0 0 2.2rem; box-shadow:0 8px 22px rgba(31,32,18,.06)}
   .wa-tarjeta{scroll-margin-top:120px}
-  .wa-tarjeta:target{animation:wa-resalta 1.4s ease-out .35s 2}
-  @keyframes wa-resalta{0%{box-shadow:0 0 0 0 rgba(31,168,85,.55)} 100%{box-shadow:0 0 0 18px rgba(31,168,85,0)}}
+  /* Pulso verde que se repite sin parar: llama la atención sobre el WhatsApp */
+  .wa-tarjeta{animation:wa-resalta 2.4s ease-out infinite}
+  @keyframes wa-resalta{0%{box-shadow:0 0 0 0 rgba(31,168,85,.55)} 60%, 100%{box-shadow:0 0 0 18px rgba(31,168,85,0)}}
   @media (min-width:880px){ .wa-tarjeta{scroll-margin-top:210px} }
-  @media (prefers-reduced-motion:reduce){ .wa-tarjeta:target{animation:none} }
+  @media (prefers-reduced-motion:reduce){ .wa-tarjeta{animation:none} }
   .wa-insignia{position:absolute; top:-40px; left:-40px; width:88px; height:88px; border-radius:50%; background:#1FA855; color:#fff; display:grid; place-items:center; border:5px solid var(--papel-2); box-shadow:0 4px 12px rgba(31,168,85,.35)}
   .wa-insignia svg{width:46px; height:46px}
   .wa-numero{display:block; text-align:center; font-weight:700; font-size:1.4rem; letter-spacing:.01em; color:var(--tinta); text-decoration:none}
@@ -516,7 +525,8 @@
     .astro{width:min(46vw, 540px, calc(100svh - var(--nav-h, 145px) - var(--lect-h, 80px) - 3rem)); min-width:300px; margin-right:-2rem}
     /* Ubicación: mapa y plano grandes, la sección entra entera bajo la barra */
     .ubic .wrap{max-width:1760px}
-    .ubic .cabecera{margin:0 auto 1.5rem; width:min(100%, calc(var(--wrap) - 2 * var(--pad)))}
+    .ubic .cabecera{margin:0 auto 1.5rem; text-align:center}
+    .ubic .cabecera .eyebrow{justify-content:center; margin-left:auto; margin-right:auto}
     .ubic .wrap > .grid{
       display:flex; gap:1.25rem; align-items:stretch;
       height:max(340px, min(calc(100svh - var(--nav-h, 145px) - 10.5rem), calc((min(100vw, 1760px) - 2 * var(--pad) - 1.25rem) * .66 / 1.769), 780px));
@@ -527,9 +537,10 @@
     .plano-img a, .plano-img img{height:100%; width:100%}
     .plano-img img{object-fit:contain}
     /* Clase de alojamiento: título y bajada en una fila, las tarjetas suben */
-    #alojamiento .cabecera{display:grid; grid-template-columns:auto 1fr; column-gap:3.5rem; align-items:end; margin-bottom:1.75rem}
-    #alojamiento .cabecera .eyebrow, #alojamiento .cabecera h2{grid-column:1}
-    #alojamiento .cabecera > p:not(.eyebrow){grid-column:2; grid-row:1 / 3; align-self:center; margin:0}
+    /* Clase de alojamiento: texto debajo del título, con espacios justos para que entre con las tarjetas */
+    #alojamiento{scroll-margin-top:calc(var(--nav-h, 74px) - clamp(4rem, 10vw, 7rem) + .6rem)}
+    #alojamiento .cabecera{margin-bottom:1.1rem}
+    #alojamiento .cabecera > p:not(.eyebrow){margin-top:.45rem; max-width:none}
     .unidades{grid-template-columns:repeat(3, 1fr)}
     .mensuales .wrap > .grid{grid-template-columns:1.1fr .9fr; align-items:start; gap:4rem}
     .fotos-serv{grid-template-columns:1.15fr 1fr; align-items:stretch; gap:1.5rem}
@@ -657,24 +668,36 @@
       <p class="lead" data-i18n="hero.lead">Estamos en tu ruta de ingreso a Bari</p>
       <ul class="llegadas">
         <li>
-          <button type="button" class="llegada" aria-expanded="false" aria-controls="globo-bus"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3"/><circle cx="8" cy="14.5" r="1" fill="currentColor"/><circle cx="16" cy="14.5" r="1" fill="currentColor"/></svg></span><span data-i18n="hero.bus">Por ómnibus</span></button>
+          <button type="button" class="llegada" aria-expanded="false" aria-controls="globo-bus globo-bus-2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3"/><circle cx="8" cy="14.5" r="1" fill="currentColor"/><circle cx="16" cy="14.5" r="1" fill="currentColor"/></svg></span><span data-i18n="hero.bus">Por ómnibus</span></button>
           <div class="globo" id="globo-bus" role="tooltip">
             <figure class="globo-foto"><img src="img/llegada-omnibus.jpg" alt="Estación del Tren Patagónico, frente a la Terminal de Ómnibus de Bariloche" data-i18n-attr="alt:globo.bus.alt" loading="lazy" width="640" height="480"><span class="falta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto de la Terminal</span></figure>
             <p data-i18n="globo.bus">Estamos enfrente de la actual Terminal de Ómnibus / Trenes</p>
           </div>
+          <div class="globo globo-dato" id="globo-bus-2" role="tooltip">
+            <p data-i18n="globo.bus2">Somos el hospedaje más cercano a la nueva Terminal de Ómnibus</p>
+            <strong class="globo-km" data-i18n="globo.bus2b">9 km</strong>
+          </div>
         </li>
         <li>
-          <button type="button" class="llegada" aria-expanded="false" aria-controls="globo-avion"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3.5c0-.8.7-1.5 1.5-1.5s1.5.7 1.5 1.5V9l7 4v2l-7-2v4.5l2.5 2V21L12 20l-4 1v-1.5l2.5-2V13l-7 2v-2l7-4Z"/></svg></span><span data-i18n="hero.avion">Por avión</span></button>
+          <button type="button" class="llegada" aria-expanded="false" aria-controls="globo-avion globo-avion-2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3.5c0-.8.7-1.5 1.5-1.5s1.5.7 1.5 1.5V9l7 4v2l-7-2v4.5l2.5 2V21L12 20l-4 1v-1.5l2.5-2V13l-7 2v-2l7-4Z"/></svg></span><span data-i18n="hero.avion">Por avión</span></button>
           <div class="globo" id="globo-avion" role="tooltip">
             <figure class="globo-foto"><img src="img/llegada-avion.jpg" alt="Aeropuerto de Bariloche" data-i18n-attr="alt:globo.avion.alt" loading="lazy" width="640" height="480"><span class="falta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto del Aeropuerto</span></figure>
             <p data-i18n="globo.avion">Somos el primer hospedaje viniendo del aeropuerto</p>
           </div>
+          <div class="globo globo-dato" id="globo-avion-2" role="tooltip">
+            <p data-i18n="globo.avion2">Somos el hospedaje más cercano al Aeropuerto Candelaria</p>
+            <strong class="globo-km" data-i18n="globo.avion2b">11 km</strong>
+          </div>
         </li>
         <li>
-          <button type="button" class="llegada" aria-expanded="false" aria-controls="globo-auto"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15v-3l2.2-5.2A2 2 0 0 1 7 5.5h10a2 2 0 0 1 1.8 1.3L21 12v3a1 1 0 0 1-1 1h-1M5 16H4a1 1 0 0 1-1-1M9 16h6M3 12h18"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg></span><span data-i18n="hero.auto">En tu auto</span></button>
+          <button type="button" class="llegada" aria-expanded="false" aria-controls="globo-auto globo-auto-2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15v-3l2.2-5.2A2 2 0 0 1 7 5.5h10a2 2 0 0 1 1.8 1.3L21 12v3a1 1 0 0 1-1 1h-1M5 16H4a1 1 0 0 1-1-1M9 16h6M3 12h18"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg></span><span data-i18n="hero.auto">En tu auto</span></button>
           <div class="globo" id="globo-auto" role="tooltip">
             <figure class="globo-foto"><img src="img/llegada-auto.jpg" alt="Cartel de la Ruta 40 en Bariloche" data-i18n-attr="alt:globo.auto.alt" loading="lazy" width="640" height="480"><span class="falta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto de la Ruta 40</span></figure>
             <p data-i18n="globo.auto">Antes de entrar en la vorágine de la ciudad</p>
+          </div>
+          <div class="globo globo-dato" id="globo-auto-2" role="tooltip">
+            <p data-i18n="globo.auto2">Estamos a 3 km de la calle Mitre</p>
+            <strong class="globo-km" data-i18n="globo.auto2b">Colectivo 82 de la puerta al centro</strong>
           </div>
         </li>
       </ul>
@@ -990,6 +1013,12 @@
     "globo.avion.alt": "Bariloche airport",
     "globo.auto": "Before you dive into the city rush",
     "globo.auto.alt": "Route 40 sign in Bariloche",
+    "globo.bus2": "The closest place to stay to the new bus terminal",
+    "globo.bus2b": "9 km",
+    "globo.avion2": "The closest place to stay to Candelaria Airport",
+    "globo.avion2b": "11 km",
+    "globo.auto2": "We're 3 km from Mitre Street",
+    "globo.auto2b": "Bus 82 from our door to downtown",
     "hero.cta1": "Book online",
     "lect.1": "Location",
     "lect.2": "View",
@@ -1368,23 +1397,43 @@
   (function(){
     var lis = document.querySelectorAll(".llegadas li");
     var ul = document.querySelector(".llegadas");
-    function ubicar(li){
-      /* El globo se centra sobre la fila de botones; la cola apunta al botón */
-      var g = li.querySelector(".globo");
-      var lr = li.getBoundingClientRect();
+    function centrar(g, lr){
+      /* Cada globo se centra sobre el botón sin salirse de la pantalla; la cola apunta al botón */
       var ancho = g.offsetWidth, vw = document.documentElement.clientWidth;
       var centro = lr.left + lr.width / 2;
       var izq = Math.min(Math.max(centro - ancho / 2, 12), vw - ancho - 12);
       g.style.left = (izq - lr.left + ancho / 2) + "px";
       g.style.setProperty("--cola", Math.min(Math.max(centro - izq, 34), ancho - 34) + "px");
+    }
+    function ubicar(li){
+      var g = li.querySelector(".globo:not(.globo-dato)"), d = li.querySelector(".globo-dato");
+      var lr = li.getBoundingClientRect();
+      centrar(g, lr); centrar(d, lr);
+      /* El de la foto va arriba; si no entra bajo la barra, se abre hacia abajo y el de los datos se apila debajo */
       var techo = document.getElementById("nav").getBoundingClientRect().bottom;
-      g.classList.toggle("abajo", lr.top - techo < g.offsetHeight + 34);
+      var baja = lr.top - techo < g.offsetHeight + 34;
+      g.classList.toggle("abajo", baja);
+      d.classList.add("abajo");
+      d.classList.toggle("apilado", baja);
+      d.style.top = baja ? "calc(100% + " + (22 + g.offsetHeight + 14) + "px)" : "";
+    }
+    var hover = window.matchMedia("(hover:hover)").matches, posAbierto = 0;
+    function encuadrar(li){
+      /* En celular: si entran los dos globos (foto arriba, datos abajo), acomoda la página para mostrarlos completos */
+      if (hover) return;
+      var g = li.querySelector(".globo:not(.globo-dato)"), d = li.querySelector(".globo-dato");
+      var techo = document.getElementById("nav").getBoundingClientRect().bottom;
+      var lr = li.getBoundingClientRect(), libre = window.innerHeight - techo;
+      var arriba = g.offsetHeight + 34, abajo = d.offsetHeight + 34, total = arriba + lr.height + abajo;
+      if (total > libre) return;
+      var mover = lr.top - (techo + arriba + (libre - total) / 2);
+      if (Math.abs(mover) < 2) return;
+      window.scrollTo({top: window.scrollY + mover, behavior: "instant"});
     }
     function abrir(li, si){
       lis.forEach(function(o){ if (o !== li || !si){ o.classList.remove("abierto"); o.querySelector(".llegada").setAttribute("aria-expanded", "false"); } });
-      if (si){ ubicar(li); li.classList.add("abierto"); li.querySelector(".llegada").setAttribute("aria-expanded", "true"); }
+      if (si){ encuadrar(li); posAbierto = window.scrollY; ubicar(li); li.classList.add("abierto"); li.querySelector(".llegada").setAttribute("aria-expanded", "true"); }
     }
-    var hover = window.matchMedia("(hover:hover)").matches;
     lis.forEach(function(li){
       var b = li.querySelector(".llegada");
       var img = li.querySelector(".globo-foto img");
@@ -1400,7 +1449,8 @@
     });
     document.addEventListener("click", function(e){ if (!e.target.closest(".llegadas")) abrir(null, false); });
     document.addEventListener("keydown", function(e){ if (e.key === "Escape") abrir(null, false); });
-    window.addEventListener("scroll", function(){ if (!hover) abrir(null, false); }, {passive:true});
+    /* En celular se cierran al desplazarse (no por el acomodo automático) */
+    window.addEventListener("scroll", function(){ if (!hover && Math.abs(window.scrollY - posAbierto) > 40) abrir(null, false); }, {passive:true});
   })();
 
   /* --- Alto de la barra y de la franja de datos: el hero llena la primera pantalla --- */
