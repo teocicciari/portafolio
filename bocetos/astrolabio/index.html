@@ -289,11 +289,7 @@
   .cabecera p{margin:1rem 0 0; max-width:36rem}
 
   /* Ubicación y plano */
-  .ubic .wrap > .grid{display:grid; gap:2.5rem}
-  .ubicacion{display:grid; gap:1.5rem; align-content:start}
-  .ubicacion .cabecera{margin-bottom:0}
-  .ubicacion address{font-style:normal; font-family:var(--f-display); font-weight:700; font-size:clamp(1.5rem, 4.5vw, 2rem); line-height:1.15; letter-spacing:-.02em}
-  .ubicacion address small{display:block; font-family:var(--f-body); font-size:1.05rem; margin-top:.6rem; color:var(--monte)}
+  .ubic .wrap > .grid{display:grid; gap:1.25rem}
   .contacto-lista{list-style:none; margin:0; padding:0; display:grid; gap:.25rem; border-top:1.5px solid var(--tinta)}
   .contacto-lista li{display:grid; grid-template-columns:7rem 1fr; gap:1rem; padding:.85rem 0; border-bottom:1px solid color-mix(in srgb, var(--tinta) 25%, transparent)}
   .contacto-lista span{font-family:var(--f-mono); font-weight:600; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--laton-osc); padding-top:.2rem}
@@ -304,7 +300,9 @@
   }
   .plano iframe{display:block; width:100%; height:100%; min-height:340px; border:0; filter:saturate(.75) sepia(.12)}
   .plano img{width:100%; height:100%; object-fit:contain; background:var(--nieve)}
-  .plano-img{min-height:0; align-self:center; background:#fff}
+  .plano-mapa{min-height:300px}
+  .plano-mapa iframe{min-height:300px}
+  .plano-img{min-height:0; background:#fff}
   .plano-img a{display:block; cursor:zoom-in}
   .plano-img img{height:auto; display:block}
   .plano-tag{
@@ -440,15 +438,14 @@
   .wa-opciones .mail svg{color:var(--madera)}
   .wa-opciones small{display:block; font-size:.76rem; color:var(--monte)}
   /* Tarjeta de WhatsApp: número, usuario y QR dentro de un mismo recuadro, con el logo en la esquina */
-  .wa-tarjeta{position:relative; background:#fff; border:2px solid #1FA855; border-radius:24px; padding:1.9rem 1.4rem 1.4rem 1.6rem; margin:1.6rem 0 0 1.6rem; box-shadow:0 8px 22px rgba(31,32,18,.06)}
-  .wa-insignia{position:absolute; top:-30px; left:-30px; width:64px; height:64px; border-radius:50%; background:#1FA855; color:#fff; display:grid; place-items:center; border:5px solid var(--papel-2); box-shadow:0 4px 12px rgba(31,168,85,.35)}
-  .wa-insignia svg{width:32px; height:32px}
+  .wa-tarjeta{position:relative; background:#fff; border:4px solid #1FA855; border-radius:26px; padding:2.4rem 1.4rem 1.4rem 1.9rem; margin:2.2rem 0 0 2.2rem; box-shadow:0 8px 22px rgba(31,32,18,.06)}
+  .wa-insignia{position:absolute; top:-40px; left:-40px; width:88px; height:88px; border-radius:50%; background:#1FA855; color:#fff; display:grid; place-items:center; border:5px solid var(--papel-2); box-shadow:0 4px 12px rgba(31,168,85,.35)}
+  .wa-insignia svg{width:46px; height:46px}
   .wa-numero{display:inline-block; font-weight:700; font-size:1.4rem; letter-spacing:.01em; color:var(--tinta); text-decoration:none}
   .wa-numero:hover{color:#1FA855}
-  .wa-usuario{display:flex; align-items:center; gap:.4rem; margin:.5rem 0 1.1rem !important; font-weight:600; font-size:1.05rem}
-  .wa-usuario svg{width:20px; height:20px; color:#1FA855; flex:none}
+  .wa-usuario{display:flex; align-items:center; gap:.45rem; margin:.5rem 0 1.1rem !important; font-weight:700; font-size:1.35rem; line-height:1.2; color:var(--tinta); word-break:break-word}
+  .wa-usuario svg{width:26px; height:26px; color:#1FA855; flex:none}
   .qr-caja{display:flex; align-items:center; gap:1rem}
-  .qr-caja a{flex:none; display:block}
   .qr-caja img{width:116px; height:116px; flex:none; background:#fff; border:2px solid var(--borde); border-radius:14px; padding:5px}
   .qr-caja p{font-size:.88rem; color:var(--monte)}
   .footer-cols p{margin:0}
@@ -508,8 +505,8 @@
     .hero .wrap{grid-template-columns:1fr 1fr; gap:3rem; width:100%}
     .hero-texto{order:-1}
     .astro{width:min(46vw, 540px, calc(100svh - var(--nav-h, 145px) - var(--lect-h, 80px) - 3rem)); min-width:300px; margin-right:-2rem}
-    .ubic .wrap > .grid{grid-template-columns:.9fr 1.1fr; gap:4rem; align-items:stretch}
-    .plano:not(.plano-img), .plano iframe{min-height:440px}
+    .ubic .wrap > .grid{grid-template-columns:1fr 1fr; gap:1.5rem; align-items:stretch}
+    .plano-mapa, .plano-mapa iframe{min-height:0}
     .unidades{grid-template-columns:repeat(3, 1fr)}
     .mensuales .wrap > .grid{grid-template-columns:1.1fr .9fr; align-items:start; gap:4rem}
     .fotos-serv{grid-template-columns:1.15fr 1fr; align-items:stretch; gap:1.5rem}
@@ -673,20 +670,15 @@
 <!-- ============ UBICACIÓN Y PLANO ============ -->
 <section class="bloque ubic" id="ubicacion" aria-labelledby="t-ubic">
   <div class="wrap">
+    <div class="cabecera revela">
+      <p class="eyebrow" data-i18n="nav.ubic">Ubicación y plano</p>
+      <h2 id="t-ubic" data-i18n="ubic.h2">Dónde <em>estamos</em></h2>
+    </div>
     <div class="grid">
-      <div class="ubicacion revela">
-        <div class="cabecera">
-          <p class="eyebrow" data-i18n="nav.ubic">Ubicación y plano</p>
-          <h2 id="t-ubic" data-i18n="ubic.h2">Dónde <em>estamos</em></h2>
-          <p data-i18n="ubic.p">Fácil acceso y conexión rápida con todo Bariloche, con vista al lago y a las montañas.</p>
-        </div>
-        <address>Almafuerte 3012<small data-i18n="ubic.ciudad">San Carlos de Bariloche, Río Negro · Patagonia Argentina</small></address>
-        <ul class="contacto-lista">
-          <li><span>WhatsApp</span><a href="https://wa.me/5492944654272" target="_blank" rel="noopener">+54 9 2944 65-4272</a></li>
-          <li><span>Email</span><a href="mailto:astrolabiobcr@gmail.com">astrolabiobcr@gmail.com</a></li>
-          <li><span data-i18n="ubic.mapa">Mapa</span><a href="https://www.google.com/maps/search/?api=1&query=Almafuerte+3012+San+Carlos+de+Bariloche" target="_blank" rel="noopener" data-i18n="ubic.abrir">Abrir en Google Maps</a></li>
-        </ul>
-      </div>
+      <figure class="plano plano-mapa revela">
+        <span class="plano-tag" data-i18n="ubic.mapa">Mapa</span>
+        <iframe src="https://www.google.com/maps?q=Almafuerte+3012,+San+Carlos+de+Bariloche,+R%C3%ADo+Negro&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-i18n-attr="title:ubic.iframe" title="Mapa: Almafuerte 3012, San Carlos de Bariloche"></iframe>
+      </figure>
 
       <!-- Plano de la Zona Este (lo mandó Esteban el 4/12/2026). Original en material/. -->
       <figure class="plano plano-img revela">
@@ -912,7 +904,7 @@
         <a class="wa-numero" href="https://wa.me/5492944654272" target="_blank" rel="noopener">+54 9 2944 65-4272</a>
         <p class="wa-usuario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.9 7.9"/></svg>astrolabio.huespedes</p>
         <div class="qr-caja">
-          <a href="https://wa.me/message/4A76CQE5TJHGA1" target="_blank" rel="noopener"><img src="img/qr-whatsapp.svg" width="116" height="116" loading="lazy" data-i18n-attr="alt:pie.qralt" alt="Código QR para iniciar un chat de WhatsApp con Astrolabio Huéspedes"></a>
+          <img src="img/qr-whatsapp.svg" width="116" height="116" loading="lazy" data-i18n-attr="alt:pie.qralt" alt="Código QR para iniciar un chat de WhatsApp con Astrolabio Huéspedes">
           <p data-i18n="pie.qrtxt">Escaneá este código con tu celular para iniciar un chat de WhatsApp con nosotros.</p>
         </div>
       </div>
@@ -981,12 +973,10 @@
     "lect.3": "Stays",
     "lect.3v": "Nightly, monthly and long-term",
     "ubic.h2": "Where <em>we are</em>",
-    "ubic.p": "Easy access and quick connections to all of Bariloche, with views of the lake and the mountains.",
-    "ubic.ciudad": "San Carlos de Bariloche, Río Negro · Argentine Patagonia",
     "ubic.mapa": "Map",
+    "ubic.iframe": "Map: Almafuerte 3012, San Carlos de Bariloche",
     "ubic.plano.ver": "View the map full size",
     "ubic.plano.alt": "Map of East Bariloche: Astrolabio across from the current bus terminal, on Route 40, 11 km from the airport and 9 km from the future bus terminal",
-    "ubic.abrir": "Open in Google Maps",
     "aloj.h2": "Three ways to <em>stay</em>",
     "aloj.p": "Choose how much privacy you want: a private room with shared bathroom and kitchen, a studio with everything of your own, or the whole house.",
     "u.btn": "Check availability",
