@@ -183,6 +183,10 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;letter-spac
 .footer-base{margin-top:3rem;padding-top:1.5rem;border-top:1px solid rgba(228,220,154,.15);display:flex;flex-direction:column;gap:.6rem;font-size:.84rem;color:rgba(238,235,211,.6)}
 .footer-base a{color:var(--flor);text-decoration:underline;text-underline-offset:3px}
 
+/* ---------- WHATSAPP FLOTANTE ---------- */
+.wa-flotante{position:fixed;right:1.1rem;bottom:1.1rem;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--hoja);color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(31,45,36,.55);transition:transform .2s, background .2s}
+.wa-flotante:hover{transform:scale(1.06);background:#6d7d24}
+
 /* ---------- ENTRADAS ---------- */
 .aparece{opacity:0;transform:translateY(18px);transition:opacity .9s ease, transform .9s ease}
 .aparece.visto{opacity:1;transform:none}
@@ -359,7 +363,8 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;letter-spac
       <dl class="datos">
         <div><dt>Dirección</dt><dd>Calle El Molino 188, Tupungato, Mendoza</dd></div>
         <div><dt>Atención</dt><dd>Todos los días del año, de 8 a 23 h. Con reserva previa.</dd></div>
-        <div><dt>Contacto</dt><dd><a href="mailto:cabanaslostilos@yahoo.com.ar">cabanaslostilos@yahoo.com.ar</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5492613686691" target="_blank" rel="noopener">261 368-6691</a></dd></div>
+        <div><dt>Mail</dt><dd><a href="mailto:cabanaslostilos@yahoo.com.ar">cabanaslostilos@yahoo.com.ar</a></dd></div>
         <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/cabanaslostilos/" target="_blank" rel="noopener">@cabanaslostilos</a></dd></div>
       </dl>
       <a class="btn btn-nogal" href="https://maps.app.goo.gl/odJtQRw24VNbXPvu5" target="_blank" rel="noopener">Abrir en Google Maps</a>
@@ -409,9 +414,9 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;letter-spac
         </div>
       </div>
       <p class="error" id="form-error" role="alert"></p>
-      <button class="btn btn-nogal" type="submit">Enviar consulta por mail</button>
-      <p class="ok" id="form-ok" role="status">Se abrió tu correo con la consulta lista. Revisala y tocá enviar: te contestamos a la brevedad.</p>
-      <p class="nota">También podés escribirnos por <a href="https://www.instagram.com/cabanaslostilos/" target="_blank" rel="noopener">Instagram</a>.</p>
+      <button class="btn btn-nogal" type="submit">Enviar consulta por WhatsApp</button>
+      <p class="ok" id="form-ok" role="status">Se abrió WhatsApp con tu consulta lista. Tocá enviar y te respondemos con disponibilidad.</p>
+      <p class="nota">También podés escribirnos por <a href="mailto:cabanaslostilos@yahoo.com.ar">mail</a> o por <a href="https://www.instagram.com/cabanaslostilos/" target="_blank" rel="noopener">Instagram</a>.</p>
     </form>
   </div>
 </section>
@@ -444,6 +449,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;letter-spac
       <div>
         <h3>Contacto</h3>
         <ul>
+          <li><a href="https://wa.me/5492613686691" target="_blank" rel="noopener">WhatsApp 261 368-6691</a></li>
           <li><a href="mailto:cabanaslostilos@yahoo.com.ar">cabanaslostilos@yahoo.com.ar</a></li>
           <li><a href="https://www.instagram.com/cabanaslostilos/" target="_blank" rel="noopener">@cabanaslostilos</a></li>
         </ul>
@@ -459,6 +465,8 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;letter-spac
     </div>
   </div>
 </footer>
+
+<a class="wa-flotante" href="https://wa.me/5492613686691?text=Hola!%20Quer%C3%ADa%20consultar%20disponibilidad%20en%20Caba%C3%B1as%20Los%20Tilos." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg></a>
 
 <script>
   // Fecha dinámica en el footer
@@ -478,8 +486,8 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;letter-spac
   }, { threshold: 0.12 });
   document.querySelectorAll('.aparece').forEach(el => io.observe(el));
 
-  // Formulario de reserva → mail
-  const MAIL = 'cabanaslostilos@yahoo.com.ar';
+  // Formulario de reserva → WhatsApp
+  const WA = '5492613686691';
   const form = document.getElementById('form-reserva');
   const ci = document.getElementById('checkin');
   const co = document.getElementById('checkout');
@@ -504,13 +512,12 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;letter-spac
     let msg = '';
     if (!nombre) msg = 'Escribí tu nombre para que sepamos a quién responder.';
     else if (!personas || personas < 1) msg = 'Indicá cuántas personas vienen.';
-    else if (personas > 8) msg = 'La cabaña más grande es para 8 personas. Si son más, contanos en el mail y vemos cómo combinar cabañas.';
+    else if (personas > 8) msg = 'La cabaña más grande es para 8 personas. Si son más, contanos en el mensaje y vemos cómo combinar cabañas.';
     else if (!ci.value || !co.value) msg = 'Elegí las fechas de check in y check out.';
     else if (co.value <= ci.value) msg = 'El check out tiene que ser posterior al check in.';
     if (msg) { err.textContent = msg; err.style.display = 'block'; return; }
 
     const noches = Math.round((new Date(co.value) - new Date(ci.value)) / 864e5);
-    const asunto = `Consulta de reserva · ${fmt(ci.value)} al ${fmt(co.value)}`;
     const cuerpo =
 `Hola, soy ${nombre}. Quería consultar disponibilidad en Cabañas Los Tilos.
 
@@ -520,7 +527,7 @@ Check in: ${fmt(ci.value)}
 Check out: ${fmt(co.value)} (${noches} ${noches === 1 ? 'noche' : 'noches'})
 
 ¡Gracias!`;
-    window.location.href = `mailto:${MAIL}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(cuerpo)}`, '_blank', 'noopener');
     ok.style.display = 'block';
   });
 </script>
