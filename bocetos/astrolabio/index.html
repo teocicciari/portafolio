@@ -352,7 +352,7 @@
   .incluye span{font-family:var(--f-mono); font-weight:600; font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; color:var(--laton-claro); padding-top:.2rem}
   .mensuales .btn-primario{background:var(--laton-claro); color:var(--tinta); border-color:var(--laton-claro)}
   .mensuales .btn-primario:hover{background:var(--papel); border-color:var(--papel)}
-  .mensuales .nota{margin:1.1rem 0 0; font-size:.95rem; opacity:.8}
+  .mensuales .nota{margin:1.2rem 0 0; font-size:1.18rem; font-weight:600; line-height:1.4}
 
   /* Fotos y servicios */
   .fotos-serv{display:grid; gap:1.25rem}
@@ -439,6 +439,11 @@
   .wa-opciones small{display:block; font-size:.76rem; color:var(--monte)}
   /* Tarjeta de WhatsApp: número, usuario y QR dentro de un mismo recuadro, con el logo en la esquina */
   .wa-tarjeta{position:relative; background:#fff; border:4px solid #1FA855; border-radius:26px; padding:2.4rem 1.4rem 1.4rem 1.9rem; margin:2.2rem 0 0 2.2rem; box-shadow:0 8px 22px rgba(31,32,18,.06)}
+  .wa-tarjeta{scroll-margin-top:120px}
+  .wa-tarjeta:target{animation:wa-resalta 1.4s ease-out .35s 2}
+  @keyframes wa-resalta{0%{box-shadow:0 0 0 0 rgba(31,168,85,.55)} 100%{box-shadow:0 0 0 18px rgba(31,168,85,0)}}
+  @media (min-width:880px){ .wa-tarjeta{scroll-margin-top:210px} }
+  @media (prefers-reduced-motion:reduce){ .wa-tarjeta:target{animation:none} }
   .wa-insignia{position:absolute; top:-40px; left:-40px; width:88px; height:88px; border-radius:50%; background:#1FA855; color:#fff; display:grid; place-items:center; border:5px solid var(--papel-2); box-shadow:0 4px 12px rgba(31,168,85,.35)}
   .wa-insignia svg{width:46px; height:46px}
   .wa-numero{display:inline-block; font-weight:700; font-size:1.4rem; letter-spacing:.01em; color:var(--tinta); text-decoration:none}
@@ -755,11 +760,11 @@
           <li><span data-i18n="mens.k3">Servicios</span><b data-i18n="mens.v3">Wi-Fi de alta velocidad, luz, gas y agua incluidos.</b></li>
           <li><span data-i18n="mens.k4">Ubicación</span><b data-i18n="mens.v4">Almafuerte 3012, con conexión rápida con todo Bariloche.</b></li>
         </ul>
-        <a class="btn btn-primario" data-wa="wa.mens" href="https://wa.me/5492944654272" target="_blank" rel="noopener">
+        <a class="btn btn-primario" href="#contacto-wa">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
           <span data-i18n="mens.btn">Consultar por WhatsApp</span>
         </a>
-        <p class="nota" data-i18n="mens.nota">Armamos las condiciones de cada estadía a medida: escribinos y te contamos.</p>
+        <p class="nota" data-i18n="mens.nota">Escribinos tus necesidades. Te contestamos, siempre.</p>
       </div>
 
       <aside class="temporada revela" data-i18n-attr="aria-label:mens.modos" aria-label="Modalidades">
@@ -898,7 +903,7 @@
           <li class="mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span><a href="mailto:astrolabiobcr@gmail.com">astrolabiobcr@gmail.com</a><small>Email</small></span></li>
         </ul>
       </div>
-      <div class="wa-tarjeta">
+      <div class="wa-tarjeta" id="contacto-wa">
         <span class="wa-insignia" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></span>
         <h3 class="sr" data-i18n="pie.contacto">Contacto por WhatsApp</h3>
         <a class="wa-numero" href="https://wa.me/5492944654272" target="_blank" rel="noopener">+54 9 2944 65-4272</a>
@@ -924,7 +929,7 @@
   <button type="button" class="sig" id="visor-sig" data-i18n-attr="aria-label:visor.sig" aria-label="Foto siguiente"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7.5 4l6 6-6 6"/></svg></button>
 </div>
 
-<a class="wa-flotante" href="https://wa.me/5492944654272" data-wa="wa.general" target="_blank" rel="noopener" data-i18n-attr="aria-label:wa.aria" aria-label="Escribinos por WhatsApp">
+<a class="wa-flotante" href="#contacto-wa" data-i18n-attr="aria-label:wa.aria" aria-label="Ir al contacto por WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
 </a>
 
@@ -1010,7 +1015,7 @@
     "mens.k4": "Location",
     "mens.v4": "Almafuerte 3012, with quick connections to all of Bariloche.",
     "mens.btn": "Ask on WhatsApp",
-    "mens.nota": "We tailor the terms of every stay: message us and we'll tell you more.",
+    "mens.nota": "Tell us what you need. We always reply.",
     "mens.modos": "Options",
     "mens.m1": "Monthly",
     "mens.m1d": "From 1 month",
@@ -1073,7 +1078,7 @@
     "visor.cerrar": "Close",
     "visor.ant": "Previous photo",
     "visor.sig": "Next photo",
-    "wa.aria": "Message us on WhatsApp"
+    "wa.aria": "Go to WhatsApp contact"
   };
 
   /* Textos que arma el JavaScript */
