@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabañas Los Tilos · Tupungato, Mendoza</title>
+<meta name="description" content="Seis cabañas a la sombra de los tilos en Tupungato, Valle de Uco. Pileta cubierta climatizada, pileta al aire libre, churrasquera y cochera.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46'%3E%3Cpath fill='%237E8F2E' d='M20 3C27 10 37 16 36 28c-1 8-9 11-15 7l-1 9-1-9c-6 4-14 1-15-7C3 16 13 10 20 3z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Commissioner:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sombra:#1F2D24;
+  --sombra-2:#2B3C30;
+  --tila:#EEEBD3;
+  --tila-2:#E4E0C2;
+  --flor:#E4DC9A;
+  --hoja:#7E8F2E;
+  --nogal:#6E3B22;
+  --nogal-2:#5A2F1B;
+  --tinta:#222820;
+  --display:"Young Serif", Georgia, serif;
+  --texto:"Commissioner", system-ui, sans-serif;
+  --ancho:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--texto);font-weight:400;font-size:1.0625rem;line-height:1.65;color:var(--tinta);background:var(--tila);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--hoja);outline-offset:3px}
+.contenedor{width:min(100% - 2.5rem, var(--ancho));margin-inline:auto}
+
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;letter-spacing:-.01em}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--hoja);display:inline-flex;align-items:center;gap:.55rem}
+.eyebrow svg{width:14px;height:16px;flex:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font:600 .95rem/1 var(--texto);letter-spacing:.02em;padding:1rem 1.6rem;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:background .2s, transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-nogal{background:var(--nogal);color:var(--tila)}
+.btn-nogal:hover{background:var(--nogal-2)}
+.btn-flor{background:var(--flor);color:var(--sombra)}
+.btn-flor:hover{background:#EFE8AE}
+.btn-linea{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+
+/* ---------- LUZ ENTRE LAS HOJAS (firma) ---------- */
+.moteado{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.moteado i{position:absolute;border-radius:50%;filter:blur(22px);opacity:.0;animation:mecer 22s ease-in-out infinite alternate}
+.moteado.luz i{background:radial-gradient(closest-side,rgba(240,233,170,.32),rgba(240,233,170,0));mix-blend-mode:screen;opacity:1}
+.moteado i:nth-child(1){width:24vmax;height:16vmax;left:-6%;top:-8%;animation-duration:26s}
+.moteado i:nth-child(2){width:18vmax;height:14vmax;left:38%;top:12%;animation-duration:19s;animation-delay:-6s}
+.moteado i:nth-child(3){width:18vmax;height:12vmax;left:62%;top:52%;animation-duration:24s;animation-delay:-11s}
+.moteado i:nth-child(4){width:12vmax;height:10vmax;left:18%;top:64%;animation-duration:17s;animation-delay:-3s}
+.moteado i:nth-child(5){width:20vmax;height:12vmax;left:80%;top:4%;animation-duration:21s;animation-delay:-9s}
+.moteado i:nth-child(6){width:9vmax;height:8vmax;left:52%;top:80%;animation-duration:15s;animation-delay:-5s}
+@keyframes mecer{
+  0%{transform:translate(0,0) scale(1)}
+  50%{transform:translate(3vmax,-2vmax) scale(1.08)}
+  100%{transform:translate(-2vmax,2.5vmax) scale(.94)}
+}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s, box-shadow .3s}
+.nav .contenedor{display:flex;align-items:center;justify-content:space-between;height:72px}
+.nav.solida{background:rgba(31,45,36,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(228,220,154,.12)}
+.marca{display:flex;align-items:center;gap:.6rem;color:var(--tila);text-decoration:none}
+.marca svg{width:24px;height:28px;flex:none}
+.marca b{font-family:var(--display);font-weight:400;font-size:1.45rem;letter-spacing:-.01em;line-height:1}
+.marca small{display:block;font-size:.66rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--flor);opacity:.85;margin-top:.2rem}
+.nav ul{display:none;list-style:none;gap:2rem}
+.nav ul a{color:var(--tila);text-decoration:none;font-size:.92rem;opacity:.85}
+.nav ul a:hover{opacity:1;color:var(--flor)}
+.nav .btn{padding:.75rem 1.2rem;font-size:.88rem}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;background:var(--sombra);color:var(--tila);overflow:hidden}
+.hero-foto{position:relative;height:66svh;min-height:420px}
+.hero-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,45,36,.35) 0%,rgba(31,45,36,0) 28%,rgba(31,45,36,0) 60%,var(--sombra) 100%)}
+.hero-texto{position:relative;z-index:2;padding:0 0 4rem;margin-top:-5.5rem}
+.hero h1{font-size:clamp(2.6rem,10.5vw,5.6rem);max-width:11ch}
+.hero h1 em{font-style:normal;color:var(--flor)}
+.hero .bajada{margin-top:1.4rem;max-width:40ch;font-weight:300;font-size:1.12rem;color:rgba(238,235,211,.86)}
+.hero .acciones{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.hero .lugar{margin-top:2.6rem;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(228,220,154,.8)}
+
+/* ---------- CABAÑAS ---------- */
+.seccion{padding:clamp(4.5rem,11vw,8rem) 0;position:relative}
+.cabanas-intro{display:grid;gap:2.2rem}
+.cabanas-intro h2{font-size:clamp(2.2rem,6.5vw,3.6rem);margin-top:.9rem;max-width:14ch}
+.cabanas-intro p{max-width:46ch;color:#3d4438}
+.capacidades{display:flex;align-items:flex-end;gap:clamp(1rem,4vw,2.4rem);margin-top:2rem;flex-wrap:wrap}
+.capacidades span{font-family:var(--display);font-size:clamp(3.4rem,13vw,6rem);line-height:.8;color:var(--nogal)}
+.capacidades small{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--hoja);font-weight:600;padding-bottom:.4rem}
+
+.mosaico{display:grid;gap:.75rem;margin-top:3.5rem;grid-template-columns:1fr 1fr}
+.mosaico figure{position:relative;overflow:hidden;border-radius:4px;background:var(--tila-2)}
+.mosaico img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.mosaico figure:hover img{transform:scale(1.03)}
+.mosaico .ancha{grid-column:1 / -1;aspect-ratio:16/10}
+.mosaico .alta{aspect-ratio:3/4}
+.mosaico figcaption{position:absolute;left:.8rem;bottom:.7rem;font-size:.74rem;letter-spacing:.08em;color:var(--tila);background:rgba(31,45,36,.72);padding:.3rem .6rem;border-radius:3px}
+
+.inventario{margin-top:4rem;display:grid;gap:0;border-top:1px solid rgba(34,40,32,.18)}
+.inventario div{display:grid;gap:.3rem;padding:1.2rem 0;border-bottom:1px solid rgba(34,40,32,.18)}
+.inventario dt{font-family:var(--display);font-size:1.25rem;color:var(--nogal)}
+.inventario dd{color:#3d4438}
+
+/* ---------- VENTANA AL VIÑEDO ---------- */
+.ventana{position:relative;background:var(--tila-2);overflow:hidden}
+.ventana-foto{aspect-ratio:4/3;overflow:hidden}
+.ventana-foto img{width:100%;height:100%;object-fit:cover;object-position:66% 50%}
+.ventana-texto{padding:2.8rem 0 4.5rem}
+.ventana h2{font-size:clamp(2rem,6vw,3.3rem);max-width:13ch;margin-top:.9rem}
+.ventana p{margin-top:1.2rem;max-width:42ch;color:#3d4438}
+
+/* ---------- PILETAS ---------- */
+.piletas{background:var(--sombra);color:var(--tila);overflow:hidden}
+.piletas .contenedor{position:relative;z-index:2}
+.piletas .eyebrow{color:var(--flor)}
+.piletas h2{font-size:clamp(2.2rem,6.5vw,3.6rem);margin-top:.9rem;max-width:15ch}
+.piletas .cabeza p{margin-top:1.1rem;max-width:44ch;color:rgba(238,235,211,.8);font-weight:300}
+.dos{display:grid;gap:2rem;margin-top:3.2rem}
+.dos figure img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px}
+.dos figcaption{margin-top:1rem}
+.dos figcaption b{display:block;font-family:var(--display);font-weight:400;font-size:1.5rem;color:var(--flor)}
+.dos figcaption span{color:rgba(238,235,211,.78);font-size:.98rem}
+
+/* ---------- AFUERA ---------- */
+.afuera-grid{display:grid;gap:2.4rem;align-items:center}
+.afuera h2{font-size:clamp(2.1rem,6vw,3.3rem);margin-top:.9rem;max-width:14ch}
+.afuera p{margin-top:1.1rem;max-width:44ch;color:#3d4438}
+.afuera-fotos{display:grid;grid-template-columns:1.15fr 1fr;gap:.75rem;align-items:start}
+.afuera-fotos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.afuera-fotos img:last-child{margin-top:3rem}
+
+/* ---------- UBICACIÓN ---------- */
+.ubicacion{background:var(--tila-2)}
+.ubic-grid{display:grid;gap:2.4rem}
+.ubicacion h2{font-size:clamp(2.1rem,6vw,3.3rem);margin-top:.9rem}
+.datos{margin-top:1.8rem;display:grid;gap:1.3rem}
+.datos div{border-left:2px solid var(--hoja);padding-left:1rem}
+.datos dt{font-size:.75rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--hoja)}
+.datos dd{font-size:1.08rem;margin-top:.15rem}
+.datos a{color:var(--nogal);text-underline-offset:3px}
+.ubicacion .btn{margin-top:2rem}
+.mapa{border-radius:4px;overflow:hidden;min-height:340px;background:var(--sombra-2)}
+.mapa iframe{width:100%;height:100%;min-height:340px;border:0;display:block;filter:saturate(.75) sepia(.12)}
+
+/* ---------- RESERVA ---------- */
+.reserva{overflow:hidden}
+.reserva .contenedor{position:relative;z-index:2}
+.reserva-grid{display:grid;gap:2.6rem}
+.reserva h2{font-size:clamp(2.2rem,6.5vw,3.6rem);margin-top:.9rem;max-width:12ch}
+.reserva .cabeza p{margin-top:1.1rem;max-width:40ch;color:#3d4438}
+.form{background:#F7F5E6;border-radius:6px;padding:clamp(1.5rem,5vw,2.6rem);box-shadow:0 30px 60px -40px rgba(31,45,36,.45);display:grid;gap:1.1rem}
+.fila{display:grid;gap:1.1rem}
+.campo{display:grid;gap:.4rem}
+.campo label{font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--sombra-2)}
+.campo input,.campo select{font:400 1rem var(--texto);color:var(--tinta);background:#fff;border:1px solid rgba(34,40,32,.22);border-radius:4px;padding:.85rem .9rem;width:100%;min-height:50px;appearance:none;-webkit-appearance:none}
+.campo select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236E3B22' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.4rem}
+.campo input:focus,.campo select:focus{outline:none;border-color:var(--hoja);box-shadow:0 0 0 3px rgba(126,143,46,.22)}
+.form .btn{width:100%;margin-top:.4rem;padding:1.1rem}
+.form .nota{font-size:.84rem;color:#5b6155;text-align:center}
+.form .error{display:none;font-size:.9rem;color:#8a2e14;background:#f6e2d6;padding:.7rem .9rem;border-radius:4px}
+.form .ok{display:none;font-size:.95rem;color:var(--sombra);background:#e3e7c4;padding:.9rem 1rem;border-radius:4px}
+
+/* ---------- AUTOR ---------- */
+.autor{background:var(--nogal);color:var(--tila);padding:clamp(3.8rem,9vw,6rem) 0;text-align:center}
+.autor .eyebrow{color:var(--flor)}
+.autor h2{font-size:clamp(1.9rem,5.5vw,3rem);margin:.9rem auto 1rem;max-width:17ch}
+.autor p{max-width:46ch;margin:0 auto 2rem;color:rgba(238,235,211,.85);font-weight:300}
+
+/* ---------- FOOTER ---------- */
+.footer{background:var(--sombra);color:rgba(238,235,211,.82);padding:3.6rem 0 2rem;font-size:.95rem}
+.footer-grid{display:grid;gap:2rem}
+.footer h3{font-size:.75rem;font-family:var(--texto);font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--flor);margin-bottom:.7rem}
+.footer ul{list-style:none;display:grid;gap:.35rem}
+.footer a{text-decoration:none}
+.footer a:hover{color:var(--flor)}
+.footer .marca{margin-bottom:.9rem}
+.footer-base{margin-top:3rem;padding-top:1.5rem;border-top:1px solid rgba(228,220,154,.15);display:flex;flex-direction:column;gap:.6rem;font-size:.84rem;color:rgba(238,235,211,.6)}
+.footer-base a{color:var(--flor);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- ENTRADAS ---------- */
+.aparece{opacity:0;transform:translateY(18px);transition:opacity .9s ease, transform .9s ease}
+.aparece.visto{opacity:1;transform:none}
+
+/* ---------- DESKTOP ---------- */
+@media (min-width:640px){
+  .fila{grid-template-columns:1fr 1fr}
+  .dos{grid-template-columns:1fr 1fr}
+  .mosaico{grid-template-columns:repeat(3,1fr)}
+  .mosaico .ancha{grid-column:span 2;aspect-ratio:16/10}
+  .mosaico .ancha + .alta{aspect-ratio:auto}
+  .inventario{grid-template-columns:1fr 1fr;column-gap:3rem}
+}
+@media (min-width:900px){
+  .nav ul{display:flex}
+  .hero{min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr}
+  .hero-foto{order:2;height:auto;min-height:100svh}
+  .hero-foto::after{background:linear-gradient(90deg,var(--sombra) 0%,rgba(31,45,36,0) 22%),linear-gradient(180deg,rgba(31,45,36,.45) 0%,rgba(31,45,36,0) 22%)}
+  .hero-texto{order:1;margin:0;align-self:center;padding:7rem 0 4rem max(1.25rem, calc((100vw - var(--ancho)) / 2))}
+  .hero-texto .contenedor{width:auto;margin:0;padding-right:2rem}
+  .cabanas-intro{grid-template-columns:1.1fr .9fr;align-items:end}
+  .ventana{display:grid;grid-template-columns:1.25fr .75fr;align-items:center}
+  .ventana-foto{aspect-ratio:auto;height:100%;min-height:560px}
+  .ventana-texto{padding:4rem 3rem}
+  .ventana-texto .contenedor{width:auto}
+  .afuera-grid{grid-template-columns:.9fr 1.1fr}
+  .ubic-grid{grid-template-columns:.85fr 1.15fr;align-items:stretch}
+  .reserva-grid{grid-template-columns:.8fr 1.2fr;align-items:start}
+  .reserva .cabeza{position:sticky;top:110px}
+  .footer-grid{grid-template-columns:1.4fr 1fr 1fr 1fr}
+  .footer-base{flex-direction:row;justify-content:space-between}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .moteado i{animation:none}
+  .aparece{opacity:1;transform:none;transition:none}
+  .btn,.mosaico img{transition:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="hoja" viewBox="0 0 40 46">
+    <path fill="currentColor" d="M20 3C27 10 37 16 36 28c-1 8-9 11-15 7l-1 9-1-9c-6 4-14 1-15-7C3 16 13 10 20 3z"/>
+    <path d="M20 8v26M20 20l7-5M20 26l8-3M20 20l-7-5M20 26l-8-3" stroke="rgba(0,0,0,.22)" stroke-width="1" fill="none"/>
+  </symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="contenedor">
+    <a class="marca" href="#inicio" aria-label="Cabañas Los Tilos, inicio">
+      <svg style="color:var(--flor)"><use href="#hoja"/></svg>
+      <span><b>Los Tilos</b><small>Cabañas · Tupungato</small></span>
+    </a>
+    <ul>
+      <li><a href="#cabanas">Cabañas</a></li>
+      <li><a href="#piletas">Piletas</a></li>
+      <li><a href="#ubicacion">Ubicación</a></li>
+    </ul>
+    <a class="btn btn-flor" href="#reserva">Consultar fechas</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <div class="moteado luz" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="hero-foto">
+    <img src="img/cabana-tilos.jpg" alt="Cabaña de madera bajo árboles altos en el complejo Los Tilos">
+  </div>
+  <div class="hero-texto">
+    <div class="contenedor">
+      <h1>Seis cabañas a la sombra de <em>los tilos</em></h1>
+      <p class="bajada">En Tupungato, Valle de Uco. Cabañas equipadas, pileta cubierta y climatizada para todo el año, y una al aire libre para el verano.</p>
+      <div class="acciones">
+        <a class="btn btn-flor" href="#reserva">Consultar fechas</a>
+        <a class="btn btn-linea" href="#cabanas">Ver las cabañas</a>
+      </div>
+      <p class="lugar"><span>Calle El Molino 188</span><span>Tupungato · Mendoza</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="cabanas">
+  <div class="contenedor">
+    <div class="cabanas-intro aparece">
+      <div>
+        <span class="eyebrow"><svg><use href="#hoja"/></svg>Las cabañas</span>
+        <h2>Para la pareja, la familia o el grupo entero</h2>
+      </div>
+      <div>
+        <p>El complejo tiene seis cabañas de distintos tamaños. Todas vienen con cocina equipada, ropa de cama y baño, climatización y su propia churrasquera y cochera.</p>
+        <div class="capacidades" aria-label="Capacidades: 2, 4, 5 y 8 personas">
+          <span>2</span><span>4</span><span>5</span><span>8</span><small>personas</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="mosaico">
+      <figure class="ancha aparece"><img src="img/living-comedor.jpg" alt="Living comedor con mesa redonda de madera, sillón y aire acondicionado" loading="lazy"><figcaption>Living comedor</figcaption></figure>
+      <figure class="alta aparece"><img src="img/mesa-ventana.jpg" alt="Mesa para dos junto a la ventana y placard" loading="lazy"><figcaption>Rincón junto a la ventana</figcaption></figure>
+      <figure class="alta aparece"><img src="img/dormitorio.jpg" alt="Dormitorio con cama matrimonial y respaldo capitoné" loading="lazy"><figcaption>Dormitorio</figcaption></figure>
+      <figure class="alta aparece"><img src="img/comedor-cocina.jpg" alt="Comedor con cocina integrada y ventana al viñedo" loading="lazy"><figcaption>Cocina integrada</figcaption></figure>
+      
+      <figure class="alta aparece"><img src="img/kitchenette.jpg" alt="Kitchenette con anafe, microondas, pava eléctrica y heladera" loading="lazy" style="object-position:40% 50%"><figcaption>Kitchenette</figcaption></figure>
+    </div>
+
+    <dl class="inventario aparece">
+      <div><dt>Para descansar</dt><dd>Ropa de cama y de baño incluida.</dd></div>
+      <div><dt>En la cocina</dt><dd>Heladera, microondas, anafe, jarra eléctrica, tostadora, vajilla y utensilios.</dd></div>
+      <div><dt>Clima</dt><dd>Calefacción a gas natural y aire acondicionado frío/calor.</dd></div>
+      <div><dt>Conectados</dt><dd>Wifi y TV por cable o Smart TV con Netflix y YouTube.</dd></div>
+      <div><dt>Afuera</dt><dd>Churrasquera y cochera.</dd></div>
+      <div><dt>Atención</dt><dd>Todos los días del año, de 8 a 23 h.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="ventana">
+  <div class="ventana-foto aparece">
+    <img src="img/cocina-vinedo.jpg" alt="Ventana de la cocina con vista a las hileras del viñedo" loading="lazy">
+  </div>
+  <div class="ventana-texto">
+    <div class="contenedor aparece">
+      <span class="eyebrow"><svg><use href="#hoja"/></svg>Valle de Uco</span>
+      <h2>Lavás las copas mirando el viñedo</h2>
+      <p>Tupungato es tierra de viñas. Desde la cocina de algunas cabañas se ven las hileras al otro lado del alambrado: la mejor previa para salir a recorrer bodegas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="seccion piletas" id="piletas">
+  <div class="moteado luz" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="contenedor">
+    <div class="cabeza aparece">
+      <span class="eyebrow"><svg><use href="#hoja"/></svg>Piletas</span>
+      <h2>Una pileta para cada estación</h2>
+      <p>Cuando refresca en el valle, la cubierta sigue templada. En verano, la de afuera tiene reposeras, sombrillas y solárium.</p>
+    </div>
+    <div class="dos">
+      <figure class="aparece">
+        <img src="img/pileta-climatizada.jpg" alt="Pileta cubierta y climatizada con techo traslúcido y plantas" loading="lazy">
+        <figcaption><b>Cubierta y climatizada</b><span>Para nadar en otoño, invierno o un día de viento zonda.</span></figcaption>
+      </figure>
+      <figure class="aparece">
+        <img src="img/pileta-exterior.jpg" alt="Pileta al aire libre con deck de reposeras y sombrillas entre árboles" loading="lazy">
+        <figcaption><b>Al aire libre, con solárium</b><span>Deck con reposeras, sillones y la sombra de los árboles alrededor.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="seccion afuera">
+  <div class="contenedor afuera-grid">
+    <div class="aparece">
+      <span class="eyebrow"><svg><use href="#hoja"/></svg>Espacios verdes</span>
+      <h2>La tarde se pasa en la galería</h2>
+      <p>Galerías con parra y pérgolas de madera, pasto, árboles grandes y la churrasquera a mano. Lo justo para un asado sin apuro después de un día de bodegas.</p>
+    </div>
+    <div class="afuera-fotos aparece">
+      <img src="img/galeria-parra.jpg" alt="Galería de una cabaña de madera bajo una parra, con mesa y sillas de hierro" loading="lazy">
+      <img src="img/churrasquera.jpg" alt="Churrasquera bajo pérgola de madera con mesa y banco" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="seccion ubicacion" id="ubicacion">
+  <div class="contenedor ubic-grid">
+    <div class="aparece">
+      <span class="eyebrow"><svg><use href="#hoja"/></svg>Cómo llegar</span>
+      <h2>En Tupungato, Mendoza</h2>
+      <dl class="datos">
+        <div><dt>Dirección</dt><dd>Calle El Molino 188, Tupungato, Mendoza</dd></div>
+        <div><dt>Atención</dt><dd>Todos los días del año, de 8 a 23 h. Con reserva previa.</dd></div>
+        <div><dt>Contacto</dt><dd><a href="mailto:cabanaslostilos@yahoo.com.ar">cabanaslostilos@yahoo.com.ar</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/cabanaslostilos/" target="_blank" rel="noopener">@cabanaslostilos</a></dd></div>
+      </dl>
+      <a class="btn btn-nogal" href="https://maps.app.goo.gl/odJtQRw24VNbXPvu5" target="_blank" rel="noopener">Abrir en Google Maps</a>
+    </div>
+    <div class="mapa aparece">
+      <iframe title="Mapa de Cabañas Los Tilos en Tupungato" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Caba%C3%B1as+Los+Tilos,+El+Molino+188,+Tupungato,+Mendoza&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="seccion reserva" id="reserva">
+  <div class="contenedor reserva-grid">
+    <div class="cabeza aparece">
+      <span class="eyebrow"><svg><use href="#hoja"/></svg>Reservas</span>
+      <h2>Contanos cuándo venís</h2>
+      <p>Completá las fechas y cuántos son. Te respondemos con disponibilidad y tarifa de la cabaña que mejor les quede.</p>
+    </div>
+    <form class="form aparece" id="form-reserva" novalidate>
+      <div class="campo">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" required>
+      </div>
+      <div class="fila">
+        <div class="campo">
+          <label for="personas">Cantidad de personas</label>
+          <input id="personas" name="personas" type="number" inputmode="numeric" min="1" max="8" placeholder="Ej. 4" required>
+        </div>
+        <div class="campo">
+          <label for="cabana">Cabaña</label>
+          <select id="cabana" name="cabana">
+            <option value="La que esté disponible">La que esté disponible</option>
+            <option value="Cabaña para 2 personas">Para 2 personas</option>
+            <option value="Cabaña para 4 personas">Para 4 personas</option>
+            <option value="Cabaña para 5 personas">Para 5 personas</option>
+            <option value="Cabaña para 8 personas">Para 8 personas</option>
+          </select>
+        </div>
+      </div>
+      <div class="fila">
+        <div class="campo">
+          <label for="checkin">Fecha de check in</label>
+          <input id="checkin" name="checkin" type="date" required>
+        </div>
+        <div class="campo">
+          <label for="checkout">Fecha de check out</label>
+          <input id="checkout" name="checkout" type="date" required>
+        </div>
+      </div>
+      <p class="error" id="form-error" role="alert"></p>
+      <button class="btn btn-nogal" type="submit">Enviar consulta por mail</button>
+      <p class="ok" id="form-ok" role="status">Se abrió tu correo con la consulta lista. Revisala y tocá enviar: te contestamos a la brevedad.</p>
+      <p class="nota">También podés escribirnos por <a href="https://www.instagram.com/cabanaslostilos/" target="_blank" rel="noopener">Instagram</a>.</p>
+    </form>
+  </div>
+</section>
+
+<section class="autor">
+  <div class="contenedor">
+    <span class="eyebrow">Diseño web</span>
+    <h2>Este boceto lo diseñó Teo Cicciari</h2>
+    <p>¿Tenés un hospedaje, un emprendimiento o un proyecto y querés una web así de cuidada? Pedí la tuya.</p>
+    <a class="btn btn-flor" href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Ver referencias y precios</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="contenedor">
+    <div class="footer-grid">
+      <div>
+        <a class="marca" href="#inicio">
+          <svg style="color:var(--flor)"><use href="#hoja"/></svg>
+          <span><b>Los Tilos</b><small>Cabañas · Tupungato</small></span>
+        </a>
+        <p>Seis cabañas con piletas y espacios verdes en el Valle de Uco.</p>
+      </div>
+      <div>
+        <h3>Dónde</h3>
+        <ul><li>Calle El Molino 188</li><li>Tupungato, Mendoza</li></ul>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <ul>
+          <li><a href="mailto:cabanaslostilos@yahoo.com.ar">cabanaslostilos@yahoo.com.ar</a></li>
+          <li><a href="https://www.instagram.com/cabanaslostilos/" target="_blank" rel="noopener">@cabanaslostilos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Atención</h3>
+        <ul><li>Todos los días</li><li>8 a 23 h</li></ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© <span id="anio"></span> Cabañas Los Tilos · <span id="hoy"></span></span>
+      <span>Boceto diseñado por Teo Cicciari — <a href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Mirá más referencias y precios</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Fecha dinámica en el footer
+  const hoy = new Date();
+  document.getElementById('anio').textContent = hoy.getFullYear();
+  document.getElementById('hoy').textContent = hoy.toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' });
+
+  // Nav sólida al scrollear
+  const nav = document.getElementById('nav');
+  const marcarNav = () => nav.classList.toggle('solida', window.scrollY > 40);
+  marcarNav();
+  window.addEventListener('scroll', marcarNav, { passive: true });
+
+  // Aparición suave
+  const io = new IntersectionObserver((entradas) => {
+    entradas.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.aparece').forEach(el => io.observe(el));
+
+  // Formulario de reserva → mail
+  const MAIL = 'cabanaslostilos@yahoo.com.ar';
+  const form = document.getElementById('form-reserva');
+  const ci = document.getElementById('checkin');
+  const co = document.getElementById('checkout');
+  const err = document.getElementById('form-error');
+  const ok = document.getElementById('form-ok');
+  const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  ci.min = iso(hoy);
+  co.min = iso(new Date(hoy.getTime() + 864e5));
+  ci.addEventListener('change', () => {
+    if (!ci.value) return;
+    const sig = new Date(ci.value + 'T12:00'); sig.setDate(sig.getDate() + 1);
+    co.min = iso(sig);
+    if (co.value && co.value <= ci.value) co.value = '';
+  });
+  const fmt = v => new Date(v + 'T12:00').toLocaleDateString('es-AR', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    err.style.display = 'none'; ok.style.display = 'none';
+    const nombre = form.nombre.value.trim();
+    const personas = parseInt(form.personas.value, 10);
+    let msg = '';
+    if (!nombre) msg = 'Escribí tu nombre para que sepamos a quién responder.';
+    else if (!personas || personas < 1) msg = 'Indicá cuántas personas vienen.';
+    else if (personas > 8) msg = 'La cabaña más grande es para 8 personas. Si son más, contanos en el mail y vemos cómo combinar cabañas.';
+    else if (!ci.value || !co.value) msg = 'Elegí las fechas de check in y check out.';
+    else if (co.value <= ci.value) msg = 'El check out tiene que ser posterior al check in.';
+    if (msg) { err.textContent = msg; err.style.display = 'block'; return; }
+
+    const noches = Math.round((new Date(co.value) - new Date(ci.value)) / 864e5);
+    const asunto = `Consulta de reserva · ${fmt(ci.value)} al ${fmt(co.value)}`;
+    const cuerpo =
+`Hola, soy ${nombre}. Quería consultar disponibilidad en Cabañas Los Tilos.
+
+Personas: ${personas}
+Cabaña: ${form.cabana.value}
+Check in: ${fmt(ci.value)}
+Check out: ${fmt(co.value)} (${noches} ${noches === 1 ? 'noche' : 'noches'})
+
+¡Gracias!`;
+    window.location.href = `mailto:${MAIL}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+    ok.style.display = 'block';
+  });
+</script>
+</body>
+</html>
