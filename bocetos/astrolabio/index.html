@@ -118,6 +118,9 @@
   .btn-primario:hover{background:var(--madera-osc); border-color:var(--madera-osc)}
   .btn-linea{background:#fff; color:var(--tinta); border-color:var(--borde)}
   .btn-linea:hover{border-color:var(--laton)}
+  /* Igual al botón rojo "Reservar" de la barra */
+  .btn-reservar{background:#C8281E; border-color:#C8281E; color:#fff; font-weight:800; letter-spacing:.12em; text-transform:uppercase}
+  .btn-reservar:hover{background:#A51F17; border-color:#A51F17; color:#fff}
   .btn svg{width:1.15em; height:1.15em; flex:none}
 
   /* ---------- Nav ---------- */
@@ -317,7 +320,7 @@
   .unidades{display:grid; gap:1.25rem}
   .unidad{
     background:#fff; border:2px solid var(--borde); border-radius:20px; box-shadow:0 4px 18px rgba(31,32,18,.06);
-    padding:1.75rem 1.5rem 1.5rem; display:flex; flex-direction:column; gap:.9rem; position:relative;
+    padding:1.2rem 1.35rem 1.2rem; display:flex; flex-direction:column; gap:.55rem; position:relative;
     transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
   }
   .unidad:hover{transform:translateY(-4px); border-color:var(--laton); box-shadow:0 16px 34px rgba(31,32,18,.12)}
@@ -325,16 +328,16 @@
     align-self:flex-start; font-family:var(--f-mono); font-weight:600; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase;
     background:var(--laton-claro); padding:.3rem .65rem; border-radius:999px;
   }
-  .unidad h3{padding-right:3rem}
-  .unidad p{margin:0}
-  .unidad .sub{font-family:var(--f-mono); font-weight:600; font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; color:var(--madera); margin-top:-.4rem}
-  .unidad ul{margin:0; padding:0; list-style:none; display:grid; gap:.4rem; font-size:.98rem}
+  .unidad h3{font-size:1.15rem; line-height:1.2}
+  .unidad p{margin:0; font-size:.93rem; line-height:1.45}
+  .unidad .sub{font-family:var(--f-mono); font-weight:600; font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; color:var(--madera); margin-top:-.2rem}
+  .unidad ul{margin:0; padding:0; list-style:none; display:grid; gap:.15rem; font-size:.93rem; line-height:1.4}
   .unidad li{display:flex; gap:.6rem; align-items:baseline}
   .unidad li::before{content:""; flex:none; width:7px; height:7px; border-radius:50%; background:var(--laton); transform:translateY(-1px)}
-  .unidad .btn{margin-top:auto; align-self:flex-start; padding:.7rem 1.2rem; font-size:.95rem}
+  .unidad .btn{margin-top:auto; align-self:flex-start; padding:.55rem 1.1rem; font-size:.88rem}
   .unidad .btn::after{content:""; position:absolute; inset:0; border-radius:22px}  /* toda la tarjeta es clickeable */
   .unidad:hover .btn{background:var(--madera); border-color:var(--madera); color:#fff}
-  .unidad-anillo{position:absolute; top:1.4rem; right:1.4rem; width:42px; height:42px; color:var(--tinta); opacity:.85}
+  .unidad-anillo{position:absolute; top:1rem; right:1.1rem; width:34px; height:34px; color:var(--tinta); opacity:.85}
 
   /* Mensuales y semipermanentes (banda oscura) */
   .mensuales{background:var(--tinta); color:var(--papel)}
@@ -511,8 +514,22 @@
     .hero .wrap{grid-template-columns:1fr 1fr; gap:3rem; width:100%}
     .hero-texto{order:-1}
     .astro{width:min(46vw, 540px, calc(100svh - var(--nav-h, 145px) - var(--lect-h, 80px) - 3rem)); min-width:300px; margin-right:-2rem}
-    .ubic .wrap > .grid{grid-template-columns:1fr 1fr; gap:1.5rem; align-items:stretch}
-    .plano-mapa, .plano-mapa iframe{min-height:0}
+    /* Ubicación: mapa y plano grandes, la sección entra entera bajo la barra */
+    .ubic .wrap{max-width:1760px}
+    .ubic .cabecera{margin:0 auto 1.5rem; width:min(100%, calc(var(--wrap) - 2 * var(--pad)))}
+    .ubic .wrap > .grid{
+      display:flex; gap:1.25rem; align-items:stretch;
+      height:max(340px, min(calc(100svh - var(--nav-h, 145px) - 10.5rem), calc((min(100vw, 1760px) - 2 * var(--pad) - 1.25rem) * .66 / 1.769), 780px));
+    }
+    .plano-mapa{flex:1; min-width:0; min-height:0}
+    .plano-mapa iframe{min-height:0}
+    .plano-img{flex:none; height:100%; aspect-ratio:1017 / 575}
+    .plano-img a, .plano-img img{height:100%; width:100%}
+    .plano-img img{object-fit:contain}
+    /* Clase de alojamiento: título y bajada en una fila, las tarjetas suben */
+    #alojamiento .cabecera{display:grid; grid-template-columns:auto 1fr; column-gap:3.5rem; align-items:end; margin-bottom:1.75rem}
+    #alojamiento .cabecera .eyebrow, #alojamiento .cabecera h2{grid-column:1}
+    #alojamiento .cabecera > p:not(.eyebrow){grid-column:2; grid-row:1 / 3; align-self:center; margin:0}
     .unidades{grid-template-columns:repeat(3, 1fr)}
     .mensuales .wrap > .grid{grid-template-columns:1.1fr .9fr; align-items:start; gap:4rem}
     .fotos-serv{grid-template-columns:1.15fr 1fr; align-items:stretch; gap:1.5rem}
@@ -567,7 +584,7 @@
       <li><a href="#alojamiento" data-sec="alojamiento"><span data-i18n="nav.aloj">Clase de alojamiento</span></a></li>
       <li><a href="#mensuales" data-sec="mensuales"><span data-i18n="nav.mens">Mensuales y semipermanentes</span></a></li>
       <li><a href="#espacios" data-sec="espacios"><span data-i18n="nav.fotos">Fotos y servicios</span></a></li>
-      <li><a href="#reservar" class="reservas" data-motor="general"><span data-i18n="nav.reservas">Reservas</span></a></li>
+      <li><a href="#reservar" class="reservas" data-motor="general"><span data-i18n="nav.reservas">Reservar</span></a></li>
     </ul>
   </nav>
 </header>
@@ -715,7 +732,7 @@
           <li data-i18n="u1.l1">Habitaciones de 1 a 4 huéspedes</li>
           <li data-i18n="u1.l2">Una cama doble y 2 simples, no superpuestas, para mayor comodidad</li>
         </ul>
-        <a href="#reservar" class="btn btn-linea" data-motor="habitaciones" data-unidad="hab" data-i18n="u.btn">Ver disponibilidad</a>
+        <a href="#reservar" class="btn btn-reservar" data-motor="habitaciones" data-unidad="hab" data-i18n="u.btn">Reservar</a>
       </article>
 
       <article class="unidad revela">
@@ -730,7 +747,7 @@
           <li data-i18n="u2.l4">Capacidad hasta 4 personas</li>
           <li data-i18n="u2.l5">Todos con cama doble y camas simples</li>
         </ul>
-        <a href="#reservar" class="btn btn-linea" data-motor="monoambientes" data-unidad="mono" data-i18n="u.btn">Ver disponibilidad</a>
+        <a href="#reservar" class="btn btn-reservar" data-motor="monoambientes" data-unidad="mono" data-i18n="u.btn">Reservar</a>
       </article>
 
       <article class="unidad revela">
@@ -743,7 +760,7 @@
           <li data-i18n="u3.l2">Estacionamiento dentro del predio</li>
           <li data-i18n="u3.l3">Capacidad para 4 personas</li>
         </ul>
-        <a href="#reservar" class="btn btn-linea" data-motor="casa" data-unidad="casa" data-i18n="u.btn">Ver disponibilidad</a>
+        <a href="#reservar" class="btn btn-reservar" data-motor="casa" data-unidad="casa" data-i18n="u.btn">Reservar</a>
       </article>
     </div>
   </div>
@@ -960,7 +977,7 @@
     "nav.aloj": "Room types",
     "nav.mens": "Monthly &amp; long stays",
     "nav.fotos": "Photos &amp; services",
-    "nav.reservas": "Book now",
+    "nav.reservas": "Book",
     "hero.anillo": "Astrolabio Huéspedes ✦ San Carlos de Bariloche ✦ 41° S · 71° W ✦ Argentine Patagonia ✦",
     "hero.h1": "Find your <em>place</em> in East Bariloche",
     "hero.lead": "We're right on your way into Bariloche",
@@ -986,7 +1003,7 @@
     "ubic.plano.alt": "Map of East Bariloche: Astrolabio across from the current bus terminal, on Route 40, 11 km from the airport and 9 km from the future bus terminal",
     "aloj.h2": "Three ways to <em>stay</em>",
     "aloj.p": "Choose how much privacy you want: a private room with shared bathroom and kitchen, a studio with everything of your own, or the whole house.",
-    "u.btn": "Check availability",
+    "u.btn": "Book",
     "u1.tag": "1 to 4 guests",
     "u1.h3": "Private rooms with lake view",
     "u1.sub": "Shared bathroom and kitchen",
