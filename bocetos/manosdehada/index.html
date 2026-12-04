@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabaña Manos de Hada · Piedras Blancas, Potrerillos, Mendoza</title>
+<meta name="description" content="Dos cabañas en Piedras Blancas, Potrerillos (Mendoza), con la cordillera en la ventana y el mar de nubes al amanecer. Consultá disponibilidad por WhatsApp.">
+<meta name="theme-color" content="#27323C">
+<link rel="icon" href="img/cartel.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500;1,700&family=Alegreya+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --niebla:#ECEEEA;
+  --niebla-2:#E1E5E1;
+  --pizarra:#27323C;
+  --pizarra-2:#364552;
+  --ocre:#D2A03A;
+  --alba:#F3C86E;
+  --jarilla:#6F7046;
+  --deck:#9A5B35;
+  --display:'Alegreya', Georgia, serif;
+  --texto:'Alegreya Sans', 'Segoe UI', system-ui, sans-serif;
+  --mono:'IBM Plex Mono', ui-monospace, monospace;
+  --ancho:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--texto);font-size:1.125rem;line-height:1.6;color:var(--pizarra);background:var(--niebla);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ocre);outline-offset:3px}
+.contenedor{width:min(var(--ancho),100% - 2.5rem);margin-inline:auto}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--jarilla)}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(2.2rem,6vw,3.6rem)}
+h2 em,h1 em{font-style:italic;font-weight:500}
+
+/* ---------- FIRMA: la línea de cordillera dibujada a mano ---------- */
+.cordon{display:block;width:100%;height:46px;overflow:visible;fill:none;stroke:var(--ocre);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.cordon.dibujada{animation:trazar 2.4s cubic-bezier(.6,.1,.3,1) forwards}
+@keyframes trazar{to{stroke-dashoffset:0}}
+
+/* ---------- BOTONES ---------- */
+.btn{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--texto);font-weight:700;font-size:1rem;text-decoration:none;padding:.95rem 1.5rem;border-radius:999px;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-ocre{background:var(--ocre);color:var(--pizarra)}
+.btn-ocre:hover{background:var(--alba)}
+.btn-linea{border-color:currentColor;background:transparent}
+.btn-linea:hover{background:rgba(255,255,255,.12)}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+.nav .contenedor{display:flex;align-items:center;justify-content:space-between;height:68px}
+.marca{font-family:var(--display);font-style:italic;font-weight:700;font-size:1.5rem;color:#fff;text-decoration:none;transition:color .3s}
+.nav-links{display:flex;align-items:center;gap:1.6rem;list-style:none}
+.nav-links a{color:#fff;text-decoration:none;font-weight:500;transition:color .3s}
+.nav-links .btn{padding:.6rem 1.15rem;color:var(--pizarra)}
+.nav.solida{background:rgba(236,238,234,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(39,50,60,.1)}
+.nav.solida .marca,.nav.solida .nav-links a:not(.btn){color:var(--pizarra)}
+@media (max-width:760px){.nav-links li:not(:last-child){display:none}}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--pizarra)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,36,44,.55) 0%,rgba(28,36,44,.15) 55%,rgba(28,36,44,0) 75%),linear-gradient(180deg,rgba(39,50,60,.55) 0%,rgba(39,50,60,.05) 25%,rgba(39,50,60,.2) 50%,rgba(28,36,44,.9) 100%)}
+.hero-texto{text-shadow:0 1px 18px rgba(20,26,32,.45)}
+.hero .eyebrow{text-shadow:0 1px 6px rgba(20,26,32,.8)}
+.hero-texto{position:relative;z-index:2;padding-block:7rem 3.2rem}
+.hero .eyebrow{color:var(--alba)}
+.hero h1{font-size:clamp(3rem,10.5vw,7.4rem);max-width:11ch;margin:.9rem 0 .4rem}
+.hero h1 em{color:var(--alba)}
+.hero .cordon{max-width:520px;margin:.2rem 0 1.3rem}
+.hero p.bajada{font-size:clamp(1.15rem,2.6vw,1.4rem);max-width:36ch;color:#e6e9e6}
+.hero-acciones{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.estrellas{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.6rem;font-family:var(--mono);font-size:.82rem;letter-spacing:.04em;color:#e6e9e6;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:.15rem}
+.estrellas b{color:var(--alba);font-weight:500;font-size:.95rem}
+
+/* ---------- HISTORIA ---------- */
+.historia{padding:clamp(4.5rem,11vw,8rem) 0}
+.historia .contenedor{display:grid;gap:3rem;align-items:center}
+@media (min-width:900px){.historia .contenedor{grid-template-columns:1.05fr .95fr;gap:5rem}}
+.historia h2{margin:.8rem 0 1.4rem}
+.historia p{max-width:52ch;margin-bottom:1.1rem}
+.historia p.grande{font-family:var(--display);font-style:italic;font-size:clamp(1.35rem,3vw,1.7rem);line-height:1.35;color:var(--pizarra-2)}
+.historia-foto{position:relative}
+.historia-foto>img{border-radius:6px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.sello{position:absolute;left:-14px;bottom:-34px;width:clamp(110px,22vw,150px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid var(--niebla);box-shadow:0 10px 30px rgba(39,50,60,.18)}
+.sello img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+
+/* ---------- CABAÑAS ---------- */
+.cabanas{padding:clamp(4.5rem,10vw,7rem) 0;background:var(--niebla-2)}
+.cabanas-intro{max-width:46rem;margin-bottom:3rem}
+.cabanas-intro h2{margin:.8rem 0 1rem}
+.unidad{display:grid;gap:2rem;margin-bottom:5rem}
+.unidad:last-child{margin-bottom:0}
+@media (min-width:900px){
+  .unidad{grid-template-columns:1.25fr 1fr;gap:4rem;align-items:start}
+  .unidad.invertida .unidad-fotos{order:2}
+}
+.unidad-fotos{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:.6rem;aspect-ratio:5/4}
+.unidad-fotos img{width:100%;height:100%;object-fit:cover;border-radius:5px;cursor:zoom-in}
+.unidad-fotos img:first-child{grid-row:1/3}
+.unidad .eyebrow{color:var(--deck)}
+.unidad h3{font-size:clamp(2rem,5vw,2.9rem);margin:.6rem 0 1rem}
+.unidad p{max-width:46ch;margin-bottom:1.4rem}
+.lista{list-style:none;display:grid;gap:.15rem;border-top:1px solid rgba(39,50,60,.15)}
+.lista li{display:flex;gap:.8rem;align-items:baseline;padding:.65rem 0;border-bottom:1px solid rgba(39,50,60,.15)}
+.lista li::before{content:"";flex:0 0 14px;height:8px;border-left:2px solid var(--ocre);border-bottom:2px solid var(--ocre);transform:rotate(-45deg) translateY(-3px)}
+.unidad .btn{margin-top:1.6rem}
+
+/* ---------- AMANECER ---------- */
+.amanecer{background:var(--pizarra);color:var(--niebla);padding:clamp(4.5rem,10vw,7rem) 0}
+.amanecer .eyebrow{color:var(--alba)}
+.amanecer h2{margin:.8rem 0 1rem;max-width:16ch}
+.amanecer h2 em{color:var(--alba)}
+.amanecer .intro{max-width:44rem;color:#c9d0d3}
+.panoramas{display:grid;gap:1.4rem;margin-top:3rem}
+.panorama{margin:0}
+.panorama img{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:4px;cursor:zoom-in}
+.panorama figcaption{font-family:var(--mono);font-size:.78rem;letter-spacing:.05em;color:#9fabb2;margin-top:.6rem}
+@media (min-width:900px){
+  .panoramas{grid-template-columns:1fr 1fr}
+  .panorama:first-child{grid-column:1/-1}
+}
+@media (max-width:600px){.panorama img{aspect-ratio:16/10}}
+.anecdota{margin-top:3.5rem;display:grid;gap:1.2rem;align-items:center;border-top:1px solid rgba(236,238,234,.15);padding-top:2.5rem}
+@media (min-width:900px){.anecdota{grid-template-columns:1.4fr 1fr}}
+.anecdota p{font-family:var(--display);font-style:italic;font-size:clamp(1.3rem,2.8vw,1.65rem);line-height:1.4;max-width:40ch}
+.anecdota a{font-family:var(--mono);font-size:.85rem;color:var(--alba);text-decoration:none;border-bottom:1px solid currentColor;justify-self:start}
+
+/* ---------- ENTORNO ---------- */
+.entorno{padding:clamp(4.5rem,10vw,7rem) 0}
+.entorno .contenedor{display:grid;gap:3rem}
+@media (min-width:900px){.entorno .contenedor{grid-template-columns:1fr 1fr;gap:5rem}}
+.entorno h2{margin:.8rem 0 1.2rem}
+.entorno p{max-width:46ch}
+.coordenadas{font-family:var(--mono);font-size:.85rem;color:var(--jarilla);margin-top:1.6rem;line-height:1.9}
+.cerca{list-style:none;border-top:1px solid rgba(39,50,60,.15)}
+.cerca li{padding:1.1rem 0;border-bottom:1px solid rgba(39,50,60,.15)}
+.cerca strong{display:block;font-family:var(--display);font-size:1.4rem;font-weight:700}
+.cerca span{color:var(--pizarra-2)}
+.entorno .btn{margin-top:1.8rem;color:var(--pizarra)}
+
+/* ---------- RESERVAR ---------- */
+.reservar{position:relative;padding:clamp(4.5rem,10vw,7rem) 0;color:#fff;overflow:hidden;background:var(--pizarra)}
+.reservar>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4}
+.reservar::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,36,44,.92) 0%,rgba(28,36,44,.6) 100%)}
+.reservar .contenedor{position:relative;z-index:2;display:grid;gap:2.5rem}
+@media (min-width:900px){.reservar .contenedor{grid-template-columns:.9fr 1.1fr;gap:4rem;align-items:center}}
+.reservar .eyebrow{color:var(--alba)}
+.reservar h2{margin:.8rem 0 1rem}
+.reservar h2 em{color:var(--alba)}
+.reservar p{color:#dfe4e4;max-width:38ch}
+.form{background:var(--niebla);color:var(--pizarra);border-radius:8px;padding:clamp(1.5rem,4vw,2.4rem);display:grid;gap:1.1rem;grid-template-columns:1fr 1fr}
+.campo{display:grid;gap:.35rem;grid-column:1/-1}
+.campo.medio{grid-column:span 1}
+@media (max-width:480px){.campo.medio{grid-column:1/-1}}
+.campo label{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--jarilla)}
+.campo input,.campo select{font:inherit;font-size:1.05rem;color:var(--pizarra);background:#fff;border:1.5px solid #cfd5d2;border-radius:6px;padding:.8rem .9rem;width:100%;min-height:50px}
+.campo input:focus,.campo select:focus{outline:none;border-color:var(--ocre);box-shadow:0 0 0 3px rgba(210,160,58,.25)}
+.form .btn{grid-column:1/-1;justify-content:center;margin-top:.4rem}
+.reservar .form-nota{grid-column:1/-1;font-size:.92rem;color:var(--pizarra-2);max-width:none}
+.form-error{grid-column:1/-1;font-size:.95rem;color:#9b2f1f;font-weight:500;min-height:0}
+
+/* ---------- AUTOR ---------- */
+.autor{background:var(--ocre);color:var(--pizarra);padding:clamp(3.5rem,8vw,5.5rem) 0;text-align:center}
+.autor .eyebrow{color:var(--pizarra)}
+.autor h2{font-size:clamp(1.9rem,5vw,3rem);margin:.9rem auto 1rem;max-width:18ch}
+.autor p{max-width:46ch;margin:0 auto 1.8rem}
+.autor .btn{background:var(--pizarra);color:var(--niebla)}
+.autor .btn:hover{background:var(--pizarra-2)}
+
+/* ---------- FOOTER ---------- */
+footer{background:#1E272F;color:#b8c2c6;padding:3.5rem 0 2rem;font-size:1rem}
+.footer-grid{display:grid;gap:2rem}
+@media (min-width:760px){.footer-grid{grid-template-columns:1.3fr 1fr 1fr}}
+footer .marca{color:var(--niebla);font-size:1.8rem}
+footer h4{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--alba);font-weight:500;margin-bottom:.7rem}
+footer a{text-decoration:none}
+footer a:hover{color:var(--alba)}
+footer ul{list-style:none;display:grid;gap:.35rem}
+.footer-base{margin-top:2.8rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between;font-size:.9rem}
+.footer-base a{color:var(--alba)}
+
+/* ---------- WHATSAPP + LIGHTBOX ---------- */
+.wa-flotante{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .2s}
+.wa-flotante:hover{transform:scale(1.07)}
+.wa-flotante svg{width:30px;height:30px;fill:#fff}
+.visor{position:fixed;inset:0;z-index:80;background:rgba(20,26,32,.94);display:none;align-items:center;justify-content:center;padding:1.2rem}
+.visor.abierto{display:flex}
+.visor img{max-height:90vh;max-width:100%;border-radius:4px}
+.visor button{position:absolute;top:14px;right:16px;background:none;border:0;color:#fff;font-size:2.4rem;line-height:1;cursor:pointer;padding:.3rem .6rem}
+
+/* ---------- APARICIÓN ---------- */
+.aparece{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.aparece.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .aparece{opacity:1;transform:none;transition:none}
+  .cordon{stroke-dashoffset:0}
+  .cordon.dibujada{animation:none}
+  .btn:hover,.wa-flotante:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- La línea del cordón: se reutiliza como firma en toda la página -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="trazo-cordon" pathLength="1" vector-effect="non-scaling-stroke" d="M0,40 C14,38 22,33 34,34 S52,26 62,28 L78,16 C84,12 88,14 92,18 L104,10 C110,4 116,6 120,12 L132,24 C138,28 146,22 152,24 S170,32 182,30 L196,22 C202,18 208,20 214,24 S232,34 246,33 C258,32 266,38 280,39 S300,36 312,40 L330,36 C340,34 352,40 364,41 S388,40 400,42"/>
+  </defs>
+</svg>
+
+<nav class="nav" id="nav">
+  <div class="contenedor">
+    <a href="#inicio" class="marca">Manos de Hada</a>
+    <ul class="nav-links">
+      <li><a href="#cabanas">Cabañas</a></li>
+      <li><a href="#amanecer">El lugar</a></li>
+      <li><a href="#entorno">Cómo llegar</a></li>
+      <li><a href="#reservar" class="btn btn-ocre">Reservar</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <img src="img/mar-de-nubes.jpg" alt="Amanecer en Piedras Blancas: el sol sale sobre un mar de nubes que cubre el valle, con la cordillera de fondo">
+  <div class="contenedor hero-texto">
+    <span class="eyebrow">Piedras Blancas · Potrerillos · Mendoza</span>
+    <h1>Arriba de las <em>nubes</em></h1>
+    <svg class="cordon" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true"><use href="#trazo-cordon"/></svg>
+    <p class="bajada">Dos cabañas al pie de la cordillera, con la montaña en cada ventana y, algunas mañanas, el valle entero tapado de nubes a tus pies.</p>
+    <div class="hero-acciones">
+      <a href="#reservar" class="btn btn-ocre">Consultar disponibilidad</a>
+      <a href="#cabanas" class="btn btn-linea">Ver las cabañas</a>
+    </div>
+    <a class="estrellas" href="https://maps.app.goo.gl/dj1kKprwQmUwU3D1A" target="_blank" rel="noopener"><b>★ 4,7</b> en Google · leé las reseñas</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="historia" id="historia">
+    <div class="contenedor">
+      <div class="aparece">
+        <span class="eyebrow">Quiénes somos</span>
+        <h2>Hechas a mano, <em>de a una</em></h2>
+        <p class="grande">Somos una pareja que dejó Buenos Aires para vivir al pie de la cordillera.</p>
+        <p>Él trabajó toda la vida en la construcción, y las cabañas de Manos de Hada se fueron levantando de a una, con oficio y sin apuro. Hoy alquilamos dos, y ya estamos terminando la tercera.</p>
+        <p>Vivimos en el mismo predio, así que si necesitás algo durante tu estadía, estamos a unos pasos.</p>
+      </div>
+      <div class="historia-foto aparece">
+        <img src="img/grande-exterior.jpg" alt="La Cabaña Grande, de revoque ocre y postigos de madera, detrás de una tranquera" loading="lazy">
+        <div class="sello"><img src="img/cartel.jpg" alt="Cartel de madera tallado con el nombre Manos de Hada, con los cerros nevados detrás" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cabanas" id="cabanas">
+    <div class="contenedor">
+      <div class="cabanas-intro aparece">
+        <span class="eyebrow">Las cabañas</span>
+        <h2>Dos casas, <em>la misma vista</em></h2>
+        <p>Una amplia para venir en familia o con amigos, y un monoambiente sobre un deck de madera, ideal para una escapada de dos.</p>
+      </div>
+
+      <article class="unidad aparece">
+        <div class="unidad-fotos">
+          <img src="img/grande-living.jpg" alt="Living de la Cabaña Grande con sillones y dos ventanales hacia los cerros" loading="lazy">
+          <img src="img/grande-dormitorio.jpg" alt="Dormitorio con cama matrimonial y ventana a la montaña" loading="lazy">
+          <img src="img/grande-comedor.jpg" alt="Comedor con mesa redonda y seis sillas de madera" loading="lazy">
+        </div>
+        <div>
+          <span class="eyebrow">Para familias o grupos</span>
+          <h3>La Cabaña Grande</h3>
+          <p>Luminosa, con ventanales de esquina que encuadran la cordillera desde el living. Tiene un comedor amplio para compartir la mesa y ambientes separados para descansar.</p>
+          <ul class="lista">
+            <li>Living con ventanales hacia los cerros</li>
+            <li>Comedor con mesa para seis</li>
+            <li>Dormitorio con cama matrimonial</li>
+            <li>Segundo ambiente con cama individual</li>
+            <li>Calefacción y TV</li>
+          </ul>
+          <a href="#reservar" class="btn btn-ocre" data-unidad="Cabaña Grande">Consultar la Cabaña Grande</a>
+        </div>
+      </article>
+
+      <article class="unidad invertida aparece">
+        <div class="unidad-fotos">
+          <img src="img/monoambiente-interior.jpg" alt="Interior del monoambiente con cama matrimonial, cocina y heladera" loading="lazy">
+          <img src="img/monoambiente-deck.jpg" alt="Monoambiente con deck de madera elevado y cerros nevados al fondo" loading="lazy">
+          <img src="img/helada-cordillera.jpg" alt="El monoambiente amarillo en una mañana de helada, con la montaña nevada detrás" loading="lazy">
+        </div>
+        <div>
+          <span class="eyebrow">Para una escapada de dos</span>
+          <h3>El Monoambiente</h3>
+          <p>Chiquito y completo, levantado sobre un deck de madera para mirar los cerros con el mate en la mano. Todo en un solo ambiente cálido, con su cocina y su baño.</p>
+          <ul class="lista">
+            <li>Cama matrimonial</li>
+            <li>Cocina con anafe, bacha y heladera</li>
+            <li>Baño privado con agua caliente</li>
+            <li>Deck de madera con vista a la montaña</li>
+            <li>TV</li>
+          </ul>
+          <a href="#reservar" class="btn btn-ocre" data-unidad="Monoambiente">Consultar el Monoambiente</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="amanecer" id="amanecer">
+    <div class="contenedor">
+      <div class="aparece">
+        <span class="eyebrow">El lugar</span>
+        <h2>Lo que se ve <em>al despertar</em></h2>
+        <p class="intro">Piedras Blancas está en altura, sobre el valle de Potrerillos. En las mañanas frías las nubes quedan abajo, y en invierno la helada pinta de blanco todo el campo.</p>
+      </div>
+      <div class="panoramas">
+        <figure class="panorama aparece">
+          <img src="img/mar-de-nubes.jpg" alt="Mar de nubes sobre el valle al amanecer, visto desde Manos de Hada" loading="lazy">
+          <figcaption>Mar de nubes sobre el valle, al amanecer</figcaption>
+        </figure>
+        <figure class="panorama aparece">
+          <img src="img/helada-cordillera.jpg" alt="Campo escarchado y cerros nevados con el monoambiente amarillo" loading="lazy">
+          <figcaption>Mañana de helada, con nieve en los cerros</figcaption>
+        </figure>
+        <figure class="panorama aparece">
+          <img src="img/amanecer-tranquera.jpg" alt="Tranquera de madera con el sol saliendo sobre el valle nublado" loading="lazy">
+          <figcaption>La tranquera, a primera hora</figcaption>
+        </figure>
+      </div>
+      <div class="anecdota aparece">
+        <p>Las primeras fotos de Manos de Hada en Google las subió un huésped de Santa Fe que se despertó con todo nevado y no pudo parar de sacar fotos.</p>
+        <a href="https://maps.app.goo.gl/dj1kKprwQmUwU3D1A" target="_blank" rel="noopener">★ 4,7 · Ver las reseñas de los huéspedes →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="entorno" id="entorno">
+    <div class="contenedor">
+      <div class="aparece">
+        <span class="eyebrow">Dónde estamos</span>
+        <h2>Piedras Blancas, <em>Potrerillos</em></h2>
+        <p>Un paraje tranquilo de Potrerillos, en Luján de Cuyo, con la precordillera alrededor. Lejos del ruido, y a mano de todo lo que ofrece la montaña mendocina.</p>
+        <p class="coordenadas">33°01′54″ S · 69°18′20″ O<br>Plus Code XM9V+8R</p>
+        <a class="btn btn-ocre" href="https://maps.app.goo.gl/dj1kKprwQmUwU3D1A" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+      <ul class="cerca aparece">
+        <li><strong>Embalse Potrerillos</strong><span>El lago turquesa del dique, para recorrer y mirar el atardecer.</span></li>
+        <li><strong>Río Mendoza</strong><span>Rafting y kayak en uno de los ríos de montaña más conocidos del país.</span></li>
+        <li><strong>Vallecitos y el Cordón del Plata</strong><span>Caminatas de altura y nieve en invierno.</span></li>
+        <li><strong>Ruta 7 a Alta Montaña</strong><span>El camino a Uspallata, Puente del Inca y el Aconcagua.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="reservar" id="reservar">
+    <img src="img/amanecer-tranquera.jpg" alt="" loading="lazy">
+    <div class="contenedor">
+      <div class="aparece">
+        <span class="eyebrow">Reservas</span>
+        <h2>Contanos <em>cuándo venís</em></h2>
+        <svg class="cordon" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true" style="max-width:340px;margin-bottom:1.2rem"><use href="#trazo-cordon"/></svg>
+        <p>Completá tus fechas y te respondemos por WhatsApp con la disponibilidad y el precio.</p>
+      </div>
+      <form class="form aparece" id="form-reserva" novalidate>
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" type="text" autocomplete="name" required placeholder="Tu nombre">
+        </div>
+        <div class="campo medio">
+          <label for="personas">Cantidad de personas</label>
+          <input id="personas" name="personas" type="number" min="1" max="20" inputmode="numeric" required placeholder="2">
+        </div>
+        <div class="campo medio">
+          <label for="unidad">Cabaña</label>
+          <select id="unidad" name="unidad">
+            <option value="Cualquiera">La que esté libre</option>
+            <option value="Cabaña Grande">Cabaña Grande</option>
+            <option value="Monoambiente">Monoambiente</option>
+          </select>
+        </div>
+        <div class="campo medio">
+          <label for="checkin">Check in</label>
+          <input id="checkin" name="checkin" type="date" required>
+        </div>
+        <div class="campo medio">
+          <label for="checkout">Check out</label>
+          <input id="checkout" name="checkout" type="date" required>
+        </div>
+        <p class="form-error" id="form-error" role="alert"></p>
+        <button type="submit" class="btn btn-ocre">Enviar consulta por WhatsApp</button>
+        <p class="form-nota">Se abre WhatsApp con tu consulta lista para enviar.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="autor">
+    <div class="contenedor">
+      <span class="eyebrow">Diseño web</span>
+      <h2>Este boceto lo diseñó Teo Cicciari</h2>
+      <p>¿Tenés un hospedaje o un emprendimiento y querés una página como esta? Pedí la tuya: diseño a medida, pensado para que te consulten y reserven directo.</p>
+      <a class="btn" href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Ver referencias y precios</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="contenedor">
+    <div class="footer-grid">
+      <div>
+        <a href="#inicio" class="marca">Manos de Hada</a>
+        <p style="margin-top:.6rem;max-width:30ch">Cabañas en Piedras Blancas, Potrerillos, Mendoza.</p>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="https://wa.me/5491141441744" target="_blank" rel="noopener">WhatsApp 11 4144-1744</a></li>
+          <li><a href="tel:+5491141441744">Llamar: 011 15-4144-1744</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ubicación</h4>
+        <ul>
+          <li>Piedras Blancas, Potrerillos</li>
+          <li>Luján de Cuyo, Mendoza</li>
+          <li><a href="https://maps.app.goo.gl/dj1kKprwQmUwU3D1A" target="_blank" rel="noopener">Ver en Google Maps</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© <span id="anio"></span> Cabaña Manos de Hada · <span id="fecha-hoy"></span></span>
+      <span>Boceto diseñado por Teo Cicciari — <a href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Mirá más referencias y precios</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-flotante" href="https://wa.me/5491141441744?text=Hola!%20Quer%C3%ADa%20consultar%20disponibilidad%20en%20Manos%20de%20Hada." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 9.9 5.1 16 5.1S27 9.9 27 15.8 22.1 26.4 16 26.4zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2.1-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.1 2.9 1.1 3.5.9 4.1.8.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.7-.4z"/></svg>
+</a>
+
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button type="button" aria-label="Cerrar">×</button>
+  <img src="" alt="">
+</div>
+
+<script>
+  // Fecha dinámica del footer
+  const hoy = new Date();
+  document.getElementById('anio').textContent = hoy.getFullYear();
+  document.getElementById('fecha-hoy').textContent = hoy.toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' });
+
+  // Nav sólida al scrollear
+  const nav = document.getElementById('nav');
+  const marcarNav = () => nav.classList.toggle('solida', window.scrollY > 60);
+  marcarNav();
+  window.addEventListener('scroll', marcarNav, { passive: true });
+
+  // Apariciones y trazo del cordón
+  const io = new IntersectionObserver((entradas) => {
+    entradas.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add(e.target.classList.contains('cordon') ? 'dibujada' : 'visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.aparece, .cordon').forEach(el => io.observe(el));
+
+  // Botones de cada cabaña preseleccionan la unidad
+  const selUnidad = document.getElementById('unidad');
+  document.querySelectorAll('[data-unidad]').forEach(b => b.addEventListener('click', () => { selUnidad.value = b.dataset.unidad; }));
+
+  // Visor de fotos
+  const visor = document.getElementById('visor');
+  const visorImg = visor.querySelector('img');
+  document.querySelectorAll('.unidad-fotos img, .panorama img').forEach(img => {
+    img.addEventListener('click', () => {
+      visorImg.src = img.src; visorImg.alt = img.alt;
+      visor.classList.add('abierto');
+      visor.querySelector('button').focus();
+    });
+  });
+  const cerrarVisor = () => visor.classList.remove('abierto');
+  visor.addEventListener('click', (e) => { if (e.target !== visorImg) cerrarVisor(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarVisor(); });
+
+  // Formulario de reserva → WhatsApp
+  const WA = '5491141441744';
+  const form = document.getElementById('form-reserva');
+  const err = document.getElementById('form-error');
+  const ci = document.getElementById('checkin');
+  const co = document.getElementById('checkout');
+  const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  ci.min = iso(hoy);
+  co.min = iso(new Date(hoy.getTime() + 86400000));
+  ci.addEventListener('change', () => {
+    if (!ci.value) return;
+    const sig = new Date(ci.value + 'T12:00:00'); sig.setDate(sig.getDate() + 1);
+    co.min = iso(sig);
+    if (co.value && co.value <= ci.value) co.value = '';
+  });
+  const fmt = v => new Date(v + 'T12:00:00').toLocaleDateString('es-AR', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    err.textContent = '';
+    const nombre = form.nombre.value.trim();
+    const personas = parseInt(form.personas.value, 10);
+    if (!nombre) { err.textContent = 'Escribí tu nombre.'; form.nombre.focus(); return; }
+    if (!personas || personas < 1) { err.textContent = 'Indicá cuántas personas vienen.'; form.personas.focus(); return; }
+    if (!ci.value) { err.textContent = 'Elegí la fecha de check in.'; ci.focus(); return; }
+    if (!co.value) { err.textContent = 'Elegí la fecha de check out.'; co.focus(); return; }
+    if (co.value <= ci.value) { err.textContent = 'El check out tiene que ser después del check in.'; co.focus(); return; }
+    const noches = Math.round((new Date(co.value) - new Date(ci.value)) / 86400000);
+    const unidad = selUnidad.value === 'Cualquiera' ? 'la que esté libre' : selUnidad.value;
+    const msg = `¡Hola! Quería consultar disponibilidad en Manos de Hada.\n\n` +
+      `• Nombre: ${nombre}\n` +
+      `• Personas: ${personas}\n` +
+      `• Cabaña: ${unidad}\n` +
+      `• Check in: ${fmt(ci.value)}\n` +
+      `• Check out: ${fmt(co.value)} (${noches} ${noches === 1 ? 'noche' : 'noches'})\n\n¡Gracias!`;
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  });
+</script>
+</body>
+</html>
