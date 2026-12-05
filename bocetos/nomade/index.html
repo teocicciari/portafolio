@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=Stardos+Stencil:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 <style>
 :root{
   --rocio:#E3E8DC; --pileta-luz:#D9EAE5; --paja:#EAD9B4; --noche:#10151B;
@@ -98,32 +99,38 @@ html[data-sky="noche"] .sello-noche{display:block}
 .cabecera h2{font-size:clamp(2.2rem, 5.6vw, 3.8rem)}
 .cabecera p{color:var(--muted)}
 
-/* lofts */
-.lofts{display:grid; gap:48px}
-@media (min-width:820px){ .lofts{grid-template-columns:1fr 1fr; gap:40px} }
-.loft{display:grid; gap:1.1rem}
-.loft-fotos{position:relative; padding-right:18%; padding-bottom:12%}
-.loft-fotos .principal{aspect-ratio:4/5; object-fit:cover; width:100%; border-radius:4px}
-.loft-fotos .detalle{
-  position:absolute; right:0; bottom:0; width:42%; aspect-ratio:3/4; object-fit:cover;
-  border-radius:4px; border:6px solid var(--bg); transition:border-color 1.2s ease;
+/* lofts: una ficha por loft, con galería deslizable */
+.lofts{display:grid; gap:clamp(72px, 10vw, 120px)}
+.ficha{display:grid; gap:1.6rem}
+@media (min-width:880px){
+  .ficha{grid-template-columns:minmax(0, 1.1fr) minmax(0, .9fr); gap:56px; align-items:center}
+  .ficha.invertida .ficha-texto{order:-1}
 }
-.loft h3{font-size:clamp(1.9rem, 4vw, 2.5rem)}
+.ficha-texto{display:grid; gap:1rem; align-content:start}
+.ficha h3{font-size:clamp(1.9rem, 4vw, 2.6rem)}
+.ficha .intro{color:var(--muted); max-width:32em}
+.ficha .btn{justify-self:start; margin-top:.4rem}
+.etiqueta{justify-self:start; font-size:.72rem; font-weight:600; letter-spacing:.16em; text-transform:uppercase; padding:.4em .85em; border-radius:999px; background:var(--accent); color:var(--on-accent); transition:background-color 1.2s ease, color 1.2s ease}
 .loft-meta{display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; color:var(--muted); font-size:.95rem}
 .loft-meta b{color:var(--ink); font-weight:600}
-.loft .btn{justify-self:start; margin-top:.3rem}
 
-/* loft superior: ficha destacada a todo el ancho */
-.loft.superior{gap:1.6rem; padding-top:clamp(40px, 6vw, 64px); border-top:1px solid var(--line)}
-.superior-texto{display:grid; gap:1rem; align-content:start}
-.superior-texto .nuevo{justify-self:start; font-size:.72rem; font-weight:600; letter-spacing:.16em; text-transform:uppercase; padding:.4em .85em; border-radius:999px; background:var(--accent); color:var(--on-accent); transition:background-color 1.2s ease, color 1.2s ease}
-.superior-texto p.intro{color:var(--muted); max-width:32em}
-.superior-texto .chips{margin:0}
-.tira{display:grid; grid-template-columns:repeat(3, 1fr); gap:8px}
-.tira img{aspect-ratio:3/4; object-fit:cover; width:100%; border-radius:4px}
-@media (min-width:820px){
-  .loft.superior{grid-column:1 / -1; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center}
-}
+/* carrusel de fotos (se desliza con el dedo o con las flechas) */
+.carrusel-pista{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; border-radius:4px; scrollbar-width:none; overscroll-behavior-x:contain}
+.carrusel-pista::-webkit-scrollbar{display:none}
+.carrusel-pista img{flex:0 0 100%; width:100%; aspect-ratio:4/5; object-fit:cover; scroll-snap-align:start}
+.carrusel-barra{display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-top:.9rem}
+.puntos{display:flex; gap:7px; flex-wrap:wrap}
+.puntos span{width:7px; height:7px; border-radius:50%; background:var(--line); transition:background-color .3s ease, transform .3s ease}
+.puntos span.activo{background:var(--ink); transform:scale(1.3)}
+.flechas{display:flex; gap:.5rem}
+.flechas button{width:44px; height:44px; border-radius:50%; border:1.5px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; display:grid; place-items:center; font-size:.95rem; transition:border-color .2s ease, opacity .2s ease}
+.flechas button:hover{border-color:var(--ink)}
+.flechas button:disabled{opacity:.3; cursor:default}
+
+/* servicios con íconos: recuadro redondeado con el ícono en un círculo */
+.iconos{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.5rem}
+.iconos li{display:flex; align-items:center; gap:.6rem; border:1px solid var(--line); border-radius:999px; padding:.3rem .95rem .3rem .3rem; font-size:.92rem; font-weight:500}
+.icono{flex:none; width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font-size:.85rem; background:color-mix(in srgb, var(--accent) 14%, transparent); color:var(--accent); transition:background-color 1.2s ease, color 1.2s ease}
 
 /* servicios */
 .servicios{display:grid; gap:40px}
@@ -131,13 +138,10 @@ html[data-sky="noche"] .sello-noche{display:block}
 .lista-servicios{list-style:none; margin:0; padding:0; columns:1}
 @media (min-width:560px){ .lista-servicios{columns:2; column-gap:40px} }
 .lista-servicios li{
-  break-inside:avoid; display:flex; gap:.8rem; align-items:baseline;
-  padding:.85rem 0; border-top:1px solid var(--line); font-weight:500;
+  break-inside:avoid; display:flex; gap:.9rem; align-items:center;
+  padding:.8rem 0; border-top:1px solid var(--line); font-weight:500;
 }
-.lista-servicios li::before{
-  content:""; flex:none; width:9px; height:9px; border-radius:50%;
-  background:var(--ink); transform:translateY(-1px);
-}
+.lista-servicios .icono{width:40px; height:40px; font-size:.95rem}
 .lista-servicios small{display:block; color:var(--muted); font-weight:400; font-size:.88rem}
 
 /* ---------- un día en la parada ---------- */
@@ -229,6 +233,29 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
 .dato a:hover{text-decoration:underline; text-underline-offset:4px}
 .dato .sub{font-size:.9rem; color:var(--muted); font-weight:400}
 
+/* ---------- reseñas ---------- */
+.resenas{display:grid; gap:16px}
+@media (min-width:820px){ .resenas{grid-template-columns:repeat(3, 1fr)} }
+.resena{border:1px solid var(--line); border-radius:6px; padding:26px; display:grid; gap:.7rem; align-content:start; background:var(--surface); transition:background-color 1.2s ease}
+.resena .estrellas{color:var(--sol); letter-spacing:.2em; font-size:.9rem}
+.resena p{color:var(--ink)}
+.resena small{font-size:.8rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+.resenas-pie{margin-top:28px; display:flex; flex-wrap:wrap; gap:.75rem}
+.anfitriona{margin:0 0 clamp(36px, 5vw, 56px); padding-left:clamp(18px, 3vw, 32px); border-left:3px solid var(--accent); max-width:46rem; transition:border-color 1.2s ease}
+.anfitriona blockquote{margin:0; font-family:var(--display); font-size:clamp(1.35rem, 2.8vw, 1.9rem); line-height:1.25}
+.anfitriona figcaption{margin-top:.9rem; font-size:.85rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+
+/* ---------- mapa ---------- */
+.mapa{margin-top:36px; border-radius:6px; overflow:hidden; border:1px solid var(--line)}
+.mapa iframe{display:block; width:100%; height:clamp(300px, 45vw, 440px); border:0}
+
+/* ---------- whatsapp flotante ---------- */
+.wa-flotante{position:fixed; right:clamp(16px, 3vw, 28px); bottom:clamp(16px, 3vw, 28px); z-index:40; width:60px; height:60px; border-radius:50%; background:#25D366; color:#fff; display:grid; place-items:center; font-size:2rem; text-decoration:none; box-shadow:0 10px 26px rgba(0,0,0,.28); transition:transform .2s ease}
+.wa-flotante:hover{transform:scale(1.07)}
+.wa-flotante span{position:absolute; right:72px; white-space:nowrap; background:var(--tero); color:var(--hueso); font:500 .88rem/1 var(--body); padding:.7em .95em; border-radius:8px; opacity:0; transform:translateX(6px); transition:opacity .2s ease, transform .2s ease; pointer-events:none}
+.wa-flotante:hover span,.wa-flotante:focus-visible span{opacity:1; transform:none}
+.footer{padding-bottom:110px}
+
 /* ---------- autor ---------- */
 .autor{
   border:1px solid var(--line); border-radius:6px; padding:clamp(28px, 5vw, 56px);
@@ -265,6 +292,7 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
       <li><a href="#lofts">Lofts</a></li>
       <li><a href="#servicios">Servicios</a></li>
       <li><a href="#un-dia">Un día acá</a></li>
+      <li><a href="#resenas">Reseñas</a></li>
       <li><a href="#contacto">Ubicación</a></li>
     </ul>
     <a class="btn btn-accent" href="#reservar">Reservar</a>
@@ -280,7 +308,7 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
     <div class="hero-texto">
       <p class="eyebrow">Lofts de campo · Los Cardales</p>
       <h1>Si sos nómade, <em>tenés dónde parar.</em></h1>
-      <p class="hero-lead">Silencios de autor y turismo rural en Exaltación de la Cruz. Tres lofts de campo, piscina con climatización solar, parque, fogoneros y desayuno casero.</p>
+      <p class="hero-lead">Silencios de autor y turismo rural en un pequeño barrio perimetrado, a 1,2 km del pueblo de Los Cardales. Tres lofts de campo, piscina climatizada con playa húmeda, parque, fogoneros, desayuno casero y tragos de autor.</p>
       <div class="hero-ctas">
         <a class="btn btn-accent" href="#reservar">Consultar fechas</a>
         <a class="btn btn-line" href="https://wa.me/541134190859" target="_blank" rel="noopener">Escribir por WhatsApp</a>
@@ -293,45 +321,106 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
       <div class="cabecera">
         <p class="eyebrow">Nuestros lofts</p>
         <h2>Tres lofts, nada más.</h2>
-        <p>Por eso acá hay silencio. Los lofts de la Piscina y del Jardín son para 2 o 3 personas, con cama doble, cama de día y baño propio. El Nórdico Superior suma cama queen, TV y baño completo.</p>
+        <p>Por eso acá hay silencio. Los lofts de la Piscina y del Jardín son para 2 o 3 personas, con cama matrimonial, cama individual, kitchenette y baño completo. El Nórdico Superior, para 2, suma cama queen, TV, bidet y antebaño.</p>
       </div>
       <div class="lofts">
-        <article class="loft">
-          <div class="loft-fotos">
-            <img class="principal" src="img/loft-mostaza-cama.jpg" alt="Cama doble con toallas y almohadones en el Loft de la Piscina" loading="lazy" width="1200" height="1600">
-            <img class="detalle" src="img/loft-mostaza-sillon.jpg" alt="Cama de día junto a la ventana" loading="lazy" width="1200" height="1600">
+        <article class="ficha">
+          <div class="carrusel" aria-roledescription="carrusel" aria-label="Fotos del Loft de la Piscina">
+            <div class="carrusel-pista" tabindex="0">
+              <img src="img/loft-mostaza-cama.jpg" alt="Cama doble con toallas y almohadones en el Loft de la Piscina" loading="lazy" width="1200" height="1600">
+              <img src="img/loft-mostaza-sillon.jpg" alt="Cama de día junto a la ventana" loading="lazy" width="1200" height="1600">
+              <img src="img/kitchenette.jpg" alt="Rincón de cocina con pava, tostadora y vajilla" loading="lazy" width="1200" height="1600">
+              <img src="img/bano-1.jpg" alt="Baño con ducha y bacha de piedra" loading="lazy" width="1200" height="1600">
+            </div>
+            <div class="carrusel-barra">
+              <div class="puntos" aria-hidden="true"></div>
+              <div class="flechas">
+                <button type="button" class="ant" aria-label="Foto anterior"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+                <button type="button" class="sig" aria-label="Foto siguiente"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+              </div>
+            </div>
           </div>
-          <h3>Loft de la Piscina</h3>
-          <p class="loft-meta"><span><b>2 o 3</b> personas</span><span>Cama doble + cama de día</span></p>
-          <a class="btn btn-line" href="#reservar" data-loft="Loft de la Piscina">Consultar este loft</a>
-        </article>
-        <article class="loft">
-          <div class="loft-fotos">
-            <img class="principal" src="img/loft-azul-cama.jpg" alt="Cama doble con acolchado azul en el Loft del Jardín" loading="lazy" width="1200" height="1600">
-            <img class="detalle" src="img/loft-azul-sillon.jpg" alt="Cama de día con cajones de madera" loading="lazy" width="1200" height="1600">
-          </div>
-          <h3>Loft del Jardín</h3>
-          <p class="loft-meta"><span><b>2 o 3</b> personas</span><span>Cama doble + cama de día</span></p>
-          <a class="btn btn-line" href="#reservar" data-loft="Loft del Jardín">Consultar este loft</a>
-        </article>
-        <article class="loft superior">
-          <div class="loft-fotos">
-            <img class="principal" src="img/nordico-cama.jpg" alt="Dormitorio del Loft Nórdico Superior, revestido en madera, con cama queen y ventanas al parque" loading="lazy" width="1200" height="1600">
-            <img class="detalle" src="img/nordico-cocina.jpg" alt="Kitchenette con anafe de inducción, horno eléctrico y alacenas negras" loading="lazy" width="1200" height="1600">
-          </div>
-          <div class="superior-texto">
-            <span class="nuevo">Nuevo</span>
-            <h3>Loft Nórdico Superior</h3>
-            <p class="loft-meta"><span><b>Cama queen</b></span><span>Baño completo con antebaño</span></p>
-            <p class="intro">Todo en madera, con luz de parque entrando por tres ventanas. A los servicios de la parada les suma:</p>
-            <ul class="chips">
-              <li>TV</li><li>Baño completo con bidet</li><li>Antebaño</li><li>Kitchenette con anafe y horno</li><li>Aire acondicionado</li><li>Deck propio con pérgola</li>
+          <div class="ficha-texto">
+            <h3>Loft de la Piscina</h3>
+            <p class="loft-meta"><span><b>2 o 3</b> personas</span><span>Cama matrimonial + individual</span></p>
+            <p class="intro">Luminoso, con un ventanal a la piscina desde el dormitorio y decorado con armonía: cama matrimonial, estar con desayunador y cama individual, pequeña cocina equipada y baño completo.</p>
+            <ul class="iconos">
+              <li><span class="icono"><i class="fa-solid fa-user-group" aria-hidden="true"></i></span>2 o 3 personas</li>
+              <li><span class="icono"><i class="fa-solid fa-bed" aria-hidden="true"></i></span>Cama matrimonial</li>
+              <li><span class="icono"><i class="fa-solid fa-couch" aria-hidden="true"></i></span>Cama individual</li>
+              <li><span class="icono"><i class="fa-solid fa-shower" aria-hidden="true"></i></span>Baño completo con toallero eléctrico</li>
+              <li><span class="icono"><i class="fa-solid fa-kitchen-set" aria-hidden="true"></i></span>Cocina con anafe, horno y frigobar</li>
+              <li><span class="icono"><i class="fa-solid fa-snowflake" aria-hidden="true"></i></span>Aire acondicionado y calefacción</li>
+              <li><span class="icono"><i class="fa-solid fa-wifi" aria-hidden="true"></i></span>Wifi y zona de trabajo</li>
             </ul>
-            <div class="tira">
+            <a class="btn btn-line" href="#reservar" data-loft="Loft de la Piscina">Consultar este loft</a>
+          </div>
+        </article>
+        <article class="ficha invertida">
+          <div class="carrusel" aria-roledescription="carrusel" aria-label="Fotos del Loft del Jardín">
+            <div class="carrusel-pista" tabindex="0">
+              <img src="img/loft-azul-cama.jpg" alt="Cama matrimonial con acolchado azul en el Loft del Jardín" loading="lazy" width="1200" height="1600">
+              <img src="img/loft-azul-sillon.jpg" alt="Cama individual con cajones de madera en la zona de estar" loading="lazy" width="1200" height="1600">
+              <img src="img/loft-frente.jpg" alt="Frente del loft con galería y sillas" loading="lazy" width="1200" height="1600">
+              <img src="img/bano-2.jpg" alt="Espejo de mosaico sobre la bacha del baño" loading="lazy" width="1200" height="1600">
+            </div>
+            <div class="carrusel-barra">
+              <div class="puntos" aria-hidden="true"></div>
+              <div class="flechas">
+                <button type="button" class="ant" aria-label="Foto anterior"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+                <button type="button" class="sig" aria-label="Foto siguiente"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+              </div>
+            </div>
+          </div>
+          <div class="ficha-texto">
+            <h3>Loft del Jardín</h3>
+            <p class="loft-meta"><span><b>2 o 3</b> personas</span><span>Cama matrimonial + individual</span></p>
+            <p class="intro">Luminoso, con vista al parque y a la piscina: cama matrimonial, zona de estar con cama individual, kitchenette, baño completo y una barra desayunadora para el desayuno casero o para trabajar.</p>
+            <ul class="iconos">
+              <li><span class="icono"><i class="fa-solid fa-user-group" aria-hidden="true"></i></span>2 o 3 personas</li>
+              <li><span class="icono"><i class="fa-solid fa-bed" aria-hidden="true"></i></span>Cama matrimonial</li>
+              <li><span class="icono"><i class="fa-solid fa-couch" aria-hidden="true"></i></span>Cama individual</li>
+              <li><span class="icono"><i class="fa-solid fa-shower" aria-hidden="true"></i></span>Baño completo con toallero eléctrico</li>
+              <li><span class="icono"><i class="fa-solid fa-kitchen-set" aria-hidden="true"></i></span>Kitchenette con anafe, horno y frigobar</li>
+              <li><span class="icono"><i class="fa-solid fa-snowflake" aria-hidden="true"></i></span>Aire acondicionado y calefacción</li>
+              <li><span class="icono"><i class="fa-solid fa-wifi" aria-hidden="true"></i></span>Wifi y barra para trabajar</li>
+            </ul>
+            <a class="btn btn-line" href="#reservar" data-loft="Loft del Jardín">Consultar este loft</a>
+          </div>
+        </article>
+        <article class="ficha">
+          <div class="carrusel" aria-roledescription="carrusel" aria-label="Fotos del Loft Nórdico Superior">
+            <div class="carrusel-pista" tabindex="0">
+              <img src="img/nordico-cama.jpg" alt="Dormitorio del Loft Nórdico Superior, revestido en madera, con cama queen y ventanas al parque" loading="lazy" width="1200" height="1600">
+              <img src="img/nordico-dormitorio.jpg" alt="Vista amplia del dormitorio con piso de cemento alisado" loading="lazy" width="1200" height="1600">
+              <img src="img/nordico-cocina.jpg" alt="Kitchenette con anafe de inducción, horno eléctrico y alacenas negras" loading="lazy" width="1200" height="1600">
+              <img src="img/nordico-cocina-detalle.jpg" alt="Bacha de la kitchenette con frascos de café, sal y yerba" loading="lazy" width="1200" height="1600">
               <img src="img/nordico-ducha.jpg" alt="Ducha con lluvia y mampara de vidrio" loading="lazy" width="1200" height="1600">
               <img src="img/nordico-antebano.jpg" alt="Antebaño con bacha de apoyo y estantes de madera iluminados" loading="lazy" width="1200" height="1600">
-              <img src="img/nordico-dormitorio.jpg" alt="Vista amplia del dormitorio con piso de cemento alisado" loading="lazy" width="1200" height="1600">
             </div>
+            <div class="carrusel-barra">
+              <div class="puntos" aria-hidden="true"></div>
+              <div class="flechas">
+                <button type="button" class="ant" aria-label="Foto anterior"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+                <button type="button" class="sig" aria-label="Foto siguiente"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+              </div>
+            </div>
+          </div>
+          <div class="ficha-texto">
+            <span class="etiqueta">Nuevo</span>
+            <h3>Loft Nórdico Superior</h3>
+            <p class="loft-meta"><span><b>Cama queen</b></span><span>Baño completo con antebaño</span></p>
+            <p class="intro">Todo en madera, con luz de parque entrando por tres ventanas. Además de los servicios de la parada, tiene:</p>
+            <ul class="iconos">
+              <li><span class="icono"><i class="fa-solid fa-bed" aria-hidden="true"></i></span>Cama queen</li>
+              <li><span class="icono"><i class="fa-solid fa-tv" aria-hidden="true"></i></span>TV</li>
+              <li><span class="icono"><i class="fa-solid fa-toilet" aria-hidden="true"></i></span>Baño completo con bidet</li>
+              <li><span class="icono"><i class="fa-solid fa-sink" aria-hidden="true"></i></span>Antebaño</li>
+              <li><span class="icono"><i class="fa-solid fa-fire-burner" aria-hidden="true"></i></span>Kitchenette con anafe y horno</li>
+              <li><span class="icono"><i class="fa-solid fa-snowflake" aria-hidden="true"></i></span>Aire acondicionado</li>
+              <li><span class="icono"><i class="fa-solid fa-sun" aria-hidden="true"></i></span>Deck propio con pérgola</li>
+              <li><span class="icono"><i class="fa-solid fa-wifi" aria-hidden="true"></i></span>Wifi</li>
+            </ul>
             <a class="btn btn-line" href="#reservar" data-loft="Loft Nórdico Superior">Consultar este loft</a>
           </div>
         </article>
@@ -347,17 +436,21 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
         <p>Vos traé el libro que nunca terminás. Del resto nos ocupamos nosotros.</p>
       </div>
       <ul class="lista-servicios">
-        <li><span>Desayuno casero<small>Servido en tu loft</small></span></li>
-        <li><span>Piscina con climatización solar<small>Zona profunda y playa húmeda</small></span></li>
-        <li><span>Reposeras y sombrilla</span></li>
-        <li><span>Todo para tus infusiones<small>Equipado en el loft</small></span></li>
-        <li><span>Servicio de blanco</span></li>
-        <li><span>Servicio de limpieza</span></li>
-        <li><span>Wifi</span></li>
-        <li><span>Asador y fogoneros<small>Para asados, wok y fogatas</small></span></li>
-        <li><span>Muebles de jardín y hamaca paraguaya</span></li>
-        <li><span>Juegos y libros</span></li>
-        <li><span>Traslados</span></li>
+        <li><span class="icono"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i></span><span>Desayuno casero<small>Servido en tu loft</small></span></li>
+        <li><span class="icono"><i class="fa-solid fa-person-swimming" aria-hidden="true"></i></span><span>Piscina climatizada con energía solar<small>10 × 3 m, con playa húmeda y zona profunda</small></span></li>
+        <li><span class="icono"><i class="fa-solid fa-martini-glass-citrus" aria-hidden="true"></i></span><span>Bar con tragos de autor<small>A la tarde, junto a la piscina</small></span></li>
+        <li><span class="icono"><i class="fa-solid fa-umbrella-beach" aria-hidden="true"></i></span><span>Reposeras y sombrilla</span></li>
+        <li><span class="icono"><i class="fa-solid fa-mug-saucer" aria-hidden="true"></i></span><span>Todo para tus infusiones<small>Equipado en el loft</small></span></li>
+        <li><span class="icono"><i class="fa-solid fa-bed" aria-hidden="true"></i></span><span>Servicio de blanco</span></li>
+        <li><span class="icono"><i class="fa-solid fa-broom" aria-hidden="true"></i></span><span>Servicio de limpieza</span></li>
+        <li><span class="icono"><i class="fa-solid fa-wifi" aria-hidden="true"></i></span><span>Wifi</span></li>
+        <li><span class="icono"><i class="fa-solid fa-fire" aria-hidden="true"></i></span><span>Asador y fogoneros<small>Para asados, wok y fogatas</small></span></li>
+        <li><span class="icono"><i class="fa-solid fa-chair" aria-hidden="true"></i></span><span>Muebles de jardín y hamaca paraguaya</span></li>
+        <li><span class="icono"><i class="fa-solid fa-tree" aria-hidden="true"></i></span><span>Parque de 1600 m²<small>Con pérgola y comedor al aire libre</small></span></li>
+        <li><span class="icono"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span><span>Juegos de mesa y libros</span></li>
+        <li><span class="icono"><i class="fa-solid fa-car" aria-hidden="true"></i></span><span>Traslados<small>Con costo, también desde y hacia Aeroparque</small></span></li>
+        <li><span class="icono"><i class="fa-solid fa-basket-shopping" aria-hidden="true"></i></span><span>Almacén de campo<small>Algunos alimentos y bebidas, consultanos</small></span></li>
+        <li><span class="icono"><i class="fa-solid fa-square-parking" aria-hidden="true"></i></span><span>Estacionamiento<small>3 lugares dentro del predio</small></span></li>
       </ul>
     </div>
   </section>
@@ -393,7 +486,7 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
         <div class="parada-texto">
           <p class="eyebrow">Mañana</p>
           <h3>Desayuno casero</h3>
-          <p>Te lo servimos en el loft: panes, budines, frutas y delicias caseras. Para el resto del día, en el loft tenés todo lo necesario para tus infusiones.</p>
+          <p>Entre las 8.30 y las 10.30 te acercamos al loft la bandeja de desayuno: panes, budines, frutas y delicias caseras. Para el resto del día tenés café, té y mate cocido en el loft.</p>
         </div>
         <div class="collage">
           <img class="grande" src="img/desayuno-tabla.jpg" alt="Tabla de desayuno con medialunas, budín y tostadas de palta frente a los lofts" loading="lazy" width="1280" height="1280">
@@ -406,7 +499,7 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
         <div class="parada-texto">
           <p class="eyebrow">Mediodía</p>
           <h3>Piscina con climatización solar</h3>
-          <p>El agua se templa con paneles solares: días largos y una temporada que se estira bastante más que el verano.</p>
+          <p>La reina del lugar: 10 por 3 metros, con playa húmeda, y el agua templada con paneles solares. Días largos y una temporada que se estira bastante más que el verano.</p>
           <ul class="chips">
             <li>Zona profunda</li><li>Playa húmeda</li><li>Reposeras</li><li>Sombrilla</li>
           </ul>
@@ -421,8 +514,11 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
       <article class="parada" id="tarde" data-sky="tarde">
         <div class="parada-texto">
           <p class="eyebrow">Tarde</p>
-          <h3>Parque, hamaca y libros</h3>
-          <p>Muebles de jardín, hamaca paraguaya, juegos y libros. El resto lo pone el campo: pasto, árboles y ningún apuro.</p>
+          <h3>Tragos de autor en la piscina</h3>
+          <p>A la tarde abre el bar Parada Nómade, con tragos de autor para tomar al borde del agua. Y si preferís la sombra, hay hamaca paraguaya, juegos de mesa y libros. El resto lo pone el campo: el canto de los pájaros y ningún apuro.</p>
+          <ul class="chips">
+            <li>Gin tonic</li><li>Negroni</li><li>Daiquiri</li><li>Margarita</li><li>Trago «Parada Nómade»</li>
+          </ul>
         </div>
         <div class="collage">
           <img class="grande" src="img/jardin-rosa.jpg" alt="Parque con la piscina y los dos lofts, una rosa en primer plano" loading="lazy" width="1080" height="1080">
@@ -457,6 +553,33 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
       <img src="img/desayuno-bandeja.jpg" alt="Bandeja de desayuno con huevos revueltos y panes" loading="lazy" width="1200" height="1600">
       <img src="img/fogonero-loft.jpg" alt="Fogonero con leña junto a la puerta de un loft" loading="lazy" width="1200" height="1600">
       <img src="img/bano-2.jpg" alt="Espejo de mosaico sobre la bacha del baño" loading="lazy" width="1200" height="1600">
+    </div>
+  </section>
+
+  <section class="seccion" id="resenas" data-sky="noche">
+    <div class="wrap">
+      <div class="cabecera">
+        <p class="eyebrow">Reseñas</p>
+        <h2>Lo que dicen quienes pararon acá.</h2>
+        <p><b>4,8 en Google</b> (57 reseñas), <b>9,4 en Booking</b> (41 comentarios) y <b>5,0 en Airbnb</b>, con Myriam como Superanfitriona. Lo que más destacan los huéspedes: el desayuno casero, la calma del lugar y la calidez de sus anfitriones.</p>
+      </div>
+      <figure class="anfitriona">
+        <blockquote>«Amantes de viajar y conocer nuevos lugares y personas, apasionados por la naturaleza, el sol y el agua, concretamos nuestro sueño de vivir en Parada Nómade y recibir a nuestros huéspedes.»</blockquote>
+        <figcaption>Myriam y Ariel, tus anfitriones</figcaption>
+      </figure>
+      <div class="resenas">
+        <article class="resena"><span class="estrellas" aria-hidden="true">★★★★★</span><p>«Destaco la atención de sus dueños, Myriam y Ariel, por su cordialidad y estar pendientes del bienestar de quienes se alojan; el jardín precioso y la piscina. El loft, bien equipado.»</p><small>Cecilia · Booking</small></article>
+        <article class="resena"><span class="estrellas" aria-hidden="true">★★★★★</span><p>«El barrio donde queda ubicado es hermoso, seguro y tranquilo. Los anfitriones son súper amables y muy atentos. Las instalaciones son cómodas, hermosas y todo muy limpio. Ideal para relajar un fin de semana lejos de la ciudad, recomendable al 100 %.»</p><small>Leonardo · Booking</small></article>
+        <article class="resena"><span class="estrellas" aria-hidden="true">★★★★★</span><p>«Fuimos en invierno, llegamos tarde y nos esperaron con la calefacción prendida. Muy bueno el desayuno, y cada día elegís el horario en que querés que te lo lleven a la cabaña. La atención, de 10.»</p><small>Luciano · Booking</small></article>
+        <article class="resena"><span class="estrellas" aria-hidden="true">★★★★★</span><p>«La pileta que se climatiza con paneles solares, la calma del lugar, la atención de Myriam y Ariel, el desayuno casero.»</p><small>Guido · Booking</small></article>
+        <article class="resena"><span class="estrellas" aria-hidden="true">★★★★★</span><p>«Nos encantó el lugar. Más lindo que en las fotos, la cama súper cómoda, muy buen desayuno y la picada que nos prepararon.»</p><small>Jime · Booking</small></article>
+        <article class="resena"><span class="estrellas" aria-hidden="true">★★★★★</span><p>«¡Nos encantó el lugar! Súper cómodo y confortable, cuidados todos los detalles. Mucha calma y tranquilidad. Muy prolijo y limpio. ¡Muchos detalles cálidos! Gracias.»</p><small>Ritvo · Booking</small></article>
+      </div>
+      <div class="resenas-pie">
+        <a class="btn btn-line" href="https://www.booking.com/hotel/ar/parada-nomade-los-cardales.es-ar.html#tab-reviews" target="_blank" rel="noopener">Ver las 41 reseñas en Booking</a>
+        <a class="btn btn-line" href="https://www.airbnb.com.ar/rooms/1199914290433305775" target="_blank" rel="noopener">Ver reseñas en Airbnb</a>
+        <a class="btn btn-line" href="https://www.google.com/maps?cid=17646951350882703436" target="_blank" rel="noopener">Ver reseñas en Google</a>
+      </div>
     </div>
   </section>
 
@@ -508,7 +631,7 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
         </div>
         <p class="form-msg" id="form-msg" aria-live="polite"></p>
         <button class="btn btn-accent" type="submit">Consultar por WhatsApp</button>
-        <p class="form-nota">Los lofts de la Piscina y del Jardín son para hasta 3 personas, y el Nórdico Superior para 2. Si son más, elegí «Más de un loft».</p>
+        <p class="form-nota">Los lofts de la Piscina y del Jardín son para hasta 3 personas, y el Nórdico Superior para 2. Si son más, elegí «Más de un loft». Check-in de 14 a 21 h y check-out hasta las 11 h. No se aceptan mascotas.</p>
       </form>
     </div>
   </section>
@@ -523,13 +646,14 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
         <div class="dato">
           <p class="eyebrow">Dirección</p>
           <span>Chacabuco 185, Barrio La Ferme III</span>
-          <span class="sub">Los Cardales, Exaltación de la Cruz, Buenos Aires</span>
+          <span class="sub">Los Cardales, Exaltación de la Cruz, Buenos Aires · barrio perimetrado, a 1,2 km del centro del pueblo</span>
           <a class="sub" href="https://www.google.com/maps/search/?api=1&amp;query=Chacabuco+185+La+Ferme+III+Los+Cardales" target="_blank" rel="noopener">Abrir en Google Maps →</a>
         </div>
         <div class="dato">
           <p class="eyebrow">WhatsApp</p>
           <a href="https://wa.me/541134190859" target="_blank" rel="noopener">+54 11 3419-0859</a>
           <a class="sub" href="tel:+541156108937">También: +54 11 5610-8937</a>
+          <span class="sub">Hablamos español e inglés</span>
         </div>
         <div class="dato">
           <p class="eyebrow">Email y redes</p>
@@ -537,6 +661,9 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
           <a class="sub" href="https://www.instagram.com/parada.nomade/" target="_blank" rel="noopener">Instagram @parada.nomade</a>
           <a class="sub" href="https://www.facebook.com/profile.php?id=61561428415138" target="_blank" rel="noopener">Facebook</a>
         </div>
+            </div>
+      <div class="mapa">
+        <iframe title="Mapa de Parada Nómade en Los Cardales" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1959.1011002891285!2d-58.998866187623406!3d-34.33007068341078!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bb7b0072b6283d%3A0xf4e690c18df6984c!2sParada%20Nomade!5e0!3m2!1ses!2sus!4v1793802940575!5m2!1ses!2sus" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </div>
     </div>
   </section>
@@ -563,6 +690,10 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
     <p>Boceto diseñado por Teo Cicciari — <a href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Mirá más referencias y precios</a></p>
   </div>
 </footer>
+
+<a class="wa-flotante" href="https://wa.me/541134190859?text=%C2%A1Hola%20Parada%20N%C3%B3made!%20Quiero%20hacer%20una%20consulta." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>¿Consultas? Escribinos</span>
+</a>
 
 <script>
 (() => {
@@ -645,6 +776,30 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
     msg.className = 'form-msg';
     msg.textContent = 'Abriendo WhatsApp con tu consulta…';
     window.open('https://wa.me/541134190859?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+  });
+  // Carruseles de fotos de cada loft
+  document.querySelectorAll('.carrusel').forEach(c => {
+    const pista = c.querySelector('.carrusel-pista');
+    const fotos = [...pista.children];
+    const puntos = c.querySelector('.puntos');
+    fotos.forEach(() => puntos.appendChild(document.createElement('span')));
+    const ant = c.querySelector('.ant'), sig = c.querySelector('.sig');
+    const actual = () => Math.round(pista.scrollLeft / pista.clientWidth);
+    const pintar = () => {
+      const i = actual();
+      [...puntos.children].forEach((p, k) => p.classList.toggle('activo', k === i));
+      ant.disabled = i === 0;
+      sig.disabled = i === fotos.length - 1;
+    };
+    const ir = d => pista.scrollTo({ left: (actual() + d) * pista.clientWidth });
+    ant.addEventListener('click', () => ir(-1));
+    sig.addEventListener('click', () => ir(1));
+    pista.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); ir(-1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); ir(1); }
+    });
+    let t; pista.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(pintar, 60); }, { passive: true });
+    pintar();
   });
 })();
 </script>
