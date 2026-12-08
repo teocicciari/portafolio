@@ -587,27 +587,28 @@
   .wa-opciones .mail svg{color:var(--madera)}
   .wa-opciones small{display:block; font-size:.76rem; color:var(--monte)}
   /* Tarjeta de WhatsApp: número, usuario y QR dentro de un mismo recuadro, con el logo en la esquina */
-  .wa-tarjeta{position:relative; background:#fff; border:4px solid #1FA855; border-radius:26px; padding:2.4rem 1.4rem 1.4rem 1.9rem; margin:2.2rem 0 0; box-shadow:0 8px 22px rgba(31,32,18,.06)}
+  /* Tarjeta de WhatsApp (diseño de Esteban): logo + botones verdes, QR grande, leyenda y usuario */
+  .wa-tarjeta{position:relative; background:#fff; border:4px solid #1FA855; border-radius:26px; padding:1.4rem 1.4rem 1.5rem; margin:0; box-shadow:0 8px 22px rgba(31,32,18,.06); text-align:center}
   .wa-tarjeta{scroll-margin-top:120px}
   /* Pulso verde que se repite sin parar: llama la atención sobre el WhatsApp */
   .wa-tarjeta{animation:wa-resalta 2.4s ease-out infinite}
   @keyframes wa-resalta{0%{box-shadow:0 0 0 0 rgba(31,168,85,.55)} 60%, 100%{box-shadow:0 0 0 18px rgba(31,168,85,0)}}
   @media (min-width:880px){ .wa-tarjeta{scroll-margin-top:210px} }
   @media (prefers-reduced-motion:reduce){ .wa-tarjeta{animation:none} }
-  /* Logo de WhatsApp (el que mandó Esteban) montado sobre el borde superior de la tarjeta */
-  .wa-insignia{position:absolute; top:-29px; left:1.4rem; width:218px; display:block; border-radius:5px; box-shadow:0 0 0 5px var(--papel-2), 0 6px 14px rgba(31,32,18,.18);
-    transform:translateZ(0); backface-visibility:hidden; will-change:transform; transform-origin:30% 60%;
-    transition:transform .3s cubic-bezier(.3,1.6,.5,1), box-shadow .3s}
+  .wa-arriba{display:grid; grid-template-columns:1fr 1fr; gap:.7rem; align-items:start}
+  .wa-insignia{display:block; border-radius:5px; transform:translateZ(0); backface-visibility:hidden; will-change:transform; transform-origin:50% 50%; transition:transform .3s cubic-bezier(.3,1.6,.5,1), box-shadow .3s}
   .wa-insignia img{display:block; width:100%; height:auto; border-radius:5px}
-  /* Al pasar el cursor, el logo "se infla" */
-  .wa-insignia:hover, .wa-insignia:focus-visible{transform:translateZ(0) scale(1.14); box-shadow:0 0 0 5px var(--papel-2), 0 14px 26px rgba(31,32,18,.28)}
-  @media (prefers-reduced-motion:reduce){ .wa-insignia{transition:none} }
-  .wa-insignia:focus-visible{outline:3px solid var(--laton); outline-offset:6px}
-  .wa-usuario{display:flex; align-items:center; justify-content:center; gap:.45rem; margin:.5rem 0 1.1rem !important; font-weight:700; font-size:clamp(1rem, 4.4vw, 1.35rem); line-height:1.2; color:var(--tinta); white-space:nowrap}
-  .wa-usuario svg{width:26px; height:26px; color:#1FA855; flex:none}
-  .qr-caja{display:flex; align-items:center; gap:1rem}
-  .qr-caja img{width:116px; height:116px; flex:none; background:#fff; border:2px solid var(--borde); border-radius:14px; padding:5px}
-  .qr-caja p{font-size:.88rem; color:var(--monte)}
+  .wa-botones{display:grid; gap:5px}
+  .wa-boton{display:block; padding:.28rem .4rem; background:linear-gradient(135deg, #7CC066 0%, #3E9B3C 55%, #127A20 100%); color:#fff; text-decoration:none;
+    font-weight:700; font-size:clamp(.78rem, 2.6vw, .95rem); line-height:1.15; letter-spacing:.12em; text-align:center;
+    transform:translateZ(0); backface-visibility:hidden; will-change:transform; transition:transform .3s cubic-bezier(.3,1.6,.5,1), box-shadow .3s}
+  /* Al pasar el cursor, logo y botones "se inflan" */
+  .wa-insignia:hover, .wa-insignia:focus-visible, .wa-boton:hover, .wa-boton:focus-visible{transform:translateZ(0) scale(1.08); box-shadow:0 10px 22px rgba(31,32,18,.25); position:relative; z-index:1}
+  .wa-insignia:focus-visible, .wa-boton:focus-visible{outline:3px solid var(--laton); outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){ .wa-insignia, .wa-boton{transition:none} }
+  .wa-qr{display:block; width:min(250px, 72%); height:auto; margin:1.6rem auto 1.3rem}
+  .wa-escanea{margin:0 !important; font-weight:700; font-size:clamp(1rem, 4.2vw, 1.3rem); letter-spacing:.1em; color:#000}
+  .wa-usuario{margin:.7rem 0 0 !important; font-weight:700; font-size:clamp(1rem, 4.2vw, 1.3rem); letter-spacing:.08em; color:#000; white-space:nowrap}
   .footer-cols p{margin:0}
   .footer-cols a{text-decoration-color:var(--laton); text-underline-offset:3px}
   .footer-base{border-top:1px solid var(--borde); padding-top:1.5rem; display:grid; gap:.6rem; font-size:.85rem; opacity:.85}
@@ -1088,14 +1089,19 @@
           <li class="mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span><a href="mailto:astrolabiobcr@gmail.com">astrolabiobcr@gmail.com</a><small>Email</small></span></li>
         </ul>
       </div>
+      <!-- Tarjeta de WhatsApp: diseño de Esteban (material/WhatsApp_logo_PARA_LISTON_BAJO_DE_LA_WEB.pdf) -->
       <div class="wa-tarjeta" id="contacto-wa">
-        <a class="wa-insignia" href="https://wa.me/5492944654272" data-wa="wa.web" target="_blank" rel="noopener" data-i18n-attr="aria-label:wa.abrir" aria-label="Abrir WhatsApp para escribirnos"><img src="img/whatsapp-logo.svg" alt="" width="218" height="53"></a> <!-- logo que mandó Esteban (material/WhatsApp_logo_PARA_LISTON_BAJO_DE_LA_WEB.odg) -->
         <h3 class="sr" data-i18n="pie.contacto">Contacto por WhatsApp</h3>
-        <p class="wa-usuario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.9 7.9"/></svg>astrolabio.huespedes</p>
-        <div class="qr-caja">
-          <img src="img/qr-whatsapp.svg" width="116" height="116" loading="lazy" data-i18n-attr="alt:pie.qralt" alt="Código QR para iniciar un chat de WhatsApp con Astrolabio Huéspedes">
-          <p data-i18n="pie.qrtxt">Escaneá este código con tu celular para iniciar un chat de WhatsApp con nosotros.</p>
+        <div class="wa-arriba">
+          <a class="wa-insignia" href="https://wa.me/5492944654272" data-wa="wa.web" target="_blank" rel="noopener" data-i18n-attr="aria-label:wa.abrir" aria-label="Abrir WhatsApp para escribirnos"><img src="img/whatsapp-logo.svg" alt="" width="218" height="53"></a>
+          <div class="wa-botones">
+            <a class="wa-boton" href="https://wa.me/5492944654272" data-wa="wa.web" target="_blank" rel="noopener" lang="es">Te Ayudo<br>Escribinos</a>
+            <a class="wa-boton" href="https://wa.me/5492944654272" data-wa="wa.webEn" target="_blank" rel="noopener" lang="en">Help<br>Message us</a>
+          </div>
         </div>
+        <img class="wa-qr" src="img/qr-whatsapp-web.svg" width="250" height="250" loading="lazy" data-i18n-attr="alt:pie.qralt" alt="Código QR para iniciar un chat de WhatsApp con Astrolabio Huéspedes">
+        <p class="wa-escanea" data-i18n="pie.escanea">Escaneá con tu celular</p>
+        <p class="wa-usuario">@astrolabio.huespedes</p>
       </div>
     </div>
     <div class="footer-base">
@@ -1261,7 +1267,7 @@
     "pie.tel": "Phone",
     "pie.mail": "Email address",
     "pie.qralt": "QR code to start a WhatsApp chat with Astrolabio Huéspedes",
-    "pie.qrtxt": "Scan this code with your phone to start a WhatsApp chat with us.",
+    "pie.escanea": "Scan with your phone",
     "pie.derechos": "All rights reserved.",
     "pie.credito": "Site designed by",
     "pie.link": "Teo Cicciari — See more work and pricing",
@@ -1287,7 +1293,8 @@
       msgIntro: "Hola Astrolabio! Quiero consultar disponibilidad:",
       msgNombre: "Nombre", msgAloj: "Alojamiento", msgPers: "Personas",
       "wa.general": "Hola Astrolabio! Quería hacer una consulta.",
-      "wa.web": "Escribo desde el sitio web",
+      "wa.web": "Escribo desde el sitio WEB",
+      "wa.webEn": "I'm writing from the website",
       "wa.mens": "Hola Astrolabio! Quiero consultar por las estadías mensuales o semipermanentes.",
       locale: "es-AR"
     },
@@ -1304,6 +1311,7 @@
       msgNombre: "Name", msgAloj: "Accommodation", msgPers: "Guests",
       "wa.general": "Hi Astrolabio! I have a question.",
       "wa.web": "I'm writing from the website",
+      "wa.webEn": "I'm writing from the website",
       "wa.mens": "Hi Astrolabio! I'd like to ask about monthly or long stays.",
       locale: "en-US"
     }
@@ -1440,8 +1448,8 @@
     document.getElementById("idioma-label").textContent = l === "en" ? "English" : "Español";
     document.querySelectorAll("[data-wa]").forEach(function(a){
       var txt = encodeURIComponent(T[l][a.getAttribute("data-wa")]);
-      /* El logo de la tarjeta abre WhatsApp Web en la compu (pedido de Esteban); en el celular abre la app */
-      a.href = (a.classList.contains("wa-insignia") && !tactil)
+      /* Logo y botones de la tarjeta: WhatsApp Web en la compu (pedido de Esteban); en el celular abre la app */
+      a.href = (a.closest(".wa-tarjeta") && !tactil)
         ? "https://web.whatsapp.com/send?phone=" + WA + "&text=" + txt
         : "https://wa.me/" + WA + "?text=" + txt;
     });
