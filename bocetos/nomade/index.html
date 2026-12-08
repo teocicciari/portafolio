@@ -75,7 +75,7 @@ html[data-sky="noche"] .sello-noche{display:block}
 /* ---------- hero ---------- */
 .hero{display:grid}
 .hero-foto{position:relative; height:62svh; min-height:380px}
-.hero-foto img.foto{width:100%; height:100%; object-fit:cover; object-position:22% 50%}
+.hero-foto img.foto{width:100%; height:100%; object-fit:cover; object-position:50% 55%}
 .hero-foto .sello-hero{
   position:absolute; width:clamp(92px, 22vw, 150px); left:var(--gutter); bottom:-38px;
   height:auto; filter:drop-shadow(0 6px 18px rgba(0,0,0,.18));
@@ -110,6 +110,15 @@ html[data-sky="noche"] .sello-noche{display:block}
 .ficha h3{font-size:clamp(1.9rem, 4vw, 2.6rem)}
 .ficha .intro{color:var(--muted); max-width:32em}
 .ficha .btn{justify-self:start; margin-top:.4rem}
+.ficha-acciones{display:flex; flex-wrap:wrap; gap:.75rem; align-items:center}
+.ficha-acciones .btn{margin-top:.4rem}
+.btn-video{background:transparent; color:var(--ink); padding-left:.4em; padding-right:.4em; text-decoration:underline; text-underline-offset:.25em; text-decoration-thickness:1px}
+.btn-video i{width:2.1em; height:2.1em; border-radius:50%; display:grid; place-items:center; background:var(--accent); color:var(--on-accent); font-size:.8em; text-decoration:none; transition:background-color 1.2s ease, color 1.2s ease}
+.visor{border:0; padding:0; background:transparent; width:min(92vw, 380px); max-height:92svh; overflow:visible; margin-top:max(64px, calc((100svh - min(86svh, 92vw * 16 / 9)) / 2 + 20px))}
+.visor::backdrop{background:rgba(10,12,14,.82)}
+.visor-marco{aspect-ratio:9/16; width:100%; max-height:86svh; border-radius:6px; overflow:hidden; background:#000}
+.visor-marco iframe{width:100%; height:100%; border:0; display:block}
+.visor-cerrar{position:absolute; top:-54px; right:0; width:42px; height:42px; border-radius:50%; border:0; cursor:pointer; background:#fff; color:#111; font-size:1.1rem; display:grid; place-items:center; box-shadow:0 4px 14px rgba(0,0,0,.35)}
 .etiqueta{justify-self:start; font-size:.72rem; font-weight:600; letter-spacing:.16em; text-transform:uppercase; padding:.4em .85em; border-radius:999px; background:var(--accent); color:var(--on-accent); transition:background-color 1.2s ease, color 1.2s ease}
 .loft-meta{display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; color:var(--muted); font-size:.95rem}
 .loft-meta b{color:var(--ink); font-weight:600}
@@ -199,6 +208,11 @@ html[data-sky="noche"] .disco{background:var(--hueso); box-shadow:0 0 18px 4px r
   scrollbar-width:thin; scrollbar-color:var(--line) transparent;
 }
 .galeria img{aspect-ratio:3/4; object-fit:cover; width:100%; border-radius:4px; scroll-snap-align:start}
+.video-parada{display:grid; gap:28px; align-items:center; margin-bottom:clamp(36px, 5vw, 56px)}
+.video-parada .cabecera{margin-bottom:0; justify-items:start}
+.video-marco{aspect-ratio:9/16; width:min(100%, 320px); justify-self:center; border-radius:4px; overflow:hidden; background:#000}
+.video-marco iframe{width:100%; height:100%; border:0; display:block}
+@media (min-width:760px){ .video-parada{grid-template-columns:1fr minmax(260px, 320px)} }
 @media (min-width:1300px){ .galeria{padding-left:calc((100vw - var(--max))/2 + var(--gutter)); scroll-padding-inline-start:calc((100vw - var(--max))/2 + var(--gutter))} }
 
 /* ---------- reserva ---------- */
@@ -262,6 +276,23 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
 @media (min-width:820px){ .footer .wrap{grid-template-columns:auto 1fr auto; align-items:center; gap:2rem} }
 .footer .marca img{width:48px; height:48px}
 .footer a{color:var(--ink)}
+.firma{display:grid; gap:.3rem; margin:0; justify-items:start}
+.firma > span{font-size:.66rem; letter-spacing:.2em; text-transform:uppercase; color:var(--muted)}
+.firma a{font-size:.95rem; letter-spacing:.02em; text-decoration:none; padding-bottom:2px; border-bottom:1px solid color-mix(in srgb, var(--ink) 25%, transparent); transition:border-color .25s ease, color .25s ease}
+.firma a:hover{color:var(--accent); border-color:var(--accent); text-decoration:none}
+.firma .flecha{display:inline-block; font-size:.8em; transition:transform .25s ease}
+.firma a:hover .flecha{transform:translate(2px,-2px)}
+@media (min-width:820px){ .firma{justify-items:end; text-align:right} }
+
+/* ---------- redes ---------- */
+.redes{display:flex; flex-wrap:wrap; gap:.6rem; list-style:none; margin:.7rem 0 0; padding:0}
+.redes a{
+  width:46px; height:46px; border-radius:50%; display:grid; place-items:center;
+  font-size:1.15rem; text-decoration:none; background:var(--accent); color:var(--on-accent);
+  box-shadow:0 6px 16px color-mix(in srgb, var(--accent) 30%, transparent);
+  transition:transform .2s ease, background-color 1.2s ease, color 1.2s ease;
+}
+.redes a:hover{transform:translateY(-3px); text-decoration:none}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -292,7 +323,7 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
 <main>
   <section class="hero" id="inicio" data-sky="manana">
     <div class="hero-foto">
-      <img class="foto" src="img/piscina-lofts.jpg" alt="La piscina de Parada Nómade con los dos lofts al fondo, rodeados de parque" width="1280" height="1280" fetchpriority="high">
+      <img class="foto" src="img/portada-tres-lofts.jpg" alt="La piscina de Parada Nómade con los tres lofts al fondo, rodeados de parque" width="1600" height="1200" fetchpriority="high">
       <img class="sello-hero" src="img/logo-negro.png" alt="" width="600" height="600">
     </div>
     <div class="hero-texto">
@@ -317,10 +348,13 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
         <article class="ficha">
           <div class="carrusel" aria-roledescription="carrusel" aria-label="Fotos del Loft de la Piscina">
             <div class="carrusel-pista" tabindex="0">
-              <img src="img/loft-mostaza-cama.jpg" alt="Cama doble con toallas y almohadones en el Loft de la Piscina" loading="lazy" width="1200" height="1600">
-              <img src="img/loft-mostaza-sillon.jpg" alt="Cama de día junto a la ventana" loading="lazy" width="1200" height="1600">
-              <img src="img/kitchenette.jpg" alt="Rincón de cocina con pava, tostadora y vajilla" loading="lazy" width="1200" height="1600">
-              <img src="img/bano-1.jpg" alt="Baño con ducha y bacha de piedra" loading="lazy" width="1200" height="1600">
+              <img src="img/loft-piscina-1.jpg" alt="Dormitorio del Loft de la Piscina, con cama matrimonial, techo de madera y ventana al parque" loading="lazy" width="1200" height="1600">
+              <img src="img/loft-piscina-2.jpg" alt="Cama matrimonial con acolchado azul y toallas" loading="lazy" width="1200" height="1600">
+              <img src="img/loft-piscina-3.jpg" alt="Estar con cama individual y escritorio junto a la ventana" loading="lazy" width="1200" height="1600">
+              <img src="img/loft-piscina-4.jpg" alt="Baño con espejo redondo de mosaico y bacha de piedra" loading="lazy" width="1200" height="1600">
+              <img src="img/loft-piscina-5.jpg" alt="Kitchenette con frigobar y bacha bajo la ventana" loading="lazy" width="1200" height="1600">
+              <img src="img/loft-piscina-6.jpg" alt="Frente del loft con galería, visto desde el parque" loading="lazy" width="1200" height="1600">
+              <img src="img/loft-piscina-7.jpg" alt="Mesa exterior con vajilla de cerámica junto al loft" loading="lazy" width="1200" height="1600">
             </div>
             <div class="carrusel-barra">
               <div class="puntos" aria-hidden="true"></div>
@@ -349,10 +383,14 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
         <article class="ficha invertida">
           <div class="carrusel" aria-roledescription="carrusel" aria-label="Fotos del Loft del Jardín">
             <div class="carrusel-pista" tabindex="0">
-              <img src="img/loft-azul-cama.jpg" alt="Cama matrimonial con acolchado azul en el Loft del Jardín" loading="lazy" width="1200" height="1600">
-              <img src="img/loft-azul-sillon.jpg" alt="Cama individual con cajones de madera en la zona de estar" loading="lazy" width="1200" height="1600">
-              <img src="img/loft-frente.jpg" alt="Frente del loft con galería y sillas" loading="lazy" width="1200" height="1600">
-              <img src="img/bano-2.jpg" alt="Espejo de mosaico sobre la bacha del baño" loading="lazy" width="1200" height="1600">
+              <img src="img/loft-jardin-1.jpg" alt="Cama matrimonial del Loft del Jardín con almohadones y toallas" loading="lazy" width="1200" height="1600">
+              <img src="img/loft-jardin-2.jpg" alt="Estar con cama individual, banqueta alta y ventana al parque" loading="lazy" width="1200" height="1600">
+              <img src="img/loft-jardin-3.jpg" alt="Baño con ducha, espejo de mosaico y bacha de piedra" loading="lazy" width="1200" height="1600">
+              <img src="img/loft-jardin-4.jpg" alt="Kitchenette equipada con frigobar y alacena" loading="lazy" width="1200" height="1600">
+              <img src="img/loft-jardin-5.jpg" alt="Frente del loft con pérgola y fogonero en el parque" loading="lazy" width="1200" height="1600">
+              <img src="img/loft-jardin-6.jpg" alt="Fogonero con parrilla y troncos sobre el pasto" loading="lazy" width="1200" height="1600">
+              <img src="img/loft-jardin-7.jpg" alt="Toallas y almohadones sobre la cama" loading="lazy" width="1200" height="1600">
+              <img src="img/loft-jardin-8.jpg" alt="Galería con pérgola y sillas frente al loft" loading="lazy" width="1200" height="1600">
             </div>
             <div class="carrusel-barra">
               <div class="puntos" aria-hidden="true"></div>
@@ -381,12 +419,14 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
         <article class="ficha">
           <div class="carrusel" aria-roledescription="carrusel" aria-label="Fotos del Loft Nórdico Superior">
             <div class="carrusel-pista" tabindex="0">
-              <img src="img/nordico-cama.jpg" alt="Dormitorio del Loft Nórdico Superior, revestido en madera, con cama queen y ventanas al parque" loading="lazy" width="1200" height="1600">
-              <img src="img/nordico-dormitorio.jpg" alt="Vista amplia del dormitorio con piso de cemento alisado" loading="lazy" width="1200" height="1600">
-              <img src="img/nordico-cocina.jpg" alt="Kitchenette con anafe de inducción, horno eléctrico y alacenas negras" loading="lazy" width="1200" height="1600">
-              <img src="img/nordico-cocina-detalle.jpg" alt="Bacha de la kitchenette con frascos de café, sal y yerba" loading="lazy" width="1200" height="1600">
-              <img src="img/nordico-ducha.jpg" alt="Ducha con lluvia y mampara de vidrio" loading="lazy" width="1200" height="1600">
-              <img src="img/nordico-antebano.jpg" alt="Antebaño con bacha de apoyo y estantes de madera iluminados" loading="lazy" width="1200" height="1600">
+              <img src="img/loft-nordico-1.jpg" alt="Dormitorio del Loft Nórdico Superior, revestido en madera, con cama queen y ventanas al parque" loading="lazy" width="1200" height="1600">
+              <img src="img/loft-nordico-2.jpg" alt="Vista desde la cama: TV, escritorio y antebaño" loading="lazy" width="1200" height="1600">
+              <img src="img/loft-nordico-3.jpg" alt="Antebaño con espejo redondo iluminado y bacha" loading="lazy" width="1200" height="1600">
+              <img src="img/loft-nordico-4.jpg" alt="Barra de madera bajo la ventana, con banquetas" loading="lazy" width="1200" height="1600">
+              <img src="img/loft-nordico-5.jpg" alt="Kitchenette con anafe de inducción, horno y alacenas negras" loading="lazy" width="1200" height="1600">
+              <img src="img/loft-nordico-6.jpg" alt="Baño con ducha, inodoro y bidet" loading="lazy" width="1200" height="1600">
+              <img src="img/loft-nordico-7.jpg" alt="Bacha del antebaño con estantes de madera" loading="lazy" width="1200" height="1600">
+              <img src="img/loft-nordico-8.jpg" alt="Deck de madera con pérgola y fogonero frente al loft" loading="lazy" width="1200" height="1600">
             </div>
             <div class="carrusel-barra">
               <div class="puntos" aria-hidden="true"></div>
@@ -411,7 +451,10 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
               <li><span class="icono"><i class="fa-solid fa-sun" aria-hidden="true"></i></span>Deck propio con pérgola</li>
               <li><span class="icono"><i class="fa-solid fa-wifi" aria-hidden="true"></i></span>Wifi</li>
             </ul>
-            <a class="btn btn-line" href="#reservar" data-loft="Loft Nórdico Superior">Consultar este loft</a>
+            <div class="ficha-acciones">
+              <a class="btn btn-line" href="#reservar" data-loft="Loft Nórdico Superior">Consultar este loft</a>
+              <a class="btn btn-video" href="https://youtube.com/shorts/y_eEWEvcCkE" target="_blank" rel="noopener" data-video="y_eEWEvcCkE" data-titulo="Video del Loft Nórdico Superior"><i class="fa-solid fa-play" aria-hidden="true"></i> Ver el video del loft</a>
+            </div>
           </div>
         </article>
       </div>
@@ -481,7 +524,7 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
         <div class="collage">
           <img class="grande" src="img/desayuno-tabla.jpg" alt="Tabla de desayuno con medialunas, budín y tostadas de palta frente a los lofts" loading="lazy" width="1280" height="1280">
           <img src="img/desayuno-canasta.jpg" alt="Canasta con budines, pan y jugos de naranja" loading="lazy" width="1200" height="1600">
-          <img src="img/kitchenette.jpg" alt="Rincón de cocina del loft con pava, tostadora y vajilla" loading="lazy" width="1200" height="1600">
+          <img src="img/desayuno-palta.jpg" alt="Bandeja de desayuno con tostada de palta y tomate, medialuna, budín y jugo" loading="lazy" width="1200" height="1600">
         </div>
       </article>
 
@@ -496,7 +539,7 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
         </div>
         <div class="collage">
           <img class="grande" src="img/piscina-larga.jpg" alt="Piscina larga de venecitas verdes rodeada de pasto" loading="lazy" width="1280" height="1280">
-          <img src="img/reposeras.jpg" alt="Reposeras verdes junto a la piscina" loading="lazy" width="1280" height="1280">
+          <img src="img/reposeras-lofts.jpg" alt="Reposeras al borde de la piscina con los tres lofts en el parque" loading="lazy" width="1600" height="1200">
           <img src="img/piscina-dia.jpg" alt="Piscina con cielo azul y árboles" loading="lazy" width="1200" height="1600">
         </div>
       </article>
@@ -511,9 +554,9 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
           </ul>
         </div>
         <div class="collage">
-          <img class="grande" src="img/jardin-rosa.jpg" alt="Parque con la piscina y los dos lofts, una rosa en primer plano" loading="lazy" width="1080" height="1080">
-          <img src="img/loft-frente.jpg" alt="Frente de un loft con galería y sillas" loading="lazy" width="1200" height="1600">
-          <img src="img/solarium.jpg" alt="Deck de piedra con cerco de cañas al sol" loading="lazy" width="1200" height="1600">
+          <img class="grande" src="img/tragos-galeria.jpg" alt="Dos tragos sobre una mesa de madera en la galería, con el parque de fondo" loading="lazy" width="1200" height="1600">
+          <img src="img/reposeras-lona.jpg" alt="Dos reposeras de lona en el pasto, junto a un loft" loading="lazy" width="1200" height="1600">
+          <img src="img/piscina-otono.jpg" alt="La piscina al atardecer, con árboles de otoño iluminados" loading="lazy" width="1200" height="1600">
         </div>
       </article>
 
@@ -524,24 +567,36 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
           <p>Asados, wok y fogatas en el parque. Después, la piscina iluminada y el cielo abierto de Los Cardales.</p>
         </div>
         <div class="collage">
-          <img class="grande" src="img/piscina-noche.jpg" alt="Piscina iluminada al anochecer con los lofts encendidos al fondo" loading="lazy" width="1200" height="1200">
+          <img class="grande" src="img/piscina-noche-lofts.jpg" alt="Piscina iluminada de noche con los tres lofts encendidos al fondo" loading="lazy" width="1200" height="1600">
           <img src="img/fuego.jpg" alt="Fogonero de hierro con fuego encendido" loading="lazy" width="576" height="576">
-          <img src="img/parrilla-atardecer.jpg" alt="Disco de wok sobre el fogonero al atardecer" loading="lazy" width="1280" height="1280">
+          <img src="img/trago-lampara.jpg" alt="Trago de naranja junto a una lámpara encendida, de noche en la galería" loading="lazy" width="1200" height="1600">
         </div>
       </article>
     </div>
   </section>
 
   <section class="seccion" id="galeria" data-sky="noche" aria-label="Galería">
-    <div class="wrap"><div class="cabecera">
-      <p class="eyebrow">Galería</p>
-      <h2>Más de la parada.</h2>
-    </div></div>
+    <div class="wrap video-parada">
+      <div class="cabecera">
+        <p class="eyebrow">Galería</p>
+        <h2>Más de la parada.</h2>
+        <p>Un recorrido corto por los lofts, la pileta y el parque. Debajo, más fotos para deslizar.</p>
+        <a class="btn btn-line" href="https://www.youtube.com/@Parada.nomade" target="_blank" rel="noopener"><i class="fa-brands fa-youtube" aria-hidden="true"></i> Ver el canal en YouTube</a>
+      </div>
+      <div class="video-marco">
+        <iframe src="https://www.youtube-nocookie.com/embed/ygfCpcbwqhM" title="Video: Parada Nómade, loft de campo en Los Cardales" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
     <div class="galeria" tabindex="0" aria-label="Fotos de Parada Nómade, deslizá para ver más">
       <img src="img/tranquera.jpg" alt="La tranquera con el cartel de chapa de Parada Nómade" loading="lazy" width="1200" height="1600">
+      <img src="img/entrada-pergola.jpg" alt="Entrada con pérgola de troncos y estacionamiento de piedra, con el cartel de Parada Nómade" loading="lazy" width="1200" height="1600">
+      <img src="img/galeria-mesa.jpg" alt="Galería de un loft con mesa, sillas y fogonero, mirando al parque y la piscina" loading="lazy" width="1200" height="1600">
       <img src="img/bano-1.jpg" alt="Baño con ducha y bacha de piedra" loading="lazy" width="1200" height="1600">
       <img src="img/desayuno-bandeja.jpg" alt="Bandeja de desayuno con huevos revueltos y panes" loading="lazy" width="1200" height="1600">
+      <img src="img/desayuno-galeria.jpg" alt="Canasta de desayuno con medialunas, budín y jugos en la galería" loading="lazy" width="1200" height="1600">
+      <img src="img/fogonero-lofts.jpg" alt="Fogonero y troncos entre los lofts, en el parque" loading="lazy" width="1600" height="1200">
       <img src="img/fogonero-loft.jpg" alt="Fogonero con leña junto a la puerta de un loft" loading="lazy" width="1200" height="1600">
+      <img src="img/zapallos.jpg" alt="Zapallos sobre una parrilla de hierro al sol, en el parque" loading="lazy" width="1200" height="1600">
       <img src="img/bano-2.jpg" alt="Espejo de mosaico sobre la bacha del baño" loading="lazy" width="1200" height="1600">
     </div>
   </section>
@@ -648,8 +703,12 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
         <div class="dato">
           <p class="eyebrow">Email y redes</p>
           <a href="mailto:paradanomade2@gmail.com">paradanomade2@gmail.com</a>
-          <a class="sub" href="https://www.instagram.com/parada.nomade/" target="_blank" rel="noopener">Instagram @parada.nomade</a>
-          <a class="sub" href="https://www.facebook.com/profile.php?id=61561428415138" target="_blank" rel="noopener">Facebook</a>
+          <ul class="redes" aria-label="Redes de Parada Nómade">
+            <li><a href="https://www.instagram.com/parada.nomade/" target="_blank" rel="noopener" aria-label="Instagram de Parada Nómade (@parada.nomade)" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=61561428415138" target="_blank" rel="noopener" aria-label="Facebook de Parada Nómade" title="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.youtube.com/@Parada.nomade" target="_blank" rel="noopener" aria-label="Canal de YouTube de Parada Nómade" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></li>
+            <li><a href="mailto:paradanomade2@gmail.com" aria-label="Escribir un mail a Parada Nómade" title="Mail"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a></li>
+          </ul>
         </div>
             </div>
       <div class="mapa">
@@ -667,7 +726,7 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
       <img class="sello-noche" src="img/logo-claro.png" alt="" width="48" height="48">
     </a>
     <p>© <span id="anio"></span> Parada Nómade · Loft de campo en Los Cardales, Buenos Aires.</p>
-    <p>Boceto diseñado por Teo Cicciari — <a href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Mirá más referencias y precios</a></p>
+    <p class="firma"><span>Diseño y desarrollo web</span><a href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Teo Cicciari <span class="flecha" aria-hidden="true">↗</span></a></p>
   </div>
 </footer>
 
@@ -781,6 +840,32 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
     let t; pista.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(pintar, 60); }, { passive: true });
     pintar();
   });
+})();
+
+/* Visor de videos verticales (YouTube Shorts) */
+(() => {
+  const botones = document.querySelectorAll('[data-video]');
+  if (!botones.length || typeof HTMLDialogElement !== 'function') return;
+  const visor = document.createElement('dialog');
+  visor.className = 'visor';
+  visor.innerHTML = '<button type="button" class="visor-cerrar" aria-label="Cerrar video"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button><div class="visor-marco"></div>';
+  document.body.appendChild(visor);
+  const marco = visor.querySelector('.visor-marco');
+  const cerrar = () => visor.close();
+  visor.querySelector('.visor-cerrar').addEventListener('click', cerrar);
+  visor.addEventListener('click', e => { if (e.target === visor) cerrar(); });
+  visor.addEventListener('close', () => { marco.innerHTML = ''; });
+  botones.forEach(b => b.addEventListener('click', e => {
+    e.preventDefault();
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.video + '?autoplay=1&rel=0';
+    f.title = b.dataset.titulo || 'Video';
+    f.allow = 'autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.allowFullscreen = true;
+    marco.appendChild(f);
+    visor.showModal();
+  }));
 })();
 </script>
 </body>
