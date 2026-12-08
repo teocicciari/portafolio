@@ -421,6 +421,35 @@
     .globo-dato p{text-align:center}
   }
 
+  /* Reservas: motor de MiniHotel + selector de moneda */
+  .res-cabecera{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:1.25rem 2rem; margin-bottom:1.5rem}
+  .moneda{display:flex; align-items:center; flex-wrap:wrap; gap:.5rem}
+  .moneda span{width:100%; font-family:var(--f-mono); font-weight:600; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--laton-osc)}
+  .moneda button{font-family:var(--f-body); font-weight:800; font-size:1.05rem; color:var(--tinta); background:#fff; border:2px solid var(--borde); border-radius:12px; padding:.55rem 1.05rem; cursor:pointer; transition:background .2s, border-color .2s, color .2s}
+  .moneda button small{font-weight:600; font-size:.82rem; margin-left:.15rem}
+  .moneda button:hover{border-color:var(--laton)}
+  .moneda button[aria-pressed="true"]{background:#C8281E; border-color:#C8281E; color:#fff}
+  .moneda button:focus-visible{outline:3px solid var(--laton); outline-offset:2px}
+  .motor{background:#fff; border:2px solid var(--borde); border-radius:20px; overflow:hidden}
+  #hw-booking-frame{display:block; width:100%; min-height:760px; border:0}
+  /* Aviso arriba del motor: la confirmación va por WhatsApp, no por mail */
+  .motor-aviso{display:flex; align-items:center; gap:.9rem; max-width:none; margin:0 0 1rem; padding:.85rem 1.1rem; background:#E9F7EE; border:2px solid #1FA855; border-radius:16px; color:var(--tinta)}
+  .motor-aviso .post-icono{width:42px; height:42px}
+  .motor-aviso .post-icono svg{width:24px; height:24px}
+  .motor-aviso strong{font-weight:800}
+  /* Franja post reserva: después de reservar, todo sigue por WhatsApp */
+  .post-reserva{animation:wa-resalta 2.4s ease-out infinite; display:flex; flex-wrap:wrap; align-items:center; gap:1rem 1.4rem; margin-top:1.25rem; padding:1.3rem 1.5rem; background:#fff; border:3px solid #1FA855; border-radius:20px}
+  .post-icono{flex:none; display:grid; place-items:center; width:54px; height:54px; border-radius:50%; background:#1FA855; color:#fff}
+  .post-icono svg{width:30px; height:30px}
+  .post-texto{flex:1 1 18rem}
+  .post-texto h3{margin:0 0 .25rem; font-family:var(--f-body); font-weight:800; font-size:1.25rem; color:var(--tinta)}
+  .post-texto p{margin:0; max-width:none}
+  .post-boton{flex:none; display:inline-block; padding:.85rem 1.4rem; border-radius:12px; background:linear-gradient(135deg, #7CC066 0%, #3E9B3C 55%, #127A20 100%); color:#fff; font-weight:700; letter-spacing:.06em; text-decoration:none; transition:transform .3s cubic-bezier(.3,1.6,.5,1), box-shadow .3s}
+  .post-boton:hover, .post-boton:focus-visible{transform:scale(1.05); box-shadow:0 10px 22px rgba(31,32,18,.25)}
+  .post-boton:focus-visible{outline:3px solid var(--laton); outline-offset:3px}
+  @media (max-width:600px){ .post-boton{width:100%; text-align:center} }
+  @media (prefers-reduced-motion:reduce){ .post-boton{transition:none} .post-reserva{animation:none} }
+
   /* Lecturas: tres datos clave bajo el hero */
   .lecturas{border-top:1.5px solid var(--tinta); border-bottom:1.5px solid var(--tinta)}
   .lecturas ul{list-style:none; margin:0 auto; padding:0 var(--pad); display:grid}
@@ -737,7 +766,7 @@
       <li><a href="#alojamiento" data-sec="alojamiento"><span data-i18n="nav.aloj">Clase de alojamiento</span></a></li>
       <li><a href="#mensuales" data-sec="mensuales"><span data-i18n="nav.mens">Mensuales y semipermanentes</span></a></li>
       <li><a href="#espacios" data-sec="espacios"><span data-i18n="nav.fotos">Fotos y servicios</span></a></li>
-      <li><a href="#reservar" class="reservas" data-motor="general"><span data-i18n="nav.reservas">Reservar</span></a></li>
+      <li><a href="#reservar" class="reservas"><span data-i18n="nav.reservas">Reservar</span></a></li>
     </ul>
   </nav>
 </header>
@@ -897,7 +926,7 @@
           <li data-i18n="u1.l1">Habitaciones de 1 a 4 huéspedes</li>
           <li data-i18n="u1.l2">Una cama doble y 2 simples, no superpuestas, para mayor comodidad</li>
         </ul>
-        <a href="#reservar" class="btn btn-reservar" data-motor="habitaciones" data-unidad="hab" data-i18n="u.btn">Reservar</a>
+        <a href="#reservar" class="btn btn-reservar" data-i18n="u.btn">Reservar</a>
       </article>
 
       <article class="unidad revela">
@@ -912,7 +941,7 @@
           <li data-i18n="u2.l4">Capacidad hasta 4 personas</li>
           <li data-i18n="u2.l5">Todos con cama doble y camas simples</li>
         </ul>
-        <a href="#reservar" class="btn btn-reservar" data-motor="monoambientes" data-unidad="mono" data-i18n="u.btn">Reservar</a>
+        <a href="#reservar" class="btn btn-reservar" data-i18n="u.btn">Reservar</a>
       </article>
 
       <article class="unidad revela">
@@ -925,7 +954,7 @@
           <li data-i18n="u3.l2">Estacionamiento dentro del predio</li>
           <li data-i18n="u3.l3">Capacidad para 4 personas</li>
         </ul>
-        <a href="#reservar" class="btn btn-reservar" data-motor="casa" data-unidad="casa" data-i18n="u.btn">Reservar</a>
+        <a href="#reservar" class="btn btn-reservar" data-i18n="u.btn">Reservar</a>
       </article>
     </div>
   </div>
@@ -1008,65 +1037,51 @@
 <!-- ============ RESERVAS ============ -->
 <section class="bloque reservar" id="reservar" aria-labelledby="t-res">
   <div class="wrap">
-    <div class="grid">
+    <div class="cabecera res-cabecera revela">
       <div>
-        <div class="cabecera revela">
-          <p class="eyebrow" data-i18n="res.eyebrow">Reservas</p>
-          <h2 id="t-res" data-i18n="res.h2">Consultá <em>disponibilidad</em></h2>
-          <p data-i18n="res.p">Completá tus datos y se abre WhatsApp con el mensaje listo para enviar.</p>
-        </div>
-        <form class="form revela" id="form-reserva" novalidate>
-          <div class="campo">
-            <label for="f-nombre" data-i18n="f.nombre">Nombre</label>
-            <input id="f-nombre" name="nombre" type="text" autocomplete="name" data-i18n-attr="placeholder:f.nombre-ph" placeholder="Tu nombre" required>
-          </div>
-          <div class="campo">
-            <label for="f-unidad" data-i18n="f.unidad">Alojamiento</label>
-            <select id="f-unidad" name="unidad">
-              <option value="hab" data-i18n="f.o1">Habitación privada (baño y cocina compartidos)</option>
-              <option value="mono" data-i18n="f.o2">Monoambiente</option>
-              <option value="casa" data-i18n="f.o3">La casa (4 personas)</option>
-              <option value="mens" data-i18n="f.o4">Mensual o semipermanente</option>
-            </select>
-          </div>
-          <div class="campo">
-            <label for="f-personas" data-i18n="f.personas">Cantidad de personas</label>
-            <input id="f-personas" name="personas" type="number" inputmode="numeric" min="1" max="20" value="2" required>
-          </div>
-          <div class="fila">
-            <div class="campo">
-              <label for="f-in">Check in</label>
-              <input id="f-in" name="checkin" type="date" required>
-            </div>
-            <div class="campo">
-              <label for="f-out">Check out</label>
-              <input id="f-out" name="checkout" type="date" required>
-            </div>
-          </div>
-          <p class="form-error" id="form-error" role="alert"></p>
-          <button type="submit" class="btn btn-primario">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
-            <span data-i18n="f.enviar">Enviar consulta por WhatsApp</span>
-          </button>
-          <p class="form-pie" data-i18n="f.pie">Te respondemos por WhatsApp para confirmar tu lugar.</p>
-        </form>
+        <p class="eyebrow" data-i18n="res.eyebrow">Reservas</p>
+        <h2 id="t-res" data-i18n="res.h2">Consultá <em>disponibilidad</em></h2>
+        <p data-i18n="res.p">Elegí tus fechas, mirá las tarifas y reservá online al instante.</p>
       </div>
-
-      <div class="online revela">
-        <div class="online-caja">
-          <p class="eyebrow" data-i18n="on.eyebrow">Reserva online</p>
-          <h3 data-i18n="on.h3">Disponibilidad y tarifas <em>al instante</em></h3>
-          <p data-i18n="on.p">Elegí tus fechas en nuestro motor de reservas y confirmá en el momento.</p>
-          <a href="https://wa.me/5492944654272" class="btn btn-primario" data-motor="general" data-wa="wa.general" target="_blank" rel="noopener" data-i18n="hero.cta1">Reservar online</a>
-        </div>
-        <ul class="contacto-lista">
-          <li><span>WhatsApp</span><a href="https://wa.me/5492944654272" target="_blank" rel="noopener">+54 9 2944 65-4272</a></li>
-          <li><span data-i18n="on.dir">Dirección</span>Almafuerte 3012, San Carlos de Bariloche</li>
-        </ul>
+      <div class="moneda" role="group" aria-labelledby="moneda-t">
+        <span id="moneda-t" data-i18n="res.moneda">Moneda de pago</span>
+        <button type="button" data-moneda="USD" aria-pressed="true">u$s <small data-i18n="res.usd">Dólares</small></button>
+        <button type="button" data-moneda="ARS" aria-pressed="false">$ <small data-i18n="res.ars">Pesos</small></button>
       </div>
+    </div>
+    <!-- Motor de reservas de MiniHotel (hotelpms.io). El idioma sigue al del sitio y la moneda al selector de arriba.
+         La URL se arma en motorUrl(), más abajo.
+         skipMobileRedirection: sin esto, el script de MiniHotel saca al visitante del sitio en pantallas < 768px. -->
+    <!-- Esteban (8/12): el mail no sirve (nadie lo llena bien); toda la atención va al WhatsApp -->
+    <p class="motor-aviso"><span class="post-icono"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></span><span data-i18n="res.aviso"><strong>Todo se coordina por WhatsApp.</strong> Al reservar, dejá tu número de WhatsApp: por ahí te confirmamos la reserva y coordinamos tu llegada.</span></p>
+    <div class="motor">
+      <iframe id="hw-booking-frame" skipMobileRedirection title="Motor de reservas de Astrolabio Huéspedes" data-i18n-attr="title:res.iframe" frameborder="0" allowtransparency="true" scrolling="no" style="width: 100%;"></iframe>
+    </div>
+    <!-- Post reserva: todo lo que sigue a la reserva se maneja por WhatsApp (pedido de Esteban) -->
+    <div class="post-reserva">
+      <span class="post-icono"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></span>
+      <div class="post-texto">
+        <h3 data-i18n="res.postT">¿Ya reservaste?</h3>
+        <p data-i18n="res.postP">Escribinos por WhatsApp con tu número de reserva y coordinamos tu llegada y todo lo que necesites para tu estadía.</p>
+      </div>
+      <a class="post-boton" href="https://wa.me/5492944654272" data-wa="wa.post" target="_blank" rel="noopener" data-i18n="res.postB">Escribinos por WhatsApp</a>
     </div>
   </div>
 </section>
+<script>
+  /* Motor de MiniHotel: URL con idioma (es-ES / en-US) y moneda (USD / ARS) */
+  window.motorUrl = function(lang, moneda){
+    return "https://frame2.hotelpms.io/BookingFrameClient/hotel/B4E907804A9F950B6B6F69D304909810/37452ced-ffdd-4847-aa9f-baadf4022034/book/rooms?currency=" + moneda + "&language=" + (lang === "en" ? "en-US" : "es-ES") + "&rp=";
+  };
+  window.motorMoneda = function(){ try { return localStorage.getItem("astrolabio-moneda") || "USD"; } catch(e){ return "USD"; } };
+  (function(){
+    var l = null; try { l = localStorage.getItem("astrolabio-idioma"); } catch(e){}
+    l = l || ((navigator.language || "es").toLowerCase().indexOf("es") === 0 ? "es" : "en");
+    document.getElementById("hw-booking-frame").src = window.motorUrl(l, window.motorMoneda());
+  })();
+</script>
+<script src="https://frame2.hotelpms.io/BookingFrameClient/public/assets/booking-frame/js/iframe-resizer.min.js"></script>
+<script src="https://frame2.hotelpms.io/BookingFrameClient/public/assets/booking-frame/js/main.js"></script>
 
 </main>
 
@@ -1127,17 +1142,6 @@
 (function(){
   var WA = "5492944654272";
 
-  /* ================================================================
-     MOTOR DE RESERVAS (MiniHotel)
-     Pegar acá los links que pase MiniHotel. Mientras estén vacíos,
-     los botones llevan al formulario de consulta por WhatsApp.
-     ================================================================ */
-  var MOTOR = {
-    general:       "",   // botón "Reservas" / "Reservar online"
-    habitaciones:  "",   // Habitaciones con dormitorio privado
-    monoambientes: "",   // Monoambientes
-    casa:          ""    // La casa
-  };
 
   /* ---------------- Textos en inglés ---------------- */
   var EN = {
@@ -1245,8 +1249,16 @@
     "serv.s7": "Tourist information",
     "serv.s8": "Reception and express check-in",
     "res.eyebrow": "Bookings",
+    "res.moneda": "Payment currency",
+    "res.usd": "Dollars",
+    "res.ars": "Pesos",
+    "res.iframe": "Astrolabio Huéspedes booking engine",
     "res.h2": "Check <em>availability</em>",
-    "res.p": "Fill in your details and WhatsApp opens with your message ready to send.",
+    "res.p": "Pick your dates, check the rates and book online instantly.",
+    "res.aviso": "<strong>Everything is arranged on WhatsApp.</strong> When you book, leave your WhatsApp number: that's where we'll confirm your booking and arrange your arrival.",
+    "res.postT": "Already booked?",
+    "res.postP": "Message us on WhatsApp with your booking number and we'll sort out your arrival and anything else you need for your stay.",
+    "res.postB": "Message us on WhatsApp",
     "f.nombre": "Name",
     "f.nombre-ph": "Your name",
     "f.unidad": "Accommodation",
@@ -1295,6 +1307,7 @@
       "wa.general": "Hola Astrolabio! Quería hacer una consulta.",
       "wa.web": "Escribo desde el sitio WEB",
       "wa.webEn": "I'm writing from the website",
+      "wa.post": "Hola Astrolabio! Ya reservé por la web. Mi número de reserva es: ",
       "wa.mens": "Hola Astrolabio! Quiero consultar por las estadías mensuales o semipermanentes.",
       locale: "es-AR"
     },
@@ -1312,6 +1325,7 @@
       "wa.general": "Hi Astrolabio! I have a question.",
       "wa.web": "I'm writing from the website",
       "wa.webEn": "I'm writing from the website",
+      "wa.post": "Hi Astrolabio! I just booked on the website. My booking number is: ",
       "wa.mens": "Hi Astrolabio! I'd like to ask about monthly or long stays.",
       locale: "en-US"
     }
@@ -1400,20 +1414,6 @@
     revelas.forEach(function(el){ el.classList.add("visible"); });
   }
 
-  /* --- Botones del motor de reservas --- */
-  document.querySelectorAll("[data-motor]").forEach(function(a){
-    var url = MOTOR[a.getAttribute("data-motor")] || MOTOR.general;
-    if (url){
-      a.href = url; a.target = "_blank"; a.rel = "noopener";
-      a.removeAttribute("data-wa"); a.removeAttribute("data-unidad");
-    }
-  });
-
-  /* --- Sin motor: las tarjetas preseleccionan el alojamiento del formulario --- */
-  var sel = document.getElementById("f-unidad");
-  document.querySelectorAll("[data-unidad]").forEach(function(b){
-    b.addEventListener("click", function(){ sel.value = b.getAttribute("data-unidad"); });
-  });
 
   /* --- Idioma ES / EN --- */
   var ES = {};
@@ -1449,12 +1449,14 @@
     document.querySelectorAll("[data-wa]").forEach(function(a){
       var txt = encodeURIComponent(T[l][a.getAttribute("data-wa")]);
       /* Logo y botones de la tarjeta: WhatsApp Web en la compu (pedido de Esteban); en el celular abre la app */
-      a.href = (a.closest(".wa-tarjeta") && !tactil)
+      a.href = (a.closest(".wa-tarjeta, .post-reserva") && !tactil)
         ? "https://web.whatsapp.com/send?phone=" + WA + "&text=" + txt
         : "https://wa.me/" + WA + "?text=" + txt;
     });
     document.getElementById("hint-fotos").textContent = tactil ? T[l].hintTactil : T[l].hintMouse;
-    document.getElementById("form-error").textContent = "";
+    /* El motor de reservas sigue al idioma del sitio */
+    var motor = document.getElementById("hw-booking-frame"), url = window.motorUrl(l, window.motorMoneda());
+    if (motor.getAttribute("src") !== url) motor.src = url;
     fechaFooter();
     try { localStorage.setItem("astrolabio-idioma", l); } catch(e){}
   }
@@ -1510,37 +1512,6 @@
     if (Math.abs(dx) > 50) mostrar(actual + (dx < 0 ? 1 : -1));
   });
 
-  /* --- Formulario de reserva → WhatsApp --- */
-  var fIn = document.getElementById("f-in"), fOut = document.getElementById("f-out");
-  function iso(d){ return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
-  var hoy = new Date(); fIn.min = iso(hoy); fOut.min = iso(new Date(hoy.getTime() + 864e5));
-  fIn.addEventListener("change", function(){
-    if (!fIn.value) return;
-    var sig = new Date(fIn.value + "T12:00:00"); sig.setDate(sig.getDate() + 1);
-    fOut.min = iso(sig);
-    if (fOut.value && fOut.value <= fIn.value) fOut.value = iso(sig);
-  });
-  function fmt(v){ var p = v.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
-
-  document.getElementById("form-reserva").addEventListener("submit", function(e){
-    e.preventDefault();
-    var t = T[lang], err = document.getElementById("form-error");
-    var nombre = document.getElementById("f-nombre").value.trim();
-    var personas = parseInt(document.getElementById("f-personas").value, 10);
-    if (!nombre){ err.textContent = t.errNombre; document.getElementById("f-nombre").focus(); return; }
-    if (!personas || personas < 1){ err.textContent = t.errPersonas; document.getElementById("f-personas").focus(); return; }
-    if (!fIn.value || !fOut.value){ err.textContent = t.errFechas; (fIn.value ? fOut : fIn).focus(); return; }
-    if (fOut.value <= fIn.value){ err.textContent = t.errOrden; fOut.focus(); return; }
-    if (sel.value !== "mens" && personas > 4){ err.textContent = t.errCapacidad; document.getElementById("f-personas").focus(); return; }
-    err.textContent = "";
-    var msg = t.msgIntro + "\n" +
-      "• " + t.msgNombre + ": " + nombre + "\n" +
-      "• " + t.msgAloj + ": " + sel.options[sel.selectedIndex].text + "\n" +
-      "• " + t.msgPers + ": " + personas + "\n" +
-      "• Check in: " + fmt(fIn.value) + "\n" +
-      "• Check out: " + fmt(fOut.value);
-    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
-  });
 
   /* --- Fecha dinámica del footer --- */
   function fechaFooter(){
@@ -1621,6 +1592,21 @@
     medir();
     window.addEventListener("resize", medir);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
+  })();
+
+  /* --- Moneda del motor de reservas: dólares o pesos --- */
+  (function(){
+    var bs = document.querySelectorAll(".moneda button");
+    function marcar(m){ bs.forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-moneda") === m ? "true" : "false"); }); }
+    marcar(window.motorMoneda());
+    bs.forEach(function(b){
+      b.addEventListener("click", function(){
+        var m = b.getAttribute("data-moneda");
+        try { localStorage.setItem("astrolabio-moneda", m); } catch(e){}
+        marcar(m);
+        document.getElementById("hw-booking-frame").src = window.motorUrl(lang, m);
+      });
+    });
   })();
 
   /* --- Idioma inicial: el elegido antes, o inglés si el navegador no está en español --- */
