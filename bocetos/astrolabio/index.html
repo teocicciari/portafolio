@@ -447,6 +447,16 @@
   .post-boton{flex:none; display:inline-block; padding:.85rem 1.4rem; border-radius:12px; background:linear-gradient(135deg, #7CC066 0%, #3E9B3C 55%, #127A20 100%); color:#fff; font-weight:700; letter-spacing:.06em; text-decoration:none; transition:transform .3s cubic-bezier(.3,1.6,.5,1), box-shadow .3s}
   .post-boton:hover, .post-boton:focus-visible{transform:scale(1.05); box-shadow:0 10px 22px rgba(31,32,18,.25)}
   .post-boton:focus-visible{outline:3px solid var(--laton); outline-offset:3px}
+  .post-boton{border:0; cursor:pointer; font-family:var(--f-body); font-size:1rem}
+  .alta{flex:1 1 100%; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap:.8rem 1rem; margin-top:.3rem}
+  .alta-ancho{grid-column:1 / -1}
+  .alta-campo{display:grid; gap:.3rem}
+  .alta-campo span{font-family:var(--f-mono); font-weight:600; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--laton-osc)}
+  .alta-campo input{font:inherit; font-size:1rem; color:var(--tinta); background:#fff; border:2px solid var(--borde); border-radius:12px; padding:.6rem .8rem; min-height:46px; width:100%; box-sizing:border-box}
+  .alta-campo input:focus{outline:none; border-color:#1FA855; box-shadow:0 0 0 3px rgba(31,168,85,.2)}
+  .alta-campo input[aria-invalid="true"]{border-color:#C8281E}
+  .alta-error{grid-column:1 / -1; margin:0; color:#C8281E; font-weight:700}
+  @media (min-width:900px){ .alta{grid-template-columns:2fr 1fr 1.4fr} .alta-ancho{grid-column:auto} .alta-campo:first-child{grid-column:1 / 2} .alta .post-boton{grid-column:3 / 4; align-self:end; min-height:46px} }
   @media (max-width:600px){ .post-boton{width:100%; text-align:center} }
   @media (prefers-reduced-motion:reduce){ .post-boton{transition:none} .post-reserva{animation:none} }
 
@@ -1053,7 +1063,7 @@
          La URL se arma en motorUrl(), más abajo.
          skipMobileRedirection: sin esto, el script de MiniHotel saca al visitante del sitio en pantallas < 768px. -->
     <!-- Esteban (8/12): el mail no sirve (nadie lo llena bien); toda la atención va al WhatsApp -->
-    <p class="motor-aviso"><span class="post-icono"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></span><span data-i18n="res.aviso"><strong>Todo se coordina por WhatsApp.</strong> Al reservar, dejá tu número de WhatsApp: por ahí te confirmamos la reserva y coordinamos tu llegada.</span></p>
+    <p class="motor-aviso"><span class="post-icono"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></span><span data-i18n="res.aviso"><strong>Todo se coordina por WhatsApp.</strong> Después de reservar, completá el recuadro de abajo y envialo: te damos el alta y te mandamos las instrucciones de llegada.</span></p>
     <div class="motor">
       <iframe id="hw-booking-frame" skipMobileRedirection title="Motor de reservas de Astrolabio Huéspedes" data-i18n-attr="title:res.iframe" frameborder="0" allowtransparency="true" scrolling="no" style="width: 100%;"></iframe>
     </div>
@@ -1062,9 +1072,23 @@
       <span class="post-icono"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></span>
       <div class="post-texto">
         <h3 data-i18n="res.postT">¿Ya reservaste?</h3>
-        <p data-i18n="res.postP">Escribinos por WhatsApp con tu número de reserva y coordinamos tu llegada y todo lo que necesites para tu estadía.</p>
+        <p data-i18n="res.postP">Completá estos datos (están en tu confirmación) y envialos por WhatsApp: te damos el alta y te mandamos las instrucciones para tu llegada.</p>
       </div>
-      <a class="post-boton" href="https://wa.me/5492944654272" data-wa="wa.post" target="_blank" rel="noopener" data-i18n="res.postB">Escribinos por WhatsApp</a>
+      <!-- Alta por WhatsApp (Esteban, 8/12): arma el mensaje con apellido y nombre, nº de reserva, fechas y habitación -->
+      <form class="alta" id="form-alta" novalidate>
+        <label class="alta-campo alta-ancho"><span data-i18n="alta.nombre">Apellido y nombre</span>
+          <input type="text" name="nombre" autocomplete="name" required></label>
+        <label class="alta-campo"><span data-i18n="alta.reserva">Nº de reserva</span>
+          <input type="text" name="reserva" inputmode="numeric" autocomplete="off" required></label>
+        <label class="alta-campo"><span data-i18n="alta.hab">Habitación</span>
+          <input type="text" name="hab" autocomplete="off" data-i18n-attr="placeholder:alta.habPh" placeholder="Como figura en tu reserva" required></label>
+        <label class="alta-campo"><span>Check in</span>
+          <input type="date" name="in" required></label>
+        <label class="alta-campo"><span>Check out</span>
+          <input type="date" name="out" required></label>
+        <p class="alta-error" id="alta-error" role="alert" hidden></p>
+        <button type="submit" class="post-boton alta-ancho" data-i18n="res.postB">Enviar por WhatsApp</button>
+      </form>
     </div>
   </div>
 </section>
@@ -1255,10 +1279,14 @@
     "res.iframe": "Astrolabio Huéspedes booking engine",
     "res.h2": "Check <em>availability</em>",
     "res.p": "Pick your dates, check the rates and book online instantly.",
-    "res.aviso": "<strong>Everything is arranged on WhatsApp.</strong> When you book, leave your WhatsApp number: that's where we'll confirm your booking and arrange your arrival.",
+    "res.aviso": "<strong>Everything is arranged on WhatsApp.</strong> Once you've booked, fill in the box below and send it: we'll check you in and send you the arrival instructions.",
     "res.postT": "Already booked?",
-    "res.postP": "Message us on WhatsApp with your booking number and we'll sort out your arrival and anything else you need for your stay.",
-    "res.postB": "Message us on WhatsApp",
+    "res.postP": "Fill in these details (they're in your confirmation) and send them on WhatsApp: we'll check you in and send you the arrival instructions.",
+    "res.postB": "Send on WhatsApp",
+    "alta.nombre": "Last name and first name",
+    "alta.reserva": "Booking number",
+    "alta.hab": "Room",
+    "alta.habPh": "As shown in your booking",
     "f.nombre": "Name",
     "f.nombre-ph": "Your name",
     "f.unidad": "Accommodation",
@@ -1307,7 +1335,8 @@
       "wa.general": "Hola Astrolabio! Quería hacer una consulta.",
       "wa.web": "Escribo desde el sitio WEB",
       "wa.webEn": "I'm writing from the website",
-      "wa.post": "Hola Astrolabio! Ya reservé por la web. Mi número de reserva es: ",
+      altaIntro: "Hola Astrolabio! Ya reservé por la web 🙌", altaNombre: "Apellido y nombre", altaReserva: "Nº de reserva", altaFechas: "Fechas", altaAl: "al", altaHab: "Habitación",
+      altaFalta: "Completá todos los datos para enviarlos.", altaOrden: "El check out tiene que ser posterior al check in.",
       "wa.mens": "Hola Astrolabio! Quiero consultar por las estadías mensuales o semipermanentes.",
       locale: "es-AR"
     },
@@ -1325,7 +1354,8 @@
       "wa.general": "Hi Astrolabio! I have a question.",
       "wa.web": "I'm writing from the website",
       "wa.webEn": "I'm writing from the website",
-      "wa.post": "Hi Astrolabio! I just booked on the website. My booking number is: ",
+      altaIntro: "Hi Astrolabio! I just booked on the website 🙌", altaNombre: "Last name and first name", altaReserva: "Booking number", altaFechas: "Dates", altaAl: "to", altaHab: "Room",
+      altaFalta: "Please fill in all the details to send them.", altaOrden: "Check-out must be after check-in.",
       "wa.mens": "Hi Astrolabio! I'd like to ask about monthly or long stays.",
       locale: "en-US"
     }
@@ -1606,6 +1636,31 @@
         marcar(m);
         document.getElementById("hw-booking-frame").src = window.motorUrl(lang, m);
       });
+    });
+  })();
+
+  /* Alta por WhatsApp: arma el mensaje con los datos de la reserva y abre el chat con Esteban */
+  (function(){
+    var f = document.getElementById("form-alta"), err = document.getElementById("alta-error");
+    function fecha(v){ var p = v.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
+    f.addEventListener("submit", function(e){
+      e.preventDefault();
+      var t = T[lang], falta = null;
+      ["nombre","reserva","hab","in","out"].forEach(function(n){
+        var c = f.elements[n], vacio = !c.value.trim();
+        c.setAttribute("aria-invalid", vacio ? "true" : "false");
+        if (vacio && !falta) falta = c;
+      });
+      if (falta){ err.textContent = t.altaFalta; err.hidden = false; falta.focus(); return; }
+      if (f.elements["out"].value <= f.elements["in"].value){ err.textContent = t.altaOrden; err.hidden = false; f.elements["out"].setAttribute("aria-invalid","true"); f.elements["out"].focus(); return; }
+      err.hidden = true;
+      var msg = t.altaIntro + "\n\n"
+        + "👤 " + t.altaNombre + ": " + f.elements["nombre"].value.trim() + "\n"
+        + "🔖 " + t.altaReserva + ": " + f.elements["reserva"].value.trim() + "\n"
+        + "📅 " + t.altaFechas + ": " + fecha(f.elements["in"].value) + " " + t.altaAl + " " + fecha(f.elements["out"].value) + "\n"
+        + "🏡 " + t.altaHab + ": " + f.elements["hab"].value.trim();
+      var txt = encodeURIComponent(msg);
+      window.open(tactil ? "https://wa.me/" + WA + "?text=" + txt : "https://web.whatsapp.com/send?phone=" + WA + "&text=" + txt, "_blank", "noopener");
     });
   })();
 
