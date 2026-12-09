@@ -117,7 +117,9 @@ html[data-sky="noche"] .sello-noche{display:block}
 .ficha .btn{justify-self:start; margin-top:.4rem}
 .ficha-acciones{display:flex; flex-wrap:wrap; gap:.75rem; align-items:center}
 .ficha-acciones .btn{margin-top:.4rem}
-.btn-video{background:transparent; color:var(--ink); padding-left:.4em; padding-right:.4em; text-decoration:underline; text-underline-offset:.25em; text-decoration-thickness:1px}
+.btn-video{background:transparent; color:var(--ink); padding-left:.4em; padding-right:.4em; text-decoration:none}
+.btn-video:hover{text-decoration:none}
+.btn-video span{text-decoration:underline; text-underline-offset:.25em; text-decoration-thickness:1px}
 .btn-video i{width:2.1em; height:2.1em; border-radius:50%; display:grid; place-items:center; background:var(--accent); color:var(--on-accent); font-size:.8em; text-decoration:none; transition:background-color 1.2s ease, color 1.2s ease}
 .visor{border:0; padding:0; background:transparent; width:min(92vw, 380px); max-height:92svh; overflow:visible; margin-top:max(64px, calc((100svh - min(86svh, 92vw * 16 / 9)) / 2 + 20px))}
 .visor::backdrop{background:rgba(10,12,14,.82)}
@@ -459,7 +461,7 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
             </ul>
             <div class="ficha-acciones">
               <a class="btn btn-line" href="#reservar" data-loft="Loft Nórdico Superior">Consultar este loft</a>
-              <a class="btn btn-video" href="https://youtube.com/shorts/y_eEWEvcCkE" target="_blank" rel="noopener" data-video="y_eEWEvcCkE" data-titulo="Video del Loft Nórdico Superior"><i class="fa-solid fa-play" aria-hidden="true"></i> Ver el video del loft</a>
+              <a class="btn btn-video" href="https://youtube.com/shorts/y_eEWEvcCkE" target="_blank" rel="noopener" data-video="y_eEWEvcCkE" data-titulo="Video del Loft Nórdico Superior"><i class="fa-solid fa-play" aria-hidden="true"></i><span>Ver el video del loft</span></a>
             </div>
           </div>
         </article>
