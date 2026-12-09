@@ -76,6 +76,11 @@ html[data-sky="noche"] .sello-noche{display:block}
 .hero{display:grid}
 .hero-foto{position:relative; height:62svh; min-height:380px}
 .hero-foto img.foto{width:100%; height:100%; object-fit:cover; object-position:50% 55%}
+.hero-foto .video-portada{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 1s ease}
+.hero-foto .video-portada.lista{opacity:1}
+.video-pausa{position:absolute; top:14px; right:14px; width:40px; height:40px; border-radius:50%; border:0; cursor:pointer; display:grid; place-items:center; font-size:.85rem; color:#fff; background:rgba(15,18,20,.45); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); opacity:0; transition:opacity .6s ease, background-color .2s ease}
+.video-pausa.lista{opacity:1}
+.video-pausa:hover{background:rgba(15,18,20,.7)}
 .hero-foto .sello-hero{
   position:absolute; width:clamp(92px, 22vw, 150px); left:var(--gutter); bottom:-38px;
   height:auto; filter:drop-shadow(0 6px 18px rgba(0,0,0,.18));
@@ -348,6 +353,7 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
         <article class="ficha">
           <div class="carrusel" aria-roledescription="carrusel" aria-label="Fotos del Loft de la Piscina">
             <div class="carrusel-pista" tabindex="0">
+              <img src="img/loft-piscina-frente.webp" alt="Frente del Loft de la Piscina, con su galería bajo la pérgola de cañas y el jardín de pastos" loading="lazy" width="900" height="1200">
               <img src="img/loft-piscina-1.webp" alt="Dormitorio del Loft de la Piscina, con cama matrimonial, techo de madera y ventana al parque" loading="lazy" width="900" height="1200">
               <img src="img/loft-piscina-2.webp" alt="Cama matrimonial con acolchado azul y toallas" loading="lazy" width="900" height="1200">
               <img src="img/loft-piscina-3.webp" alt="Estar con cama individual y escritorio junto a la ventana" loading="lazy" width="900" height="1200">
@@ -475,7 +481,6 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
         <li><span class="icono"><i class="fa-solid fa-umbrella-beach" aria-hidden="true"></i></span><span>Reposeras y sombrilla</span></li>
         <li><span class="icono"><i class="fa-solid fa-mug-saucer" aria-hidden="true"></i></span><span>Todo para tus infusiones<small>Equipado en el loft</small></span></li>
         <li><span class="icono"><i class="fa-solid fa-bed" aria-hidden="true"></i></span><span>Servicio de blanco</span></li>
-        <li><span class="icono"><i class="fa-solid fa-broom" aria-hidden="true"></i></span><span>Servicio de limpieza</span></li>
         <li><span class="icono"><i class="fa-solid fa-wifi" aria-hidden="true"></i></span><span>Wifi</span></li>
         <li><span class="icono"><i class="fa-solid fa-fire" aria-hidden="true"></i></span><span>Asador y fogoneros<small>Para asados, wok y fogatas</small></span></li>
         <li><span class="icono"><i class="fa-solid fa-chair" aria-hidden="true"></i></span><span>Muebles de jardín y hamaca paraguaya</span></li>
@@ -519,12 +524,12 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
         <div class="parada-texto">
           <p class="eyebrow">Mañana</p>
           <h3>Desayuno casero</h3>
-          <p>Entre las 8.30 y las 10.30 te acercamos al loft la bandeja de desayuno: panes, budines, frutas y delicias caseras. Para el resto del día tenés café, té y mate cocido en el loft.</p>
+          <p>Entre las 8.30 y las 10 te acercamos al loft la bandeja de desayuno: panes, budines, frutas y delicias caseras. Para el resto del día tenés café, té y mate cocido en el loft.</p>
         </div>
         <div class="collage">
-          <img class="grande" src="img/desayuno-tabla.webp" alt="Tabla de desayuno con medialunas, budín y tostadas de palta frente a los lofts" loading="lazy" width="1200" height="1200">
+          <img class="grande" src="img/desayuno-palta.webp" alt="Bandeja de desayuno con tostada de palta y tomate, medialuna, budín y jugo" loading="lazy" width="900" height="1200">
           <img src="img/desayuno-canasta.webp" alt="Canasta con budines, pan y jugos de naranja" loading="lazy" width="900" height="1200">
-          <img src="img/desayuno-palta.webp" alt="Bandeja de desayuno con tostada de palta y tomate, medialuna, budín y jugo" loading="lazy" width="900" height="1200">
+          <img src="img/desayuno-galeria.webp" alt="Canasta de desayuno con medialunas, budín y jugos en la galería, con el parque verde de fondo" loading="lazy" width="900" height="1200">
         </div>
       </article>
 
@@ -588,12 +593,10 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
       </div>
     </div>
     <div class="galeria" tabindex="0" aria-label="Fotos de Parada Nómade, deslizá para ver más">
-      <img src="img/tranquera.webp" alt="La tranquera con el cartel de chapa de Parada Nómade" loading="lazy" width="900" height="1200">
       <img src="img/entrada-pergola.webp" alt="Entrada con pérgola de troncos y estacionamiento de piedra, con el cartel de Parada Nómade" loading="lazy" width="900" height="1200">
       <img src="img/galeria-mesa.webp" alt="Galería de un loft con mesa, sillas y fogonero, mirando al parque y la piscina" loading="lazy" width="900" height="1200">
       <img src="img/bano-1.webp" alt="Baño con ducha y bacha de piedra" loading="lazy" width="900" height="1200">
       <img src="img/desayuno-bandeja.webp" alt="Bandeja de desayuno con huevos revueltos y panes" loading="lazy" width="900" height="1200">
-      <img src="img/desayuno-galeria.webp" alt="Canasta de desayuno con medialunas, budín y jugos en la galería" loading="lazy" width="900" height="1200">
       <img src="img/fogonero-lofts.webp" alt="Fogonero y troncos entre los lofts, en el parque" loading="lazy" width="1200" height="900">
       <img src="img/fogonero-loft.webp" alt="Fogonero con leña junto a la puerta de un loft" loading="lazy" width="900" height="1200">
       <img src="img/zapallos.webp" alt="Zapallos sobre una parrilla de hierro al sol, en el parque" loading="lazy" width="900" height="1200">
@@ -840,6 +843,35 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
     let t; pista.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(pintar, 60); }, { passive: true });
     pintar();
   });
+})();
+
+/* Video en loop de la portada: se suma sobre la foto solo si no se pidió menos movimiento ni ahorro de datos */
+(() => {
+  const marco = document.querySelector('.hero-foto');
+  if (!marco) return;
+  const menosMov = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ahorro = navigator.connection && navigator.connection.saveData;
+  if (menosMov || ahorro) return;
+  const v = document.createElement('video');
+  v.className = 'video-portada';
+  v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
+  v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+  v.preload = 'auto';
+  v.src = 'video/portada-loop.mp4';
+  const foto = marco.querySelector('img.foto');
+  foto.after(v);
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'video-pausa';
+  const pintar = () => {
+    const p = v.paused;
+    b.innerHTML = '<i class="fa-solid ' + (p ? 'fa-play' : 'fa-pause') + '" aria-hidden="true"></i>';
+    b.setAttribute('aria-label', p ? 'Reproducir el video de la portada' : 'Pausar el video de la portada');
+  };
+  b.addEventListener('click', () => { v.paused ? v.play() : v.pause(); });
+  v.addEventListener('play', pintar); v.addEventListener('pause', pintar);
+  v.addEventListener('playing', () => { v.classList.add('lista'); b.classList.add('lista'); }, { once: true });
+  marco.appendChild(b); pintar();
+  const intento = v.play(); if (intento && intento.catch) intento.catch(() => {});
 })();
 
 /* Visor de videos verticales (YouTube Shorts) */
