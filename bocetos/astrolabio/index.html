@@ -332,9 +332,10 @@
   .nav.abierto .menu-btn .x{display:block}
   .nav.abierto .menu-btn .hamb{display:none}
 
-  /* Barra de secciones ("banners superiores") */
-  .subnav{display:none}
-  .nav.abierto .subnav{display:block; border-top:1px solid color-mix(in srgb, var(--tinta) 25%, transparent)}
+  /* Barra de secciones ("banners superiores"). En el celular: una fila que se desliza de costado,
+     con RESERVAR siempre visible a la derecha (Esteban, 10/12: "en el celular los botones no aparecen") */
+  .menu-btn{display:none !important}
+  .subnav{display:block; border-top:1px solid var(--borde)}
   .subnav ul{list-style:none; margin:0 auto; padding:.8rem var(--pad) 1.2rem; display:grid; gap:.5rem}
   .subnav a{
     display:flex; align-items:center; justify-content:center; text-align:center; gap:.7rem; text-decoration:none; height:100%;
@@ -347,6 +348,16 @@
   .subnav a.activo{border-color:var(--laton); background:#FBFBEC}
   .subnav a.reservas{background:#C8281E; border-color:#C8281E; color:#fff; justify-content:center; font-weight:800; letter-spacing:.12em; text-transform:uppercase}
   .subnav a.reservas:hover{background:#A51F17; border-color:#A51F17}
+  @media (max-width:879px){
+    .nav-barra{height:60px}
+    .subnav ul{display:flex; gap:.4rem; padding:.45rem 0 .55rem var(--pad); overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; scroll-padding-inline:var(--pad)}
+    .subnav ul::-webkit-scrollbar{display:none}
+    .subnav li{flex:none}
+    .subnav a{white-space:nowrap; font-size:.8rem; letter-spacing:.02em; padding:.5rem .75rem; border-radius:10px; box-shadow:none}
+    .subnav a:hover{transform:none}
+    .subnav li:last-child{position:sticky; right:0; margin-left:auto; padding:0 var(--pad) 0 .9rem; background:linear-gradient(90deg, rgba(255,255,255,0), #fff .8rem)}
+    .subnav a.reservas{letter-spacing:.08em}
+  }
 
   /* ---------- Hero / astrolabio ---------- */
   .hero{padding:1.5rem 0 3rem; overflow-x:clip}
@@ -633,6 +644,8 @@
   .wa-tarjeta{animation:wa-resalta 2.4s ease-out infinite}
   @keyframes wa-resalta{0%{box-shadow:0 0 0 0 rgba(31,168,85,.55)} 60%, 100%{box-shadow:0 0 0 18px rgba(31,168,85,0)}}
   @media (min-width:880px){ .wa-tarjeta{scroll-margin-top:210px} }
+  /* En la compu la tarjeta no se estira con la columna: queda del tamaño que tiene en el celular (Esteban, 10/12) */
+  @media (min-width:640px){ .wa-tarjeta{width:100%; max-width:370px; justify-self:center; align-self:start} }
   @media (prefers-reduced-motion:reduce){ .wa-tarjeta{animation:none} }
   .wa-arriba{display:grid; grid-template-columns:1fr 1fr; gap:.7rem; align-items:start}
   .wa-insignia{display:block; border-radius:5px; transform:translateZ(0); backface-visibility:hidden; will-change:transform; transform-origin:50% 50%; transition:transform .3s cubic-bezier(.3,1.6,.5,1), box-shadow .3s}
@@ -1176,7 +1189,7 @@
     "nav.aloj": "Room types",
     "nav.mens": "Monthly &amp; long stays",
     "nav.fotos": "Photos &amp; services",
-    "nav.reservas": "Book",
+    "nav.reservas": "Book Now",
     "hero.anillo": "Astrolabio Huéspedes ✦ San Carlos de Bariloche ✦ 41° S · 71° W ✦ Argentine Patagonia ✦",
     "hero.h1": "Find your <em>place</em> in East Bariloche",
     "hero.lead": "We're right on your way into Bariloche",
@@ -1208,7 +1221,7 @@
     "ubic.plano.alt": "Map of East Bariloche: Astrolabio across from the current bus terminal, on Route 40, 11 km from the airport and 9 km from the future bus terminal",
     "aloj.h2": "Three ways to <em>stay</em>",
     "aloj.p": "Choose how much privacy you want: a private room with shared bathroom and kitchen, a studio with everything of your own, or the whole house.",
-    "u.btn": "Book",
+    "u.btn": "Book Now",
     "u1.tag": "1 to 4 guests",
     "u1.h3": "Private rooms with lake view",
     "u1.sub": "Shared bathroom and kitchen",
@@ -1422,16 +1435,25 @@
   document.querySelectorAll(".subnav a").forEach(function(a){ a.addEventListener("click", cerrarMenu); });
 
   /* --- Sección activa en la barra --- */
-  var linksSub = document.querySelectorAll(".subnav a[data-sec]");
-  if ("IntersectionObserver" in window){
-    var activo = new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if (!e.isIntersecting) return;
-        linksSub.forEach(function(a){ a.classList.toggle("activo", a.getAttribute("data-sec") === e.target.id); });
-      });
-    }, {rootMargin:"-45% 0px -50% 0px"});
-    ["ubicacion","alojamiento","mensuales","espacios","reservar"].forEach(function(id){ activo.observe(document.getElementById(id)); });
+  /* Ninguno activo en el inicio (Esteban, 10/12); después, el de la sección que cruza el 45% de la pantalla */
+  var linksSub = document.querySelectorAll(".subnav a[data-sec]"), filaSub = document.querySelector(".subnav ul"), secActual = null;
+  var secciones = ["ubicacion","alojamiento","mensuales","espacios","reservar"].map(function(id){ return document.getElementById(id); });
+  function marcarActivo(){
+    var linea = window.innerHeight * .45, actual = null;
+    if (window.scrollY > 40) secciones.forEach(function(sec){ var r = sec.getBoundingClientRect(); if (r.top <= linea && r.bottom > linea) actual = sec.id; });
+    if (actual === secActual) return;
+    secActual = actual;
+    linksSub.forEach(function(a){
+      var on = a.getAttribute("data-sec") === actual;
+      a.classList.toggle("activo", on);
+      /* en el celular, la fila se corre para que se vea el botón activo */
+      if (on && filaSub.scrollWidth > filaSub.clientWidth) filaSub.scrollTo({left:Math.max(0, filaSub.scrollLeft + a.getBoundingClientRect().left - filaSub.getBoundingClientRect().left - 16), behavior:"smooth"});
+    });
   }
+  var pendiente = false;
+  window.addEventListener("scroll", function(){ if (!pendiente){ pendiente = true; requestAnimationFrame(function(){ pendiente = false; marcarActivo(); }); } }, {passive:true});
+  window.addEventListener("resize", marcarActivo);
+  marcarActivo();
 
   /* --- Aparición al scrollear --- */
   var revelas = document.querySelectorAll(".revela");
