@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2323392B'/%3E%3Cg fill='none' stroke='%23EDEEE6' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M39 30V14h11v16M37 15l7.5-7 7.5 7'/%3E%3Cpath d='M12 31v21h36V31'/%3E%3Cpath d='M28 52v-9a3 3 0 0 1 6 0v9'/%3E%3C/g%3E%3Cpath d='M7 32l24-11 26 11' fill='none' stroke='%23C9845F' stroke-width='3.4' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Kalam:wght@400&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --cal:#EDEEE6;        /* pared encalada */
@@ -20,8 +20,10 @@
   --cielo:#A9C9D4;      /* cielo de campo / pileta */
   --bronce:#B08D4C;     /* la cama de bronce */
   --tinta:#1B2620;
-  --serif:"Young Serif", Georgia, "Times New Roman", serif;
-  --sans:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif:"IM Fell English", Georgia, "Times New Roman", serif;   /* imprenta del siglo XVIII */
+  --sc:"IM Fell English SC", Georgia, serif;                       /* versalitas de la misma familia */
+  --mano:"Kalam", "Segoe Print", cursive;                          /* notas de Ele */
+  --sans:"Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --arco:999px 999px 0 0;
   --ancho:1120px;
 }
@@ -33,11 +35,13 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--teja);outline-offset:3px;border-radius:4px}
 .contenedor{width:min(100% - 2.5rem, var(--ancho));margin-inline:auto}
 
-h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:-.01em}
-h2{font-size:clamp(2rem,6vw,3.2rem);margin-bottom:1.2rem}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.005em}
+h1 em,h2 em{font-style:italic;color:var(--ladrillo);padding-right:.04em}
+.oscuro h2 em,.reserva h2 em{color:var(--teja)}
+h2{font-size:clamp(2.3rem,7vw,3.8rem);margin-bottom:1.2rem}
 .parque-cab h2,.resenas-cab h2{margin-bottom:0}
-h3{font-size:1.4rem}
-.ceja{font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ladrillo);margin-bottom:1rem;display:flex;align-items:center;gap:.6rem}
+h3{font-size:1.55rem;font-style:italic}
+.ceja{font-family:var(--sc);font-size:1.05rem;letter-spacing:.08em;color:var(--ladrillo);margin-bottom:1rem;display:flex;align-items:center;gap:.6rem}
 .ceja::before{content:"";width:14px;height:18px;border:1.5px solid currentColor;border-bottom:0;border-radius:var(--arco);flex:none}
 .oscuro .ceja{color:var(--teja)}
 .lead{font-size:1.15rem;max-width:34em}
@@ -55,8 +59,8 @@ h3{font-size:1.4rem}
 .nav .contenedor{display:flex;align-items:center;justify-content:space-between;height:68px}
 .marca{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--cal)}
 .marca svg{width:38px;height:38px;flex:none}
-.marca span{font-family:var(--serif);font-size:1.2rem;line-height:1}
-.marca small{display:block;font:500 .62rem var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.75;margin-top:.25rem}
+.marca span{font-family:var(--serif);font-style:italic;font-size:1.9rem;line-height:.75;display:flex;flex-direction:column}
+.marca small{font:400 1rem var(--sc);font-style:normal;letter-spacing:.14em;color:var(--teja);margin:.35rem 0 0 1rem}
 .nav ul{display:none;list-style:none;gap:1.8rem}
 .nav ul a{text-decoration:none;color:var(--cal);font-size:.92rem;font-weight:500;opacity:.85}
 .nav ul a:hover{opacity:1}
@@ -67,15 +71,15 @@ h3{font-size:1.4rem}
 /* ---------- hero ---------- */
 .hero{background:var(--hiedra);color:var(--cal);padding:110px 0 0;overflow:hidden;position:relative}
 .hero-grid{display:grid;gap:2.5rem}
-.hero h1{font-size:clamp(2.5rem,9vw,4.6rem);margin-bottom:1.4rem}
-.hero h1 em{font-style:normal;color:var(--teja)}
+.hero h1{font-size:clamp(2.9rem,11vw,5.6rem);line-height:.98;margin-bottom:1.6rem}
+.hero h1 em{color:var(--teja)}
 .hero .lead{color:rgba(237,238,230,.82);margin-bottom:2rem}
 .hero-acciones{display:flex;flex-wrap:wrap;gap:.8rem}
 .hero-acciones .btn-linea{color:var(--cal)}
 .hero-foto{position:relative;align-self:end}
 .hero-foto img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--arco)}
 .sello{position:absolute;left:-.5rem;bottom:2rem;background:var(--cal);color:var(--hiedra);border-radius:18px;padding:.9rem 1.1rem;box-shadow:0 18px 40px rgba(0,0,0,.25);max-width:210px}
-.sello b{font-family:var(--serif);font-weight:400;font-size:2.1rem;line-height:1;color:var(--ladrillo);display:block}
+.sello b{font-family:var(--serif);font-weight:400;font-size:2.6rem;line-height:1;color:var(--ladrillo);display:block}
 .sello span{font-size:.8rem;line-height:1.35;display:block;margin-top:.3rem}
 .hero-texto{padding-bottom:1rem}
 @media (min-width:860px){
@@ -89,7 +93,7 @@ h3{font-size:1.4rem}
 .franja{background:var(--hiedra-2);color:var(--cal)}
 .franja ul{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(237,238,230,.1)}
 .franja li{background:var(--hiedra-2);padding:1.1rem 1rem;font-size:.9rem;line-height:1.35}
-.franja li b{display:block;font-family:var(--serif);font-weight:400;font-size:1.25rem;color:var(--teja)}
+.franja li b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.5rem;color:var(--teja)}
 @media (min-width:760px){.franja ul{grid-template-columns:repeat(4,1fr)}.franja li{padding:1.4rem 1.5rem}}
 
 /* ---------- secciones ---------- */
@@ -103,12 +107,12 @@ section{padding:5rem 0}
 .casita-fotos img{width:100%;object-fit:cover}
 .casita-fotos .a{aspect-ratio:3/4;border-radius:var(--arco)}
 .casita-fotos .b{aspect-ratio:4/5;border-radius:6px;margin-bottom:3rem;object-position:60% 50%}
-figcaption{font-size:.8rem;color:#5C6A60;margin-top:.5rem}
+figcaption{font-family:var(--mano);font-size:1.05rem;color:var(--hiedra);margin-top:.4rem;transform:rotate(-1.5deg);transform-origin:left}
 .casita-texto p{margin-bottom:1.2rem;max-width:34em}
 .nota{border-left:3px solid var(--teja);padding:.3rem 0 .3rem 1rem;font-size:.95rem;color:#45524A;margin:1.6rem 0}
 .comodidades{list-style:none;display:grid;grid-template-columns:1fr;gap:.1rem;margin-top:1.5rem;border-top:1px solid var(--cal-2)}
 .comodidades li{padding:.75rem 0;border-bottom:1px solid #D6D9CB;display:flex;flex-direction:column;gap:.1rem;font-size:.98rem}
-.comodidades li strong{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ladrillo)}
+.comodidades li strong{font-family:var(--sc);font-weight:400;font-size:1.05rem;letter-spacing:.06em;color:var(--ladrillo)}
 @media (min-width:600px){.comodidades{grid-template-columns:1fr 1fr;column-gap:2rem}}
 @media (min-width:960px){.casita-grid{grid-template-columns:1fr 1fr;gap:5rem;align-items:center}}
 
@@ -125,39 +129,41 @@ figcaption{font-size:.8rem;color:#5C6A60;margin-top:.5rem}
 @media (min-width:860px){.parque-fotos{grid-template-columns:1.6fr 1fr}.parque-fotos .parrilla{aspect-ratio:auto}}
 .parque-items{display:grid;gap:1rem;margin-top:2.5rem}
 .parque-items div{background:rgba(237,238,230,.6);border-radius:14px;padding:1.3rem 1.4rem}
-.parque-items h3{font-size:1.2rem;margin-bottom:.3rem;color:var(--hiedra)}
+.parque-items h3{font-size:1.45rem;margin-bottom:.3rem;color:var(--hiedra)}
 .parque-items p{font-size:.95rem}
 @media (min-width:700px){.parque-items{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:1000px){.parque-items{grid-template-columns:repeat(4,1fr)}}
 
 /* Ele y el desayuno */
 .ele-grid{display:grid;gap:3rem}
-.ele-cita{font-family:var(--serif);font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.2;margin:.5rem 0 1.5rem}
+.ele-cita{font-family:var(--mano);font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.35;margin:.5rem 0 .4rem;transform:rotate(-1deg)}
 .ele-cita::before{content:"“";color:var(--teja)}
 .ele-cita::after{content:"”";color:var(--teja)}
+.ele-mano{font-family:var(--mano);font-size:1.8rem;color:var(--teja);margin:0 0 1.4rem 1rem;transform:rotate(-3deg);display:inline-block}
 .ele-firma{font-size:.95rem;color:rgba(237,238,230,.75)}
 .ele-firma b{color:var(--cal);font-weight:600}
+.idiomas span{font-family:var(--sc);font-size:.95rem;letter-spacing:.06em}
 .idiomas{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}
 .idiomas span{border:1px solid rgba(237,238,230,.3);border-radius:999px;padding:.35rem .9rem;font-size:.85rem}
 .desayuno{background:var(--hiedra-2);border-radius:22px;padding:2rem 1.6rem}
 .desayuno h3{color:var(--teja);margin-bottom:1rem}
 .desayuno p{color:rgba(237,238,230,.85);margin-bottom:1.5rem}
 .desayuno blockquote{border-top:1px solid rgba(237,238,230,.15);padding-top:1rem;margin-top:1rem;font-size:.98rem}
-.desayuno cite{display:block;font-style:normal;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--bronce);margin-top:.4rem}
+.desayuno cite{display:block;font-style:normal;font-family:var(--sc);font-size:.95rem;letter-spacing:.08em;color:var(--bronce);margin-top:.4rem}
 @media (min-width:900px){.ele-grid{grid-template-columns:1.2fr 1fr;gap:5rem;align-items:center}.desayuno{padding:2.5rem}}
 
 /* reseñas */
 .resenas-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.5rem;margin-bottom:2.5rem}
 .puntaje{display:flex;gap:2rem}
 .puntaje div{text-align:left}
-.puntaje b{font-family:var(--serif);font-weight:400;font-size:2.4rem;color:var(--ladrillo);line-height:1;display:block}
+.puntaje b{font-family:var(--serif);font-weight:400;font-size:3rem;color:var(--ladrillo);line-height:1;display:block}
 .puntaje span{font-size:.8rem;color:#5C6A60}
 .resenas{display:grid;gap:1rem}
 .resena{background:#F7F7F1;border:1px solid #DCDFD2;border-radius:18px;padding:1.5rem}
 .resena p{font-size:1rem}
-.resena cite{display:block;font-style:normal;font-weight:600;font-size:.85rem;margin-top:.9rem;color:var(--hiedra)}
+.resena cite{display:block;font-style:normal;font-family:var(--sc);font-size:1rem;letter-spacing:.06em;margin-top:.9rem;color:var(--hiedra)}
 @media (min-width:700px){.resenas{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:1000px){.resenas{grid-template-columns:repeat(3,1fr)}.resena.alta{grid-row:span 2;display:flex;flex-direction:column;justify-content:center;background:var(--hiedra);color:var(--cal);border-color:var(--hiedra)}.resena.alta p{font-family:var(--serif);font-size:1.5rem;line-height:1.3}.resena.alta cite{color:var(--teja)}}
+@media (min-width:1000px){.resenas{grid-template-columns:repeat(3,1fr)}.resena.alta{grid-row:span 2;display:flex;flex-direction:column;justify-content:center;background:var(--hiedra);color:var(--cal);border-color:var(--hiedra)}.resena.alta p{font-family:var(--serif);font-style:italic;font-size:1.75rem;line-height:1.25}.resena.alta cite{color:var(--teja)}}
 
 /* el pueblo a pie: camino de lajas */
 .pueblo{background:var(--cal-2)}
@@ -171,16 +177,16 @@ figcaption{font-size:.8rem;color:#5C6A60;margin-top:.5rem}
 .camino li:nth-child(even)::before{transform:rotate(-14deg)}
 .camino li.inicio::before{background:var(--ladrillo);border-color:var(--ladrillo)}
 .camino li.inicio{font-weight:600;color:var(--ladrillo)}
-.camino span{font-variant-numeric:tabular-nums;color:#5C6A60;white-space:nowrap}
+.camino span{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--ladrillo);white-space:nowrap}
 .lejos{margin-top:2rem;display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
 .lejos div{background:var(--cal);border-radius:12px;padding:.9rem 1rem;font-size:.88rem;line-height:1.35}
-.lejos b{display:block;font-family:var(--serif);font-weight:400;font-size:1.15rem;color:var(--hiedra)}
+.lejos b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.35rem;color:var(--hiedra)}
 @media (min-width:900px){.pueblo-grid{grid-template-columns:1fr 1fr;gap:5rem}}
 
 /* antes de venir */
 .normas{display:grid;gap:0;margin-top:2.5rem;border-top:1px solid #D3D5C7}
 .normas div{padding:1.1rem 0;border-bottom:1px solid #D3D5C7;display:grid;gap:.2rem}
-.normas dt{font-weight:600;color:var(--hiedra)}
+.normas dt{font-family:var(--sc);font-size:1.15rem;letter-spacing:.05em;color:var(--hiedra)}
 .normas dd{color:#45524A}
 @media (min-width:760px){.normas{grid-template-columns:1fr 1fr;column-gap:3rem}.normas div{grid-template-columns:9rem 1fr;gap:1rem}}
 
@@ -190,9 +196,9 @@ figcaption{font-size:.8rem;color:#5C6A60;margin-top:.5rem}
 .reserva-texto p{color:rgba(237,238,230,.8);margin-bottom:1.2rem;max-width:30em}
 .reserva-texto a{color:var(--teja)}
 .form{background:var(--cal);color:var(--tinta);border-radius:180px 180px 22px 22px;padding:5.5rem 1.4rem 1.8rem;display:grid;gap:1rem}
-.form h3{text-align:center;color:var(--hiedra);margin:-1.5rem 0 .5rem}
+.form h3{font-size:2rem;text-align:center;color:var(--hiedra);margin:-1.5rem 0 .5rem}
 .campo{display:grid;gap:.35rem}
-.campo label{font-size:.85rem;font-weight:600;color:var(--hiedra)}
+.campo label{font-family:var(--sc);font-size:1rem;letter-spacing:.05em;color:var(--hiedra)}
 .campo input{font:inherit;font-size:1rem;padding:.85rem 1rem;border:1.5px solid #CDD0C2;border-radius:12px;background:#FAFAF6;color:var(--tinta);width:100%}
 .campo input:focus{outline:none;border-color:var(--hiedra);box-shadow:0 0 0 3px rgba(35,57,43,.15)}
 .fechas{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
@@ -204,6 +210,7 @@ figcaption{font-size:.8rem;color:#5C6A60;margin-top:.5rem}
 /* banner de autor */
 .autor{background:var(--teja);color:var(--hiedra);text-align:center}
 .autor .ceja{justify-content:center;color:var(--hiedra)}
+.autor h2 em{color:var(--cal)}
 .autor h2{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:1rem}
 .autor p{max-width:34em;margin:0 auto 2rem}
 .autor .btn{background:var(--hiedra);color:var(--cal)}
@@ -211,7 +218,7 @@ figcaption{font-size:.8rem;color:#5C6A60;margin-top:.5rem}
 /* footer */
 .footer{background:var(--tinta);color:rgba(237,238,230,.75);padding:3.5rem 0 2rem;font-size:.92rem}
 .footer-grid{display:grid;gap:2rem;margin-bottom:2.5rem}
-.footer h4{font:600 .72rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--teja);margin-bottom:.8rem}
+.footer h4{font:400 1rem var(--sc);letter-spacing:.1em;color:var(--teja);margin-bottom:.8rem}
 .footer a{color:var(--cal);text-decoration:none}
 .footer a:hover{text-decoration:underline}
 .footer p{margin-bottom:.3rem}
@@ -256,7 +263,7 @@ figcaption{font-size:.8rem;color:#5C6A60;margin-top:.5rem}
   <div class="contenedor">
     <a class="marca" href="#inicio" aria-label="Casita de Capilla, inicio">
       <svg aria-hidden="true"><use href="#isotipo"/></svg>
-      <span>Casita de Capilla<small>Capilla del Señor</small></span>
+      <span>Casita<small>de Capilla</small></span>
     </a>
     <ul>
       <li><a href="#casita">La casita</a></li>
@@ -316,7 +323,7 @@ figcaption{font-size:.8rem;color:#5C6A60;margin-top:.5rem}
     </div>
     <div class="casita-texto aparece">
       <p class="ceja">La casita</p>
-      <h2>Una casa antigua, cuidada como el primer día</h2>
+      <h2>Una casa antigua, <em>cuidada</em> como el primer día</h2>
       <p>Paredes de ladrillo, techo de tejas, pisos de baldosa y muebles de otra época. La casita es independiente, está toda en planta baja y tiene entrada propia: la usan solo ustedes.</p>
       <p>Es ideal para una escapada en pareja, para un fin de semana largo o para quedarse una semana entera.</p>
       <p class="nota">“La Casita estaba impecable, tal cual como se ve en las fotos. Es ideal para una escapadita.” — Carromba</p>
@@ -339,7 +346,7 @@ figcaption{font-size:.8rem;color:#5C6A60;margin-top:.5rem}
     <div class="parque-cab aparece">
       <div>
         <p class="ceja">El parque</p>
-        <h2>Pileta, parrilla y sombra de árboles</h2>
+        <h2>Pileta, parrilla y <em>sombra de árboles</em></h2>
       </div>
       <p>La casita está dentro del parque de la casa principal, donde viven los dueños. El jardín, la pileta y la parrilla son para que los disfruten cuando quieran.</p>
     </div>
@@ -361,6 +368,7 @@ figcaption{font-size:.8rem;color:#5C6A60;margin-top:.5rem}
     <div class="aparece">
       <p class="ceja">La anfitriona</p>
       <p class="ele-cita">Siempre me gustó el contacto con la gente y el servicio de hotelería. Soy buena anfitriona.</p>
+      <p class="ele-mano" aria-hidden="true">— Ele</p>
       <p class="ele-firma"><b>Ele</b> · vive en la casa principal del parque y te recomienda dónde comer y qué recorrer en el pueblo.</p>
       <div class="idiomas" aria-label="Idiomas que habla Ele">
         <span>Español</span><span>English</span><span>Français</span>
@@ -380,7 +388,7 @@ figcaption{font-size:.8rem;color:#5C6A60;margin-top:.5rem}
     <div class="resenas-cab aparece">
       <div>
         <p class="ceja">Huéspedes</p>
-        <h2>Lo que cuentan al volver</h2>
+        <h2>Lo que cuentan <em>al volver</em></h2>
       </div>
       <div class="puntaje">
         <div><b>9,9</b><span>Ubicación, parejas</span></div>
@@ -401,7 +409,7 @@ figcaption{font-size:.8rem;color:#5C6A60;margin-top:.5rem}
   <div class="contenedor pueblo-grid">
     <div class="pueblo-texto aparece">
       <p class="ceja">El pueblo a pie</p>
-      <h2>Capilla se recorre caminando</h2>
+      <h2>Capilla se recorre <em>caminando</em></h2>
       <p>Capilla del Señor es un pueblo de campo histórico. Desde la casita salís caminando a la plaza, a los restaurantes, los bares y los museos. El auto puede quedarse estacionado todo el fin de semana.</p>
       <p>Y si venís en tren, la estación queda a tres cuadras.</p>
       <a class="btn btn-linea" href="https://www.google.com/maps/search/?api=1&query=Carlos+Pellegrini+508,+Capilla+del+Se%C3%B1or" target="_blank" rel="noopener">Ver en el mapa</a>
@@ -448,7 +456,7 @@ figcaption{font-size:.8rem;color:#5C6A60;margin-top:.5rem}
   <div class="contenedor reserva-grid">
     <div class="reserva-texto aparece">
       <p class="ceja">Reservar</p>
-      <h2>Contanos cuándo quieren venir</h2>
+      <h2>Contanos <em>cuándo</em> quieren venir</h2>
       <p>Completá las fechas y te abrimos un mensaje de WhatsApp para Ele, con todo listo para enviar. Ella te confirma disponibilidad y precio.</p>
       <p>También podés escribir por Instagram a <a href="https://www.instagram.com/casita_de_capilla" target="_blank" rel="noopener">@casita_de_capilla</a>.</p>
     </div>
@@ -481,7 +489,7 @@ figcaption{font-size:.8rem;color:#5C6A60;margin-top:.5rem}
 <section class="autor">
   <div class="contenedor">
     <p class="ceja">Diseño web</p>
-    <h2>Este boceto lo diseñó Teo Cicciari</h2>
+    <h2>Este boceto lo diseñó <em>Teo Cicciari</em></h2>
     <p>¿Tenés un hospedaje, un emprendimiento o un proyecto y querés una web así de cuidada? Pedí la tuya.</p>
     <a class="btn" href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Ver referencias y precios</a>
   </div>
@@ -495,7 +503,7 @@ figcaption{font-size:.8rem;color:#5C6A60;margin-top:.5rem}
       <div>
         <a class="marca" href="#inicio">
           <svg aria-hidden="true"><use href="#isotipo"/></svg>
-          <span>Casita de Capilla<small>Capilla del Señor</small></span>
+          <span>Casita<small>de Capilla</small></span>
         </a>
         <p style="margin-top:1rem;max-width:24em">Una casita de ladrillo en el parque, a cuatro cuadras de la plaza.</p>
       </div>
