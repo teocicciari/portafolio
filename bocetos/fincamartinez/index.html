@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finca Martinez · Camping en Ugarteche, Luján de Cuyo</title>
+<meta name="description" content="Camping familiar con pileta y zona de picnic en Ugarteche, Luján de Cuyo, Mendoza. Entre viñedos, con la cordillera de fondo.">
+<meta name="theme-color" content="#9CCBDD">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239CCBDD'/%3E%3Ccircle cx='44' cy='20' r='9' fill='%23F2B84B'/%3E%3Cpath d='M10 50 L28 22 L46 50Z' fill='%23E0663A'/%3E%3Cpath d='M28 22 L28 50' stroke='%234A1838' stroke-width='3'/%3E%3Crect x='0' y='50' width='64' height='14' fill='%233D6A33'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --malbec:#4A1838;
+    --malbec-2:#6B2A52;
+    --cielo:#9CCBDD;
+    --cielo-claro:#C9E3EA;
+    --pileta:#2FB3B2;
+    --pileta-osc:#1E8C8B;
+    --alamo:#3D6A33;
+    --arena:#F0E2BE;
+    --arena-2:#E6D3A3;
+    --sol:#F2B84B;
+    --carpa:#E0663A;
+    --display:'Shrikhand', Georgia, serif;
+    --body:'Instrument Sans', system-ui, sans-serif;
+    --mono:'IBM Plex Mono', ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--body);color:var(--malbec);background:var(--arena);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img,svg{display:block;max-width:100%}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--carpa);outline-offset:3px;border-radius:4px}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+  .eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+  h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.02;letter-spacing:-.01em}
+  h2{font-size:clamp(2.1rem,6vw,3.6rem)}
+
+  .btn{display:inline-flex;align-items:center;gap:.55em;font-family:var(--body);font-weight:600;font-size:1rem;padding:.95em 1.5em;border-radius:999px;text-decoration:none;border:2px solid var(--malbec);cursor:pointer;transition:transform .15s ease, background .15s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-solid{background:var(--malbec);color:var(--arena)}
+  .btn-ghost{background:transparent;color:var(--malbec)}
+  .btn-sol{background:var(--sol);color:var(--malbec);border-color:var(--sol)}
+
+  /* NAV */
+  .nav{position:sticky;top:0;z-index:20;background:var(--cielo);border-bottom:2px solid var(--malbec)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .marca{font-family:var(--display);font-size:1.45rem;text-decoration:none;line-height:1}
+  .nav-links{display:flex;align-items:center;gap:1.6rem}
+  .nav-links a:not(.btn){text-decoration:none;font-weight:500;font-size:.95rem}
+  .nav-links .btn{padding:.6em 1.15em;font-size:.92rem}
+  @media (max-width:760px){.nav-links a:not(.btn){display:none}}
+
+  /* HERO */
+  .hero{background:var(--cielo);position:relative;overflow:hidden}
+  .hero-texto{padding:clamp(2.4rem,7vw,5rem) 0 0;position:relative;z-index:2}
+  .hero h1{font-size:clamp(2.7rem,9vw,6.4rem);max-width:13ch;margin:.9rem 0 1.2rem}
+  .hero h1 em{font-style:normal;color:var(--carpa)}
+  .hero-sub{max-width:34rem;font-size:1.12rem}
+  .hero-acciones{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+  .hero-datos{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin-top:1.6rem;font-family:var(--mono);font-size:.85rem}
+  .hero-datos span{display:inline-flex;align-items:center;gap:.45em}
+  .hero-datos b{font-weight:500;background:var(--malbec);color:var(--sol);padding:.1em .5em;border-radius:4px}
+  .paisaje{width:100%;height:auto;margin-top:-3vw;position:relative;z-index:1}
+  .sello{position:absolute;z-index:3;right:clamp(16px,6vw,90px);top:clamp(1.6rem,5vw,3.4rem);width:clamp(108px,14vw,150px);aspect-ratio:1;border-radius:50%;background:var(--sol);color:var(--malbec);display:grid;place-content:center;text-align:center;border:2px dashed var(--malbec);outline:6px solid var(--sol);transform:rotate(-9deg)}
+  .sello small{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;display:block}
+  .sello strong{font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,2.4vw,1.75rem);line-height:1.05;display:block;margin:.15rem 0}
+  @media (max-width:760px){
+    .sello{position:relative;right:auto;top:auto;margin:1.8rem 0 0 auto;transform:rotate(-7deg)}
+    .paisaje{margin-top:-40px}
+  }
+
+  /* SOL / AGUA */
+  #sol{transform-box:fill-box;transform-origin:center;animation:sale 1.8s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes sale{from{transform:translateY(120px);opacity:.3}to{transform:none;opacity:1}}
+  .brillo{animation:brillo 3.6s ease-in-out infinite}
+  .brillo:nth-child(2){animation-delay:1.1s}.brillo:nth-child(3){animation-delay:2.2s}
+  @keyframes brillo{0%,100%{opacity:.25;transform:translateX(0)}50%{opacity:.95;transform:translateX(12px)}}
+  @media (prefers-reduced-motion:reduce){#sol,.brillo{animation:none}.btn{transition:none}html{scroll-behavior:auto}}
+
+  /* SECCIONES */
+  section{padding:clamp(4rem,10vw,7rem) 0}
+  .cabeza{max-width:40rem;margin-bottom:clamp(2.2rem,5vw,3.4rem)}
+  .cabeza h2{margin:.7rem 0 1rem}
+  .cabeza p{font-size:1.08rem}
+
+  .lugar{background:var(--arena)}
+  .rasgos{display:grid;gap:1.2rem;grid-template-columns:1fr}
+  @media (min-width:640px){.rasgos{grid-template-columns:1fr 1fr}}
+  @media (min-width:980px){.rasgos{grid-template-columns:repeat(4,1fr)}}
+  .rasgo{background:#F7ECD0;border:2px solid var(--malbec);border-radius:18px;padding:1.6rem 1.4rem 1.7rem;box-shadow:5px 5px 0 var(--malbec)}
+  .rasgo svg{width:64px;height:64px;margin-bottom:1.1rem}
+  .rasgo h3{font-size:1.5rem;margin-bottom:.55rem}
+  .rasgo p{font-size:.98rem}
+  .rasgo.destacado{background:var(--pileta)}
+
+  /* ANTES DE VENIR */
+  .antes{background:var(--alamo);color:var(--arena)}
+  .antes .eyebrow{color:var(--sol)}
+  .listas{display:grid;gap:1.4rem}
+  @media (min-width:820px){.listas{grid-template-columns:1fr 1fr}}
+  .lista{border:2px solid var(--arena);border-radius:18px;padding:1.6rem 1.5rem}
+  .lista h3{font-size:1.6rem;margin-bottom:1rem;color:var(--sol)}
+  .lista ul{list-style:none}
+  .lista li{padding:.7rem 0;border-top:1px dashed rgba(240,226,190,.4);display:flex;gap:.8rem;align-items:flex-start}
+  .lista li:first-child{border-top:0}
+  .lista .marca-ok{flex:none;width:22px;height:22px;margin-top:.15rem}
+  .lista label{display:flex;gap:.8rem;align-items:flex-start;cursor:pointer;width:100%}
+  .lista input[type=checkbox]{appearance:none;flex:none;width:22px;height:22px;border:2px solid var(--arena);border-radius:6px;margin-top:.15rem;display:grid;place-content:center;cursor:pointer}
+  .lista input[type=checkbox]::after{content:"";width:11px;height:6px;border-left:3px solid var(--malbec);border-bottom:3px solid var(--malbec);transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+  .lista input[type=checkbox]:checked{background:var(--sol);border-color:var(--sol)}
+  .lista input[type=checkbox]:checked::after{opacity:1}
+  .lista input[type=checkbox]:checked + span{text-decoration:line-through;opacity:.6}
+  .lista small{display:block;font-size:.85rem;opacity:.8}
+  .lista-nota{font-family:var(--mono);font-size:.78rem;margin-top:1rem;opacity:.75}
+
+  /* RESEÑAS */
+  .resenas{background:var(--malbec);color:var(--arena)}
+  .resenas-grid{display:grid;gap:2.4rem;align-items:center}
+  @media (min-width:860px){.resenas-grid{grid-template-columns:auto 1fr;gap:4rem}}
+  .puntaje{font-family:var(--display);color:var(--sol);font-size:clamp(6rem,22vw,11rem);line-height:.85}
+  .puntaje-sub{font-family:var(--mono);font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;margin-top:.8rem}
+  .resenas h2{color:var(--arena);margin:.6rem 0 1.5rem}
+  .resenas .eyebrow{color:var(--cielo)}
+  .dichos{display:flex;flex-wrap:wrap;gap:.7rem}
+  .dicho{border:2px solid var(--arena);border-radius:999px;padding:.55em 1.1em;font-weight:500}
+  .dicho.cita{background:var(--sol);color:var(--malbec);border-color:var(--sol);font-family:var(--display);font-size:1.2rem;padding:.4em 1em}
+  .dicho:nth-child(odd){transform:rotate(-1.5deg)}
+  .dicho:nth-child(even){transform:rotate(1.2deg)}
+
+  /* ZONA */
+  .zona{background:var(--cielo-claro)}
+  .zona-grid{display:grid;gap:2.4rem;align-items:center}
+  @media (min-width:900px){.zona-grid{grid-template-columns:1.05fr 1fr;gap:4rem}}
+  .zona-dia{border:2px solid var(--malbec);border-radius:18px;background:#E9F3F3;overflow:hidden}
+  .zona-dia div{display:grid;grid-template-columns:6.5rem 1fr;gap:1rem;padding:1.15rem 1.3rem;border-top:2px solid var(--malbec)}
+  .zona-dia div:first-child{border-top:0}
+  .zona-dia dt{font-family:var(--mono);font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;padding-top:.2rem}
+  .zona-dia dd{font-weight:500}
+  .zona-dia div:nth-child(2){background:var(--pileta)}
+  .zona-dia div:nth-child(3){background:var(--sol)}
+
+  /* RESERVA */
+  .reserva{background:var(--pileta)}
+  .reserva-grid{display:grid;gap:2.4rem}
+  @media (min-width:900px){.reserva-grid{grid-template-columns:1fr 1.1fr;gap:4rem;align-items:start}}
+  .temporada{margin-top:1.6rem;border-top:2px solid var(--malbec);padding-top:1.2rem;display:grid;gap:.9rem}
+  .temporada p{display:flex;gap:.8rem}
+  .temporada b{font-family:var(--mono);font-weight:500;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;flex:none;width:7.2rem;padding-top:.2rem}
+  .form{background:var(--arena);border:2px solid var(--malbec);border-radius:22px;padding:clamp(1.4rem,4vw,2.2rem);box-shadow:8px 8px 0 var(--malbec)}
+  .form h3{font-size:1.8rem;margin-bottom:1.3rem}
+  .campos{display:grid;gap:1rem;grid-template-columns:1fr 1fr}
+  .campo{display:flex;flex-direction:column;gap:.35rem}
+  .campo.ancho{grid-column:1/-1}
+  .campo label{font-family:var(--mono);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+  .campo input{font:inherit;color:var(--malbec);background:#FBF4E2;border:2px solid var(--malbec);border-radius:12px;padding:.8em .9em;width:100%;min-height:52px}
+  .campo input:focus{outline:none;border-color:var(--carpa);box-shadow:0 0 0 3px rgba(224,102,58,.25)}
+  @media (max-width:420px){.campos{grid-template-columns:1fr}}
+  .form .btn{width:100%;justify-content:center;margin-top:1.4rem;font-size:1.05rem}
+  .form-error{color:#A3241B;font-weight:600;font-size:.92rem;margin-top:.9rem;min-height:1.2em}
+  .form-nota{font-size:.86rem;margin-top:.6rem;opacity:.8;text-align:center}
+
+  /* AUTOR */
+  .autor{background:var(--arena-2);border-top:2px solid var(--malbec)}
+  .autor .wrap{display:grid;gap:1.4rem;justify-items:start}
+  @media (min-width:860px){.autor .wrap{grid-template-columns:1fr auto;align-items:end}}
+  .autor h2{font-size:clamp(1.9rem,5vw,3rem);margin:.6rem 0 .8rem}
+  .autor p{max-width:36rem}
+
+  /* FOOTER */
+  .footer{background:var(--malbec);color:var(--arena);padding:3.4rem 0 2rem}
+  .footer-top{display:grid;gap:2rem}
+  @media (min-width:760px){.footer-top{grid-template-columns:1.3fr 1fr 1fr}}
+  .footer .marca{font-size:2rem;color:var(--sol);display:inline-block;margin-bottom:.6rem}
+  .footer h4{font-family:var(--mono);font-weight:500;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cielo);margin-bottom:.7rem}
+  .footer ul{list-style:none;display:grid;gap:.35rem}
+  .footer a{text-decoration-color:rgba(240,226,190,.4);text-underline-offset:3px}
+  .footer-base{margin-top:2.6rem;padding-top:1.4rem;border-top:1px solid rgba(240,226,190,.25);display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between;font-size:.86rem;opacity:.85}
+
+  .wa-flotante{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-content:center;border:2px solid var(--malbec);box-shadow:3px 3px 0 var(--malbec)}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="marca" href="#inicio">Finca Martinez</a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#lugar">El lugar</a>
+      <a href="#antes">Antes de venir</a>
+      <a href="#zona">La zona</a>
+      <a class="btn btn-solid" href="#reserva">Reservar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="inicio" style="padding:0">
+  <div class="wrap hero-texto">
+    <p class="eyebrow">Camping · Ugarteche, Luján de Cuyo · Mendoza</p>
+    <h1>Carpa, pileta y viñedos al pie de la <em>cordillera</em>.</h1>
+    <p class="hero-sub">Un camping familiar en el campo mendocino, en pleno corredor del vino. Días largos de pileta y picnic; noches tranquilas bajo los álamos.</p>
+    <div class="hero-acciones">
+      <a class="btn btn-solid" href="#reserva">Reservar lugar</a>
+      <a class="btn btn-ghost" href="https://wa.me/5492616662885?text=Hola!%20Quer%C3%ADa%20consultar%20por%20el%20camping%20Finca%20Martinez." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+    <div class="hero-datos">
+      <span><b>9,2</b> 179 reseñas</span>
+      <span>Abre a mediados de noviembre</span>
+    </div>
+    <div class="sello" aria-hidden="true">
+      <small>Temporada</small>
+      <strong id="temporada">26/27</strong>
+      <small>de verano</small>
+    </div>
+  </div>
+
+  <svg class="paisaje" viewBox="0 110 1200 650" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Ilustración: cordillera nevada, hilera de álamos, viñedos, una carpa y la pileta del camping">
+    <rect width="1200" height="760" fill="#9CCBDD"/>
+    <rect y="250" width="1200" height="200" fill="#B4D7E2"/>
+    <circle id="sol" cx="930" cy="190" r="74" fill="#F2B84B"/>
+    <!-- cordillera lejana -->
+    <path d="M0 360 L90 300 L150 330 L250 230 L320 290 L390 250 L470 180 L560 270 L640 220 L720 150 L800 250 L880 210 L960 260 L1040 190 L1120 270 L1200 230 L1200 440 L0 440Z" fill="#7D8DB4"/>
+    <path d="M250 230 L282 262 L268 260 L255 276 L240 262 L224 268Z M470 180 L508 222 L490 216 L476 236 L460 218 L440 226Z M720 150 L765 205 L742 196 L726 220 L708 198 L686 206Z M1040 190 L1076 228 L1058 224 L1044 242 L1030 226 L1012 232Z" fill="#F7F1E3"/>
+    <!-- precordillera -->
+    <path d="M0 420 L120 370 L230 400 L360 350 L500 395 L640 360 L780 400 L920 355 L1060 390 L1200 360 L1200 470 L0 470Z" fill="#A9805E"/>
+    <!-- álamos -->
+    <g fill="#3D6A33" id="alamos"></g>
+    <!-- campo de viñedos -->
+    <rect y="462" width="1200" height="170" fill="#C9B86A"/>
+    <g id="hileras" fill="#5E7A34"></g>
+    <!-- césped -->
+    <path d="M0 622 Q300 606 600 618 T1200 612 L1200 760 L0 760Z" fill="#6E9A43"/>
+    <!-- carpa -->
+    <g transform="translate(170 590)">
+      <path d="M0 110 L95 0 L190 110Z" fill="#E0663A"/>
+      <path d="M95 0 L190 110 L130 110Z" fill="#B84B26"/>
+      <path d="M95 0 L72 110 L118 110Z" fill="#4A1838"/>
+      <path d="M95 0 L95 -14" stroke="#4A1838" stroke-width="4"/>
+    </g>
+    <!-- mesa de picnic -->
+    <g transform="translate(410 652)" fill="#4A1838">
+      <rect x="0" y="0" width="130" height="10" rx="3"/>
+      <rect x="14" y="10" width="7" height="44"/><rect x="109" y="10" width="7" height="44"/>
+      <rect x="-14" y="30" width="158" height="7" rx="3"/>
+      <circle cx="40" cy="-8" r="8" fill="#F2B84B"/><rect x="70" y="-24" width="9" height="24" rx="3" fill="#6B2A52"/>
+    </g>
+    <!-- pileta -->
+    <path d="M660 676 L1200 650 L1200 760 L600 760Z" fill="#F0E2BE"/>
+    <path d="M690 690 L1200 668 L1200 760 L640 760Z" fill="#2FB3B2"/>
+    <g stroke="#E9F7F5" stroke-width="5" stroke-linecap="round" fill="none">
+      <path class="brillo" d="M760 712 q20 -8 40 0 t40 0"/>
+      <path class="brillo" d="M930 702 q20 -8 40 0 t40 0"/>
+      <path class="brillo" d="M850 740 q20 -8 40 0 t40 0"/>
+    </g>
+    <!-- escalera -->
+    <g stroke="#4A1838" stroke-width="5" fill="none" stroke-linecap="round">
+      <path d="M1080 700 v-44 q0 -16 16 -16"/><path d="M1110 700 v-44 q0 -16 16 -16"/>
+      <path d="M1080 684 h30"/>
+    </g>
+  </svg>
+</section>
+
+<section class="lugar" id="lugar">
+  <div class="wrap">
+    <div class="cabeza">
+      <p class="eyebrow">El lugar</p>
+      <h2>Un día largo de campo</h2>
+      <p>Finca Martinez es un camping en Ugarteche, entre los viñedos de Luján de Cuyo y con los Andes de fondo. Un espacio verde y familiar para armar la carpa, pasar la tarde en la pileta y cortar con el ruido de la ciudad.</p>
+    </div>
+    <div class="rasgos">
+      <article class="rasgo destacado">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#4A1838" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M20 46V14a8 8 0 0 1 8-8M36 46V14a8 8 0 0 1 8-8M20 22h16M20 34h16"/><path d="M4 50q7-6 14 0t14 0 14 0 14 0M4 58q7-6 14 0t14 0 14 0 14 0"/></svg>
+        <h3>La pileta</h3>
+        <p>Lo que más nombran las reseñas. Para el calor del verano mendocino, el mejor plan del día.</p>
+      </article>
+      <article class="rasgo">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#4A1838" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 30h52M14 30l-6 26M50 30l6 26M4 44h56"/><path d="M22 30v-8a4 4 0 0 1 4-4h0a4 4 0 0 1 4 4v8"/><path d="M40 30V10l4 4v16"/></svg>
+        <h3>Picnic y picadas</h3>
+        <p>Mesa al aire libre, mate o vino y la tarde por delante. Pensado para familias y grupos de amigos.</p>
+      </article>
+      <article class="rasgo">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#4A1838" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M18 58V40M46 58V36"/><path d="M18 40c-7 0-9-10-9-18S13 4 18 4s9 10 9 18-2 18-9 18Z"/><path d="M46 36c-6 0-8-8-8-15s4-15 8-15 8 8 8 15-2 15-8 15Z"/><path d="M4 58h56"/></svg>
+        <h3>Calma de campo</h3>
+        <p>Espacio verde, aire de finca y silencio. Quienes vinieron lo repiten: se descansa de verdad.</p>
+      </article>
+      <article class="rasgo">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#4A1838" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="18" r="8"/><circle cx="44" cy="22" r="6"/><path d="M6 56c0-10 7-18 16-18s16 8 16 18M34 40c3-3 6-4 10-4 8 0 14 7 14 16"/></svg>
+        <h3>Atención de los dueños</h3>
+        <p>Un emprendimiento familiar: te reciben los dueños, con trato cercano y buena predisposición.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="antes" id="antes">
+  <div class="wrap">
+    <div class="cabeza">
+      <p class="eyebrow">Antes de venir</p>
+      <h2>Es un camping, y se disfruta como tal</h2>
+      <p>Las instalaciones son simples: acá se viene a estar al aire libre, no a un hotel. Para que no falte nada, esto es lo que vas a encontrar y lo que conviene traer.</p>
+    </div>
+    <div class="listas">
+      <div class="lista">
+        <h3>Lo que hay</h3>
+        <ul>
+          <li><svg class="marca-ok" viewBox="0 0 24 24" fill="none" stroke="#F2B84B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Pileta al aire libre</span></li>
+          <li><svg class="marca-ok" viewBox="0 0 24 24" fill="none" stroke="#F2B84B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Zona de picnic</span></li>
+          <li><svg class="marca-ok" viewBox="0 0 24 24" fill="none" stroke="#F2B84B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Espacios verdes para acampar</span></li>
+          <li><svg class="marca-ok" viewBox="0 0 24 24" fill="none" stroke="#F2B84B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span>Los dueños, para lo que necesites</span></li>
+        </ul>
+      </div>
+      <div class="lista">
+        <h3>Lo que traés</h3>
+        <ul>
+          <li><label><input type="checkbox"><span>Carpa y equipo de camping</span></label></li>
+          <li><label><input type="checkbox"><span>Comida y bebida para la estadía<small>Conviene llegar con las compras hechas.</small></span></label></li>
+          <li><label><input type="checkbox"><span>Malla, toallón y protector solar</span></label></li>
+          <li><label><input type="checkbox"><span>Ganas de no mirar el reloj</span></label></li>
+        </ul>
+        <p class="lista-nota">Tildá a medida que armás el bolso.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="resenas" id="resenas">
+  <div class="wrap resenas-grid">
+    <div>
+      <div class="puntaje">9,2</div>
+      <p class="puntaje-sub">Puntaje · 179 reseñas</p>
+    </div>
+    <div>
+      <p class="eyebrow">Lo que dicen quienes vinieron</p>
+      <h2>Pileta, calma y buena atención</h2>
+      <div class="dichos">
+        <span class="dicho cita">“Hermosa pileta”</span>
+        <span class="dicho">Mucha tranquilidad</span>
+        <span class="dicho cita">“Espectacular”</span>
+        <span class="dicho">Atención amable de los dueños</span>
+        <span class="dicho">Ideal para ir en familia</span>
+        <span class="dicho">Linda zona de picnic</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="zona" id="zona">
+  <div class="wrap zona-grid">
+    <div class="cabeza" style="margin-bottom:0">
+      <p class="eyebrow">La zona</p>
+      <h2>Entre bodegas y cordillera</h2>
+      <p>Ugarteche está en el corredor vitivinícola de Luján de Cuyo, el más reconocido del país. Se llega fácil desde Mendoza capital, y el camping queda como base para recorrer viñedos y bodegas de la zona.</p>
+      <div class="hero-acciones">
+        <a class="btn btn-solid" href="https://www.google.com/maps/search/?api=1&query=Finca%20Martinez%20camping%20Ugarteche%20Luj%C3%A1n%20de%20Cuyo" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+    </div>
+    <dl class="zona-dia" aria-label="Un día tipo en Finca Martinez">
+      <div><dt>Mañana</dt><dd>Mate frente a la cordillera y salida a recorrer bodegas de Luján de Cuyo.</dd></div>
+      <div><dt>Siesta</dt><dd>Vuelta al camping y pileta en lo peor del calor.</dd></div>
+      <div><dt>Tarde</dt><dd>Picada en la zona de picnic, a la sombra.</dd></div>
+      <div><dt>Noche</dt><dd>Silencio de campo y cielo abierto.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="reserva" id="reserva">
+  <div class="wrap reserva-grid">
+    <div>
+      <p class="eyebrow">Reservas</p>
+      <h2 style="margin:.7rem 0 1rem">Guardá tu lugar</h2>
+      <p>El camping tiene lugar limitado. Contanos cuándo venís y cuántos son, y te respondemos con disponibilidad y tarifas.</p>
+      <div class="temporada">
+        <p><b>Apertura</b><span>Desde mediados de noviembre, con el arranque del verano.</span></p>
+        <p><b>Ojo</b><span>Fines de semana largos y vacaciones se llenan: escribí con tiempo.</span></p>
+        <p><b>Teléfono</b><span><a href="tel:+542616662885">0261 666-2885</a></span></p>
+      </div>
+    </div>
+
+    <form class="form" id="formReserva" novalidate>
+      <h3>Consultá disponibilidad</h3>
+      <div class="campos">
+        <div class="campo ancho">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" required>
+        </div>
+        <div class="campo ancho">
+          <label for="personas">Cantidad de personas</label>
+          <input id="personas" name="personas" type="number" inputmode="numeric" min="1" max="40" placeholder="Ej: 4" required>
+        </div>
+        <div class="campo">
+          <label for="checkin">Check-in</label>
+          <input id="checkin" name="checkin" type="date" required>
+        </div>
+        <div class="campo">
+          <label for="checkout">Check-out</label>
+          <input id="checkout" name="checkout" type="date" required>
+        </div>
+      </div>
+      <button class="btn btn-solid" type="submit">Enviar consulta por WhatsApp</button>
+      <p class="form-error" id="formError" role="alert"></p>
+      <p class="form-nota">Se abre WhatsApp con tu consulta lista para mandar.</p>
+    </form>
+  </div>
+</section>
+
+<section class="autor">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Diseño web</p>
+      <h2>Este boceto lo diseñó Teo Cicciari</h2>
+      <p>¿Tenés un hospedaje, un emprendimiento o un proyecto y querés una web así de cuidada? Pedí la tuya.</p>
+    </div>
+    <a class="btn btn-solid" href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Ver referencias y precios</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="marca" href="#inicio">Finca Martinez</a>
+        <p>Camping familiar con pileta y zona de picnic, entre viñedos y con la cordillera de fondo.</p>
+      </div>
+      <div>
+        <h4>Dónde</h4>
+        <ul>
+          <li>Ugarteche, Luján de Cuyo</li>
+          <li>Mendoza, Argentina</li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=Finca%20Martinez%20camping%20Ugarteche%20Luj%C3%A1n%20de%20Cuyo" target="_blank" rel="noopener">Ver en el mapa</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="tel:+542616662885">0261 666-2885</a></li>
+          <li><a href="https://wa.me/5492616662885" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="#reserva">Consultar disponibilidad</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© <span id="anio"></span> Finca Martinez · <span id="fecha"></span></span>
+      <span>Boceto diseñado por Teo Cicciari — <a href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Mirá más referencias y precios</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-flotante" href="https://wa.me/5492616662885?text=Hola!%20Quer%C3%ADa%20consultar%20por%20el%20camping%20Finca%20Martinez." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg></a>
+
+<script>
+  // Paisaje: hileras de viñedo en perspectiva y álamos sobre el horizonte
+  (function(){
+    var NS='http://www.w3.org/2000/svg';
+    var hileras=document.getElementById('hileras');
+    var top=462, bot=632, n=22;
+    for(var i=0;i<n;i++){
+      var xt=330+i*(540/(n-1)), xb=-700+i*(2600/(n-1));
+      var p=document.createElementNS(NS,'path');
+      p.setAttribute('d','M'+(xt-1.2)+' '+top+' L'+(xt+1.2)+' '+top+' L'+(xb+13)+' '+bot+' L'+(xb-13)+' '+bot+'Z');
+      hileras.appendChild(p);
+    }
+    var alamos=document.getElementById('alamos');
+    for(var j=0;j<30;j++){
+      var x=-10+j*42+(j%3)*6, h=70+((j*37)%30);
+      var e=document.createElementNS(NS,'ellipse');
+      e.setAttribute('cx',x); e.setAttribute('cy',466-h/2); e.setAttribute('rx',11+(j%2)*2); e.setAttribute('ry',h/2);
+      alamos.appendChild(e);
+    }
+  })();
+
+  // Footer y sello con fecha dinámica
+  var hoy=new Date();
+  document.getElementById('anio').textContent=hoy.getFullYear();
+  document.getElementById('fecha').textContent=hoy.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  var y=hoy.getFullYear(), ini=hoy.getMonth()>=6 ? y : y-1;
+  document.getElementById('temporada').textContent=String(ini).slice(2)+'/'+String(ini+1).slice(2);
+
+  // Formulario de reserva → WhatsApp
+  (function(){
+    var f=document.getElementById('formReserva'), err=document.getElementById('formError');
+    var ci=document.getElementById('checkin'), co=document.getElementById('checkout');
+    var iso=function(d){return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);};
+    ci.min=iso(hoy); co.min=iso(hoy);
+    ci.addEventListener('change',function(){ if(ci.value){ co.min=ci.value; if(co.value && co.value<=ci.value) co.value=''; } });
+    var fmt=function(v){var p=v.split('-');return p[2]+'/'+p[1]+'/'+p[0];};
+    f.addEventListener('submit',function(e){
+      e.preventDefault(); err.textContent='';
+      var nombre=f.nombre.value.trim(), personas=f.personas.value;
+      if(!nombre){err.textContent='Escribí tu nombre.';f.nombre.focus();return;}
+      if(!personas || personas<1){err.textContent='Indicá cuántas personas vienen.';f.personas.focus();return;}
+      if(!ci.value){err.textContent='Elegí la fecha de check-in.';ci.focus();return;}
+      if(!co.value || co.value<=ci.value){err.textContent='El check-out tiene que ser posterior al check-in.';co.focus();return;}
+      var msg='Hola! Quería consultar disponibilidad en el camping Finca Martinez.\n\n'+
+        'Nombre: '+nombre+'\nPersonas: '+personas+'\nCheck-in: '+fmt(ci.value)+'\nCheck-out: '+fmt(co.value);
+      window.open('https://wa.me/5492616662885?text='+encodeURIComponent(msg),'_blank','noopener');
+    });
+  })();
+</script>
+</body>
+</html>
