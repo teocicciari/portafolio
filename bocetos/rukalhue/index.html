@@ -68,18 +68,45 @@ p{margin:0 0 1rem}
 }
 
 /* ---------- HERO ---------- */
-.hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--bosque)}
-.hero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,28,23,0) 15%,rgba(20,28,23,.5) 45%,rgba(20,28,23,.9) 100%),linear-gradient(90deg,rgba(20,28,23,.45),rgba(20,28,23,0) 65%)}
-.hero__txt{text-shadow:0 2px 18px rgba(0,0,0,.35)}
-.hero__txt{position:relative;z-index:2;padding:0 0 clamp(2.5rem,7vw,5rem)}
-.hero .eyebrow{color:#F3C9A9}
-.hero h1{color:#fff;font-size:clamp(2.5rem,8.2vw,6.2rem);max-width:13ch}
-.hero h1 em{font-style:normal;color:#FFB385}
-.hero__sub{font-size:clamp(1.02rem,2vw,1.2rem);max-width:46ch;margin:1.3rem 0 1.8rem;color:rgba(255,255,255,.9)}
+.hero{padding:clamp(1.6rem,4vw,3.2rem) 0 0}
+.hero__grid{display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(1.5rem,4.5vw,4rem);align-items:center}
+.hero h1{font-size:clamp(2.5rem,5.4vw,4.7rem);max-width:11ch}
+.hero h1 em{font-style:normal;color:var(--sol-osc)}
+.hero__sub{font-size:clamp(1.02rem,1.6vw,1.15rem);max-width:42ch;margin:1.3rem 0 1.8rem;color:var(--suave)}
 .hero__ctas{display:flex;flex-wrap:wrap;gap:.8rem}
-.hero .btn--linea{color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.85)}
-.hero .btn--linea:hover{background:#fff;color:var(--bosque)}
+.hero__foto{position:relative;margin:0;border-radius:22px;overflow:hidden;aspect-ratio:5/4;background:var(--niebla-2)}
+.hero__foto img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.hero__foto figcaption{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:.5rem;background:rgba(248,249,246,.94);color:var(--bosque);font-family:var(--ui);font-size:.82rem;font-weight:700;padding:.45rem .8rem;border-radius:999px}
+.hero__foto figcaption::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--sol)}
+.formas{list-style:none;padding:0;margin:clamp(1.6rem,4vw,2.6rem) 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.formas a{display:grid;grid-template-columns:62px 1fr;gap:.85rem;align-items:center;background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:9px;text-decoration:none;transition:border-color .2s,transform .2s,box-shadow .2s}
+.formas a:hover{border-color:var(--sol);transform:translateY(-2px);box-shadow:0 10px 24px -16px rgba(30,42,35,.5)}
+.formas img{width:62px;height:62px;border-radius:10px;object-fit:cover}
+.formas b{display:block;font-family:var(--display);font-stretch:112%;font-weight:800;font-size:1rem;color:var(--bosque);line-height:1.15}
+.formas span{display:block;font-family:var(--ui);font-size:.8rem;line-height:1.35;color:var(--suave);margin-top:.15rem}
+.formas strong{color:var(--lacar)}
+@keyframes sube{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero__txt>*,.hero__foto,.formas li{animation:sube .7s cubic-bezier(.2,.7,.2,1) both}
+.hero__txt>:nth-child(2){animation-delay:.06s}
+.hero__txt>:nth-child(3){animation-delay:.12s}
+.hero__txt>:nth-child(4){animation-delay:.18s}
+.hero__foto{animation-delay:.1s}
+.formas li:nth-child(1){animation-delay:.25s}
+.formas li:nth-child(2){animation-delay:.32s}
+.formas li:nth-child(3){animation-delay:.39s}
+.formas li:nth-child(4){animation-delay:.46s}
+.card{scroll-margin-top:180px}
+@media (max-width:960px){.formas{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:820px){
+  .hero__grid{grid-template-columns:1fr}
+  .hero__foto{order:-1;aspect-ratio:4/3}
+  .card{scroll-margin-top:80px}
+}
+@media (max-width:420px){
+  .formas{gap:8px}
+  .formas a{grid-template-columns:1fr;gap:.5rem;padding:8px}
+  .formas img{width:100%;height:84px}
+}
 
 /* ---------- POR QUÉ ---------- */
 .porque{padding:clamp(3rem,7vw,5rem) 0 clamp(2.5rem,6vw,4rem)}
@@ -276,15 +303,28 @@ dialog.lb p{color:#fff;font-family:var(--ui);font-size:.9rem;text-align:center;m
 <main id="inicio">
 
 <section class="hero">
-  <img class="hero__img" src="img/hostel-1.jpeg" alt="Jardín central de Rukalhue rodeado por las casas de madera y el bosque">
-  <div class="wrap hero__txt">
-    <p class="eyebrow">San Martín de los Andes · Neuquén</p>
-    <h1>Cuatro formas de quedarte, <em>un mismo jardín.</em></h1>
-    <p class="hero__sub">Hostel, habitaciones privadas, dormis y cabañas a pasos del lago Lacar, al pie del cerro Curruhuinca. Elegí según cuántos viajan.</p>
-    <div class="hero__ctas">
-      <a class="btn" href="#estadias">Ver opciones y precios</a>
-      <a class="btn btn--linea" href="https://wa.me/5492972432774" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+  <div class="wrap">
+    <div class="hero__grid">
+      <div class="hero__txt">
+        <p class="eyebrow">San Martín de los Andes · Neuquén</p>
+        <h1>Cuatro formas de quedarte, <em>un mismo jardín.</em></h1>
+        <p class="hero__sub">Hostel, habitaciones privadas, dormis y cabañas a pasos del lago Lacar, al pie del cerro Curruhuinca. Elegí según cuántos viajan.</p>
+        <div class="hero__ctas">
+          <a class="btn" href="#reservar">Reservar online</a>
+          <a class="btn btn--linea" href="#estadias">Ver opciones y precios</a>
+        </div>
+      </div>
+      <figure class="hero__foto">
+        <img src="img/hostel-2.jpeg" alt="Jardín de Rukalhue con el cartel de entrada, las casas y el bosque detrás" fetchpriority="high">
+        <figcaption>Juez del Valle 682 · en el centro</figcaption>
+      </figure>
     </div>
+    <ul class="formas" aria-label="Tipos de alojamiento">
+      <li><a href="#op-hostel"><img src="img/hostel-3.jpeg" alt=""><div><b>Hostel</b><span>cama desde <strong>$35.000</strong></span></div></a></li>
+      <li><a href="#op-privada"><img src="img/privada-2.jpg" alt=""><div><b>Habitaciones</b><span>desde <strong>$90.000</strong> la noche</span></div></a></li>
+      <li><a href="#op-dormi"><img src="img/dormis23.jpg" alt=""><div><b>Dormis</b><span>desde <strong>$140.000</strong> la noche</span></div></a></li>
+      <li><a href="#op-cabana"><img src="img/cabanas3.jpg" alt=""><div><b>Cabañas</b><span>desde <strong>$190.000</strong> la noche</span></div></a></li>
+    </ul>
   </div>
 </section>
 
@@ -334,7 +374,7 @@ dialog.lb p{color:#fff;font-family:var(--ui);font-size:.9rem;text-align:center;m
 
     <div class="cards" aria-live="polite">
 
-      <article class="card" data-tipo="hostel">
+      <article class="card" id="op-hostel" data-tipo="hostel">
         <div class="card__fotos">
           <button data-full="img/hostel-3.jpeg"><img src="img/hostel-3.jpeg" alt="Habitación compartida con cuchetas" loading="lazy"></button>
           <button data-full="img/hostel-4.jpeg"><img src="img/hostel-4.jpeg" alt="Habitación compartida de 8 camas" loading="lazy"></button>
@@ -349,7 +389,7 @@ dialog.lb p{color:#fff;font-family:var(--ui);font-size:.9rem;text-align:center;m
         </div>
       </article>
 
-      <article class="card" data-tipo="privada">
+      <article class="card" id="op-privada" data-tipo="privada">
         <div class="card__fotos">
           <button data-full="img/privada-2.jpg"><img src="img/privada-2.jpg" alt="Habitación privada con dos camas" loading="lazy"></button>
           <button data-full="img/privada-3.jpg"><img src="img/privada-3.jpg" alt="Habitación privada con cama matrimonial" loading="lazy"></button>
@@ -364,7 +404,7 @@ dialog.lb p{color:#fff;font-family:var(--ui);font-size:.9rem;text-align:center;m
         </div>
       </article>
 
-      <article class="card" data-tipo="dormi">
+      <article class="card" id="op-dormi" data-tipo="dormi">
         <div class="card__fotos">
           <button data-full="img/dormis23.jpg"><img src="img/dormis23.jpg" alt="Dormi monoambiente con cama matrimonial" loading="lazy"></button>
           <button data-full="img/dormis26.jpg"><img src="img/dormis26.jpg" alt="Dormi con camas y ventanal" loading="lazy"></button>
@@ -380,7 +420,7 @@ dialog.lb p{color:#fff;font-family:var(--ui);font-size:.9rem;text-align:center;m
         </div>
       </article>
 
-      <article class="card" data-tipo="cabana">
+      <article class="card" id="op-cabana" data-tipo="cabana">
         <div class="card__fotos">
           <button data-full="img/cabanas3.jpg"><img src="img/cabanas3.jpg" alt="Living comedor de la cabaña con techo de madera" loading="lazy"></button>
           <button data-full="img/cabanas2.jpg"><img src="img/cabanas2.jpg" alt="Comedor y placard de madera" loading="lazy"></button>
@@ -467,7 +507,7 @@ dialog.lb p{color:#fff;font-family:var(--ui);font-size:.9rem;text-align:center;m
     <p class="eyebrow">Fotos</p>
     <h2>El lugar</h2>
     <div class="gal">
-      <button class="g-ancho g-alto" data-full="img/hostel-2.jpeg"><img src="img/hostel-2.jpeg" alt="Jardín y casas de Rukalhue" loading="lazy"></button>
+      <button class="g-ancho g-alto" data-full="img/hostel-1.jpeg"><img src="img/hostel-1.jpeg" alt="Jardín central rodeado por las casas y el bosque" loading="lazy"></button>
       <button data-full="img/servicios-home-3.jpg"><img src="img/servicios-home-3.jpg" alt="Lago entre montañas" loading="lazy"></button>
       <button class="g-alto" data-full="img/dormis31.jpg"><img src="img/dormis31.jpg" alt="Sendero entre las casas" loading="lazy"></button>
       <button data-full="img/servicios-1.jpg"><img src="img/servicios-1.jpg" alt="Comedor común" loading="lazy"></button>
