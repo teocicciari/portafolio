@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yoga Vida · Escuela de yoga en la Comarca Andina</title>
-<meta name="description" content="Yoga Vida, escuela de yoga de Naty Blandini en El Bolsón y la Comarca Andina. Clases regulares, talleres, cursos, formaciones y retiros de yoga.">
+<meta name="description" content="Yoga Vida, escuela de yoga en El Bolsón y la Comarca Andina. Clases en salas y online, packs de clases grabadas, talleres, cursos, formaciones y retiros.">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,6 +21,7 @@
     --tinta:#1B211D;
     --gris:#5E6A61;
     --linea:rgba(27,33,29,.14);
+    --linea-osc:rgba(251,252,249,.14);
     --display:'Marcellus', Georgia, serif;
     --body:'Instrument Sans', system-ui, sans-serif;
     --ancho:1180px;
@@ -35,8 +36,13 @@
   .wrap{width:min(var(--ancho), 100% - 48px);margin-inline:auto}
   .eyebrow{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--helecho)}
   .h2{font-family:var(--display);font-weight:400;font-size:clamp(2.1rem,4.4vw,3.4rem);line-height:1.08;letter-spacing:-.005em;margin-top:14px}
+  .lead{color:var(--gris);max-width:46ch}
+  .oscuro{background:var(--monte);color:var(--blanco)}
+  .oscuro .eyebrow{color:var(--luz)}
+  .oscuro .lead{color:rgba(251,252,249,.72)}
+  .sec-head{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:end;margin-bottom:56px}
 
-  .btn{display:inline-flex;align-items:center;gap:10px;font:600 .95rem/1 var(--body);padding:16px 26px;border-radius:999px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .25s, color .25s, border-color .25s, transform .25s}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 .95rem/1 var(--body);padding:16px 26px;border-radius:999px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .25s, color .25s, border-color .25s, transform .25s}
   .btn:hover{transform:translateY(-1px)}
   .btn-luz{background:var(--luz);color:var(--monte)}
   .btn-luz:hover{background:var(--luz-suave)}
@@ -46,36 +52,38 @@
   .btn-monte:hover{background:var(--helecho)}
   .btn svg{width:18px;height:18px;flex:none}
 
+  .tag{display:inline-block;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:3px 9px;border-radius:999px;border:1px dashed var(--helecho);color:var(--helecho);margin-left:8px;vertical-align:middle;white-space:nowrap}
+  .oscuro .tag{border-color:var(--luz);color:var(--luz)}
+
   /* ---------- HEADER ---------- */
   .top{position:absolute;inset:0 0 auto;z-index:20;padding:22px 0}
   .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
   .marca{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--blanco)}
   .marca img{width:auto;height:42px}
   .marca span{font-family:var(--display);font-size:1.25rem;letter-spacing:.14em;text-transform:uppercase}
-  .nav{display:flex;gap:30px;list-style:none}
+  .nav{display:flex;gap:28px;list-style:none}
   .nav a{color:rgba(251,252,249,.78);text-decoration:none;font-size:.92rem;transition:color .2s}
   .nav a:hover{color:var(--luz)}
   .nav-btn{display:none;background:none;border:0;color:var(--blanco);cursor:pointer;padding:8px}
   .nav-btn svg{width:28px;height:28px}
 
   /* ---------- HERO ---------- */
-  .hero{background:var(--monte);color:var(--blanco);position:relative;overflow:hidden;padding:150px 0 110px}
+  .hero{position:relative;overflow:hidden;padding:150px 0 110px}
   .hero::before{content:"";position:absolute;width:900px;height:900px;right:-260px;top:-200px;border-radius:50%;background:radial-gradient(circle, rgba(232,176,75,.16), rgba(232,176,75,0) 62%);pointer-events:none}
   .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;position:relative}
-  .hero .eyebrow{color:var(--luz)}
   .hero h1{font-family:var(--display);font-weight:400;font-size:clamp(2.8rem,6.4vw,5.4rem);line-height:1.02;letter-spacing:-.01em;margin:22px 0 26px}
   .hero h1 em{font-style:normal;color:var(--luz)}
-  .hero-txt{font-size:1.12rem;color:rgba(251,252,249,.76);max-width:34ch}
+  .hero-txt{font-size:1.12rem;color:rgba(251,252,249,.76);max-width:38ch}
   .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
 
   /* Firma: el círculo que respira */
   .respira{position:relative;justify-self:center;width:min(460px,100%);aspect-ratio:1}
   .respira-foto{position:absolute;inset:8%;border-radius:50%;overflow:hidden;animation:respirar 10s ease-in-out infinite}
-  .respira-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+  .respira-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
   .respira-anillo{position:absolute;inset:8%;border-radius:50%;border:1px solid var(--luz);animation:anillo 10s ease-in-out infinite}
   .respira-anillo.dos{animation-delay:-.6s;border-color:rgba(232,176,75,.45)}
   .respira-guia{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);display:grid;justify-items:center;text-align:center;min-width:200px}
-  .respira-guia span{grid-area:1/1;font-family:var(--display);font-size:1.15rem;letter-spacing:.3em;text-transform:lowercase;color:var(--luz-suave)}
+  .respira-guia span{grid-area:1/1;font-family:var(--display);font-size:1.15rem;letter-spacing:.3em;color:var(--luz-suave)}
   .g-in{animation:guiaIn 10s ease-in-out infinite}
   .g-out{animation:guiaOut 10s ease-in-out infinite}
   .respira-nota{font-size:.78rem;color:rgba(251,252,249,.5);margin-top:34px;text-align:center}
@@ -84,12 +92,19 @@
   @keyframes guiaIn{0%,42%{opacity:1}48%,96%{opacity:0}100%{opacity:1}}
   @keyframes guiaOut{0%,44%{opacity:0}52%,92%{opacity:1}98%,100%{opacity:0}}
 
+  /* ---------- NOVEDADES ---------- */
+  .novedades{padding:70px 0;border-bottom:1px solid var(--linea)}
+  .nov-grid{display:grid;grid-template-columns:200px repeat(3,1fr);gap:28px;align-items:start}
+  .nov-grid > .eyebrow{padding-top:6px}
+  .nov{border-left:2px solid var(--luz);padding:2px 0 2px 20px}
+  .nov-cuando{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--helecho)}
+  .nov h3{font-family:var(--display);font-weight:400;font-size:1.35rem;line-height:1.2;margin:6px 0 6px}
+  .nov p{color:var(--gris);font-size:.95rem}
+
   /* ---------- MODALIDADES ---------- */
   .modalidades{background:var(--niebla);padding:120px 0}
-  .mod-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:64px}
-  .mod-head p{color:var(--gris);max-width:44ch}
   .mod-lista{list-style:none;border-top:1px solid var(--linea)}
-  .mod{display:grid;grid-template-columns:minmax(220px,.9fr) 1.6fr auto;gap:40px;align-items:baseline;padding:34px 0;border-bottom:1px solid var(--linea);position:relative}
+  .mod{display:grid;grid-template-columns:minmax(220px,.9fr) 1.6fr auto;gap:40px;align-items:baseline;padding:32px 0;border-bottom:1px solid var(--linea);position:relative}
   .mod::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--luz);transition:width .5s ease}
   .mod:hover::after{width:100%}
   .mod h3{font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,2.8vw,2.3rem);line-height:1.1}
@@ -98,37 +113,64 @@
   .mod a{font-weight:600;font-size:.92rem;text-decoration:none;white-space:nowrap;border-bottom:1px solid var(--tinta);padding-bottom:2px;transition:color .2s, border-color .2s}
   .mod a:hover{color:var(--helecho);border-color:var(--luz)}
 
-  /* ---------- RECORRIDO ---------- */
-  .recorrido{padding:130px 0}
-  .rec-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:start}
-  .rec-foto{position:sticky;top:40px}
-  .rec-foto img{border-radius:240px 240px 6px 6px;aspect-ratio:3/4;object-fit:cover;width:100%}
-  .rec-foto figcaption{font-size:.8rem;color:var(--gris);margin-top:12px}
-  .rec-intro{font-size:1.15rem;margin:26px 0 18px;max-width:52ch}
-  .rec-sub{color:var(--gris);max-width:52ch}
+  /* ---------- ONLINE ---------- */
+  .online{padding:130px 0}
+  .on-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .on-card{border:1px solid var(--linea-osc);border-radius:6px;padding:40px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+  .on-card.destacada{background:var(--monte-2);border-color:rgba(232,176,75,.45)}
+  .on-tipo{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--luz)}
+  .on-card h3{font-family:var(--display);font-weight:400;font-size:clamp(1.8rem,3vw,2.4rem);line-height:1.1}
+  .on-card p{color:rgba(251,252,249,.72)}
+  .on-dato{display:flex;align-items:baseline;gap:14px;padding:16px 0;border-top:1px solid var(--linea-osc);border-bottom:1px solid var(--linea-osc);margin-top:6px}
+  .on-dato strong{font-family:var(--display);font-weight:400;font-size:2.6rem;line-height:1;color:var(--luz-suave)}
+  .on-dato span{color:rgba(251,252,249,.72);font-size:.95rem}
+  .on-lista{list-style:none;display:grid;gap:8px;margin-top:4px}
+  .on-lista li{color:rgba(251,252,249,.85);font-size:.96rem;padding-left:18px;position:relative}
+  .on-lista li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--luz)}
+  .on-card .btn{margin-top:auto;align-self:flex-start}
+  .on-nota{font-size:.8rem;color:rgba(251,252,249,.5)}
+  .vivo{display:inline-flex;align-items:center;gap:8px}
+  .vivo::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--luz);animation:latido 2s ease-in-out infinite}
+  @keyframes latido{0%,100%{opacity:1}50%{opacity:.3}}
+
+  /* ---------- SALAS ---------- */
+  .salas{padding:120px 0}
+  .salas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .sala{background:var(--niebla);border-radius:6px;padding:32px;display:grid;gap:10px;align-content:start}
+  .sala svg{width:28px;height:28px;color:var(--helecho)}
+  .sala h3{font-family:var(--display);font-weight:400;font-size:1.5rem;line-height:1.15}
+  .sala p{color:var(--gris);font-size:.95rem}
+  .sala dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.92rem;margin-top:6px;padding-top:14px;border-top:1px solid var(--linea)}
+  .sala dt{color:var(--helecho);font-weight:600}
+  .sala dd{color:var(--gris)}
+
+  /* ---------- ESCUELA ---------- */
+  .escuela{background:var(--niebla);padding:130px 0}
+  .esc-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:start}
+  .esc-marca{position:sticky;top:40px;display:grid;gap:18px;justify-items:start}
+  .esc-marca img{width:min(340px,100%);border-radius:50%;box-shadow:0 30px 60px -30px rgba(20,32,25,.5)}
+  .esc-marca p{font-size:.84rem;color:var(--gris);max-width:34ch}
+  .esc-intro{font-size:1.15rem;margin:26px 0 18px;max-width:52ch}
+  .esc-sub{color:var(--gris);max-width:52ch}
   .cita{font-family:var(--display);font-size:clamp(1.4rem,2.4vw,1.8rem);line-height:1.3;color:var(--helecho);border-left:2px solid var(--luz);padding-left:24px;margin:44px 0 54px}
   .linea-tiempo{list-style:none;position:relative;padding-left:34px}
   .linea-tiempo::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:1px;background:var(--linea)}
   .hito{position:relative;padding-bottom:34px}
-  .hito::before{content:"";position:absolute;left:-34px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--luz);box-shadow:0 0 0 5px var(--blanco)}
+  .hito::before{content:"";position:absolute;left:-34px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--luz);box-shadow:0 0 0 5px var(--niebla)}
   .hito-fecha{font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--helecho)}
-  .hito h4{font-family:var(--display);font-weight:400;font-size:1.4rem;margin:4px 0 4px}
+  .hito h4{font-family:var(--display);font-weight:400;font-size:1.4rem;margin:4px 0}
   .hito p{color:var(--gris);font-size:.96rem}
-  .hito.completar::before{background:var(--blanco);border:1px dashed var(--helecho)}
+  .hito.completar::before{background:var(--niebla);border:1px dashed var(--helecho)}
   .hito.completar h4{color:var(--gris)}
-  .tag{display:inline-block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:3px 9px;border-radius:999px;border:1px dashed var(--helecho);color:var(--helecho);margin-left:8px;vertical-align:middle}
 
   /* ---------- RETIROS ---------- */
-  .retiros{background:var(--monte);color:var(--blanco);padding:130px 0}
-  .retiros .eyebrow{color:var(--luz)}
-  .ret-head{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:end;margin-bottom:56px}
-  .ret-head p{color:rgba(251,252,249,.72)}
-  .mosaico{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:540px;gap:14px}
+  .retiros{padding:130px 0}
+  .mosaico{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:520px;gap:14px}
   .mosaico figure{position:relative;overflow:hidden;border-radius:4px}
   .mosaico img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
   .mosaico figure:hover img{transform:scale(1.04)}
   .mosaico figcaption{position:absolute;left:14px;bottom:12px;font-size:.78rem;letter-spacing:.06em;background:rgba(20,32,25,.72);padding:5px 11px;border-radius:999px;backdrop-filter:blur(4px)}
-  .ret-info{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:64px;padding-top:44px;border-top:1px solid rgba(251,252,249,.14)}
+  .ret-info{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:64px;padding-top:44px;border-top:1px solid var(--linea-osc)}
   .ret-info h3{font-family:var(--display);font-weight:400;font-size:1.8rem;line-height:1.15;margin-bottom:14px}
   .ret-info p{color:rgba(251,252,249,.72)}
   .incluye{list-style:none;columns:2;column-gap:30px}
@@ -137,26 +179,45 @@
   .ret-cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
   .ret-cta .lugar{display:flex;align-items:center;gap:12px;font-size:.84rem;color:rgba(251,252,249,.6)}
   .ret-cta .lugar img{width:64px;filter:brightness(0) invert(1);opacity:.7}
+  .voces{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:80px}
+  .voz{padding:30px;border:1px solid var(--linea-osc);border-radius:6px;display:flex;flex-direction:column;gap:18px}
+  .voz blockquote{font-family:var(--display);font-size:1.22rem;line-height:1.4;color:var(--blanco)}
+  .voz cite{font-style:normal;font-size:.84rem;color:var(--luz);letter-spacing:.06em;margin-top:auto}
+  .faq{margin-top:80px;display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+  .faq h3{font-family:var(--display);font-weight:400;font-size:1.8rem;line-height:1.15}
+  details{border-bottom:1px solid var(--linea-osc)}
+  summary{cursor:pointer;list-style:none;padding:18px 34px 18px 0;position:relative;font-size:1.02rem}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:1.4rem;color:var(--luz);transition:transform .3s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{padding:0 0 20px;color:rgba(251,252,249,.72);max-width:60ch}
 
   /* ---------- EQUIPO ---------- */
-  .equipo{background:var(--niebla);padding:120px 0}
-  .eq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:36px;margin-top:56px}
-  .persona{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;background:var(--blanco);border-radius:6px;padding:22px}
-  .persona img{width:200px;height:250px;object-fit:cover;border-radius:110px 110px 4px 4px}
-  .persona h3{font-family:var(--display);font-weight:400;font-size:1.7rem;line-height:1.1}
-  .persona .rol{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--helecho);font-weight:600;margin:8px 0 12px}
-  .persona p{color:var(--gris);font-size:.95rem}
-  .persona a{display:inline-block;margin-top:14px;font-weight:600;font-size:.9rem;text-decoration:none;border-bottom:1px solid var(--luz)}
+  .equipo{padding:120px 0}
+  .eq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+  .persona{display:grid;grid-template-columns:190px 1fr;gap:28px;align-items:start;background:var(--niebla);border-radius:6px;padding:24px}
+  .persona img{width:190px;height:240px;object-fit:cover;border-radius:110px 110px 4px 4px}
+  .persona h3{font-family:var(--display);font-weight:400;font-size:1.6rem;line-height:1.1}
+  .persona .rol{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--helecho);font-weight:600;margin:8px 0 12px}
+  .cred{list-style:none;display:grid;gap:6px}
+  .cred li{color:var(--gris);font-size:.92rem;padding-left:16px;position:relative;line-height:1.45}
+  .cred li::before{content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--luz)}
+  .colab{margin-top:56px;padding-top:40px;border-top:1px solid var(--linea);display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}
+  .colab h3{font-family:var(--display);font-weight:400;font-size:1.8rem;line-height:1.15}
+  .colab-lista{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .colab-lista li{border-top:2px solid var(--luz);padding-top:14px}
+  .colab-lista strong{display:block;font-family:var(--display);font-weight:400;font-size:1.25rem}
+  .colab-lista li > span{display:block;color:var(--gris);font-size:.9rem;margin-top:4px}
 
   /* ---------- CONTACTO ---------- */
-  .contacto{padding:130px 0}
+  .contacto{background:var(--niebla);padding:130px 0}
   .ct-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}
   .ct-datos{margin-top:34px;display:grid;gap:18px}
   .ct-datos a{display:flex;gap:14px;align-items:center;text-decoration:none;font-size:1.02rem}
   .ct-datos a:hover{color:var(--helecho)}
   .ct-datos svg{width:22px;height:22px;color:var(--helecho);flex:none}
   .ct-datos small{display:block;color:var(--gris);font-size:.82rem}
-  form{background:var(--niebla);padding:42px;border-radius:6px;display:grid;gap:20px}
+  form{background:var(--blanco);padding:42px;border-radius:6px;display:grid;gap:20px}
   form h3{font-family:var(--display);font-weight:400;font-size:1.7rem}
   label{display:grid;gap:7px;font-size:.84rem;font-weight:600;letter-spacing:.02em}
   input,select,textarea{font:400 1rem var(--body);color:var(--tinta);background:var(--blanco);border:1px solid var(--linea);border-radius:4px;padding:14px 16px;width:100%}
@@ -172,7 +233,7 @@
 
   /* ---------- FOOTER ---------- */
   footer{background:var(--monte);color:rgba(251,252,249,.66);padding:70px 0 34px;font-size:.92rem}
-  .ft-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(251,252,249,.12)}
+  .ft-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid var(--linea-osc)}
   .ft-grid img{width:84px;margin-bottom:16px}
   .ft-grid h4{font-family:var(--display);font-weight:400;color:var(--blanco);font-size:1.1rem;margin-bottom:12px}
   .ft-grid a{display:block;text-decoration:none;padding:3px 0}
@@ -191,33 +252,44 @@
   .rev.on{opacity:1;transform:none}
 
   /* ---------- RESPONSIVE ---------- */
+  @media (max-width:1020px){
+    .nov-grid{grid-template-columns:1fr 1fr}
+    .nov-grid > .eyebrow{grid-column:1/-1}
+  }
   @media (max-width:960px){
-    .hero .wrap,.mod-head,.rec-grid,.ret-head,.ret-info,.ct-grid,.eq-grid{grid-template-columns:1fr}
+    .hero .wrap,.sec-head,.esc-grid,.ret-info,.ct-grid,.eq-grid,.on-grid,.faq,.colab{grid-template-columns:1fr}
     .hero{padding:130px 0 90px}
     .respira{width:min(380px,100%)}
-    .rec-grid{gap:50px}
-    .rec-foto{position:static;max-width:420px}
+    .sec-head{gap:20px;margin-bottom:44px}
+    .esc-grid{gap:50px}
+    .esc-marca{position:static}
+    .esc-marca img{width:200px}
     .mod{grid-template-columns:1fr;gap:10px}
     .mod a{justify-self:start}
-    .mod-head{gap:20px}
+    .salas-grid,.voces{grid-template-columns:1fr}
+    .colab-lista{grid-template-columns:1fr 1fr}
     .mosaico{grid-template-columns:1fr 1fr;grid-template-rows:340px 280px}
     .mosaico figure:first-child{grid-column:span 2}
+    .faq{gap:20px}
     .ft-grid{grid-template-columns:1fr 1fr}
   }
   @media (max-width:760px){
-    .nav{display:none;position:absolute;top:76px;left:16px;right:16px;flex-direction:column;gap:0;background:var(--monte-2);padding:10px 22px;border-radius:6px;border:1px solid rgba(251,252,249,.1)}
+    .nav{display:none;position:absolute;top:76px;left:16px;right:16px;flex-direction:column;gap:0;background:var(--monte-2);padding:10px 22px;border-radius:6px;border:1px solid var(--linea-osc)}
     .nav.abierta{display:flex}
     .nav a{display:block;padding:12px 0}
     .nav-btn{display:block}
+    .nov-grid{grid-template-columns:1fr}
     .persona{grid-template-columns:1fr}
     .persona img{width:100%;height:320px}
+    .on-card{padding:28px 22px}
     form{padding:28px 22px}
     .incluye{columns:1}
+    .colab-lista{grid-template-columns:1fr}
     .ft-grid{grid-template-columns:1fr}
     body{font-size:16px}
   }
   @media (prefers-reduced-motion:reduce){
-    .respira-foto,.respira-anillo,.g-in,.g-out{animation:none}
+    .respira-foto,.respira-anillo,.g-in,.g-out,.vivo::before{animation:none}
     .respira-anillo{transform:scale(1.04)}
     .g-out{opacity:0}
     .rev{opacity:1;transform:none;transition:none}
@@ -238,9 +310,10 @@
     </button>
     <ul class="nav" id="nav">
       <li><a href="#modalidades">Modalidades</a></li>
-      <li><a href="#recorrido">Recorrido</a></li>
+      <li><a href="#online">Online</a></li>
+      <li><a href="#salas">Salas</a></li>
       <li><a href="#retiros">Retiros</a></li>
-      <li><a href="#equipo">Equipo</a></li>
+      <li><a href="#escuela">La escuela</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
   </div>
@@ -248,22 +321,22 @@
 
 <main>
 <!-- HERO -->
-<section class="hero" id="inicio">
+<section class="hero oscuro" id="inicio">
   <div class="wrap">
     <div>
       <p class="eyebrow">Escuela de yoga · El Bolsón, Comarca Andina</p>
       <h1>Una pausa para volver a <em>escucharnos</em></h1>
-      <p class="hero-txt">Clases regulares, talleres, cursos, formaciones y retiros con Naty Blandini y equipo, al pie de las montañas de la Patagonia.</p>
+      <p class="hero-txt">Clases en salas de la Comarca y online, talleres, cursos, formaciones y retiros. Una escuela para llevar la práctica a la vida diaria.</p>
       <div class="hero-ctas">
         <a class="btn btn-luz" href="#modalidades">Ver temporada 2027</a>
-        <a class="btn btn-linea" href="https://wa.me/5492944625201?text=Hola%20Naty%2C%20quiero%20consultar%20por%20las%20actividades%20de%20Yoga%20Vida" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <a class="btn btn-linea" href="#online">Clases online</a>
       </div>
     </div>
     <div>
       <div class="respira" aria-hidden="true">
         <div class="respira-anillo"></div>
         <div class="respira-anillo dos"></div>
-        <div class="respira-foto"><img src="img/naty.jpg" alt=""></div>
+        <div class="respira-foto"><img src="img/salon-practica.jpg" alt=""></div>
         <div class="respira-guia"><span class="g-in">inhalá</span><span class="g-out">exhalá</span></div>
       </div>
       <p class="respira-nota">Seguí el círculo un momento: inhalá cuando crece, exhalá cuando vuelve.</p>
@@ -271,25 +344,52 @@
   </div>
 </section>
 
+<!-- NOVEDADES -->
+<section class="novedades" aria-labelledby="nov-titulo">
+  <div class="wrap nov-grid">
+    <p class="eyebrow" id="nov-titulo">Novedades</p>
+    <article class="nov rev">
+      <p class="nov-cuando">Próximamente</p>
+      <h3>Festival holístico de la Comarca</h3>
+      <p>Vamos a estar presentes con Yoga Vida. Fecha y actividades a confirmar.</p>
+    </article>
+    <article class="nov rev">
+      <p class="nov-cuando">Temporada 2027</p>
+      <h3>Relanzamos la escuela</h3>
+      <p>Nuevas salas en la Comarca, clases online en vivo y packs de clases grabadas.</p>
+    </article>
+    <article class="nov rev">
+      <p class="nov-cuando">Retiros 2027</p>
+      <h3>Próximo retiro</h3>
+      <p>Fechas a confirmar. <a href="#contacto" data-interes="Retiros">Escribinos</a> y te avisamos primero.</p>
+    </article>
+  </div>
+</section>
+
 <!-- MODALIDADES -->
 <section class="modalidades" id="modalidades">
   <div class="wrap">
-    <div class="mod-head rev">
+    <div class="sec-head rev">
       <div>
         <p class="eyebrow">Temporada 2027</p>
-        <h2 class="h2">Cinco formas de practicar con nosotras</h2>
+        <h2 class="h2">Seis formas de recorrer el camino del yoga</h2>
       </div>
-      <p>Desde la clase semanal que sostiene el hábito hasta la formación para quien quiere enseñar. Elegí la que acompaña tu momento y escribinos para conocer fechas y valores.</p>
+      <p class="lead">Desde la clase semanal que sostiene el hábito hasta la formación para quien quiere enseñar. Elegí la que acompaña tu momento y escribinos para conocer fechas y valores.</p>
     </div>
     <ul class="mod-lista">
       <li class="mod rev">
-        <h3>Clases regulares</h3>
-        <div><p>Práctica semanal en grupos reducidos: asana, respiración y meditación para que el yoga sea parte de tu semana todo el año.</p><small>Horarios 2027 a confirmar</small></div>
-        <a href="#contacto" data-interes="Clases regulares">Consultar</a>
+        <h3>Clases en salas</h3>
+        <div><p>Práctica semanal en grupos reducidos en distintas salas de la Comarca: asana, respiración y meditación.</p><small>Horarios 2027 a confirmar</small></div>
+        <a href="#salas">Ver salas</a>
+      </li>
+      <li class="mod rev">
+        <h3>Clases online</h3>
+        <div><p>En vivo los jueves a las 10 hs, o con packs de clases grabadas para practicar desde donde estés.</p><small>Disponible todo el año</small></div>
+        <a href="#online">Ver online</a>
       </li>
       <li class="mod rev">
         <h3>Talleres</h3>
-        <div><p>Encuentros de una jornada para profundizar un tema: pranayama, yoga nidra, sonido y mantra.</p><small>Fechas a confirmar</small></div>
+        <div><p>Encuentros de una jornada para profundizar un tema: Yoga Nidra, respiración, sonido y mantras.</p><small>Fechas a confirmar</small></div>
         <a href="#contacto" data-interes="Talleres">Consultar</a>
       </li>
       <li class="mod rev">
@@ -299,58 +399,125 @@
       </li>
       <li class="mod rev">
         <h3>Formaciones</h3>
-        <div><p>Para quienes quieren enseñar o llevar su práctica a otro nivel: filosofía, técnica y didáctica con acompañamiento cercano.</p><small>Carga horaria e inicio a confirmar</small></div>
+        <div><p>Para quienes quieren enseñar o llevar su práctica a otro nivel, con acompañamiento cercano.</p><small>Carga horaria e inicio a confirmar</small></div>
         <a href="#contacto" data-interes="Formaciones">Consultar</a>
       </li>
       <li class="mod rev">
         <h3>Retiros</h3>
-        <div><p>Tres días en la naturaleza para desconectar de la rutina y volver a vos: yoga, meditación, silencio y comida vegetariana.</p><small>Próximo retiro 2027 a confirmar</small></div>
+        <div><p>Días en la naturaleza, en la Comarca y en otros países, para desconectar de la rutina y volver a vos.</p><small>Próximo retiro 2027 a confirmar</small></div>
         <a href="#retiros">Ver retiros</a>
       </li>
     </ul>
   </div>
 </section>
 
-<!-- RECORRIDO -->
-<section class="recorrido" id="recorrido">
-  <div class="wrap rec-grid">
-    <figure class="rec-foto rev">
-      <img src="img/salon-practica.jpg" alt="Práctica grupal sobre colchonetas en el salón de Chacra La Tregua">
-      <figcaption>Práctica en el salón de Chacra La Tregua, Mallín Ahogado.</figcaption>
-    </figure>
+<!-- ONLINE -->
+<section class="online oscuro" id="online">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <div>
+        <p class="eyebrow">Clases online</p>
+        <h2 class="h2">Practicá con la escuela desde donde estés</h2>
+      </div>
+      <p class="lead">No hace falta vivir en la Comarca para practicar con Yoga Vida. Sumate a la clase en vivo de cada semana o llevate un pack de clases grabadas y practicá a tu ritmo.</p>
+    </div>
+    <div class="on-grid">
+      <article class="on-card rev">
+        <p class="on-tipo vivo">En vivo</p>
+        <h3>Clase online semanal</h3>
+        <div class="on-dato"><strong>Jueves</strong><span>10 hs (hora Argentina)</span></div>
+        <p>Practicamos juntas en tiempo real: asana, respiración y meditación, con la guía y la corrección de la clase en vivo.</p>
+        <a class="btn btn-linea" href="https://wa.me/5492944625201?text=Hola%20Yoga%20Vida%2C%20quiero%20sumarme%20a%20la%20clase%20online%20de%20los%20jueves" target="_blank" rel="noopener">Sumarme a la clase en vivo</a>
+      </article>
+      <article class="on-card destacada rev">
+        <p class="on-tipo">Grabadas · a tu ritmo</p>
+        <h3>Packs de clases grabadas</h3>
+        <div class="on-dato"><strong>Pack</strong><span>Cantidad de clases y valor <span class="tag">A definir</span></span></div>
+        <ul class="on-lista">
+          <li>Acceso a las clases grabadas de la escuela</li>
+          <li>Practicás cuando quieras, desde cualquier lugar</li>
+          <li>Pagás en pesos o desde el exterior</li>
+        </ul>
+        <a class="btn btn-luz" href="https://wa.me/5492944625201?text=Hola%20Yoga%20Vida%2C%20quiero%20comprar%20un%20pack%20de%20clases%20grabadas" target="_blank" rel="noopener">Comprar pack</a>
+        <p class="on-nota">El botón lleva a la plataforma de pago que elija la escuela.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SALAS -->
+<section class="salas" id="salas">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <div>
+        <p class="eyebrow">Dónde practicamos</p>
+        <h2 class="h2">Salas de la Comarca Andina</h2>
+      </div>
+      <p class="lead">Yoga Vida da clases en distintas salas de la Comarca. Elegí la que te queda más cerca y escribinos para reservar tu lugar.</p>
+    </div>
+    <div class="salas-grid">
+      <article class="sala rev">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <h3>Nombre de la sala <span class="tag">Completar</span></h3>
+        <p>Localidad, Comarca Andina</p>
+        <dl><dt>Días</dt><dd>A confirmar</dd><dt>Horario</dt><dd>A confirmar</dd></dl>
+      </article>
+      <article class="sala rev">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <h3>Nombre de la sala <span class="tag">Completar</span></h3>
+        <p>Localidad, Comarca Andina</p>
+        <dl><dt>Días</dt><dd>A confirmar</dd><dt>Horario</dt><dd>A confirmar</dd></dl>
+      </article>
+      <article class="sala rev">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <h3>Chacra La Tregua</h3>
+        <p>Mallín Ahogado, El Bolsón</p>
+        <dl><dt>Para</dt><dd>Retiros</dd><dt>Último</dt><dd>Retiro Dharma, nov 2026</dd></dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- LA ESCUELA -->
+<section class="escuela" id="escuela">
+  <div class="wrap esc-grid">
+    <div class="esc-marca rev">
+      <img src="img/logo.png" alt="Logo de Yoga Vida">
+      <p>Yoga Vida, escuela de yoga y meditación de la Comarca Andina, Patagonia.</p>
+    </div>
     <div>
       <div class="rev">
-        <p class="eyebrow">Recorrido</p>
-        <h2 class="h2">Naty Blandini</h2>
-        <p class="rec-intro">Profesora de yoga y fundadora de Yoga Vida, una escuela que nació en la Comarca Andina para acercar la práctica a la vida cotidiana.</p>
-        <p class="rec-sub">Su trabajo combina el cuerpo, la respiración y la meditación como herramientas concretas para el día a día. Da clases en El Bolsón y organiza retiros dentro y fuera del país, junto a un equipo de profesoras.</p>
-        <p class="cita">“Tres días para habitar el presente y descubrir herramientas en la vida diaria.”</p>
+        <p class="eyebrow">La escuela</p>
+        <h2 class="h2">Nuestro recorrido</h2>
+        <p class="esc-intro">Yoga Vida nació en la Comarca Andina para acercar el yoga a la vida cotidiana: el cuerpo, la respiración y la meditación como herramientas para el día a día.</p>
+        <p class="esc-sub">Damos clases en distintas salas de la Comarca y online, y organizamos talleres, cursos, formaciones y retiros dentro y fuera del país. Cada propuesta se arma con un equipo de profesoras y profesionales invitadas.</p>
+        <p class="cita">“Una pausa para habitar el presente y descubrir herramientas en la vida diaria.”</p>
       </div>
       <ol class="linea-tiempo">
         <li class="hito rev">
           <p class="hito-fecha">2027</p>
-          <h4>Nueva temporada de Yoga Vida</h4>
-          <p>Clases regulares, talleres, cursos, formaciones y retiros.</p>
+          <h4>Relanzamiento de Yoga Vida</h4>
+          <p>Nuevas salas en la Comarca, clases online en vivo y packs de clases grabadas.</p>
         </li>
         <li class="hito rev">
           <p class="hito-fecha">Noviembre 2026</p>
           <h4>Retiro Dharma</h4>
-          <p>Tres días de yoga y meditación en Chacra La Tregua, Mallín Ahogado, junto a Adriana Calfupán.</p>
+          <p>Tres días de yoga y meditación en Chacra La Tregua, Mallín Ahogado, con la participación de la nutricionista Cecilia Lulik.</p>
         </li>
         <li class="hito rev">
           <p class="hito-fecha">Brasil</p>
-          <h4>Retiro de yoga en Brasil</h4>
-          <p>Un retiro de Yoga Vida fuera del país, antes del Retiro Dharma.</p>
+          <h4>Retiro en Brasil</h4>
+          <p>Un retiro de la escuela fuera del país, junto a una profesora invitada de Brasil.</p>
+        </li>
+        <li class="hito completar rev">
+          <p class="hito-fecha">Año <span class="tag">Completar</span></p>
+          <h4>Clases online</h4>
+          <p>Desde cuándo la escuela da clases online y graba sus clases.</p>
         </li>
         <li class="hito completar rev">
           <p class="hito-fecha">Año <span class="tag">Completar</span></p>
           <h4>Nace Yoga Vida</h4>
           <p>Cómo y dónde empezó la escuela.</p>
-        </li>
-        <li class="hito completar rev">
-          <p class="hito-fecha">Año <span class="tag">Completar</span></p>
-          <h4>Formación como profesora</h4>
-          <p>Escuela, maestros y horas de formación.</p>
         </li>
       </ol>
     </div>
@@ -358,18 +525,18 @@
 </section>
 
 <!-- RETIROS -->
-<section class="retiros" id="retiros">
+<section class="retiros oscuro" id="retiros">
   <div class="wrap">
-    <div class="ret-head rev">
+    <div class="sec-head rev">
       <div>
         <p class="eyebrow">Retiros</p>
-        <h2 class="h2">Un refugio de calma entre montañas y bosque nativo</h2>
+        <h2 class="h2">En la Comarca y en otros países</h2>
       </div>
-      <p>Cada retiro es una pausa de varios días lejos de la rutina. El último fue el Retiro Dharma, del 13 al 15 de noviembre de 2026, en Chacra La Tregua, a pocos kilómetros de El Bolsón.</p>
+      <p class="lead">Cada retiro es una pausa de varios días lejos de la rutina. El último fue el Retiro Dharma, del 13 al 15 de noviembre de 2026, en Chacra La Tregua, un refugio de calma rodeado de montañas y bosque nativo a pocos kilómetros de El Bolsón.</p>
     </div>
     <div class="mosaico rev">
       <figure><img src="img/casa-otono.jpg" alt="Entrada de la casa principal de Chacra La Tregua en otoño"><figcaption>Chacra La Tregua</figcaption></figure>
-      <figure><img src="img/living.jpg" alt="Living con techos de madera y un gran sillón blanco"><figcaption>El living</figcaption></figure>
+      <figure><img src="img/living.jpg" alt="Living con techos de madera y un gran sillón blanco"><figcaption>Los espacios comunes</figcaption></figure>
       <figure><img src="img/habitacion.jpg" alt="Habitación compartida con mate junto a la ventana"><figcaption>Habitaciones compartidas</figcaption></figure>
     </div>
     <div class="ret-info">
@@ -377,7 +544,7 @@
         <h3>Qué vivís en un retiro</h3>
         <p>Una propuesta para desconectar de la rutina y volver a vos, con tiempo para practicar, descansar y compartir la mesa.</p>
         <div class="ret-cta">
-          <a class="btn btn-luz" href="https://wa.me/5492944625201?text=Hola%20Naty%2C%20quiero%20que%20me%20avises%20cuando%20abra%20el%20pr%C3%B3ximo%20retiro%20de%20Yoga%20Vida" target="_blank" rel="noopener">Avisame del próximo retiro</a>
+          <a class="btn btn-luz" href="https://wa.me/5492944625201?text=Hola%20Yoga%20Vida%2C%20quiero%20que%20me%20avisen%20cuando%20abra%20el%20pr%C3%B3ximo%20retiro" target="_blank" rel="noopener">Avisame del próximo retiro</a>
           <span class="lugar"><img src="img/logo-latregua.png" alt="Chacra La Tregua">Mallín Ahogado, El Bolsón</span>
         </div>
       </div>
@@ -385,44 +552,115 @@
         <li>Yoga y respiración</li>
         <li>Meditación</li>
         <li>Yoga Nidra</li>
-        <li>Baño de sonido y mantras</li>
-        <li>Charla de salud integral</li>
+        <li>Baño sonoro y mantras</li>
+        <li>Conversatorio de salud integral</li>
         <li>Caminata contemplativa</li>
-        <li>Momentos de silencio</li>
-        <li>Círculo de cierre</li>
+        <li>Tiempo de silencio</li>
+        <li>Ronda de integración</li>
         <li>Comida 100% vegetariana</li>
         <li>Alojamiento compartido</li>
       </ul>
     </div>
+
+    <div class="voces">
+      <figure class="voz rev">
+        <blockquote>“Fue una experiencia hermosa e inolvidable… Todavía estoy procesando todo… Gracias por todo.”</blockquote>
+        <cite>Graciela · El Hoyo</cite>
+      </figure>
+      <figure class="voz rev">
+        <blockquote>“Volví con un registro interno de todo lo vivido, hermoso. Nos queda ese calorcito así dentro.”</blockquote>
+        <cite>Mónica · El Bolsón</cite>
+      </figure>
+      <figure class="voz rev">
+        <blockquote>“Fue una experiencia extraordinaria, no solo en relación a la práctica: el grupo que se consolidó, el espacio creado y la belleza del alrededor.”</blockquote>
+        <cite>Lidia · Lago Puelo</cite>
+      </figure>
+    </div>
+
+    <div class="faq">
+      <div class="rev">
+        <p class="eyebrow">Preguntas frecuentes</p>
+        <h3 style="margin-top:14px">Antes de tu primer retiro</h3>
+      </div>
+      <div class="rev">
+        <details>
+          <summary>¿Necesito experiencia previa en yoga?</summary>
+          <p>No. Las prácticas están pensadas para adaptarse a diferentes cuerpos y niveles de experiencia, con alternativas para que cada persona pueda encontrar su propia manera de practicar.</p>
+        </details>
+        <details>
+          <summary>¿Puedo participar si voy sola o solo?</summary>
+          <p>Sí. Es habitual que muchas personas lleguen solas a los retiros. Los espacios compartidos y las distintas propuestas del encuentro favorecen que, poco a poco, se vaya creando el grupo.</p>
+        </details>
+        <details>
+          <summary>¿Qué tengo que llevar?</summary>
+          <p>Mat de yoga, ropa cómoda y abrigada, calzado para caminar, abrigo para la noche, botella de agua y artículos personales. Al confirmar tu reserva recibís la información completa para preparar tu experiencia.</p>
+        </details>
+        <details>
+          <summary>¿Contemplan dietas especiales?</summary>
+          <p>El menú es 100% vegetariano. Si necesitás alguna alimentación particular, avisanos al reservar para organizarlo con la cocina.</p>
+        </details>
+        <details>
+          <summary>¿Qué incluye el valor del retiro?</summary>
+          <p>El alojamiento, las prácticas y experiencias del encuentro y la alimentación vegetariana del programa. No incluye traslados ni gastos personales.</p>
+        </details>
+        <details>
+          <summary>¿Qué pasa si finalmente no puedo participar?</summary>
+          <p>La seña de reserva no es reintegrable. Esta condición nos permite organizar con tiempo el alojamiento, la alimentación y cada detalle de la experiencia.</p>
+        </details>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- EQUIPO -->
+<!-- EQUIPO Y COLABORACIONES -->
 <section class="equipo" id="equipo">
   <div class="wrap">
-    <div class="rev">
-      <p class="eyebrow">Equipo</p>
-      <h2 class="h2">Quiénes guían la práctica</h2>
+    <div class="sec-head rev">
+      <div>
+        <p class="eyebrow">Equipo y colaboraciones</p>
+        <h2 class="h2">Quiénes guían la práctica</h2>
+      </div>
+      <p class="lead">La escuela crece con cada encuentro: un equipo estable de profesoras y colaboraciones con profesionales invitadas en cada propuesta.</p>
     </div>
     <div class="eq-grid">
       <article class="persona rev">
         <img src="img/naty.jpg" alt="Naty Blandini sentada en meditación">
         <div>
           <h3>Naty Blandini</h3>
-          <p class="rol">Fundadora</p>
-          <p>Guía las clases, cursos y formaciones de la escuela y coordina los retiros de Yoga Vida.</p>
-          <a href="https://wa.me/5492944625201" target="_blank" rel="noopener">Escribirle a Naty</a>
+          <p class="rol">Fundadora de Yoga Vida</p>
+          <ul class="cred">
+            <li>Profesora de Yoga y Meditación integrado a la vida</li>
+            <li>Profesora de Prácticas Corporales</li>
+            <li>Profesora de cursos de formación, seminarios y talleres</li>
+            <li>Esferodinamia, Eutonía y Stretching</li>
+            <li>Posgrado en Yoga de Bienestar, Ministerio Ayush de India</li>
+          </ul>
         </div>
       </article>
       <article class="persona rev">
         <img src="img/adriana.jpg" alt="Adriana Calfupán sentada en una ronda de práctica">
         <div>
           <h3>Adriana Calfupán</h3>
-          <p class="rol">Profesora</p>
-          <p>Integrante del equipo de Yoga Vida. Co-guió el Retiro Dharma 2026 en Chacra La Tregua.</p>
-          <a href="https://wa.me/5492216707114" target="_blank" rel="noopener">Escribirle a Adriana</a>
+          <p class="rol">Profesora de Yoga y Meditación</p>
+          <ul class="cred">
+            <li>Profesora de Yoga Nidra y Yoga para Embarazadas</li>
+            <li>Formación en Yogaterapia, Lonavla Yoga Institute</li>
+            <li>Capacitación en Eutonía</li>
+            <li>Formación en Anatomía del Yoga con enfoque terapéutico</li>
+          </ul>
         </div>
       </article>
+    </div>
+    <div class="colab rev">
+      <div>
+        <p class="eyebrow">Colaboraciones</p>
+        <h3 style="margin-top:14px">Profesionales invitadas</h3>
+      </div>
+      <ul class="colab-lista">
+        <li><strong>Cecilia Lulik</strong><span>Nutricionista · Conversatorio de salud integral, Retiro Dharma 2026</span></li>
+        <li><strong>Profesora invitada <span class="tag">Completar</span></strong><span>Brasil · Retiro de Yoga Vida en Brasil</span></li>
+        <li><strong>Y cada temporada, más</strong><span>Profesoras y profesionales que se suman a talleres, cursos y retiros</span></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -433,17 +671,17 @@
     <div class="rev">
       <p class="eyebrow">Contacto</p>
       <h2 class="h2">Contanos qué estás buscando</h2>
-      <p style="color:var(--gris);margin-top:18px;max-width:42ch">Te respondemos por WhatsApp con fechas, horarios y valores de cada propuesta.</p>
+      <p class="lead" style="margin-top:18px">Te respondemos por WhatsApp con fechas, horarios y valores de cada propuesta.</p>
       <div class="ct-datos">
         <a href="https://wa.me/5492944625201" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>
-          <span>+54 9 2944 62-5201<small>WhatsApp · Naty</small></span>
+          <span>+54 9 2944 62-5201<small>WhatsApp de la escuela</small></span>
         </a>
         <a href="https://www.instagram.com/yogavida.comarca" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>
           <span>@yogavida.comarca<small>Instagram</small></span>
         </a>
-        <a href="#retiros">
+        <a href="#salas">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
           <span>El Bolsón, Río Negro<small>Comarca Andina, Patagonia</small></span>
         </a>
@@ -456,7 +694,9 @@
       </label>
       <label>¿Qué te interesa?
         <select name="interes" id="interes">
-          <option>Clases regulares</option>
+          <option>Clases en salas</option>
+          <option>Clase online en vivo</option>
+          <option>Pack de clases grabadas</option>
           <option>Talleres</option>
           <option>Cursos</option>
           <option>Formaciones</option>
@@ -467,7 +707,7 @@
       <label>Mensaje
         <textarea name="mensaje" placeholder="Contanos un poco de tu práctica o qué estás buscando"></textarea>
       </label>
-      <button class="btn btn-monte" type="submit" style="justify-content:center">
+      <button class="btn btn-monte" type="submit">
         Enviar por WhatsApp
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
@@ -492,19 +732,19 @@
     <div class="ft-grid">
       <div>
         <img src="img/logo-blanco.png" alt="Yoga Vida">
-        <p>Escuela de yoga en El Bolsón y la Comarca Andina. Clases, talleres, cursos, formaciones y retiros.</p>
+        <p>Escuela de yoga en El Bolsón y la Comarca Andina. Clases en salas y online, talleres, cursos, formaciones y retiros.</p>
       </div>
       <div>
-        <h4>Escuela</h4>
+        <h4>La escuela</h4>
         <a href="#modalidades">Modalidades 2027</a>
-        <a href="#recorrido">Recorrido</a>
+        <a href="#online">Clases online</a>
+        <a href="#salas">Salas</a>
         <a href="#retiros">Retiros</a>
         <a href="#equipo">Equipo</a>
       </div>
       <div>
         <h4>Contacto</h4>
-        <a href="https://wa.me/5492944625201" target="_blank" rel="noopener">WhatsApp Naty</a>
-        <a href="https://wa.me/5492216707114" target="_blank" rel="noopener">WhatsApp Adriana</a>
+        <a href="https://wa.me/5492944625201" target="_blank" rel="noopener">WhatsApp</a>
         <a href="https://www.instagram.com/yogavida.comarca" target="_blank" rel="noopener">Instagram</a>
       </div>
     </div>
@@ -515,7 +755,7 @@
   </div>
 </footer>
 
-<a class="wa" href="https://wa.me/5492944625201?text=Hola%20Naty%2C%20quiero%20consultar%20por%20Yoga%20Vida" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+<a class="wa" href="https://wa.me/5492944625201?text=Hola%20Yoga%20Vida%2C%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>
 </a>
 
@@ -536,24 +776,23 @@
     nav.classList.remove('abierta'); navBtn.setAttribute('aria-expanded', false);
   }));
 
-  // "Consultar" en cada modalidad preselecciona el formulario
+  // Los links "Consultar" preseleccionan el formulario
   const interes = document.getElementById('interes');
   document.querySelectorAll('[data-interes]').forEach(a =>
     a.addEventListener('click', () => { interes.value = a.dataset.interes; })
   );
 
   // Formulario -> WhatsApp
-  document.getElementById('form').addEventListener('submit', e => {
+  const form = document.getElementById('form');
+  form.addEventListener('submit', e => {
     e.preventDefault();
-    const f = e.target;
-    const nombre = f.nombre.value.trim();
-    if (!nombre) { f.nombre.focus(); f.nombre.setCustomValidity('Escribí tu nombre'); f.nombre.reportValidity(); return; }
-    f.nombre.setCustomValidity('');
-    let txt = `Hola Naty, soy ${nombre}. Me interesa: ${f.interes.value}.`;
-    if (f.mensaje.value.trim()) txt += `\n\n${f.mensaje.value.trim()}`;
+    const nombre = form.nombre.value.trim();
+    if (!nombre) { form.nombre.setCustomValidity('Escribí tu nombre'); form.nombre.reportValidity(); return; }
+    let txt = `Hola Yoga Vida, soy ${nombre}. Me interesa: ${form.interes.value}.`;
+    if (form.mensaje.value.trim()) txt += `\n\n${form.mensaje.value.trim()}`;
     window.open('https://wa.me/5492944625201?text=' + encodeURIComponent(txt), '_blank', 'noopener');
   });
-  document.querySelector('[name=nombre]').addEventListener('input', e => e.target.setCustomValidity(''));
+  form.nombre.addEventListener('input', e => e.target.setCustomValidity(''));
 
   // Aparición suave al scrollear
   const io = new IntersectionObserver(entries => entries.forEach(en => {
