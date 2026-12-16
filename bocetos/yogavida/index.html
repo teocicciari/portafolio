@@ -128,7 +128,24 @@
   .on-lista li{color:rgba(251,252,249,.85);font-size:.96rem;padding-left:18px;position:relative}
   .on-lista li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--luz)}
   .on-card .btn{margin-top:auto;align-self:flex-start}
-  .on-nota{font-size:.8rem;color:rgba(251,252,249,.5)}
+  .on-nota{font-size:.8rem;color:rgba(251,252,249,.5);margin-top:22px;text-align:center}
+  .vivo-banda{display:grid;grid-template-columns:1fr auto 1.2fr auto;gap:36px;align-items:center;border:1px solid var(--linea-osc);border-radius:6px;padding:30px 36px}
+  .vivo-banda h3{font-family:var(--display);font-weight:400;font-size:1.8rem;line-height:1.1;margin-top:6px}
+  .vivo-banda .on-dato{border:0;padding:0;margin:0}
+  .vivo-banda > p{color:rgba(251,252,249,.72);font-size:.96rem}
+  .packs-head{margin:80px 0 32px;max-width:60ch}
+  .packs-head h3{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,3.2vw,2.6rem);line-height:1.1;margin:8px 0 10px}
+  .packs-head p:last-child{color:rgba(251,252,249,.72)}
+  .packs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .pack{position:relative;border:1px solid var(--linea-osc);border-radius:6px;padding:34px 30px;display:flex;flex-direction:column;gap:10px}
+  .pack.destacado{background:var(--monte-2);border-color:rgba(232,176,75,.5)}
+  .pack-n{display:flex;align-items:baseline;gap:8px;color:rgba(251,252,249,.6);font-size:.9rem;letter-spacing:.08em;text-transform:uppercase}
+  .pack-n strong{font-family:var(--display);font-weight:400;font-size:3.6rem;line-height:1;color:var(--luz-suave);letter-spacing:0;text-transform:none}
+  .pack h4{font-family:var(--display);font-weight:400;font-size:1.5rem;margin-top:4px}
+  .pack > p{color:rgba(251,252,249,.72);font-size:.95rem}
+  .pack .pack-precio{margin-top:auto;padding-top:14px;border-top:1px solid var(--linea-osc);color:rgba(251,252,249,.85)}
+  .pack .btn{margin-top:8px}
+  .pack-sello{position:absolute;top:18px;right:18px;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;background:var(--luz);color:var(--monte);padding:4px 10px;border-radius:999px}
   .vivo{display:inline-flex;align-items:center;gap:8px}
   .vivo::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--luz);animation:latido 2s ease-in-out infinite}
   @keyframes latido{0%,100%{opacity:1}50%{opacity:.3}}
@@ -266,7 +283,9 @@
     .esc-marca img{width:200px}
     .mod{grid-template-columns:1fr;gap:10px}
     .mod a{justify-self:start}
-    .salas-grid,.voces{grid-template-columns:1fr}
+    .salas-grid,.voces,.packs{grid-template-columns:1fr}
+    .vivo-banda{grid-template-columns:1fr;gap:16px;padding:28px 22px}
+    .vivo-banda .btn{justify-self:start}
     .colab-lista{grid-template-columns:1fr 1fr}
     .mosaico{grid-template-columns:1fr 1fr;grid-template-rows:340px 280px}
     .mosaico figure:first-child{grid-column:span 2}
@@ -421,27 +440,46 @@
       </div>
       <p class="lead">No hace falta vivir en la Comarca para practicar con Yoga Vida. Sumate a la clase en vivo de cada semana o llevate un pack de clases grabadas y practicá a tu ritmo.</p>
     </div>
-    <div class="on-grid">
-      <article class="on-card rev">
+    <article class="vivo-banda rev">
+      <div>
         <p class="on-tipo vivo">En vivo</p>
         <h3>Clase online semanal</h3>
-        <div class="on-dato"><strong>Jueves</strong><span>10 hs (hora Argentina)</span></div>
-        <p>Practicamos juntas en tiempo real: asana, respiración y meditación, con la guía y la corrección de la clase en vivo.</p>
-        <a class="btn btn-linea" href="https://wa.me/5492944625201?text=Hola%20Yoga%20Vida%2C%20quiero%20sumarme%20a%20la%20clase%20online%20de%20los%20jueves" target="_blank" rel="noopener">Sumarme a la clase en vivo</a>
+      </div>
+      <div class="on-dato"><strong>Jueves</strong><span>10 hs (hora Argentina)</span></div>
+      <p>Practicamos juntas en tiempo real: asana, respiración y meditación, con la guía de la clase en vivo.</p>
+      <a class="btn btn-linea" href="https://wa.me/5492944625201?text=Hola%20Yoga%20Vida%2C%20quiero%20sumarme%20a%20la%20clase%20online%20de%20los%20jueves" target="_blank" rel="noopener">Sumarme a la clase en vivo</a>
+    </article>
+
+    <div class="packs-head rev">
+      <p class="on-tipo">Clases grabadas · a tu ritmo</p>
+      <h3>Elegí tu pack</h3>
+      <p>Clases grabadas de la escuela para practicar cuando quieras, desde cualquier lugar. Después del pago te llega el link a las grabaciones.</p>
+    </div>
+    <div class="packs">
+      <article class="pack rev">
+        <p class="pack-n"><strong>4</strong> clases</p>
+        <h4>Pack de 4</h4>
+        <p>Para empezar o sostener la práctica durante un mes.</p>
+        <p class="pack-precio">Valor <span class="tag">A definir</span></p>
+        <a class="btn btn-linea" href="https://wa.me/5492944625201?text=Hola%20Yoga%20Vida%2C%20quiero%20comprar%20el%20pack%20de%204%20clases%20grabadas" target="_blank" rel="noopener">Comprar pack de 4</a>
       </article>
-      <article class="on-card destacada rev">
-        <p class="on-tipo">Grabadas · a tu ritmo</p>
-        <h3>Packs de clases grabadas</h3>
-        <div class="on-dato"><strong>Pack</strong><span>Cantidad de clases y valor <span class="tag">A definir</span></span></div>
-        <ul class="on-lista">
-          <li>Acceso a las clases grabadas de la escuela</li>
-          <li>Practicás cuando quieras, desde cualquier lugar</li>
-          <li>Pagás en pesos o desde el exterior</li>
-        </ul>
-        <a class="btn btn-luz" href="https://wa.me/5492944625201?text=Hola%20Yoga%20Vida%2C%20quiero%20comprar%20un%20pack%20de%20clases%20grabadas" target="_blank" rel="noopener">Comprar pack</a>
-        <p class="on-nota">El botón lleva a la plataforma de pago que elija la escuela.</p>
+      <article class="pack rev">
+        <p class="pack-n"><strong>8</strong> clases</p>
+        <h4>Pack de 8</h4>
+        <p>Dos meses de práctica para construir un hábito propio.</p>
+        <p class="pack-precio">Valor <span class="tag">A definir</span></p>
+        <a class="btn btn-linea" href="https://wa.me/5492944625201?text=Hola%20Yoga%20Vida%2C%20quiero%20comprar%20el%20pack%20de%208%20clases%20grabadas" target="_blank" rel="noopener">Comprar pack de 8</a>
+      </article>
+      <article class="pack destacado rev">
+        <p class="pack-sello">Temporada</p>
+        <p class="pack-n"><strong>☀</strong> verano</p>
+        <h4>Pack verano</h4>
+        <p>Para seguir practicando mientras las clases en vivo hacen su pausa de verano.</p>
+        <p class="pack-precio">Clases y valor <span class="tag">A definir</span></p>
+        <a class="btn btn-luz" href="https://wa.me/5492944625201?text=Hola%20Yoga%20Vida%2C%20quiero%20comprar%20el%20pack%20verano" target="_blank" rel="noopener">Comprar pack verano</a>
       </article>
     </div>
+    <p class="on-nota rev">Pagás con Mercado Pago o desde el exterior. Los botones se conectan con el medio de pago que use la escuela.</p>
   </div>
 </section>
 
@@ -696,7 +734,9 @@
         <select name="interes" id="interes">
           <option>Clases en salas</option>
           <option>Clase online en vivo</option>
-          <option>Pack de clases grabadas</option>
+          <option>Pack de 4 clases grabadas</option>
+          <option>Pack de 8 clases grabadas</option>
+          <option>Pack verano</option>
           <option>Talleres</option>
           <option>Cursos</option>
           <option>Formaciones</option>
