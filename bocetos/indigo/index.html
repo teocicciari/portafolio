@@ -6,6 +6,10 @@
 <title>Espacio Indigo · Tienda sustentable en Lago Puelo</title>
 <meta name="description" content="Ropa seleccionada de segunda mano, joyas y objetos. Ruta 16, km 13,5, camino al Lago Puelo.">
 <link rel="icon" href="img/logo-chico.png">
+<meta property="og:title" content="Espacio Indigo · Tienda sustentable en Lago Puelo">
+<meta property="og:description" content="Ropa seleccionada de segunda mano, joyas y objetos. Ruta 16, km 13,5, camino al lago.">
+<meta property="og:image" content="https://teocicciari.com.ar/bocetos/indigo/img/og.jpg">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
@@ -158,8 +162,16 @@
   .datos dd{margin:0;font-size:1.05rem}
   .datos dd small{display:block;color:var(--gris);font-size:.88rem}
   .visita .acciones{display:flex;flex-wrap:wrap;gap:12px}
-  .mapa{border-radius:4px;overflow:hidden;min-height:440px;background:#c9cde0}
-  .mapa iframe{width:100%;height:100%;min-height:440px;border:0;filter:saturate(.7) hue-rotate(8deg)}
+  .lado-mapa{display:grid;gap:16px;align-content:start}
+  .fachada{aspect-ratio:3/2}
+  .fachada figcaption{position:absolute;z-index:2;left:16px;bottom:14px;font-family:'Nanum Pen Script',cursive;font-size:1.6rem;line-height:1;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+  .mapa{border-radius:4px;overflow:hidden;height:280px;background:#c9cde0}
+  .mapa iframe{width:100%;height:100%;border:0;filter:saturate(.7) hue-rotate(8deg)}
+
+  /* ---------- franja de foto ---------- */
+  .franja{margin:0;position:relative;height:min(78vh,720px);overflow:hidden;background:#2b3170}
+  .franja img{width:100%;height:100%;object-fit:cover}
+  .franja figcaption{position:absolute;right:20px;bottom:14px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75)}
 
   /* ---------- banner autor ---------- */
   .autor{padding:100px 0;background:var(--anil);text-align:center;position:relative;overflow:hidden}
@@ -256,8 +268,8 @@
   <section class="tienda claro" id="tienda">
     <div class="wrap">
       <div class="collage rev">
-        <figure class="foto" data-label="el interior"><img src="img/tienda.jpg" alt="El interior de Espacio Indigo" onerror="this.remove()"></figure>
-        <figure class="foto" data-label="el mural"><img src="img/mural.jpg" alt="El mural de Espacio Indigo" onerror="this.remove()"></figure>
+        <figure class="foto" data-label="el interior"><img src="img/tienda.webp" alt="Una clienta recorre los percheros bajo las lámparas de mimbre" loading="lazy" decoding="async"></figure>
+        <figure class="foto" data-label="detalle"><img src="img/detalle.webp" alt="Un cuadro pintado sobre un escritorio antiguo con plantas" loading="lazy" decoding="async"></figure>
       </div>
       <div class="rev">
         <span class="eyebrow">La tienda</span>
@@ -282,19 +294,19 @@
       <div class="cats">
         <article class="cat rev">
           <span class="tag"><i>ropa</i></span>
-          <figure class="foto" data-label="percheros"><img src="img/ropa.jpg" alt="Ropa seleccionada de segunda mano" onerror="this.remove()"></figure>
+          <figure class="foto" data-label="percheros"><img src="img/ropa.webp" alt="Percheros con ropa estampada frente a un cuadro de un sol amarillo" loading="lazy" decoding="async"></figure>
           <h3>Ropa seleccionada</h3>
           <p>De segunda mano y en muy buen estado. Cada prenda pasa por nuestras manos antes de llegar al perchero.</p>
         </article>
         <article class="cat rev">
           <span class="tag"><i>joyas</i></span>
-          <figure class="foto" data-label="joyas"><img src="img/joyas.jpg" alt="Joyas de Espacio Indigo" onerror="this.remove()"></figure>
+          <figure class="foto" data-label="joyas"><img src="img/joyas.webp" alt="Aros con piedras en la vitrina" loading="lazy" decoding="async"></figure>
           <h3>Joyas</h3>
           <p>Aros, collares y anillos para usar todos los días o para regalar.</p>
         </article>
         <article class="cat rev">
           <span class="tag"><i>objetos</i></span>
-          <figure class="foto" data-label="objetos"><img src="img/objetos.jpg" alt="Objetos para la casa" onerror="this.remove()"></figure>
+          <figure class="foto" data-label="objetos"><img src="img/objetos.webp" alt="Un cuaderno ilustrado y un cuenco sobre una mesa de hierro" loading="lazy" decoding="async"></figure>
           <h3>Objetos</h3>
           <p>Cosas para la casa con historia propia, de esas que no se consiguen en serie.</p>
         </article>
@@ -302,7 +314,13 @@
     </div>
   </section>
 
-  <!-- DISPONIBLE (piezas de ejemplo: reemplazar por las reales) -->
+  <!-- FRANJA -->
+  <figure class="franja" aria-label="El interior de Espacio Indigo">
+    <img src="img/interior.webp" alt="El salón de Espacio Indigo: percheros, lámparas de mimbre y techo de troncos" loading="lazy" decoding="async">
+    <figcaption>Fotos: VISUALUV</figcaption>
+  </figure>
+
+  <!-- DISPONIBLE (piezas de las fotos: confirmar que sigan a la venta) -->
   <section class="disponible claro" id="disponible">
     <div class="wrap">
       <div class="cabeza rev">
@@ -310,12 +328,12 @@
         <p>Cuando se van, se van. Si algo te gusta, escribinos y te contamos si sigue.</p>
       </div>
       <div class="piezas">
-        <article class="pieza rev"><span class="tag"><i>talle M</i></span><figure class="foto" data-label="pieza"><img src="img/pieza-1.jpg" alt="" onerror="this.remove()"></figure><h3>Sweater de lana tejido a mano</h3><a class="js-pieza" href="#">Preguntar por WhatsApp</a></article>
-        <article class="pieza rev"><span class="tag"><i>talle L</i></span><figure class="foto" data-label="pieza"><img src="img/pieza-2.jpg" alt="" onerror="this.remove()"></figure><h3>Campera de jean</h3><a class="js-pieza" href="#">Preguntar por WhatsApp</a></article>
-        <article class="pieza rev"><span class="tag"><i>talle S</i></span><figure class="foto" data-label="pieza"><img src="img/pieza-3.jpg" alt="" onerror="this.remove()"></figure><h3>Vestido de lino</h3><a class="js-pieza" href="#">Preguntar por WhatsApp</a></article>
-        <article class="pieza rev"><span class="tag"><i>única</i></span><figure class="foto" data-label="pieza"><img src="img/pieza-4.jpg" alt="" onerror="this.remove()"></figure><h3>Aros de plata</h3><a class="js-pieza" href="#">Preguntar por WhatsApp</a></article>
-        <article class="pieza rev"><span class="tag"><i>90 × 90</i></span><figure class="foto" data-label="pieza"><img src="img/pieza-5.jpg" alt="" onerror="this.remove()"></figure><h3>Pañuelo de seda</h3><a class="js-pieza" href="#">Preguntar por WhatsApp</a></article>
-        <article class="pieza rev"><span class="tag"><i>para la casa</i></span><figure class="foto" data-label="pieza"><img src="img/pieza-6.jpg" alt="" onerror="this.remove()"></figure><h3>Canasto de mimbre</h3><a class="js-pieza" href="#">Preguntar por WhatsApp</a></article>
+        <article class="pieza rev"><span class="tag"><i>ropa</i></span><figure class="foto" data-label="pieza"><img src="img/pieza-1.webp" alt="Blusa gris de terciopelo colgada con un collar largo" loading="lazy" decoding="async"></figure><h3>Blusa de terciopelo</h3><a class="js-pieza" href="#">Preguntar por WhatsApp</a></article>
+        <article class="pieza rev"><span class="tag"><i>ropa</i></span><figure class="foto" data-label="pieza"><img src="img/pieza-2.webp" alt="Pantalón ancho a rayas naranjas y grises en un perchero" loading="lazy" decoding="async"></figure><h3>Pantalón ancho a rayas</h3><a class="js-pieza" href="#">Preguntar por WhatsApp</a></article>
+        <article class="pieza rev"><span class="tag"><i>ropa</i></span><figure class="foto" data-label="pieza"><img src="img/pieza-3.webp" alt="Vestido negro largo en el perchero, entre plantas" loading="lazy" decoding="async"></figure><h3>Vestido negro largo</h3><a class="js-pieza" href="#">Preguntar por WhatsApp</a></article>
+        <article class="pieza rev"><span class="tag"><i>joyas</i></span><figure class="foto" data-label="pieza"><img src="img/pieza-4.webp" alt="Aros de plata con piedra turquesa en la vitrina" loading="lazy" decoding="async"></figure><h3>Aros con turquesa</h3><a class="js-pieza" href="#">Preguntar por WhatsApp</a></article>
+        <article class="pieza rev"><span class="tag"><i>joyas</i></span><figure class="foto" data-label="pieza"><img src="img/pieza-5.webp" alt="Brazaletes y aros de metal en la vitrina" loading="lazy" decoding="async"></figure><h3>Brazaletes de metal</h3><a class="js-pieza" href="#">Preguntar por WhatsApp</a></article>
+        <article class="pieza rev"><span class="tag"><i>objetos</i></span><figure class="foto" data-label="pieza"><img src="img/pieza-6.webp" alt="Guirnalda de pájaros de tela de colores con campana" loading="lazy" decoding="async"></figure><h3>Guirnalda de pájaros</h3><a class="js-pieza" href="#">Preguntar por WhatsApp</a></article>
       </div>
       <div class="mas rev"><a class="btn btn-linea" href="https://www.instagram.com/espacio__indigo/" target="_blank" rel="noopener">Ver más en Instagram</a></div>
     </div>
@@ -358,9 +376,12 @@
           <a class="btn btn-linea js-wa" href="#" data-msg="¡Hola! ¿Están abiertos hoy?">Preguntar si está abierto</a>
         </div>
       </div>
-      <div class="mapa rev">
+      <div class="lado-mapa rev">
+      <figure class="foto fachada" data-label="fachada"><img src="img/fachada.webp" alt="La fachada rosa de Espacio Indigo, con ventanas en arco y hojas pintadas" loading="lazy" decoding="async"><figcaption>Así la reconocés desde la ruta</figcaption></figure>
+      <div class="mapa">
         <iframe title="Mapa: Espacio Indigo en la Ruta 16, Lago Puelo" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://maps.google.com/maps?q=-42.0799036,-71.6112427&z=14&output=embed"></iframe>
+          src="https://maps.google.com/maps?q=Espacio%20Indigo%2C%20Lago%20Puelo%2C%20Chubut&z=14&output=embed"></iframe>
+      </div>
       </div>
     </div>
   </section>
