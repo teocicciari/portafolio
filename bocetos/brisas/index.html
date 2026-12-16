@@ -249,7 +249,10 @@ p{margin:0 0 1em}
 .reserva-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
 .form-caja{background:#fff;border-radius:22px;padding:40px;box-shadow:0 20px 60px -30px rgba(29,58,50,.35)}
 .form-caja h2{font-size:clamp(32px,3.8vw,48px);margin-bottom:10px}
-.form-caja > p{color:var(--gris);margin-bottom:28px}
+.form-caja > p{color:var(--gris);margin-bottom:22px}
+.trato{list-style:none;margin:0 0 30px;padding:20px 22px;display:grid;gap:12px;background:var(--cal);border-left:4px solid var(--turquesa);border-radius:0 14px 14px 0}
+.trato li{font-size:15.5px;line-height:1.5;color:var(--tinta)}
+.trato strong{color:var(--eucalipto)}
 .campos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .campo{display:flex;flex-direction:column;gap:7px}
 .campo.completo{grid-column:1/-1}
@@ -329,7 +332,7 @@ p{margin:0 0 1em}
       <li><a href="#servicios">Servicios</a></li>
       <li><a href="#galeria">Galería</a></li>
       <li><a href="#uribelarrea">Uribelarrea</a></li>
-      <li><a href="#reservar" class="btn btn-primario">Consultar fechas</a></li>
+      <li><a href="#reservar" class="btn btn-primario">Escribinos</a></li>
     </ul>
   </div>
 </header>
@@ -343,7 +346,7 @@ p{margin:0 0 1em}
     <p class="hero-bajada">Cabañas equipadas con desayuno y ropa blanca incluidos, dos piletas, gimnasio y bicicletas para recorrer el pueblo. A 85 km de la Ciudad de Buenos Aires.</p>
     <div class="hero-acciones">
       <a href="#unidades" class="btn btn-primario">Elegir unidad</a>
-      <a href="#reservar" class="btn btn-linea">Consultar disponibilidad</a>
+      <a href="#reservar" class="btn btn-linea">Escribinos</a>
     </div>
     <div class="hero-pie">
       <span>Rosenbusch 450 · Uribelarrea, Cañuelas</span>
@@ -637,9 +640,14 @@ p{margin:0 0 1em}
 <section class="reserva" id="reservar">
   <div class="contenedor reserva-grid">
     <div class="form-caja revelar">
-      <span class="ceja">Reservas</span>
-      <h2>Consultá disponibilidad</h2>
-      <p>Completá los datos y te abrimos WhatsApp con la consulta lista para enviar.</p>
+      <span class="ceja">Atención personalizada</span>
+      <h2>Escribinos y te atendemos nosotros</h2>
+      <p>Cada estadía la coordinamos en persona, sin sistemas automáticos. Contanos quiénes son y qué fechas tienen en mente, y te respondemos por WhatsApp.</p>
+      <ul class="trato">
+        <li><strong>Estadías desde una noche.</strong> Ideal para una escapada corta al pueblo.</li>
+        <li><strong>¿Llegás tarde?</strong> No hay problema: coordinamos tu llegada aunque sea de noche.</li>
+        <li><strong>Trato directo.</strong> Del otro lado del WhatsApp estamos nosotros, no un bot.</li>
+      </ul>
       <form id="formReserva" novalidate>
         <div class="campos">
           <div class="campo completo">
@@ -682,8 +690,8 @@ p{margin:0 0 1em}
           </div>
         </div>
         <p class="form-error" id="formError" role="alert"></p>
-        <button type="submit" class="btn btn-primario">Enviar consulta por WhatsApp</button>
-        <p class="form-aviso">Te respondemos con disponibilidad y tarifa para esas fechas.</p>
+        <button type="submit" class="btn btn-primario">Escribinos por WhatsApp</button>
+        <p class="form-aviso">Te llega como un mensaje común: lo charlamos y coordinamos todo personalmente.</p>
       </form>
     </div>
 
@@ -737,7 +745,7 @@ p{margin:0 0 1em}
   </div>
 </footer>
 
-<a class="wa-flotante" href="https://wa.me/5492226683822?text=Hola%2C%20quiero%20consultar%20disponibilidad%20en%20Brisas%20del%20Campo." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+<a class="wa-flotante" href="https://wa.me/5492226683822?text=Hola%2C%20les%20escribo%20desde%20la%20web%20de%20Brisas%20del%20Campo." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8C29 8.7 23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.9-1.9-6 0-5.9 4.9-10.7 11-10.7s11 4.8 11 10.7-4.9 10.9-10.9 10.9zm6-8c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.3-.3-.4-.6-.5z"/></svg>
 </a>
 
@@ -831,7 +839,7 @@ document.getElementById('formReserva').addEventListener('submit', e => {
   err.textContent = '';
   const p = selPersonas.value;
   const msg = [
-    'Hola, quiero consultar disponibilidad en Brisas del Campo.',
+    'Hola, les escribo desde la web de Brisas del Campo.',
     `Nombre: ${nombre}`,
     `Personas: ${p === '8+' ? '8 o más' : p}`,
     selUnidad.value ? `Unidad: ${selUnidad.value}` : 'Unidad: sin preferencia',
