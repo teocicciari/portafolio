@@ -121,9 +121,9 @@ html[data-sky="noche"] .sello-noche{display:block}
 .btn-video:hover{text-decoration:none}
 .btn-video span{text-decoration:underline; text-underline-offset:.25em; text-decoration-thickness:1px}
 .btn-video i{width:2.1em; height:2.1em; border-radius:50%; display:grid; place-items:center; background:var(--accent); color:var(--on-accent); font-size:.8em; text-decoration:none; transition:background-color 1.2s ease, color 1.2s ease}
-.visor{border:0; padding:0; background:transparent; width:min(92vw, 380px); max-height:92svh; overflow:visible; margin-top:max(64px, calc((100svh - min(86svh, 92vw * 16 / 9)) / 2 + 20px))}
+.visor{--ancho:min(92vw, calc((100svh - 128px) * 9 / 16)); border:0; padding:0; background:transparent; width:var(--ancho); max-width:none; max-height:none; overflow:visible; margin-top:calc((100svh - var(--ancho) * 16 / 9) / 2)}
 .visor::backdrop{background:rgba(10,12,14,.82)}
-.visor-marco{aspect-ratio:9/16; width:100%; max-height:86svh; border-radius:6px; overflow:hidden; background:#000}
+.visor-marco{aspect-ratio:9/16; width:100%; border-radius:6px; overflow:hidden; background:#000}
 .visor-marco iframe{width:100%; height:100%; border:0; display:block}
 .visor-cerrar{position:absolute; top:-54px; right:0; width:42px; height:42px; border-radius:50%; border:0; cursor:pointer; background:#fff; color:#111; font-size:1.1rem; display:grid; place-items:center; box-shadow:0 4px 14px rgba(0,0,0,.35)}
 .etiqueta{justify-self:start; font-size:.72rem; font-weight:600; letter-spacing:.16em; text-transform:uppercase; padding:.4em .85em; border-radius:999px; background:var(--accent); color:var(--on-accent); transition:background-color 1.2s ease, color 1.2s ease}
@@ -273,8 +273,8 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
 .video-anfitriones-texto small{font-weight:400; opacity:.8}
 .video-anfitriones:hover img{transform:scale(1.03)}
 .video-anfitriones:hover .video-anfitriones-play{transform:scale(1.08)}
-.visor.horizontal{width:min(92vw, 960px); margin-top:max(64px, calc((100svh - min(92vw, 960px) * 9 / 16) / 2))}
-.visor.horizontal .visor-marco{aspect-ratio:16/9; max-height:none}
+.visor.horizontal{--ancho:min(92vw, calc((100svh - 128px) * 16 / 9)); margin-top:calc((100svh - var(--ancho) * 9 / 16) / 2)}
+.visor.horizontal .visor-marco{aspect-ratio:16/9}
 .anfitriona{margin:0; padding-left:clamp(18px, 3vw, 32px); border-left:3px solid var(--accent); max-width:46rem; transition:border-color 1.2s ease}
 .anfitriona blockquote{margin:0; font-family:var(--display); font-size:clamp(1.35rem, 2.8vw, 1.9rem); line-height:1.25}
 .anfitriona figcaption{margin-top:.9rem; font-size:.85rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
