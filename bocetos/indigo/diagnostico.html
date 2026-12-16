@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espacio Indigo en Google: qué pasa y qué hacer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --anil:#1d2142;
+    --noche:#13152b;
+    --rosa:#e9c5b5;
+    --rosa-osc:#b97f68;
+    --agua:#dde0ec;
+    --papel:#f6f6fa;
+    --medio:#4a5290;
+    --gris:#5d6283;
+    --ok:#2f7a5a;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--papel);color:var(--anil);font:400 17px/1.6 'Figtree',system-ui,sans-serif}
+  h1,h2,h3{font-family:'Marcellus',serif;font-weight:400;line-height:1.15;margin:0}
+  a{color:var(--medio)}
+  :focus-visible{outline:3px solid var(--rosa-osc);outline-offset:3px;border-radius:4px}
+
+  /* ---------- portada ---------- */
+  .portada{background:var(--anil);color:var(--papel);padding:56px 24px 64px;position:relative;overflow:hidden}
+  .portada .mandala{position:absolute;right:-140px;top:50%;width:520px;transform:translateY(-50%);opacity:.22;pointer-events:none}
+  .portada .in{max-width:860px;margin:0 auto;position:relative}
+  .eyebrow{font-family:'Nanum Pen Script',cursive;font-size:1.7rem;color:var(--rosa);line-height:1}
+  .portada h1{font-size:clamp(2.1rem,5.4vw,3.4rem);margin:.4rem 0 1rem;max-width:16ch}
+  .portada p{max-width:56ch;color:#c9cce0;margin:0}
+  .portada .para{margin-top:1.4rem;font-size:.92rem;color:#9ea3c6}
+
+  main{max-width:860px;margin:0 auto;padding:0 24px 40px}
+  section{padding:56px 0 8px}
+  section > h2{font-size:clamp(1.6rem,3.6vw,2.1rem);margin-bottom:.6rem}
+  .lead{font-size:1.08rem;color:var(--gris);max-width:62ch;margin:0 0 1.5rem}
+
+  /* ---------- resumen ---------- */
+  .resumen{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-36px;position:relative}
+  .dato{background:#fff;border:1px solid var(--agua);border-radius:14px;padding:18px 18px 16px;box-shadow:0 10px 30px -18px rgba(29,33,66,.45)}
+  .dato b{display:block;font-family:'Marcellus',serif;font-size:2rem;font-weight:400;line-height:1}
+  .dato span{font-size:.92rem;color:var(--gris)}
+  .dato.bien b{color:var(--ok)}
+  .dato.mal b{color:var(--rosa-osc)}
+
+  /* ---------- simulación de reseñas ---------- */
+  .telefono{background:#fff;border:1px solid var(--agua);border-radius:22px;padding:20px;max-width:440px;box-shadow:0 18px 40px -24px rgba(29,33,66,.5)}
+  .telefono .cab{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--agua);padding-bottom:12px;margin-bottom:6px}
+  .telefono .cab strong{font-size:1.05rem}
+  .telefono .cab em{font-style:normal;color:var(--gris);font-size:.9rem}
+  .resena{padding:12px 0;border-bottom:1px dashed var(--agua);font-size:.95rem}
+  .resena:last-child{border:0}
+  .resena .quien{font-weight:600;font-size:.88rem}
+  .resena .cuando{color:var(--gris);font-size:.8rem;font-weight:400}
+  .resena mark{background:#f6dcd0;color:inherit;padding:0 3px;border-radius:3px}
+  .lado{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+  .lado ul{margin:0;padding-left:1.1rem}
+  .lado li{margin-bottom:.6rem}
+
+  /* ---------- pasos ---------- */
+  .progreso{position:sticky;top:0;z-index:5;background:rgba(246,246,250,.94);backdrop-filter:blur(6px);padding:12px 0;border-bottom:1px solid var(--agua);display:flex;align-items:center;gap:14px;font-size:.92rem}
+  .barra{flex:1;height:8px;background:var(--agua);border-radius:99px;overflow:hidden}
+  .barra i{display:block;height:100%;width:0;background:var(--medio);transition:width .4s}
+  .paso{background:#fff;border:1px solid var(--agua);border-radius:16px;padding:26px 26px 20px;margin:22px 0;position:relative}
+  .paso .num{position:absolute;top:-16px;left:22px;background:var(--anil);color:var(--rosa);font-family:'Marcellus',serif;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:1.1rem}
+  .paso .cuando{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--rosa-osc);margin-bottom:.3rem}
+  .paso h3{font-size:1.45rem;margin-bottom:.4rem}
+  .paso p{margin:.4rem 0 .8rem}
+  .porque{background:var(--papel);border-left:3px solid var(--rosa);padding:10px 14px;border-radius:0 8px 8px 0;font-size:.95rem;color:var(--gris);margin:.6rem 0 1rem}
+  .tareas{list-style:none;margin:0;padding:0}
+  .tareas li{border-top:1px solid var(--agua)}
+  .tareas label{display:flex;gap:12px;align-items:flex-start;padding:11px 2px;cursor:pointer}
+  .tareas input{appearance:none;flex:0 0 22px;height:22px;border:2px solid var(--medio);border-radius:6px;margin-top:2px;display:grid;place-items:center;cursor:pointer;background:#fff}
+  .tareas input:checked{background:var(--medio)}
+  .tareas input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+  .tareas input:checked + span{color:var(--gris);text-decoration:line-through;text-decoration-color:var(--rosa-osc)}
+  .tareas small{display:block;color:var(--gris);font-size:.86rem;margin-top:2px}
+  .tareas input:checked + span small{text-decoration:none}
+
+  /* ---------- textos para copiar ---------- */
+  .copiar{background:var(--papel);border:1px solid var(--agua);border-radius:12px;padding:14px 16px;margin:10px 0;position:relative}
+  .copiar .para{font-size:.82rem;font-weight:600;color:var(--gris);margin-bottom:4px;padding-right:90px}
+  .copiar .para em{font-style:normal;font-weight:400}
+  .copiar .txt{margin:0;font-size:.97rem}
+  .btn-copiar{position:absolute;top:10px;right:10px;font:600 .8rem 'Figtree',sans-serif;background:#fff;color:var(--anil);border:1px solid var(--medio);border-radius:99px;padding:5px 12px;cursor:pointer}
+  .btn-copiar:hover{background:var(--anil);color:#fff}
+  .btn-copiar.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+  details{margin:12px 0}
+  summary{cursor:pointer;font-weight:600;color:var(--medio);padding:6px 0}
+  .grupo{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);margin:18px 0 4px}
+
+  .fotos{columns:2;column-gap:28px;padding-left:1.1rem;margin:.4rem 0 1rem}
+  .fotos li{margin-bottom:.45rem;break-inside:avoid}
+  .tabla{width:100%;border-collapse:collapse;font-size:.95rem;margin:.6rem 0 1rem}
+  .tabla th,.tabla td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--agua);vertical-align:top}
+  .tabla th{font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--gris);font-weight:700}
+  .tabla td:first-child{font-weight:600;white-space:nowrap}
+  .tag-mal{color:var(--rosa-osc);font-weight:600}
+
+  /* ---------- web ---------- */
+  .web{background:var(--anil);color:var(--papel);border-radius:20px;padding:34px;display:grid;grid-template-columns:120px 1fr;gap:26px;align-items:center;margin-top:28px}
+  .web img{width:120px}
+  .web h2{font-size:1.7rem;margin-bottom:.4rem}
+  .web p{color:#c9cce0;margin:0 0 1rem}
+  .boton{display:inline-block;background:var(--rosa);color:var(--anil);text-decoration:none;font-weight:700;padding:12px 22px;border-radius:99px}
+  .boton:hover{background:#fff}
+
+  footer{max-width:860px;margin:0 auto;padding:30px 24px 50px;font-size:.88rem;color:var(--gris);border-top:1px solid var(--agua)}
+  footer a{color:var(--medio)}
+
+  @media (max-width:720px){
+    .resumen{grid-template-columns:1fr}
+    .lado{grid-template-columns:1fr}
+    .fotos{columns:1}
+    .web{grid-template-columns:1fr;text-align:left}
+    .paso{padding:24px 18px 16px}
+    .tabla td:first-child{white-space:normal}
+  }
+  @media print{
+    .progreso,.btn-copiar{display:none}
+    details{display:block} details > *{display:block}
+    .paso{break-inside:avoid}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.barra i{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="portada">
+  <img class="mandala" src="img/logo-linea.png" alt="">
+  <div class="in">
+    <div class="eyebrow">para mamá · diagnóstico</div>
+    <h1>Espacio Indigo en Google: qué pasa y qué hacer</h1>
+    <p>Revisé la ficha de Google Maps, el Instagram y el Facebook de la tienda. La buena noticia: la gente te quiere y la ficha tiene un puntaje altísimo. El problema: nadie la está manejando, y quien busca la tienda hoy lee reseñas de un restaurante. Abajo está todo, paso por paso, con los textos ya escritos para copiar y pegar.</p>
+    <p class="para">La temporada arranca en enero: lo ideal es hacer los pasos 1 a 4 esta semana.</p>
+  </div>
+</header>
+
+<main>
+
+  <div class="resumen">
+    <div class="dato bien"><b>4,7 ★</b><span>con más de 30 reseñas. Es un capital que no hay que perder.</span></div>
+    <div class="dato mal"><b>Sin dueña</b><span>la ficha no está reclamada: nadie puede responder ni corregir nada.</span></div>
+    <div class="dato mal"><b>4 de 4</b><span>de las primeras reseñas que ve un turista hablan de comida.</span></div>
+  </div>
+
+  <section id="hoy">
+    <h2>Lo que ve un turista hoy</h2>
+    <p class="lead">Alguien que va camino al lago busca "tienda de ropa Lago Puelo", encuentra Espacio Indigo y abre las reseñas. Esto es lo primero que lee:</p>
+    <div class="lado">
+      <div class="telefono" aria-label="Simulación de las primeras reseñas en Google Maps">
+        <div class="cab"><strong>Espacio Indigo</strong><em>4,7 ★ (33) · Tienda de ropa</em></div>
+        <div class="resena"><div class="quien">Damian R. <span class="cuando">· hace 8 años</span></div>"opciones de <mark>desayunos. merienda y cena</mark>. hermoso lugar. buena atencion"</div>
+        <div class="resena"><div class="quien">Grisel A. <span class="cuando">· hace 8 años</span></div>"Hermoso lugar, <mark>comida muy rica</mark>, buenos precios y buenísima atención."</div>
+        <div class="resena"><div class="quien">Pato G. <span class="cuando">· hace 8 años</span></div>"Lindo lugar con un toque familiar… <mark>la comida excelente</mark>. Poco espacio, <mark>hay que reservar</mark>."</div>
+        <div class="resena"><div class="quien">Heidi W. <span class="cuando">· hace 8 años</span></div>"Excelente atención. <mark>Platos y bebidas</mark> distintas y originales."</div>
+      </div>
+      <div>
+        <ul>
+          <li><strong>Las reseñas son lindas pero de otro rubro.</strong> Hay 9 que hablan de comida, y son las que Google muestra primero porque tienen más texto.</li>
+          <li><strong>Las de la tienda son pocas y viejas.</strong> Solo 6 mencionan la ropa o los objetos, y la más nueva con texto es de hace 2 años.</li>
+          <li><strong>Hay dos que confunden:</strong> una habla de una "cabaña" y otra dice "malos precios" (de la época del restaurante).</li>
+          <li><strong>Nadie respondió ninguna.</strong> Google y los clientes lo leen como un lugar sin atención.</li>
+          <li><strong>Lo bueno:</strong> Google ya detectó el tema <em>"lugar mágico"</em> en las reseñas. Es exactamente la imagen que querés dar.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="otros">
+    <h2>Otras cosas que no coinciden</h2>
+    <table class="tabla">
+      <thead><tr><th>Dónde</th><th>Qué pasa</th><th>Qué hacer</th></tr></thead>
+      <tbody>
+        <tr><td>Google · web</td><td>El botón "sitio web" lleva a <em>facebook.com</em>, que no es donde publicás.</td><td>Cambiarlo al Instagram (y después a la web nueva).</td></tr>
+        <tr><td>Google · horario</td><td>Muestra un solo horario fijo. En Instagram tenés horarios distintos según la temporada.</td><td>Cargar el de verano y los "horarios especiales" de feriados.</td></tr>
+        <tr><td>Google · teléfono</td><td>Figura el 0294 491-8910.</td><td>Confirmar que sea el que atendés, o poner el celular con WhatsApp.</td></tr>
+        <tr><td>Google · fotos</td><td>Muy pocas fotos, y ninguna que muestre bien la tienda.</td><td>Subir 15 a 20 (lista en el paso 3).</td></tr>
+        <tr><td>Google · pagos</td><td>Solo dice débito y pago con el celular.</td><td>Sumar crédito, transferencia o Mercado Pago, lo que aceptes.</td></tr>
+        <tr><td>Instagram</td><td>Los horarios están repartidos en 3 historias destacadas ("Horario enero 26", "horario de marzo", "horarios"). Siguen "Semana Santa" y "promo otoño".</td><td>Dejar una sola destacada "Horarios" al día y archivar las viejas.</td></tr>
+        <tr><td>Instagram</td><td>Los últimos posts propios que encontré son de junio de 2026.</td><td>Volver a publicar antes de enero (paso 6).</td></tr>
+        <tr><td>Instagram / Facebook</td><td>Usuarios distintos: <em>@espacio__indigo</em> (con dos guiones bajos, difícil de dictar) y <em>espacio.indigo.lp</em>.</td><td>No es urgente. Que la bio diga claro dónde están y cómo llegar.</td></tr>
+        <tr><td>Facebook</td><td>No pude ver la categoría. Puede que todavía diga restaurante o cafetería.</td><td>Revisarla y cambiarla a tienda de ropa.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="plan">
+    <h2>El plan, paso por paso</h2>
+    <p class="lead">Van en orden: cada paso necesita el anterior. Podés tildar lo que vayas haciendo; queda guardado en este navegador.</p>
+
+    <div class="progreso" aria-live="polite"><span id="prog-txt">0 de 0 hechas</span><div class="barra"><i id="prog-barra"></i></div></div>
+
+    <!-- PASO 1 -->
+    <article class="paso" id="paso1">
+      <div class="num">1</div>
+      <span class="cuando">Hoy</span>
+      <h3>Reclamar la ficha de Google</h3>
+      <p>Sin esto no se puede responder reseñas, cambiar el horario ni subir fotos como dueña. Es gratis.</p>
+      <ul class="tareas">
+        <li><label><input type="checkbox" data-id="p1a"><span>Abrir Google Maps en el celular y buscar <strong>Espacio Indigo Lago Puelo</strong>.<small>Usá la cuenta de Gmail que quieras que quede como dueña de la tienda.</small></span></label></li>
+        <li><label><input type="checkbox" data-id="p1b"><span>Tocar <strong>"Reclamar esta empresa"</strong> (o "¿Sos el propietario?") y después <strong>"Administrar ahora"</strong>.</span></label></li>
+        <li><label><input type="checkbox" data-id="p1c"><span>Hacer la verificación que pida Google.<small>Casi siempre es un video corto, sin cortes, en el local: el cartel o la fachada desde la ruta, el interior con la ropa, y algo que muestre que sos la dueña (abrir la caja, las llaves, el posnet). Tarda unos días en aprobarse.</small></span></label></li>
+        <li><label><input type="checkbox" data-id="p1d"><span>Cuando llegue el mail de aprobación, avisarle a Teo.<small>Si querés, me agregás como administrador y hago yo los pasos 3 y 4.</small></span></label></li>
+      </ul>
+    </article>
+
+    <!-- PASO 2 -->
+    <article class="paso" id="paso2">
+      <div class="num">2</div>
+      <span class="cuando">Apenas esté verificada</span>
+      <h3>Responder las reseñas, empezando por las de comida</h3>
+      <p>No se pueden borrar, pero sí responder. La respuesta queda pegada debajo de cada reseña: así el que lee "comida rica" ve enseguida que hoy es una tienda. Además, Google premia a los negocios que responden.</p>
+      <div class="grupo">Primero: ¿cuáles son de conocidos?</div>
+      <p>Algunas de las reseñas de comida seguramente son de amigos o conocidos. A ellos les podés pedir que <strong>reemplacen el texto</strong> por uno sobre la tienda. <strong>Esto se puede hacer hoy mismo, sin esperar la verificación.</strong></p>
+      <ul>
+        <li>Así la reseña conserva las estrellas, no baja la cantidad total, aparece como reciente y pasa a hablar de ropa, joyas y objetos.</li>
+        <li>Mejor si cuentan con sus palabras algo concreto de la tienda: una prenda que compraron, el mural, la atención.</li>
+        <li>Las que se reemplacen no hace falta responderlas.</li>
+      </ul>
+      <div class="copiar"><div class="para">Mensaje para mandarle a cada conocido por WhatsApp</div><p class="txt">¡Hola! Te escribo por una reseña que dejaste hace unos años en Google sobre Espacio Indigo, de cuando era restaurante. Ahora que es tienda de ropa, esas reseñas confunden a la gente que la busca. ¿Me harías el favor de reemplazar el texto por uno sobre la tienda, con lo que te haya gustado? Se hace desde Google Maps: tocás tu foto de perfil → Tu perfil → Reseñas → los tres puntitos → Editar reseña. ¡Mil gracias!</p></div>
+      <ul class="tareas">
+        <li><label><input type="checkbox" data-id="p2z"><span>Marcar en la lista de abajo cuáles son de conocidos y mandarles el mensaje</span></label></li>
+        <li><label><input type="checkbox" data-id="p2y"><span>Reemplazadas las de conocidos</span></label></li>
+      </ul>
+
+      <div class="porque" style="margin-top:1.4rem">Para las demás, en la app: Google Maps → tu perfil (arriba a la derecha) → <strong>Tu perfil de empresa</strong> → <strong>Reseñas</strong> → <strong>Responder</strong>. Copiá el texto con el botón y pegalo.</div>
+
+      <div class="grupo">Las 9 de comida (las más importantes)</div>
+      <div class="copiar"><div class="para">Damian Ramasko <em>· "desayunos, merienda y cena"</em></div><p class="txt">¡Gracias, Damian! En esa época Espacio Indigo era casa de comidas. Hoy el mismo lugar es una tienda sustentable: ropa seleccionada de segunda mano, joyas y objetos. Si volvés a pasar camino al lago, frená a conocerla.</p></div>
+      <div class="copiar"><div class="para">Grisel Arnaudo <em>· "comida muy rica"</em></div><p class="txt">¡Gracias, Grisel! Qué lindo leer esto. Ya no cocinamos: hoy Espacio Indigo es una tienda de ropa seleccionada de segunda mano, joyas y objetos, sobre la Ruta 16. La atención sigue siendo la misma. ¡Te esperamos!</p></div>
+      <div class="copiar"><div class="para">Pato Gordo <em>· "hay que reservar"</em></div><p class="txt">¡Gracias! Aquel lugar familiar donde había que reservar se transformó: hoy Espacio Indigo es una tienda sustentable de ropa de segunda mano, joyas y objetos. Ya no hace falta reservar, solo frenar. ¡Te esperamos!</p></div>
+      <div class="copiar"><div class="para">Heidi Wirz <em>· "platos y bebidas originales"</em></div><p class="txt">¡Gracias, Heidi! Los platos quedaron en el recuerdo: hoy ponemos el mismo cuidado en elegir ropa de segunda mano, joyas y objetos para la tienda. Ojalá vuelvas a conocerla.</p></div>
+      <div class="copiar"><div class="para">Aldana Belén Chaves <em>· "opciones vegetarianas"</em></div><p class="txt">¡Gracias, Aldana! La ambientación sigue, la cocina no. Hoy Espacio Indigo es una tienda sustentable con ropa seleccionada, joyas y objetos. Te esperamos camino al lago.</p></div>
+      <div class="copiar"><div class="para">Sonia Gomez <em>· "cocina diferente"</em></div><p class="txt">¡Gracias, Sonia! Hoy Espacio Indigo ya no es restaurante: es una tienda de ropa seleccionada de segunda mano, joyas y objetos. Seguimos buscando lo distinto, ahora en otro rubro. ¡Te esperamos!</p></div>
+      <div class="copiar"><div class="para">Santiago Marconi <em>· "se come muy bien"</em></div><p class="txt">¡Gracias, Santiago! Hoy en Espacio Indigo ya no se come: es una tienda sustentable de ropa seleccionada de segunda mano, joyas y objetos. Pasá a conocerla cuando vayas para el lago.</p></div>
+      <div class="copiar"><div class="para">Fernando Suárez Rubio <em>· "cocina de sabores intensos"</em></div><p class="txt">¡Gracias, Fernando! El ambiente relajado sigue; la cocina le dejó lugar a una tienda de ropa seleccionada de segunda mano, joyas y objetos. ¡Te esperamos en la Ruta 16!</p></div>
+      <div class="copiar"><div class="para">Mayra Diaz <em>· "comida sana"</em></div><p class="txt">¡Gracias, Mayra! Hoy Espacio Indigo es una tienda sustentable: ropa seleccionada de segunda mano, joyas y objetos. Otra forma de cuidarnos y de cuidar el planeta. ¡Te esperamos!</p></div>
+
+      <div class="grupo">Las 2 que confunden</div>
+      <div class="copiar"><div class="para">Sergio Petrigh <em>· "excelente cabaña"</em></div><p class="txt">¡Gracias, Sergio! Ese gusto por el diseño hoy está puesto en la tienda: ropa seleccionada de segunda mano, joyas y objetos, sobre la Ruta 16 camino al lago. ¡Te esperamos!</p></div>
+      <div class="copiar"><div class="para">Juana Chalik <em>· "malos precios"</em></div><p class="txt">Gracias por tu comentario, Juana. Mucho cambió desde entonces: hoy Espacio Indigo es una tienda de ropa de segunda mano seleccionada, joyas y objetos, con precios pensados para que la ropa buena siga circulando. Ojalá vuelvas a darnos una oportunidad.</p></div>
+
+      <details>
+        <summary>Las 6 de la tienda (para agradecer, menos urgentes)</summary>
+        <div class="copiar"><div class="para">Natalia Araujo <em>· "parada obligada si vas para el lago"</em></div><p class="txt">¡Gracias, Natalia! Que sea parada obligada camino al lago es justo lo que buscamos. ¡Te esperamos de nuevo!</p></div>
+        <div class="copiar"><div class="para">Karina Sacks <em>· "cosas que enamoran"</em></div><p class="txt">¡Gracias, Karina! Nos alegra que algo te haya enamorado. Siempre entran cosas nuevas, así que vale volver.</p></div>
+        <div class="copiar"><div class="para">Nacho Bares <em>· "Feria Mercuriana"</em></div><p class="txt">¡Gracias, Nacho! Qué lindo recuerdo la Feria Mercuriana. Seguimos con ropa seleccionada, joyas y objetos todo el año. ¡Volvé cuando quieras!</p></div>
+        <div class="copiar"><div class="para">Romina Carla Loreto <em>· "ropa super original"</em></div><p class="txt">¡Gracias, Romina! Cada prenda la elegimos una por una, así que nos encanta que se note. ¡Te esperamos!</p></div>
+        <div class="copiar"><div class="para">María Susana Aupi <em>· "detalles y más detalles"</em></div><p class="txt">¡Gracias, María Susana! Los detalles son todo. ¡Te esperamos de nuevo!</p></div>
+        <div class="copiar"><div class="para">Session Bar <em>· "encontrás más de lo que necesitás"</em></div><p class="txt">¡Gracias! Siempre hay algo más para descubrir. ¡Hasta la próxima!</p></div>
+      </details>
+
+      <ul class="tareas">
+        <li><label><input type="checkbox" data-id="p2a"><span>Respondidas las 9 de comida</span></label></li>
+        <li><label><input type="checkbox" data-id="p2b"><span>Respondidas las 2 que confunden</span></label></li>
+        <li><label><input type="checkbox" data-id="p2c"><span>Respondidas las 6 de la tienda</span></label></li>
+      </ul>
+    </article>
+
+    <!-- PASO 3 -->
+    <article class="paso" id="paso3">
+      <div class="num">3</div>
+      <span class="cuando">Esta semana</span>
+      <h3>Hacer las fotos de la tienda</h3>
+      <p>Las fotos son lo primero que mira la gente, antes que las reseñas. Las saca la pareja de Teo y sirven para Google y para la web. Esta es la lista para el día de fotos, con luz de día y la tienda ordenada:</p>
+      <ul class="fotos">
+        <li>La fachada <strong>vista desde la ruta</strong>, para reconocerla al pasar</li>
+        <li>El cartel</li>
+        <li>La entrada</li>
+        <li>El interior general, desde dos ángulos</li>
+        <li>El mural</li>
+        <li>Los percheros con la ropa</li>
+        <li>Detalles de prendas: texturas, tejidos, etiquetas</li>
+        <li>Las joyas exhibidas</li>
+        <li>Los objetos</li>
+        <li>El probador</li>
+        <li>El jardín o el exterior</li>
+        <li>Dónde estacionar</li>
+        <li>Vos atendiendo (opcional, pero funciona muy bien)</li>
+        <li>Un video corto de 20 a 30 segundos recorriendo la tienda</li>
+      </ul>
+      <ul class="tareas">
+        <li><label><input type="checkbox" data-id="p3a"><span>Combinar el día de fotos</span></label></li>
+        <li><label><input type="checkbox" data-id="p3b"><span>Fotos hechas</span></label></li>
+        <li><label><input type="checkbox" data-id="p3c"><span>Subidas a Google (Tu perfil de empresa → Fotos)<small>La fachada como foto de portada y el logo como logo. Si Teo ya es administrador, las sube él.</small></span></label></li>
+      </ul>
+    </article>
+
+    <!-- PASO 4 -->
+    <article class="paso" id="paso4">
+      <div class="num">4</div>
+      <span class="cuando">Esta semana</span>
+      <h3>Completar los datos de la ficha</h3>
+      <p>En Tu perfil de empresa → <strong>Editar perfil</strong>.</p>
+
+      <div class="copiar"><div class="para">Descripción <em>· pegar en "Descripción de la empresa"</em></div><p class="txt">Espacio Indigo es una tienda sustentable sobre la Ruta 16, km 13,5, camino al Lago Puelo. Elegimos una por una prendas de segunda mano en muy buen estado y las acompañamos con joyas y objetos para que lo lindo siga circulando. Un lugar para frenar, recorrer sin apuro y llevarte algo con historia.</p></div>
+
+      <ul class="tareas">
+        <li><label><input type="checkbox" data-id="p4a"><span>Pegar la descripción</span></label></li>
+        <li><label><input type="checkbox" data-id="p4b"><span>Dejar <strong>Tienda de ropa</strong> como categoría principal y sumar secundarias<small>Las más parecidas que ofrezca Google: "Tienda de ropa usada" o "Tienda de artículos de segunda mano", "Joyería", "Tienda de regalos".</small></span></label></li>
+        <li><label><input type="checkbox" data-id="p4c"><span>Cargar el horario de verano<small>Y en "Horarios especiales": Navidad, Año Nuevo y los feriados de temporada.</small></span></label></li>
+        <li><label><input type="checkbox" data-id="p4d"><span>Revisar el teléfono<small>Si atendés más por WhatsApp, poné el celular como número principal.</small></span></label></li>
+        <li><label><input type="checkbox" data-id="p4e"><span>Cambiar el sitio web de facebook.com a <strong>instagram.com/espacio__indigo</strong><small>Cuando esté la web nueva, se cambia por esa.</small></span></label></li>
+        <li><label><input type="checkbox" data-id="p4f"><span>Completar medios de pago, estacionamiento y accesibilidad</span></label></li>
+      </ul>
+    </article>
+
+    <!-- PASO 5 -->
+    <article class="paso" id="paso5">
+      <div class="num">5</div>
+      <span class="cuando">Antes de enero</span>
+      <h3>Pedir reseñas nuevas</h3>
+      <p>Es lo que de verdad entierra las reseñas de comida. Con 15 a 20 reseñas nuevas que hablen de la ropa, las joyas y los objetos, Google empieza a mostrar esas primero. La temporada es el momento ideal.</p>
+      <div class="porque">En Tu perfil de empresa → <strong>Pedir reseñas</strong> → copiar el link. Mandámelo y te armo un cartelito con código QR para el mostrador.</div>
+      <div class="copiar"><div class="para">Mensaje para mandar por WhatsApp después de una venta</div><p class="txt">¡Gracias por pasar por Espacio Indigo! Si te gustó la tienda, nos ayudás muchísimo dejando una reseña en Google (un minuto, de verdad): [link]. ¡Te esperamos de nuevo!</p></div>
+      <ul class="tareas">
+        <li><label><input type="checkbox" data-id="p5a"><span>Copiado el link de reseñas y mandado a Teo</span></label></li>
+        <li><label><input type="checkbox" data-id="p5b"><span>QR impreso en el mostrador</span></label></li>
+        <li><label><input type="checkbox" data-id="p5c"><span>Primeras 10 reseñas nuevas</span></label></li>
+        <li><label><input type="checkbox" data-id="p5d"><span>20 reseñas nuevas</span></label></li>
+      </ul>
+    </article>
+
+    <!-- PASO 6 -->
+    <article class="paso" id="paso6">
+      <div class="num">6</div>
+      <span class="cuando">Antes de enero</span>
+      <h3>Poner al día Instagram y Facebook</h3>
+      <div class="copiar"><div class="para">Bio de Instagram propuesta</div><p class="txt" style="white-space:pre-line">Tienda sustentable ✦ Ropa seleccionada de segunda mano · Joyas · Objetos
+📍 Ruta 16 km 13,5 · Lago Puelo
+🕚 Horarios en destacadas</p></div>
+      <ul class="tareas">
+        <li><label><input type="checkbox" data-id="p6a"><span>Actualizar la bio</span></label></li>
+        <li><label><input type="checkbox" data-id="p6b"><span>Juntar los horarios en una sola destacada "Horarios" con el de verano</span></label></li>
+        <li><label><input type="checkbox" data-id="p6c"><span>Archivar las destacadas "Semana Santa" y "promo otoño"</span></label></li>
+        <li><label><input type="checkbox" data-id="p6d"><span>Volver a publicar: 2 o 3 veces por semana en temporada<small>Prendas que entran, joyas, el mural, la tienda abierta. Lo "Disponible" es lo que más se comparte.</small></span></label></li>
+        <li><label><input type="checkbox" data-id="p6e"><span>En Facebook: revisar que la categoría sea tienda de ropa y no restaurante</span></label></li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="web">
+    <div class="web">
+      <img src="img/logo-linea.png" alt="Logo de Espacio Indigo">
+      <div>
+        <h2>Y además: una web para la tienda</h2>
+        <p>Te armé un boceto. Muestra lo que hay disponible, cómo llegar, el horario y las reseñas, y deja que te escriban por WhatsApp preguntando por una prenda. Le faltan tus fotos: cuando me las pases, queda lista.</p>
+        <a class="boton" href="index.html">Ver el boceto</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Diagnóstico al <span id="fecha"></span>. Datos revisados de Google Maps, Instagram y Facebook.</p>
+  <p>Boceto diseñado por Teo Cicciari — <a href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Mirá más referencias y precios</a></p>
+</footer>
+
+<script>
+  // Fecha dinámica
+  document.getElementById('fecha').textContent =
+    new Date().toLocaleDateString('es-AR', { day:'numeric', month:'long', year:'numeric' });
+
+  // Tildes guardados en el navegador
+  const KEY = 'indigo-diagnostico';
+  const estado = JSON.parse(localStorage.getItem(KEY) || '{}');
+  const checks = [...document.querySelectorAll('.tareas input')];
+  const txt = document.getElementById('prog-txt');
+  const barra = document.getElementById('prog-barra');
+  function progreso(){
+    const hechas = checks.filter(c => c.checked).length;
+    txt.textContent = hechas + ' de ' + checks.length + ' hechas';
+    barra.style.width = (hechas / checks.length * 100) + '%';
+  }
+  checks.forEach(c => {
+    c.checked = !!estado[c.dataset.id];
+    c.addEventListener('change', () => {
+      estado[c.dataset.id] = c.checked;
+      localStorage.setItem(KEY, JSON.stringify(estado));
+      progreso();
+    });
+  });
+  progreso();
+
+  // Botones de copiar
+  document.querySelectorAll('.copiar').forEach(box => {
+    const b = document.createElement('button');
+    b.className = 'btn-copiar'; b.type = 'button'; b.textContent = 'Copiar';
+    b.addEventListener('click', async () => {
+      const t = box.querySelector('.txt').innerText.trim();
+      try { await navigator.clipboard.writeText(t); }
+      catch(e){
+        const r = document.createRange(); r.selectNodeContents(box.querySelector('.txt'));
+        const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); s.removeAllRanges();
+      }
+      b.textContent = 'Copiado'; b.classList.add('ok');
+      setTimeout(() => { b.textContent = 'Copiar'; b.classList.remove('ok'); }, 1800);
+    });
+    box.appendChild(b);
+  });
+</script>
+</body>
+</html>
