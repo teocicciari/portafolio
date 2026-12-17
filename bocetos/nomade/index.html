@@ -207,6 +207,10 @@ html[data-sky="noche"] .disco{background:var(--hueso); box-shadow:0 0 18px 4px r
   .collage{grid-template-columns:1.4fr 1fr; grid-template-rows:1fr 1fr}
   .collage .grande{grid-column:1; grid-row:1 / 3; aspect-ratio:auto; min-height:520px}
 }
+/* Collage con fotos apaisadas (la piscina se ve completa) */
+.collage.horizontal{grid-template-columns:1fr 1fr; grid-template-rows:auto}
+.collage.horizontal .grande{grid-column:1 / -1; grid-row:auto; aspect-ratio:16/10; min-height:0}
+.collage.horizontal img:not(.grande){aspect-ratio:4/3}
 
 /* ---------- galería ---------- */
 .galeria{
@@ -563,10 +567,10 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
             <li>Zona profunda</li><li>Playa húmeda</li><li>Reposeras</li><li>Sombrilla</li>
           </ul>
         </div>
-        <div class="collage">
-          <img class="grande" src="img/pileta-flotando.webp" alt="Tres amigos flotando en la piscina, con los lofts y el parque de fondo" loading="lazy" width="900" height="1200">
+        <div class="collage horizontal">
+          <img class="grande" src="img/pileta-flotando.webp" style="object-position:50% 60%" alt="Tres amigos flotando en la piscina, con los lofts y el parque de fondo" loading="lazy" width="900" height="1200">
           <img src="img/pileta-lofts-sol.webp" alt="La piscina al sol con los tres lofts al fondo" loading="lazy" width="1200" height="900">
-          <img src="img/portada-tres-lofts.webp" alt="La piscina larga frente a los tres lofts, rodeada de parque" loading="lazy" width="1600" height="1200">
+          <img src="img/piscina-otono.webp" alt="La piscina completa al atardecer, con árboles de otoño iluminados" style="object-position:50% 85%" loading="lazy" width="900" height="1200">
         </div>
       </article>
 
@@ -626,7 +630,6 @@ html[data-sky="noche"] .campo input, html[data-sky="noche"] .campo select{color-
       <img src="img/pileta-borde.webp" alt="Amigos sentados en el borde de la piscina con los pies en el agua" loading="lazy" width="900" height="1200">
       <img src="img/pileta-amigas.webp" alt="Dos amigas con tragos adentro de la piscina" loading="lazy" width="900" height="1200">
       <img src="img/reposeras-lofts.webp" alt="Reposeras al borde de la piscina con los tres lofts en el parque" loading="lazy" width="1200" height="900">
-      <img src="img/piscina-otono.webp" alt="La piscina al atardecer, con árboles de otoño iluminados" loading="lazy" width="900" height="1200">
       <img src="img/pileta-flota-flota.webp" alt="Dos huéspedes flotan con flota flotas en la piscina, frente a los lofts" loading="lazy" width="900" height="1200">
       <img src="img/reposeras-lona.webp" alt="Dos reposeras de lona en el pasto, junto a un loft" loading="lazy" width="900" height="1200">
       <img src="img/brindis-pileta.webp" alt="Brindis con dos cervezas sobre el agua de la piscina" loading="lazy" width="900" height="1200">
