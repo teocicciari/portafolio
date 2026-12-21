@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fletes Osorno · Fletes, mudanzas y retiro de escombros en Osorno</title>
+<meta name="description" content="Fletes, mudanzas, retiro de escombros y transporte de materiales en Osorno, alrededores y regiones. Camiones de 1.000 a 5.000 kg. Cotiza por WhatsApp: +56 9 6743 7444.">
+<link rel="icon" href="img/icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Overpass:ital,wght@0,400;0,600;0,800;1,400&family=Overpass+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul:#0A5C99;        /* azul del camión del logo */
+    --azul-hondo:#06406B;
+    --verde:#1E9E3E;       /* verde de "OSORNO" */
+    --verde-ruta:#0B6B3A;  /* verde de cartel de ruta */
+    --asfalto:#1C2226;
+    --hormigon:#E4E7E9;
+    --linea:#C9CED2;
+    --blanco:#FFFFFF;
+    --texto:#1C2226;
+    --suave:#55606A;
+
+    --display:"Big Shoulders Display", "Arial Narrow", sans-serif;
+    --body:"Overpass", system-ui, sans-serif;
+    --mono:"Overpass Mono", ui-monospace, monospace;
+
+    --wrap:1200px;
+    --pad:clamp(1.1rem, 4vw, 2.5rem);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--body);font-size:1.0625rem;line-height:1.55;color:var(--texto);background:var(--hormigon);-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--verde);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ---------- botones ---------- */
+  .btn{display:inline-flex;align-items:center;gap:.55em;font-family:var(--body);font-weight:800;font-size:1rem;letter-spacing:.01em;text-decoration:none;border:0;border-radius:6px;padding:.85em 1.25em .75em;cursor:pointer;transition:background .2s, transform .2s}
+  .btn svg{width:1.2em;height:1.2em;flex:none;margin-top:-.1em}
+  .btn-wa{background:var(--verde);color:#fff}
+  .btn-wa:hover{background:#178233}
+  .btn-azul{background:var(--azul);color:#fff}
+  .btn-azul:hover{background:var(--azul-hondo)}
+  .btn-linea{background:transparent;color:var(--texto);box-shadow:inset 0 0 0 2px currentColor}
+  .btn-linea:hover{background:rgba(28,34,38,.06)}
+
+  /* ---------- header ---------- */
+  .top{background:var(--blanco);border-bottom:1px solid var(--linea);position:sticky;top:0;z-index:20}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;height:72px}
+  .top .logo img{height:46px;width:auto}
+  .top nav{display:flex;gap:1.6rem;align-items:center}
+  .top nav a{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--suave)}
+  .top nav a:hover{color:var(--azul)}
+  .top .tel{font-family:var(--mono);font-weight:700;font-size:.95rem;color:var(--azul);text-decoration:none;white-space:nowrap}
+  .top .tel span{display:block;font-family:var(--body);font-weight:600;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(2.5rem,6vw,4.5rem) 0 clamp(3rem,6vw,5rem)}
+  .hero-head{display:grid;grid-template-columns:auto 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:end}
+  .eyebrow{font-family:var(--mono);font-weight:500;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--azul);margin:0 0 1rem}
+  .hero h1{font-family:var(--display);font-weight:900;font-size:clamp(3.6rem,10.5vw,8.6rem);line-height:1;letter-spacing:-.01em;text-transform:uppercase;margin:0;color:var(--asfalto)}
+  .hero h1 em{font-style:normal;color:var(--azul)}
+  .hero .lede{font-size:clamp(1.05rem,1.6vw,1.2rem);margin:0 0 1.5rem;max-width:34ch}
+  .hero .ctas{display:flex;flex-wrap:wrap;gap:.75rem}
+
+  /* chips de carga */
+  .pick{margin-top:clamp(2rem,4vw,3rem)}
+  .pick-label{font-weight:800;font-size:.95rem;margin:0 0 .75rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem}
+  .chip{font-family:var(--body);font-weight:600;font-size:.98rem;color:var(--asfalto);background:var(--blanco);border:2px solid var(--linea);border-radius:999px;padding:.55em 1.05em .45em;cursor:pointer;transition:border-color .2s, background .2s, color .2s}
+  .chip:hover{border-color:var(--azul)}
+  .chip[aria-pressed="true"]{background:var(--azul);border-color:var(--azul);color:#fff}
+
+  /* ---------- tablero: la flota a escala ---------- */
+  .board{margin-top:1.25rem;background:var(--blanco);border-radius:8px;box-shadow:0 1px 0 var(--linea), 0 18px 40px -24px rgba(28,34,38,.35);padding:clamp(1.25rem,3vw,2.25rem)}
+
+  .scale{position:relative;padding:2.4rem 0 2.6rem}
+  .scale-cap{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:var(--suave);text-transform:uppercase;position:absolute;left:0;right:0;top:0}
+  .track{position:relative;height:14px;border-radius:7px;background:
+      repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), rgba(28,34,38,.18) calc(10% - 1px) 10%),
+      var(--hormigon)}
+  .fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:7px;background:var(--azul);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+  .needle{position:absolute;top:-2.15rem;left:0;transform:translateX(-50%);font-family:var(--mono);font-weight:700;font-size:.82rem;white-space:nowrap;background:var(--asfalto);color:#fff;padding:.25em .55em .15em;border-radius:4px;opacity:0;transition:left .7s cubic-bezier(.2,.8,.2,1), opacity .3s}
+  .needle::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:var(--asfalto)}
+  .scale.on .needle{opacity:1}
+  .mark{position:absolute;top:0;height:14px;width:3px;margin-left:-1.5px;background:var(--asfalto)}
+  .mark span{position:absolute;top:22px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-weight:700;font-size:.78rem;white-space:nowrap;color:var(--asfalto)}
+  .mark.m4 span{left:auto;right:0;transform:none}
+  .mark.fit{background:var(--verde)}
+  .mark.fit span{color:var(--verde)}
+
+  .trucks{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.5rem,1.5vw,1.25rem);margin-top:.5rem}
+  .truck{all:unset;box-sizing:border-box;min-width:0;cursor:pointer;display:flex;flex-direction:column;border-radius:6px;padding:.5rem .5rem 1rem;border:2px solid transparent;transition:opacity .35s, filter .35s, border-color .25s, background .25s}
+  .truck:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+  .truck img{width:100%;height:auto;aspect-ratio:800/520;object-fit:contain;mix-blend-mode:multiply;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+  .truck .kg{font-family:var(--display);font-weight:900;font-size:clamp(1.9rem,3.4vw,2.8rem);line-height:1;margin-top:.4rem;color:var(--asfalto)}
+  .truck .kg small{font-size:.45em;font-weight:800;margin-left:.15em;letter-spacing:.04em}
+  .truck .name{font-weight:800;font-size:.98rem;margin-top:.3rem}
+  .truck .what{font-size:.9rem;color:var(--suave);margin-top:.2rem;line-height:1.45}
+  .truck:hover img{transform:translateY(-3px)}
+  .trucks.chosen .truck{opacity:.38;filter:grayscale(1)}
+  .trucks.chosen .truck.is-fit{opacity:1;filter:none;border-color:var(--azul);background:#F1F6FA}
+  .trucks.chosen .truck.is-fit .kg{color:var(--azul)}
+
+  .reco{display:flex;align-items:center;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--linea)}
+  .reco p{margin:0;max-width:62ch}
+  .reco strong{font-weight:800}
+  .reco .note{display:block;font-size:.82rem;color:var(--suave);margin-top:.35rem}
+
+  /* ---------- servicios ---------- */
+  .servicios{background:var(--asfalto);color:#EEF1F3;padding:clamp(3.5rem,8vw,6rem) 0}
+  .sec-head{display:flex;align-items:end;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;margin-bottom:clamp(2rem,4vw,3rem)}
+  .sec-head h2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(2.6rem,6vw,4.6rem);line-height:.95;margin:0}
+  .sec-head p{margin:0;max-width:40ch}
+  .servicios .eyebrow{color:#7FB7E0}
+  .serv-list{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.16)}
+  .serv-list li{display:grid;grid-template-columns:20rem minmax(0,1fr) 17rem;gap:1rem 2.5rem;align-items:baseline;padding:1.5rem 0;border-bottom:1px solid rgba(255,255,255,.16)}
+  .serv-list h3{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,3.6vw,2.7rem);line-height:1;text-transform:uppercase;margin:0;color:#fff}
+  .serv-list p{margin:0;color:#C3CBD1}
+  .serv-list .uses{font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;color:#7FB7E0;white-space:nowrap;text-align:right}
+
+  /* ---------- cobertura ---------- */
+  .cobertura{padding:clamp(3.5rem,8vw,6rem) 0}
+  .cob-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+  .cobertura h2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(2.6rem,6vw,4.6rem);line-height:.95;margin:0 0 1.25rem}
+  .cobertura p{margin:0 0 1rem;max-width:44ch}
+
+  .sign{background:var(--verde-ruta);color:#fff;border-radius:14px;padding:10px;box-shadow:0 20px 40px -22px rgba(11,107,58,.7);font-family:var(--body)}
+  .sign-in{border:3px solid #fff;border-radius:9px;padding:1.4rem clamp(1.1rem,3vw,1.8rem) 1.1rem}
+  .sign-top{display:flex;align-items:center;gap:.8rem;padding-bottom:1rem;margin-bottom:.4rem;border-bottom:2px solid rgba(255,255,255,.9)}
+  .sign-top svg{width:34px;height:34px;flex:none}
+  .sign-top b{font-weight:800;font-size:clamp(1.3rem,2.6vw,1.7rem);line-height:1.1}
+  .ruta{display:inline-block;font-weight:800;font-size:.78rem;letter-spacing:.06em;background:#fff;color:var(--verde-ruta);border-radius:4px;padding:.2em .5em .05em;margin-left:auto}
+  .sign ul{list-style:none;margin:0;padding:0}
+  .sign li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-weight:600;font-size:clamp(1.15rem,2.4vw,1.5rem);padding:.45rem 0}
+  .sign li span:last-child{font-weight:800;font-variant-numeric:tabular-nums}
+  .sign li small{font-size:.6em;font-weight:600;margin-left:.2em}
+  .sign .foot{font-size:.78rem;opacity:.85;margin-top:.6rem;padding-top:.6rem;border-top:1px solid rgba(255,255,255,.35)}
+
+  /* ---------- contacto / cotizar ---------- */
+  .contacto{padding:0 0 clamp(3.5rem,8vw,6rem)}
+  .contact-card{background:var(--blanco);border-radius:8px;display:grid;grid-template-columns:1.25fr 1fr;overflow:hidden;box-shadow:0 1px 0 var(--linea)}
+  .form{padding:clamp(1.5rem,4vw,3rem)}
+  .form h2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(2.4rem,5vw,3.8rem);line-height:.95;margin:0 0 .6rem}
+  .form > p{margin:0 0 1.75rem;color:var(--suave)}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.1rem}
+  .field{min-width:0;display:flex;flex-direction:column;gap:.35rem}
+  .field.full{grid-column:1/-1}
+  .field label{font-weight:800;font-size:.88rem}
+  .field label small{font-weight:400;color:var(--suave)}
+  .field input,.field select,.field textarea{font:inherit;font-size:1rem;color:var(--texto);background:#F5F7F8;border:2px solid var(--linea);border-radius:6px;padding:.7em .8em .6em;width:100%}
+  .field textarea{min-height:90px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--azul);background:#fff}
+  .form .send{margin-top:1.4rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+  .form .send small{color:var(--suave);font-size:.85rem}
+  .form .err{color:#B3261E;font-weight:600;font-size:.9rem;margin:.8rem 0 0;min-height:1.2em}
+
+  .datos{background:var(--azul);color:#fff;padding:clamp(1.5rem,4vw,3rem);display:flex;flex-direction:column;gap:1.4rem}
+  .datos h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:1.9rem;line-height:1;margin:0}
+  .datos dl{margin:0;display:grid;gap:1.1rem}
+  .datos dt{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+  .datos dd{margin:.15rem 0 0;font-weight:600;font-size:1.05rem}
+  .datos dd a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45)}
+  .datos dd a:hover{border-bottom-color:#fff}
+  .datos .big{font-family:var(--mono);font-weight:700;font-size:1.35rem}
+  .map{margin-top:auto;border-radius:6px;overflow:hidden;background:var(--azul-hondo);aspect-ratio:16/10}
+  .map iframe{border:0;width:100%;height:100%;display:block;filter:grayscale(.3)}
+
+  /* ---------- banner de autor ---------- */
+  .autor{background:var(--azul-hondo);color:#fff;padding:clamp(3rem,7vw,5rem) 0}
+  .autor .wrap{display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+  .autor .eyebrow{color:#8FD3A2;margin-bottom:.6rem}
+  .autor h2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(2.2rem,5vw,3.6rem);line-height:.92;margin:0 0 .8rem}
+  .autor p{margin:0;max-width:48ch;color:#D5E3EE}
+  .autor .btn{background:#fff;color:var(--azul-hondo)}
+  .autor .btn:hover{background:#E4EEF6}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--asfalto);color:#AEB8BF;padding:2.5rem 0 6rem;font-size:.92rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:1.5rem 2rem;flex-wrap:wrap;align-items:flex-start}
+  footer .logo-f{background:#fff;border-radius:6px;padding:.5rem .8rem;display:inline-block}
+  footer .logo-f img{height:34px;width:auto}
+  footer p{margin:.3rem 0}
+  footer a{color:#fff}
+  .credit a{color:#8FD3A2}
+
+  /* ---------- WhatsApp flotante ---------- */
+  .wa-float{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--verde);display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);transition:transform .2s}
+  .wa-float:hover{transform:scale(1.06)}
+  .wa-float svg{width:32px;height:32px;fill:#fff}
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1100px){
+    .hero-head{grid-template-columns:1fr}
+  }
+  @media (max-width: 960px){
+    .top nav a:not(.tel){display:none}
+    .hero .lede{max-width:46ch}
+    .serv-list li{grid-template-columns:1fr;gap:.5rem}
+    .serv-list .uses{text-align:left}
+    .cob-grid{grid-template-columns:1fr}
+    .contact-card{grid-template-columns:1fr}
+  }
+  @media (max-width: 720px){
+    .top .wrap{height:62px}
+    .top .logo img{height:36px}
+    .trucks{grid-template-columns:1fr 1fr}
+    .mark.m2 span{top:40px}
+    .scale{padding-bottom:3.6rem}
+    .fields{grid-template-columns:1fr}
+    .reco .btn{width:100%;justify-content:center}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Fletes Osorno, inicio"><img src="img/logo.png" alt="Fletes Osorno" width="500" height="147"></a>
+    <nav aria-label="Principal">
+      <a href="#flota">Flota</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#cobertura">Cobertura</a>
+      <a href="#contacto">Contacto</a>
+      <a class="tel" href="tel:+56967437444"><span>Llámanos</span>+56 9 6743 7444</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- HERO + FLOTA -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-head">
+        <div>
+          <p class="eyebrow">Osorno · Región de Los Lagos</p>
+          <h1>¿Qué hay que<br><em>mover?</em></h1>
+        </div>
+        <div>
+          <p class="lede">Fletes, mudanzas, retiro de escombros y transporte de materiales en Osorno, alrededores y otras regiones. Cuatro camiones, de 1.000 a 5.000&nbsp;kg, con carga y descarga.</p>
+          <div class="ctas">
+            <a class="btn btn-wa" data-wa="Hola Claudio, necesito cotizar un flete." href="https://wa.me/56967437444" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Cotizar por WhatsApp</a>
+            <a class="btn btn-linea" href="tel:+56967437444">Llamar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pick" id="flota">
+        <p class="pick-label" id="pick-label">Elige qué vas a mover y te marcamos el camión que conviene:</p>
+        <div class="chips" role="group" aria-labelledby="pick-label">
+          <button class="chip" type="button" aria-pressed="false" data-load="sueltas">Unos muebles o electrodomésticos</button>
+          <button class="chip" type="button" aria-pressed="false" data-load="mudchica">Mudanza de pieza o depto chico</button>
+          <button class="chip" type="button" aria-pressed="false" data-load="mudcasa">Mudanza de casa</button>
+          <button class="chip" type="button" aria-pressed="false" data-load="escombros">Escombros de una remodelación</button>
+          <button class="chip" type="button" aria-pressed="false" data-load="materiales">Materiales de construcción</button>
+        </div>
+
+        <div class="board">
+          <div class="scale" id="scale">
+            <div class="scale-cap"><span>0 kg</span><span>Capacidad de carga</span></div>
+            <div class="track" aria-hidden="true">
+              <div class="fill" id="fill"></div>
+              <div class="needle" id="needle">~ 0 kg</div>
+              <div class="mark m1" style="left:20%"><span>1.000</span></div>
+              <div class="mark m2" style="left:26%"><span>1.300</span></div>
+              <div class="mark m3" style="left:70%"><span>3.500</span></div>
+              <div class="mark m4" style="left:100%"><span>5.000 kg</span></div>
+            </div>
+          </div>
+
+          <div class="trucks" id="trucks">
+            <button class="truck" type="button" data-i="0">
+              <img src="img/camion2.jpg" alt="Furgón cerrado blanco de 1.000 kg" width="800" height="520" loading="lazy">
+              <span class="kg">1.000<small>KG</small></span>
+              <span class="name">Furgón cerrado</span>
+              <span class="what">Muebles sueltos y mudanzas chicas. La carga va tapada, aunque llueva.</span>
+            </button>
+            <button class="truck" type="button" data-i="1">
+              <img src="img/camion3.jpg" alt="Camioneta blanca con baranda, 1.300 kg" width="800" height="520" loading="lazy">
+              <span class="kg">1.300<small>KG</small></span>
+              <span class="name">Camioneta con baranda</span>
+              <span class="what">Escombros, tierra y cosas voluminosas. Se carga rápido por los costados.</span>
+            </button>
+            <button class="truck" type="button" data-i="2">
+              <img src="img/camion4.jpg" alt="Camión plataforma blanco de 3.500 kg" width="800" height="520" loading="lazy">
+              <span class="kg">3.500<small>KG</small></span>
+              <span class="name">Camión plataforma</span>
+              <span class="what">Materiales de obra: áridos, sacos, madera, fierro.</span>
+            </button>
+            <button class="truck" type="button" data-i="3">
+              <img src="img/camion1.jpg" alt="Camión furgón blanco de 5.000 kg" width="800" height="520" loading="lazy">
+              <span class="kg">5.000<small>KG</small></span>
+              <span class="name">Camión furgón</span>
+              <span class="what">Mudanzas de casa completa y cargas grandes que no se pueden mojar.</span>
+            </button>
+          </div>
+
+          <div class="reco" aria-live="polite">
+            <p id="reco-text">Toca lo que vas a mover arriba, o un camión. Si no sabes cuál te sirve, escríbenos igual y te decimos.</p>
+            <a class="btn btn-wa" id="reco-btn" href="https://wa.me/56967437444" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>Cotizar por WhatsApp</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="servicios" id="servicios">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Servicios</p>
+          <h2>Cargamos, llevamos<br>y descargamos</h2>
+        </div>
+        <p>Dentro de Osorno, en los alrededores y hacia otras regiones. Tú nos dices qué y dónde; nosotros ponemos el camión y las manos.</p>
+      </div>
+      <ul class="serv-list">
+        <li>
+          <h3>Fletes</h3>
+          <p>Traslado de lo que necesites de un punto a otro: una compra grande, un mueble, una entrega para tu negocio.</p>
+          <span class="uses">1.000 – 5.000 kg</span>
+        </li>
+        <li>
+          <h3>Mudanzas</h3>
+          <p>De una pieza a una casa completa, con carga y descarga incluida. En furgón cerrado para que nada se moje.</p>
+          <span class="uses">Furgón 1.000 · 5.000 kg</span>
+        </li>
+        <li>
+          <h3>Retiro de escombros</h3>
+          <p>Restos de obra, tierra y residuos de remodelaciones. Los cargamos y nos los llevamos.</p>
+          <span class="uses">Baranda 1.300 · Plataforma 3.500 kg</span>
+        </li>
+        <li>
+          <h3>Materiales de construcción</h3>
+          <p>Áridos, sacos, madera y fierro, desde el corralón hasta la obra.</p>
+          <span class="uses">Plataforma 3.500 kg</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- COBERTURA -->
+  <section class="cobertura" id="cobertura">
+    <div class="wrap cob-grid">
+      <div>
+        <p class="eyebrow">Cobertura</p>
+        <h2>Osorno, alrededores<br>y regiones</h2>
+        <p>La mayoría de los fletes son dentro de Osorno y las comunas cercanas, pero también viajamos a otras ciudades por la Ruta 5 y más allá.</p>
+        <p>Para un viaje largo, cuéntanos origen, destino y fecha, y te cotizamos el viaje completo.</p>
+      </div>
+      <div class="sign" role="img" aria-label="Cartel de ruta con destinos: Osorno y alrededores, Frutillar 60 km, Puerto Montt 105 km, Valdivia 110 km, Temuco 255 km, Santiago y otras regiones a consultar.">
+        <div class="sign-in">
+          <div class="sign-top">
+            <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3 L29 16 H21 V31 H13 V16 H5 Z" fill="#fff"/></svg>
+            <b>Osorno y alrededores</b>
+            <span class="ruta">RUTA 5</span>
+          </div>
+          <ul>
+            <li><span>Frutillar</span><span>60<small>km</small></span></li>
+            <li><span>Puerto Montt</span><span>105<small>km</small></span></li>
+            <li><span>Valdivia</span><span>110<small>km</small></span></li>
+            <li><span>Temuco</span><span>255<small>km</small></span></li>
+            <li><span>Santiago y otras regiones</span><span>a consultar</span></li>
+          </ul>
+          <p class="foot">Distancias aproximadas por ruta desde Osorno.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contacto" id="contacto">
+    <div class="wrap">
+      <div class="contact-card">
+        <form class="form" id="quote" novalidate>
+          <p class="eyebrow">Cotiza tu flete</p>
+          <h2>Cuéntanos qué y dónde</h2>
+          <p>Completa lo que sepas y se abre WhatsApp con tu mensaje listo para enviar.</p>
+          <div class="fields">
+            <div class="field">
+              <label for="f-nombre">Nombre</label>
+              <input id="f-nombre" name="nombre" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-que">Qué hay que mover</label>
+              <select id="f-que" name="que">
+                <option value="">Elegir…</option>
+                <option>Unos muebles o electrodomésticos</option>
+                <option>Mudanza de pieza o depto chico</option>
+                <option>Mudanza de casa</option>
+                <option>Escombros de una remodelación</option>
+                <option>Materiales de construcción</option>
+                <option>Otra cosa</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-desde">Desde <small>(dirección o comuna)</small></label>
+              <input id="f-desde" name="desde">
+            </div>
+            <div class="field">
+              <label for="f-hasta">Hasta</label>
+              <input id="f-hasta" name="hasta">
+            </div>
+            <div class="field">
+              <label for="f-fecha">Fecha</label>
+              <input id="f-fecha" name="fecha" type="date">
+            </div>
+            <div class="field">
+              <label for="f-tel">Teléfono <small>(opcional)</small></label>
+              <input id="f-tel" name="tel" type="tel" autocomplete="tel">
+            </div>
+            <div class="field full">
+              <label for="f-det">Detalle <small>(opcional: pisos, ascensor, cantidad)</small></label>
+              <textarea id="f-det" name="detalle"></textarea>
+            </div>
+          </div>
+          <div class="send">
+            <button class="btn btn-wa" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Enviar por WhatsApp</button>
+            <small>Respondemos por el mismo chat.</small>
+          </div>
+          <p class="err" id="err" role="alert"></p>
+        </form>
+
+        <aside class="datos" aria-label="Datos de contacto">
+          <h3>Fletes Osorno</h3>
+          <dl>
+            <div><dt>Teléfono y WhatsApp</dt><dd><a class="big" href="tel:+56967437444">+56 9 6743 7444</a></dd></div>
+            <div><dt>Contacto</dt><dd>Claudio Masso del Canto</dd></div>
+            <div><dt>Dirección</dt><dd>Lautaro 204, Osorno</dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:info@fletesosorno.cl">info@fletesosorno.cl</a></dd></div>
+            <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/fletesosornooficial/" target="_blank" rel="noopener">/fletesosornooficial</a></dd></div>
+          </dl>
+          <div class="map">
+            <iframe title="Mapa: Lautaro 204, Osorno" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=Lautaro%20204%2C%20Osorno%2C%20Chile&z=15&output=embed"></iframe>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANNER DE AUTOR -->
+  <section class="autor" aria-labelledby="autor-t">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Diseño web</p>
+        <h2 id="autor-t">Este boceto lo diseñó Teo Cicciari</h2>
+        <p>¿Tienes un negocio y quieres una web así, hecha a medida y pensada para que te escriban? Pide la tuya.</p>
+      </div>
+      <a class="btn" href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Ver referencias y precios</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <span class="logo-f"><img src="img/logo.png" alt="Fletes Osorno" width="500" height="147"></span>
+      <p>Lautaro 204, Osorno · <a href="tel:+56967437444">+56 9 6743 7444</a></p>
+    </div>
+    <div>
+      <p>© <span id="year"></span> Fletes Osorno · <span id="today"></span></p>
+      <p class="credit">Boceto diseñado por Teo Cicciari — <a href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Mirá más referencias y precios</a></p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa="Hola Claudio, necesito cotizar un flete." href="https://wa.me/56967437444" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.4 9.4 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.43-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.23 9.43-9.44 9.43zm8.03-17.46A11.3 11.3 0 0 0 12.04.7C5.78.7.68 5.8.68 12.06c0 2 .52 3.96 1.52 5.68L.58 23.7l6.1-1.6a11.33 11.33 0 0 0 5.36 1.37h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.04-1.18-5.89-3.33-8.04z"/></symbol>
+</svg>
+
+<script>
+(function(){
+  var WA = "https://wa.me/56967437444?text=";
+  var wa = function(msg){ return WA + encodeURIComponent(msg); };
+  document.querySelectorAll("[data-wa]").forEach(function(a){ a.href = wa(a.dataset.wa); });
+
+  /* ---- la flota a escala ---- */
+  var MAX = 5000;
+  var trucks = [
+    {kg:1000, name:"furgón cerrado"},
+    {kg:1300, name:"camioneta con baranda"},
+    {kg:3500, name:"camión plataforma"},
+    {kg:5000, name:"camión furgón"}
+  ];
+  var loads = {
+    sueltas:   {kg:500,  label:"unos muebles o electrodomésticos", why:"Un refri, una lavadora, un sillón o una cama entran en el furgón y van tapados aunque llueva."},
+    mudchica:  {kg:900,  label:"una mudanza de pieza o depto chico", why:"Para una pieza o un departamento de un dormitorio suele alcanzar, con carga cerrada."},
+    mudcasa:   {kg:4000, label:"una mudanza de casa", why:"Una casa completa necesita espacio: el furgón grande la lleva en un viaje y protegida de la lluvia."},
+    escombros: {kg:1200, label:"escombros de una remodelación", why:"La baranda abierta permite cargar sacos y restos rápido. Si es una obra grande, vamos con la plataforma."},
+    materiales:{kg:3000, label:"materiales de construcción", why:"La plataforma lleva áridos, sacos, madera y fierro, y se descarga fácil en la obra."}
+  };
+  var fmt = function(n){ return n.toLocaleString("es-CL"); };
+  var scale = document.getElementById("scale"),
+      fill = document.getElementById("fill"),
+      needle = document.getElementById("needle"),
+      marks = scale.querySelectorAll(".mark"),
+      grid = document.getElementById("trucks"),
+      cards = grid.querySelectorAll(".truck"),
+      chips = document.querySelectorAll(".chip"),
+      recoText = document.getElementById("reco-text"),
+      recoBtn = document.getElementById("reco-btn");
+
+  function show(kg, fitIndex, text, btnLabel, msg){
+    var pct = Math.min(kg / MAX, 1) * 100;
+    fill.style.width = pct + "%";
+    needle.style.left = pct + "%";
+    needle.textContent = "~ " + fmt(kg) + " kg";
+    scale.classList.add("on");
+    marks.forEach(function(m, i){ m.classList.toggle("fit", i === fitIndex); });
+    grid.classList.add("chosen");
+    cards.forEach(function(c, i){
+      c.classList.toggle("is-fit", i === fitIndex);
+      c.setAttribute("aria-pressed", i === fitIndex ? "true" : "false");
+    });
+    recoText.innerHTML = text;
+    recoBtn.querySelector("span").textContent = btnLabel;
+    recoBtn.href = wa(msg);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      var l = loads[chip.dataset.load];
+      chips.forEach(function(c){ c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+      var i = trucks.findIndex(function(t){ return t.kg >= l.kg; });
+      var t = trucks[i];
+      show(l.kg, i,
+        "Para " + l.label + " (unos " + fmt(l.kg) + " kg): <strong>" + t.name + " de " + fmt(t.kg) + " kg</strong>. " + l.why +
+        "<span class=\"note\">Es una estimación: al cotizar te confirmamos el camión.</span>",
+        "Pedir el " + t.name,
+        "Hola Claudio, necesito un flete para " + l.label + ". Vi que conviene el " + t.name + " de " + fmt(t.kg) + " kg. ¿Me cotizas?");
+    });
+  });
+
+  cards.forEach(function(card, i){
+    card.addEventListener("click", function(){
+      var t = trucks[i];
+      chips.forEach(function(c){ c.setAttribute("aria-pressed", "false"); });
+      show(t.kg, i,
+        "<strong>" + t.name.charAt(0).toUpperCase() + t.name.slice(1) + ", hasta " + fmt(t.kg) + " kg.</strong> " + card.querySelector(".what").textContent,
+        "Pedir el " + t.name,
+        "Hola Claudio, quiero cotizar un flete con el " + t.name + " de " + fmt(t.kg) + " kg.");
+    });
+  });
+
+  /* ---- formulario de cotización → WhatsApp ---- */
+  var form = document.getElementById("quote"), err = document.getElementById("err");
+  var hoy = new Date(); hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset());
+  form.fecha.min = hoy.toISOString().slice(0,10);
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var v = function(n){ return form[n].value.trim(); };
+    if(!v("nombre")){ err.textContent = "Escribe tu nombre para enviar la cotización."; form.nombre.focus(); return; }
+    if(!v("que") && !v("detalle")){ err.textContent = "Cuéntanos qué hay que mover: elige una opción o escríbelo en el detalle."; form.que.focus(); return; }
+    err.textContent = "";
+    var lines = ["Hola Claudio, soy " + v("nombre") + ". Quiero cotizar un flete."];
+    if(v("que")) lines.push("Qué: " + v("que"));
+    if(v("desde")) lines.push("Desde: " + v("desde"));
+    if(v("hasta")) lines.push("Hasta: " + v("hasta"));
+    if(v("fecha")){ var p = v("fecha").split("-"); lines.push("Fecha: " + p[2] + "/" + p[1] + "/" + p[0]); }
+    if(v("tel")) lines.push("Teléfono: " + v("tel"));
+    if(v("detalle")) lines.push("Detalle: " + v("detalle"));
+    window.open(wa(lines.join("\n")), "_blank", "noopener");
+  });
+
+  /* ---- footer: fecha dinámica ---- */
+  var now = new Date();
+  document.getElementById("year").textContent = now.getFullYear();
+  document.getElementById("today").textContent = now.toLocaleDateString("es-CL", {day:"numeric", month:"long", year:"numeric"});
+})();
+</script>
+</body>
+</html>
