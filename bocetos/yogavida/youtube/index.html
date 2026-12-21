@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Vista previa en YouTube · yogavida</title>
+<style>
+  :root{
+    --fondo:#ffffff; --tinta:#0f0f0f; --gris:#606060; --caja:#f2f2f2; --link:#065fd4;
+    --monte:#142019; --helecho:#3E5A3A; --luz:#E8B04B; --niebla:#EBEFE7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Roboto, "Segoe UI", Arial, sans-serif;color:var(--tinta);background:var(--fondo);font-size:14px;line-height:1.45}
+  a{color:var(--link);text-decoration:none}
+  button{font:inherit;cursor:pointer}
+  :focus-visible{outline:2px solid var(--link);outline-offset:2px}
+
+  /* Barra de control de la vista previa (no es parte de YouTube) */
+  .control{background:var(--monte);color:#fff;padding:14px 24px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+  .control strong{font-weight:500;letter-spacing:.02em}
+  .control span{color:rgba(255,255,255,.65);font-size:13px}
+  .opciones{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+  .opciones button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 14px;font-size:13px}
+  .opciones button[aria-pressed="true"]{background:var(--luz);border-color:var(--luz);color:var(--monte);font-weight:600}
+
+  .pagina{max-width:1320px;margin:0 auto;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 402px;gap:24px}
+
+  /* Reproductor */
+  .player{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+  .player > img{width:100%;height:100%;display:block;object-fit:cover}
+  .play{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;background:rgba(15,15,15,.8);border-radius:14px}
+  .play::after{content:"";position:absolute;left:28px;top:14px;border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff}
+  .player .dur{right:10px;bottom:10px}
+
+  .hashtags{margin-top:12px;font-size:13px}
+  .hashtags a{margin-right:6px}
+  h1{font-size:20px;font-weight:600;line-height:28px;margin-top:4px}
+
+  .canal{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+  .avatar{width:40px;height:40px;border-radius:50%;background:var(--monte);display:grid;place-items:center;flex:none}
+  .avatar img{width:22px;filter:brightness(0) invert(1)}
+  .canal-txt b{display:block;font-size:16px;font-weight:500}
+  .canal-txt small{color:var(--gris);font-size:12px}
+  .suscribir{background:var(--tinta);color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:500;margin-left:12px}
+  .acciones{margin-left:auto;display:flex;gap:8px}
+  .acciones span{background:var(--caja);border-radius:999px;padding:9px 16px;font-weight:500}
+
+  /* Descripción */
+  .descripcion{background:var(--caja);border-radius:12px;padding:12px;margin-top:12px;cursor:pointer}
+  .descripcion[data-abierta="true"]{cursor:default}
+  .meta{font-weight:500}
+  .texto{white-space:pre-wrap;margin-top:4px}
+  .descripcion[data-abierta="false"] .texto{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .mas{background:none;border:0;font-weight:500;margin-top:4px;padding:0}
+  .descripcion[data-abierta="true"] .mas{margin-top:16px}
+
+  /* Capítulos en carrusel, como los muestra YouTube */
+  .capitulos{margin-top:20px;display:none}
+  .descripcion[data-abierta="true"] .capitulos{display:block}
+  .capitulos h2{font-size:16px;font-weight:600;margin-bottom:10px}
+  .cap-lista{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+  .cap{flex:0 0 168px;background:#fff;border-radius:8px;overflow:hidden;text-align:left;border:0;padding:0}
+  .cap img{width:168px;aspect-ratio:16/9;object-fit:cover;display:block;background:#ddd}
+  .cap b{display:block;font-weight:500;font-size:13px;padding:8px 8px 2px;line-height:1.3}
+  .cap small{display:block;color:var(--link);font-size:12px;padding:0 8px 8px}
+
+  /* Columna derecha: cómo se ve la miniatura en otros lugares */
+  .lateral h2{font-size:15px;font-weight:600;margin-bottom:4px}
+  .lateral > p{color:var(--gris);font-size:12px;margin-bottom:14px}
+  .item{display:flex;gap:8px;margin-bottom:10px}
+  .mini{position:relative;flex:none;border-radius:8px;overflow:hidden;background:#ddd}
+  .mini img{display:block;width:100%;height:100%;object-fit:cover}
+  .dur{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.8);color:#fff;font-size:12px;font-weight:500;padding:1px 4px;border-radius:4px}
+  .item .mini{width:168px;height:94px}
+  .item b{font-size:14px;font-weight:500;line-height:20px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .item small{display:block;color:var(--gris);font-size:12px;margin-top:4px}
+  .item.relleno .mini{background:#e5e5e5}
+  .item.relleno b,.item.relleno small{background:#eee;color:transparent;border-radius:4px}
+  .inicio{margin-top:26px}
+  .inicio .mini{width:100%;aspect-ratio:16/9;border-radius:12px}
+  .inicio-txt{display:flex;gap:12px;margin-top:12px}
+  .inicio-txt b{font-size:16px;font-weight:500;line-height:22px}
+  .inicio-txt small{display:block;color:var(--gris);font-size:13px;margin-top:4px}
+  .celu{margin-top:26px;width:180px}
+  .celu .mini{width:180px;aspect-ratio:16/9}
+  .celu b{font-size:12px;line-height:16px;display:block;margin-top:6px}
+
+  /* Banner de autor */
+  .autor{background:var(--helecho);color:#fff;text-align:center;padding:56px 24px;margin-top:40px}
+  .autor .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#F3D894;font-weight:600}
+  .autor h2{font-family:Georgia, serif;font-weight:400;font-size:28px;margin:10px 0 10px}
+  .autor p{color:rgba(255,255,255,.8);max-width:52ch;margin:0 auto 22px}
+  .autor a{display:inline-block;background:var(--luz);color:var(--monte);font-weight:600;padding:12px 22px;border-radius:999px}
+  footer{background:var(--monte);color:rgba(255,255,255,.65);padding:20px 24px;font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+  footer a{color:var(--luz)}
+
+  @media (max-width:1000px){
+    .pagina{grid-template-columns:minmax(0,1fr);padding:16px}
+    .cap{flex-basis:150px} .cap img{width:150px}
+    .acciones{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="control">
+  <strong>Vista previa en YouTube</strong>
+  <span>Así se vería el video subido al canal (el video completo te lo mando por WhatsApp). Elegí la miniatura:</span>
+  <div class="opciones" role="group" aria-label="Miniatura">
+    <button data-mini="miniatura-opcion-paloma.jpg" aria-pressed="true">Paloma</button>
+    <button data-mini="miniatura-opcion-sonrisa.jpg" aria-pressed="false">Sonrisa</button>
+    <button data-mini="miniatura-opcion-bebe-feliz.jpg" aria-pressed="false">Bebé feliz</button>
+  </div>
+</div>
+
+<main class="pagina">
+  <section>
+    <div class="player">
+      <img id="portada" class="thumb" src="miniatura-opcion-paloma.jpg" alt="Miniatura del video">
+      <span class="dur">8:50</span>
+    </div>
+    <p class="hashtags"><a href="#">#yoga</a><a href="#">#meditación</a><a href="#">#yogaencasa</a></p>
+    <h1 id="titulo">Yoga para antes de meditar: columna, hombros y caderas | yogavida</h1>
+
+    <div class="canal">
+      <div class="avatar"><img src="../img/logo-espiral.png" alt=""></div>
+      <div class="canal-txt"><b>yogavida</b><small>Canal de Naty Blandini</small></div>
+      <button class="suscribir" type="button">Suscribirse</button>
+      <div class="acciones" aria-hidden="true"><span>👍 Me gusta</span><span>Compartir</span></div>
+    </div>
+
+    <div class="descripcion" id="desc" data-abierta="false">
+      <p class="meta">Vista previa · todavía no publicado</p>
+      <div class="texto" id="texto"></div>
+      <div class="capitulos">
+        <h2>Capítulos</h2>
+        <div class="cap-lista" id="caps"></div>
+      </div>
+      <button class="mas" id="mas" type="button">...más</button>
+    </div>
+  </section>
+
+  <aside class="lateral">
+    <h2>Cómo se ve la miniatura</h2>
+    <p>En "Videos sugeridos", al lado de otros videos:</p>
+    <div class="item relleno"><div class="mini"></div><div><b>Otro video sugerido de ejemplo con título largo</b><small>Otro canal</small></div></div>
+    <div class="item">
+      <div class="mini"><img class="thumb" src="miniatura-opcion-paloma.jpg" alt=""><span class="dur">8:50</span></div>
+      <div><b class="t-corto"></b><small>yogavida<br>Nuevo</small></div>
+    </div>
+    <div class="item relleno"><div class="mini"></div><div><b>Otro video sugerido de ejemplo con título largo</b><small>Otro canal</small></div></div>
+
+    <div class="inicio">
+      <p style="color:var(--gris);font-size:12px;margin-bottom:8px">En la página de inicio:</p>
+      <div class="mini"><img class="thumb" src="miniatura-opcion-paloma.jpg" alt=""><span class="dur">8:50</span></div>
+      <div class="inicio-txt">
+        <div class="avatar"><img src="../img/logo-espiral.png" alt=""></div>
+        <div><b class="t-corto"></b><small>yogavida · Nuevo</small></div>
+      </div>
+    </div>
+
+    <div class="celu">
+      <p style="color:var(--gris);font-size:12px;margin-bottom:8px">Chiquita, como en el celular:</p>
+      <div class="mini"><img class="thumb" src="miniatura-opcion-paloma.jpg" alt=""><span class="dur">8:50</span></div>
+      <b class="t-corto"></b>
+    </div>
+  </aside>
+</main>
+
+<section class="autor">
+  <p class="eyebrow">Diseño web</p>
+  <h2>Este boceto lo diseñó Teo Cicciari</h2>
+  <p>¿Tenés un proyecto y querés que tu web y tus videos hablen con la misma voz? Pedí el tuyo.</p>
+  <a href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Ver referencias y precios</a>
+</section>
+<footer>
+  <span>© <span id="anio"></span> yogavida · vista previa del <span id="fecha"></span></span>
+  <span>Boceto diseñado por Teo Cicciari — <a href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Mirá más referencias y precios</a></span>
+</footer>
+
+<script>
+  const DESCRIPCION = `Para meditar, primero conviene mover el cuerpo. Las posturas ayudan a aflojar, a liberar tensiones y a dejar el cuerpo más abierto y dispuesto para la meditación.
+
+En esta práctica de yoga tradicional, Naty Blandini muestra movimientos de columna, cómo abrir los hombros sin cargar el cuello, el perro boca abajo, la cobra, la paloma y el bebé feliz. Da indicaciones simples y precisas para practicar en casa.
+
+🧘 Practicá con yogavida
+Clases presenciales en El Bolsón y Lago Puelo, y clases online en vivo los jueves a las 10 hs (hora de Argentina).
+Inscripciones por WhatsApp: +54 9 2944 62-5201
+Instagram: @yogavida.comarca
+Web: yogavida.com.ar
+
+Capítulos
+0:00 Por qué mover el cuerpo antes de meditar
+0:37 Movilidad de columna
+1:32 Abrir los hombros: rotación externa
+2:28 Flexibilizar la columna
+3:06 Adho Mukha Svanasana (perro boca abajo)
+4:14 Bhujangasana + Adho Mukha
+4:55 Eka Pada Rajakapotasana (paloma)
+5:48 Paloma acostada
+6:06 Torsión acostada
+6:29 Ananda Balasana (bebé feliz)
+6:46 Un perro boca abajo saludable
+8:35 Practicá con yogavida
+
+#yoga #meditación #yogaencasa`;
+
+  const seg = t => t.split(':').reduce((a, n) => a * 60 + Number(n), 0);
+  const ir = () => {};
+
+  // Texto de la descripción, con tiempos, hashtags y links como los marca YouTube
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  document.getElementById('texto').innerHTML = esc(DESCRIPCION)
+    .replace(/^(\d+:\d\d)/gm, '<a href="#" data-t="$1">$1</a>')
+    .replace(/(#[\wáéíóúñ]+)/g, '<a href="#">$1</a>')
+    .replace(/(yogavida\.com\.ar)/g, '<a href="#">$1</a>')
+    .replace(/(@yogavida\.comarca)/g, '<a href="#">$1</a>');
+  document.querySelectorAll('[data-t]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); ir(a.dataset.t); }));
+
+  // Capítulos con su cuadro del video
+  const caps = [...DESCRIPCION.matchAll(/^(\d+:\d\d) (.+)$/gm)];
+  const lista = document.getElementById('caps');
+  caps.forEach(([, t, nombre], k) => {
+    const b = document.createElement('button');
+    b.className = 'cap'; b.type = 'button';
+    b.innerHTML = `<img src="preview-capitulos/cap-${String(k).padStart(2,'0')}.jpg" alt=""><b>${esc(nombre)}</b><small>${t}</small>`;
+    b.addEventListener('click', e => { e.stopPropagation(); ir(t); });
+    lista.appendChild(b);
+  });
+
+  // Abrir y cerrar la descripción
+  const desc = document.getElementById('desc');
+  const mas = document.getElementById('mas');
+  const abrir = v => {
+    desc.dataset.abierta = v; mas.textContent = v ? 'Mostrar menos' : '...más';
+  };
+  desc.addEventListener('click', e => { if (desc.dataset.abierta === 'false' && !e.target.closest('a')) abrir(true); });
+  mas.addEventListener('click', e => { e.stopPropagation(); abrir(desc.dataset.abierta === 'false'); });
+
+  if (location.hash === '#abierta') abrir(true);
+
+  // Título en las tarjetas
+  document.querySelectorAll('.t-corto').forEach(el => el.textContent = document.getElementById('titulo').textContent);
+
+  // Selector de miniatura
+  document.querySelectorAll('[data-mini]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-mini]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    document.querySelectorAll('.thumb').forEach(img => img.src = b.dataset.mini);
+  }));
+
+  // Fecha dinámica
+  const hoy = new Date();
+  document.getElementById('anio').textContent = hoy.getFullYear();
+  document.getElementById('fecha').textContent = hoy.toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' });
+</script>
+</body>
+</html>
