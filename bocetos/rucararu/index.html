@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabañas Rucararu · Puyehue, a 5 minutos de Entre Lagos</title>
+<meta name="description" content="Cabañas de madera para 4 o 6 personas en la Ruta 215, km 42, comuna de Puyehue. Terreno grande con pasto, árboles y piscina, a 5 minutos de Entre Lagos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M6 30 32 8l26 22v26H6z' fill='%23A3262A'/%3E%3Crect x='26' y='36' width='12' height='20' fill='%23E9B824'/%3E%3Crect x='12' y='34' width='10' height='10' fill='%23E9B824'/%3E%3Crect x='42' y='34' width='10' height='10' fill='%23E9B824'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rojo:#A3262A;      /* rojo tinglado */
+  --rojo-o:#7E1A1E;
+  --amarillo:#E9B824;  /* amarillo tinglado */
+  --amarillo-o:#C99712;
+  --madera:#6B3018;    /* madera lustrada */
+  --madera-o:#3B1A0E;
+  --pasto:#4F7D2B;
+  --cielo:#E4ECEF;     /* cielo nublado del sur */
+  --tinta:#22160F;
+  --display:"Zilla Slab", Georgia, serif;
+  --body:"Libre Franklin", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--tinta);background:var(--cielo);line-height:1.6;font-size:1.02rem;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amarillo);outline-offset:3px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.05;letter-spacing:-.01em}
+.eyebrow{font-family:var(--body);font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+
+/* ---- Texturas: tinglado (exterior, horizontal) y machimbre (interior, vertical) ---- */
+.tinglado-rojo{
+  background-color:var(--rojo);
+  background-image:repeating-linear-gradient(180deg,
+    rgba(255,255,255,.05) 0 2px, transparent 2px 30px,
+    rgba(0,0,0,.22) 30px 32px, rgba(0,0,0,.08) 32px 34px);
+}
+.tinglado-amarillo{
+  background-color:var(--amarillo);
+  background-image:repeating-linear-gradient(180deg,
+    rgba(255,255,255,.12) 0 2px, transparent 2px 30px,
+    rgba(90,50,0,.22) 30px 32px, rgba(90,50,0,.08) 32px 34px);
+}
+.machimbre{
+  background-color:var(--madera-o);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.35) 0 2px, transparent 2px 92px),
+    repeating-linear-gradient(90deg, rgba(255,190,140,.05) 0 30px, transparent 30px 61px, rgba(255,190,140,.03) 61px 92px),
+    linear-gradient(180deg,#4a2111,#2f140a);
+}
+
+/* ---- Ventanas: el marco de las cabañas como marco de las fotos ---- */
+.ventana{position:relative;border:12px solid var(--marco,var(--amarillo));background:var(--marco,var(--amarillo));box-shadow:0 2px 0 rgba(0,0,0,.15), 0 18px 40px -18px rgba(0,0,0,.55)}
+.ventana img{width:100%;height:100%;object-fit:cover}
+.ventana--cruz::before,.ventana--cruz::after{content:"";position:absolute;background:var(--marco,var(--amarillo));z-index:1;pointer-events:none}
+.ventana--cruz::before{left:50%;top:0;bottom:0;width:8px;transform:translateX(-50%)}
+.ventana--cruz::after{top:50%;left:0;right:0;height:8px;transform:translateY(-50%)}
+.ventana--roja{--marco:var(--rojo)}
+.ventana--madera{--marco:#8a4422}
+
+/* ---- Nav ---- */
+.nav{position:sticky;top:0;z-index:50;background:var(--rojo-o);color:#fff;border-bottom:3px solid var(--amarillo)}
+.nav__in{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.marca{display:flex;align-items:baseline;gap:.6rem;text-decoration:none}
+.marca b{font-family:var(--display);font-size:1.5rem;font-weight:700;color:var(--amarillo);letter-spacing:.01em}
+.marca span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+@media(max-width:420px){.marca span{display:none}}
+.nav__links{display:none;gap:1.6rem;font-size:.92rem}
+.nav__links a{text-decoration:none;opacity:.88}
+.nav__links a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-family:var(--body);font-weight:600;font-size:.95rem;text-decoration:none;border:0;cursor:pointer;padding:.85rem 1.4rem;border-radius:3px;transition:transform .15s, background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn--amarillo{background:var(--amarillo);color:var(--tinta)}
+.btn--amarillo:hover{background:#f5c93c}
+.btn--rojo{background:var(--rojo);color:#fff}
+.btn--rojo:hover{background:var(--rojo-o)}
+.btn--chico{padding:.55rem 1rem;font-size:.85rem}
+@media(min-width:860px){.nav__links{display:flex}}
+
+/* ---- Hero ---- */
+.hero{color:#fff;padding:clamp(2.5rem,7vw,5.5rem) 0 0;overflow:hidden}
+.hero__in{display:grid;gap:2.4rem;align-items:end}
+.hero .eyebrow{color:var(--amarillo)}
+.hero h1{font-size:clamp(2.5rem,8.5vw,4.8rem);margin:.9rem 0 1.1rem;color:#fff}
+.hero h1 em{font-style:normal;color:var(--amarillo)}
+.hero__txt p{font-size:1.1rem;max-width:30rem;color:rgba(255,255,255,.9)}
+.hero__acc{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.hero__acc .btn--linea{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.hero__ventana{aspect-ratio:4/3.3;margin-bottom:-1px}
+.hero__base{height:22px;background:var(--pasto);box-shadow:inset 0 6px 0 rgba(0,0,0,.18)}
+.hero__datos{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:1.4rem;font-size:.9rem;color:rgba(255,255,255,.85)}
+.hero__datos span::before{content:"";display:inline-block;width:8px;height:8px;background:var(--amarillo);margin-right:.5rem;vertical-align:middle}
+@media(min-width:900px){
+  .hero__in{grid-template-columns:1.05fr 1fr;gap:3.5rem}
+  .hero__txt{padding-bottom:4.5rem}
+  .hero__ventana{border-width:16px}
+}
+
+/* ---- Cabañas (capacidades) ---- */
+.seccion{padding:clamp(3.5rem,8vw,6rem) 0}
+.cabecera{max-width:40rem;margin-bottom:2.4rem}
+.cabecera h2{font-size:clamp(2rem,5.5vw,3.2rem);margin:.6rem 0 .8rem}
+.cabecera .eyebrow{color:var(--rojo)}
+.cabanas{display:grid;gap:1.6rem}
+.cabana{background:#fff;display:grid;grid-template-rows:auto 1fr}
+.cabana__foto{aspect-ratio:4/3;overflow:hidden;position:relative}
+.cabana__foto img{width:100%;height:100%;object-fit:cover}
+.placa{position:absolute;left:1rem;bottom:1rem;background:var(--amarillo);color:var(--tinta);font-family:var(--display);font-weight:700;padding:.45rem .85rem .35rem;border:3px solid var(--tinta);line-height:1}
+.placa small{display:block;font-family:var(--body);font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.2rem}
+.placa b{font-size:1.9rem}
+.cabana--roja .placa{background:var(--rojo);color:#fff;border-color:var(--amarillo)}
+.cabana__txt{padding:1.4rem 1.4rem 1.6rem}
+.cabana__txt h3{font-size:1.6rem;margin-bottom:.5rem}
+.cabana__txt p{color:#4a3d33}
+.cabana__txt .btn{margin-top:1.1rem}
+.incluye{margin-top:2.4rem;display:grid;gap:.9rem 2rem;list-style:none;padding:1.6rem;border-top:4px solid var(--rojo);background:#fff}
+.incluye li{display:flex;gap:.7rem;align-items:baseline}
+.incluye li::before{content:"";flex:none;width:10px;height:10px;background:var(--rojo);transform:translateY(-1px)}
+@media(min-width:760px){.cabanas{grid-template-columns:1fr 1fr}.incluye{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.incluye{grid-template-columns:repeat(3,1fr)}}
+
+/* ---- Adentro (machimbre) ---- */
+.adentro{color:#f6e9dc}
+.adentro .cabecera .eyebrow{color:var(--amarillo)}
+.adentro .cabecera p{color:rgba(246,233,220,.82)}
+.galeria{display:grid;gap:1.1rem;grid-template-columns:1fr 1fr}
+.galeria figure{margin:0}
+.galeria .ventana{aspect-ratio:4/3;border-width:9px}
+.galeria figcaption{font-size:.85rem;color:rgba(246,233,220,.75);margin-top:.55rem}
+.galeria .g-ancho{grid-column:1/-1}
+.galeria .g-ancho .ventana{aspect-ratio:16/10}
+@media(min-width:860px){
+  .galeria{grid-template-columns:repeat(6,1fr);gap:1.4rem}
+  .galeria .g-ancho{grid-column:span 4;grid-row:span 2}
+  .galeria .g-ancho .ventana{aspect-ratio:auto;height:calc(100% - 2rem)}
+  .galeria .g-2{grid-column:span 2}
+  .galeria .g-3{grid-column:span 3}
+  .galeria .g-3 .ventana{aspect-ratio:16/10}
+}
+
+/* ---- El terreno ---- */
+.terreno__in{display:grid;gap:2.4rem;align-items:center}
+.terreno__fotos{display:grid;grid-template-columns:1.2fr 1fr;gap:1rem;align-items:end}
+.terreno__fotos .ventana:first-child{aspect-ratio:3/4}
+.terreno__fotos .ventana:last-child{aspect-ratio:1}
+.terreno__txt h2{font-size:clamp(2rem,5.5vw,3.2rem);margin:.6rem 0 1rem}
+.terreno__txt .eyebrow{color:var(--pasto)}
+.terreno__txt p+p{margin-top:.9rem}
+.resenas{display:grid;gap:1.2rem;margin-top:3.5rem}
+.resena{background:#fff;padding:1.5rem 1.5rem 1.3rem;border-left:6px solid var(--amarillo);position:relative}
+.resena p{font-family:var(--display);font-size:1.22rem;font-weight:500;line-height:1.35;color:var(--tinta)}
+.resena footer{margin-top:.9rem;font-size:.82rem;color:#6b5d52}
+.resenas__fuente{font-size:.82rem;color:#6b5d52;margin-top:.4rem}
+@media(min-width:900px){.terreno__in{grid-template-columns:1fr 1fr;gap:4rem}.resenas{grid-template-columns:repeat(3,1fr)}}
+
+/* ---- Cómo llegar ---- */
+.llegar{background:var(--pasto);color:#fff}
+.llegar__in{display:grid;gap:2.2rem;align-items:center}
+.llegar h2{font-size:clamp(2rem,5.5vw,3rem);margin:.6rem 0 1rem}
+.llegar .eyebrow{color:var(--amarillo)}
+.llegar p{color:rgba(255,255,255,.9);max-width:32rem}
+.llegar .btn{margin-top:1.4rem}
+.hito{justify-self:center;width:170px;background:#f4f4f0;color:var(--tinta);border-radius:70px 70px 6px 6px;padding:1.6rem 1rem 1.3rem;text-align:center;box-shadow:0 20px 40px -20px rgba(0,0,0,.6);border:3px solid #1d1d1d}
+.hito__ruta{display:block;font-family:var(--display);font-weight:700;font-size:1.05rem;background:#1d1d1d;color:#fff;margin:0 -.2rem .8rem;padding:.25rem 0}
+.hito__km{display:block;font-family:var(--display);font-weight:700;font-size:4.2rem;line-height:1}
+.hito small{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;margin-top:.3rem}
+.hito__poste{display:block;width:48px;height:56px;margin:1.2rem auto -1.3rem;background:repeating-linear-gradient(180deg,#f4f4f0 0 14px,#1d1d1d 14px 28px)}
+@media(min-width:860px){.llegar__in{grid-template-columns:1.4fr 1fr}}
+
+/* ---- Reserva ---- */
+.reserva__in{display:grid;gap:2.2rem;align-items:start}
+.reserva h2{font-size:clamp(2rem,5.5vw,3.2rem);margin:.6rem 0 1rem}
+.reserva .eyebrow{color:var(--rojo-o)}
+.reserva__txt p{max-width:28rem}
+.reserva__contacto{margin-top:1.6rem;display:grid;gap:.4rem;font-weight:500}
+.reserva__contacto a{text-decoration:none;border-bottom:2px solid var(--rojo)}
+.form{background:#fff;padding:clamp(1.4rem,4vw,2.2rem);border:4px solid var(--rojo);display:grid;gap:1.1rem;box-shadow:0 24px 50px -28px rgba(60,20,0,.6)}
+.form__fila{display:grid;gap:1.1rem}
+.campo{display:grid;gap:.35rem}
+.campo label{font-size:.82rem;font-weight:600;letter-spacing:.04em}
+.campo input,.campo select{font:inherit;font-size:1rem;padding:.8rem .85rem;border:2px solid #cdbfb2;border-radius:3px;background:#fffdf9;color:var(--tinta);width:100%}
+.campo input:focus,.campo select:focus{outline:none;border-color:var(--rojo);box-shadow:0 0 0 3px rgba(163,38,42,.18)}
+.form .btn{width:100%;font-size:1.02rem;padding:1rem}
+.form__nota{font-size:.82rem;color:#6b5d52;text-align:center}
+.form__error{display:none;font-size:.88rem;color:var(--rojo-o);font-weight:600}
+.form__error.si{display:block}
+@media(min-width:560px){.form__fila{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.reserva__in{grid-template-columns:.9fr 1.1fr;gap:4rem}}
+
+/* ---- Autor ---- */
+.autor{color:#f6e9dc;padding:clamp(3.5rem,7vw,5rem) 0}
+.autor__in{display:grid;gap:1.6rem;align-items:center}
+.autor .eyebrow{color:var(--amarillo)}
+.autor h2{font-size:clamp(1.9rem,4.5vw,2.8rem);margin:.6rem 0 .8rem;color:#fff}
+.autor p{color:rgba(246,233,220,.82);max-width:34rem}
+@media(min-width:860px){.autor__in{grid-template-columns:1fr auto;gap:3rem}}
+
+/* ---- Footer ---- */
+.pie{background:#1c130d;color:rgba(255,255,255,.75);padding:3rem 0 2rem;font-size:.9rem}
+.pie__in{display:grid;gap:1.8rem}
+.pie .marca b{font-size:1.7rem}
+.pie h3{font-family:var(--body);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amarillo);margin-bottom:.6rem;font-weight:600}
+.pie a{text-decoration:none}
+.pie a:hover{text-decoration:underline}
+.pie__base{margin-top:2.4rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;justify-content:space-between;font-size:.82rem}
+.pie__base a{color:var(--amarillo)}
+@media(min-width:760px){.pie__in{grid-template-columns:1.3fr 1fr 1fr}}
+
+/* ---- WhatsApp flotante ---- */
+.wa{position:fixed;right:1rem;bottom:1rem;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.5)}
+.wa svg{width:30px;height:30px;fill:#fff}
+
+/* ---- Entrada suave ---- */
+.aparece{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease}
+.aparece.visto{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.aparece{opacity:1;transform:none;transition:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="marca" href="#inicio"><b>Rucararu</b><span>Cabañas · Puyehue</span></a>
+    <nav class="nav__links" aria-label="Secciones">
+      <a href="#cabanas">Cabañas</a>
+      <a href="#adentro">Adentro</a>
+      <a href="#terreno">El terreno</a>
+      <a href="#llegar">Cómo llegar</a>
+    </nav>
+    <a class="btn btn--amarillo btn--chico" href="#reserva">Reservar</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- HERO: la pared roja de la cabaña, con su ventana -->
+  <section class="hero tinglado-rojo">
+    <div class="wrap hero__in">
+      <div class="hero__txt">
+        <p class="eyebrow">Ruta 215 · km 42 · Comuna de Puyehue</p>
+        <h1>Cabañas de madera a <em>5 minutos</em> de Entre Lagos</h1>
+        <p>Para 4 o 6 personas, separadas una de otra en un terreno grande con pasto, árboles y piscina.</p>
+        <div class="hero__acc">
+          <a class="btn btn--amarillo" href="#reserva">Consultar fechas</a>
+          <a class="btn btn--linea" href="#adentro">Ver las cabañas por dentro</a>
+        </div>
+        <div class="hero__datos">
+          <span>Cocina completa</span><span>Estufa a leña</span><span>Estacionamiento en el predio</span>
+        </div>
+      </div>
+      <div class="ventana ventana--cruz hero__ventana">
+        <img src="img/exterior-amarillas-hd.jpg" alt="Cabañas Rucararu pintadas de amarillo con marcos rojos, sobre el pasto y entre árboles" width="1232" height="1232" fetchpriority="high">
+      </div>
+    </div>
+    <div class="hero__base" aria-hidden="true"></div>
+  </section>
+
+  <!-- CABAÑAS -->
+  <section class="seccion" id="cabanas">
+    <div class="wrap">
+      <div class="cabecera aparece">
+        <p class="eyebrow">Las cabañas</p>
+        <h2>Dos tamaños, el mismo sur</h2>
+        <p>Cada cabaña es una casa completa: cocina, living comedor, dormitorios con ropa de cama y baño privado. Elige la que calce con tu grupo.</p>
+      </div>
+      <div class="cabanas">
+        <article class="cabana aparece">
+          <div class="cabana__foto">
+            <img src="img/exterior-amarillas.webp" alt="Cabañas amarillas de Rucararu" loading="lazy" width="1024" height="768">
+            <div class="placa"><small>Cabaña para</small><b>4</b></div>
+          </div>
+          <div class="cabana__txt">
+            <h3>Para 4 personas</h3>
+            <p>Para una pareja con hijos o dos parejas amigas que quieren su propia casa por unos días.</p>
+            <a class="btn btn--rojo btn--chico" href="#reserva" data-cabana="Cabaña para 4 personas">Consultar esta cabaña</a>
+          </div>
+        </article>
+        <article class="cabana cabana--roja aparece">
+          <div class="cabana__foto">
+            <img src="img/cabana-roja.webp" alt="Cabaña roja con marcos amarillos y terraza de madera" loading="lazy" width="1024" height="768">
+            <div class="placa"><small>Cabaña para</small><b>6</b></div>
+          </div>
+          <div class="cabana__txt">
+            <h3>Para 6 personas</h3>
+            <p>Para la familia completa o un grupo de amigos, con espacio para que cada uno tenga su cama.</p>
+            <a class="btn btn--rojo btn--chico" href="#reserva" data-cabana="Cabaña para 6 personas">Consultar esta cabaña</a>
+          </div>
+        </article>
+      </div>
+      <ul class="incluye aparece" aria-label="Qué tiene cada cabaña">
+        <li>Cocina completa con refrigerador</li>
+        <li>Living comedor con estufa a leña</li>
+        <li>Dormitorios con ropa de cama</li>
+        <li>Baño privado</li>
+        <li>Piscina en el terreno</li>
+        <li>Estacionamiento dentro del predio</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ADENTRO: paredes de machimbre -->
+  <section class="seccion adentro machimbre" id="adentro">
+    <div class="wrap">
+      <div class="cabecera aparece">
+        <p class="eyebrow">Por dentro</p>
+        <h2>Madera, leña y ventanas al verde</h2>
+        <p>Paredes y pisos de madera, ventanas grandes y una estufa a leña para las tardes de lluvia.</p>
+      </div>
+      <div class="galeria">
+        <figure class="g-ancho aparece">
+          <div class="ventana ventana--madera"><img src="img/living-estufa.webp" alt="Living con estufa a leña, sillones de madera y puerta abierta al pasto" loading="lazy" width="1024" height="768"></div>
+          <figcaption>El living, con la estufa a leña y la puerta al pasto.</figcaption>
+        </figure>
+        <figure class="g-2 aparece">
+          <div class="ventana ventana--madera"><img src="img/living-ventanas.webp" alt="Living comedor con mesa de madera y ventanas grandes" loading="lazy" width="1024" height="768"></div>
+          <figcaption>Living comedor.</figcaption>
+        </figure>
+        <figure class="g-2 aparece">
+          <div class="ventana ventana--madera"><img src="img/cocina.webp" alt="Cocina con cocina a gas, calefont y refrigerador" loading="lazy" width="1024" height="768"></div>
+          <figcaption>Cocina completa.</figcaption>
+        </figure>
+        <figure class="g-3 aparece">
+          <div class="ventana ventana--madera"><img src="img/dormitorio-matrimonial.webp" alt="Dormitorio con cama de dos plazas" loading="lazy" width="1024" height="768"></div>
+          <figcaption>Dormitorio matrimonial.</figcaption>
+        </figure>
+        <figure class="g-3 aparece">
+          <div class="ventana ventana--madera"><img src="img/dormitorio-camas.webp" alt="Dormitorio con camas de una plaza y camas nido" loading="lazy" width="1024" height="768"></div>
+          <figcaption>Dormitorio con camas de una plaza.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- EL TERRENO -->
+  <section class="seccion" id="terreno">
+    <div class="wrap">
+      <div class="terreno__in">
+        <div class="terreno__fotos aparece">
+          <div class="ventana ventana--roja"><img src="img/comedor-ventana.jpg" alt="Mesa de madera junto a un ventanal que mira al pasto, los árboles y otra cabaña" loading="lazy" width="1180" height="890"></div>
+          <div class="ventana"><img src="img/piscina.jpg" alt="Piscina del complejo con el campo de fondo" loading="lazy" width="720" height="810"></div>
+        </div>
+        <div class="terreno__txt aparece">
+          <p class="eyebrow">El terreno</p>
+          <h2>Cada cabaña con su espacio</h2>
+          <p>Las cabañas están repartidas en un terreno grande, con pasto y árboles, y separadas una de otra: los niños corren, los grandes descansan y nadie escucha al vecino.</p>
+          <p>En verano está la piscina; el auto queda estacionado dentro del predio.</p>
+        </div>
+      </div>
+
+      <div class="resenas">
+        <blockquote class="resena aparece">
+          <p>“Las cabañas están alejadas una de otra, lo cual a nosotros nos gustó mucho ya que da bastante privacidad.”</p>
+          <footer>Pony P. · octubre 2023</footer>
+        </blockquote>
+        <blockquote class="resena aparece">
+          <p>“La cabaña nos encantó, súper cómoda, dormitorios y camas cómodas, amplio lugar y muy tranquilo.”</p>
+          <footer>Katherinne V. · octubre 2025</footer>
+        </blockquote>
+        <blockquote class="resena aparece">
+          <p>“Excelente servicio, cabañas limpias, ordenadas, grato el ambiente y el sector.”</p>
+          <footer>Minerva R. · octubre 2022</footer>
+        </blockquote>
+      </div>
+      <p class="resenas__fuente">Reseñas de huéspedes en Google.</p>
+    </div>
+  </section>
+
+  <!-- CÓMO LLEGAR -->
+  <section class="seccion llegar" id="llegar">
+    <div class="wrap llegar__in">
+      <div class="aparece">
+        <p class="eyebrow">Cómo llegar</p>
+        <h2>Ruta 215, kilómetro 42</h2>
+        <p>Sobre el camino de Osorno a Entre Lagos, en la comuna de Puyehue, región de Los Lagos. Desde las cabañas estás a 5 minutos del pueblo de Entre Lagos.</p>
+        <a class="btn btn--amarillo" href="https://www.google.com/maps/search/?api=1&query=-40.7290573,-72.4567260" target="_blank" rel="noopener">Abrir en Google Maps</a>
+      </div>
+      <div class="hito aparece" aria-hidden="true">
+        <span class="hito__ruta">RUTA 215</span>
+        <span class="hito__km">42</span>
+        <small>kilómetro</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVA: pared amarilla -->
+  <section class="seccion reserva tinglado-amarillo" id="reserva">
+    <div class="wrap reserva__in">
+      <div class="reserva__txt aparece">
+        <p class="eyebrow">Reservas</p>
+        <h2>¿Qué fechas tienes en mente?</h2>
+        <p>Completa los datos y se abre WhatsApp con tu consulta lista para enviar. Te respondemos con disponibilidad y precio.</p>
+        <div class="reserva__contacto">
+          <a href="tel:+56991994784">+56 9 9199 4784</a>
+          <a href="mailto:silvia.villanueva.ojeda@gmail.com">silvia.villanueva.ojeda@gmail.com</a>
+        </div>
+      </div>
+      <form class="form aparece" id="form-reserva" novalidate>
+        <div class="campo">
+          <label for="f-nombre">Nombre</label>
+          <input id="f-nombre" name="nombre" type="text" autocomplete="name" required placeholder="Tu nombre">
+        </div>
+        <div class="form__fila">
+          <div class="campo">
+            <label for="f-cabana">Cabaña</label>
+            <select id="f-cabana" name="cabana">
+              <option>Cabaña para 4 personas</option>
+              <option>Cabaña para 6 personas</option>
+              <option>No sé, recomiéndenme</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="f-personas">Cantidad de personas</label>
+            <select id="f-personas" name="personas" required>
+              <option value="">Elegir</option>
+              <option>1</option><option>2</option><option>3</option>
+              <option>4</option><option>5</option><option>6</option>
+            </select>
+          </div>
+        </div>
+        <div class="form__fila">
+          <div class="campo">
+            <label for="f-in">Check in</label>
+            <input id="f-in" name="checkin" type="date" required>
+          </div>
+          <div class="campo">
+            <label for="f-out">Check out</label>
+            <input id="f-out" name="checkout" type="date" required>
+          </div>
+        </div>
+        <p class="form__error" id="f-error" role="alert"></p>
+        <button class="btn btn--rojo" type="submit">Enviar consulta por WhatsApp</button>
+        <p class="form__nota">Consultar no te compromete a reservar.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- AUTOR -->
+  <section class="autor machimbre">
+    <div class="wrap autor__in">
+      <div>
+        <p class="eyebrow">Diseño web</p>
+        <h2>Este boceto lo diseñó Teo Cicciari</h2>
+        <p>¿Tienes un hospedaje y quieres una página propia, pensada para que te reserven directo por WhatsApp? Pide la tuya.</p>
+      </div>
+      <a class="btn btn--amarillo" href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Ver referencias y precios</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <div class="pie__in">
+      <div>
+        <a class="marca" href="#inicio"><b>Rucararu</b></a>
+        <p style="margin-top:.6rem;max-width:22rem">Cabañas para 4 o 6 personas en la Ruta 215, km 42. Comuna de Puyehue, región de Los Lagos, Chile.</p>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <p><a href="https://wa.me/56991994784" target="_blank" rel="noopener">WhatsApp +56 9 9199 4784</a></p>
+        <p><a href="mailto:silvia.villanueva.ojeda@gmail.com">silvia.villanueva.ojeda@gmail.com</a></p>
+      </div>
+      <div>
+        <h3>Ubicación</h3>
+        <p><a href="https://www.google.com/maps/search/?api=1&query=-40.7290573,-72.4567260" target="_blank" rel="noopener">Ruta 215, km 42</a></p>
+        <p>A 5 minutos de Entre Lagos</p>
+      </div>
+    </div>
+    <div class="pie__base">
+      <span>© <span id="anio"></span> Cabañas Rucararu · <span id="hoy"></span></span>
+      <span>Boceto diseñado por Teo Cicciari — <a href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Mirá más referencias y precios</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/56991994784?text=Hola%2C%20quiero%20consultar%20disponibilidad%20en%20Caba%C3%B1as%20Rucararu" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4c-1-1.6-1.6-3.5-1.6-5.4C5.3 9.8 10.1 5.1 16 5.1s10.6 4.7 10.6 10.5S21.9 26.1 16 26.1zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.7-.5z"/></svg>
+</a>
+
+<script>
+(function(){
+  var WA = "56991994784";
+  var $ = function(s){ return document.querySelector(s); };
+
+  // Fecha dinámica del footer
+  var hoy = new Date();
+  $("#anio").textContent = hoy.getFullYear();
+  $("#hoy").textContent = hoy.toLocaleDateString("es-CL", { day:"numeric", month:"long", year:"numeric" });
+
+  // Fechas mínimas: hoy para el check in, el día siguiente para el check out
+  var iso = function(d){ return new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10); };
+  var fin = $("#f-in"), fout = $("#f-out");
+  fin.min = iso(hoy);
+  var manana = new Date(hoy); manana.setDate(hoy.getDate()+1);
+  fout.min = iso(manana);
+  fin.addEventListener("change", function(){
+    if(!fin.value) return;
+    var d = new Date(fin.value + "T12:00:00"); d.setDate(d.getDate()+1);
+    fout.min = iso(d);
+    if(fout.value && fout.value <= fin.value) fout.value = iso(d);
+  });
+
+  // Botones "Consultar esta cabaña" preseleccionan la cabaña
+  document.querySelectorAll("[data-cabana]").forEach(function(b){
+    b.addEventListener("click", function(){ $("#f-cabana").value = b.getAttribute("data-cabana"); });
+  });
+
+  // Formulario → WhatsApp
+  var fmt = function(v){ var p = v.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; };
+  $("#form-reserva").addEventListener("submit", function(e){
+    e.preventDefault();
+    var err = $("#f-error"), nombre = $("#f-nombre").value.trim(), personas = $("#f-personas").value;
+    var falta = [];
+    if(!nombre) falta.push("tu nombre");
+    if(!personas) falta.push("la cantidad de personas");
+    if(!fin.value) falta.push("el check in");
+    if(!fout.value) falta.push("el check out");
+    if(falta.length){ err.textContent = "Falta completar " + falta.join(", ") + "."; err.classList.add("si"); return; }
+    if(fout.value <= fin.value){ err.textContent = "El check out tiene que ser después del check in."; err.classList.add("si"); return; }
+    err.classList.remove("si");
+    var noches = Math.round((new Date(fout.value) - new Date(fin.value)) / 86400000);
+    var msg = "Hola, soy " + nombre + ". Quiero consultar disponibilidad en Cabañas Rucararu:\n" +
+      "• Cabaña: " + $("#f-cabana").value + "\n" +
+      "• Personas: " + personas + "\n" +
+      "• Check in: " + fmt(fin.value) + "\n" +
+      "• Check out: " + fmt(fout.value) + " (" + noches + (noches === 1 ? " noche" : " noches") + ")";
+    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  });
+
+  // Entrada suave al hacer scroll
+  var els = document.querySelectorAll(".aparece");
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entradas){
+      entradas.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("visto"); io.unobserve(en.target); } });
+    }, { threshold:.12 });
+    els.forEach(function(el){ io.observe(el); });
+  } else { els.forEach(function(el){ el.classList.add("visto"); }); }
+})();
+</script>
+</body>
+</html>
