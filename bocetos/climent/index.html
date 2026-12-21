@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Departamentos Climent · Departamentos turísticos en el centro de Osorno</title>
+<meta name="description" content="Departamentos equipados en el centro de Osorno, Chile, con cocina, wifi y estacionamiento cerrado. Errázuriz 1487 y Cochrane 954. Reservas por WhatsApp.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Albert+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --niebla:#E8ECEE;   /* fondo: el cielo gris de Osorno */
+  --papel:#F7F8F8;
+  --volcan:#13233B;   /* tinta y bloques: el azul del volcán del logo */
+  --volcan-2:#1D3150;
+  --pizarra:#56677A;
+  --linea:#C6CFD5;
+  --sol:#F2B33D;      /* el sol del logo, solo para acentos */
+  --manio:#9C4F25;    /* madera de mañío, para Cochrane */
+  --display:'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --body:'Albert Sans', system-ui, sans-serif;
+  --mono:'DM Mono', ui-monospace, monospace;
+  --r:6px;
+  --wrap:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--body);background:var(--niebla);color:var(--volcan);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+.wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pizarra)}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.95;letter-spacing:.005em}
+h2{font-size:clamp(2.4rem,6vw,4.2rem);text-transform:uppercase}
+.lead{font-size:1.1rem;color:var(--pizarra);max-width:56ch}
+h2 + .lead{margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:.55em;padding:.85em 1.3em;border-radius:var(--r);font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-sol{background:var(--sol);color:var(--volcan)}
+.btn-line{border-color:currentColor;background:transparent}
+.btn svg{width:1.1em;height:1.1em;flex:none}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:40;background:rgba(232,236,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:42px;height:42px;border-radius:50%}
+.brand b{font-family:var(--display);font-weight:900;font-size:1.55rem;letter-spacing:.06em;text-transform:uppercase;line-height:1}
+.brand small{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--pizarra)}
+.nav ul{display:none;list-style:none;gap:26px;font-weight:500;font-size:.95rem}
+.nav ul a{text-decoration:none}
+.nav ul a:hover{text-decoration:underline;text-underline-offset:4px}
+.nav .btn{padding:.55em 1em;font-size:.92rem}
+@media(min-width:900px){.nav ul{display:flex}}
+
+/* ---------- hero ---------- */
+.hero{background:var(--volcan);color:var(--niebla);overflow:hidden}
+.hero-grid{display:grid}
+.hero-photo{position:relative;min-height:300px}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-photo .plate{position:absolute;left:16px;bottom:16px}
+.hero-text{padding:44px 20px 52px}
+.hero h1{font-size:clamp(3rem,10.5vw,6.4rem);text-transform:uppercase;margin:14px 0 22px}
+.hero h1 em{font-style:normal;color:var(--sol)}
+.hero .eyebrow{color:#A9B6C4}
+.hero p.sub{font-size:1.08rem;color:#C9D3DD;max-width:46ch}
+.ask{margin-top:32px;padding-top:24px;border-top:1px solid rgba(232,236,238,.18)}
+.ask label{display:block;font-weight:600;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-width:48px;height:48px;padding:0 14px;border-radius:var(--r);border:2px solid rgba(232,236,238,.35);background:transparent;font-family:var(--display);font-weight:800;font-size:1.45rem;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.chip:hover{border-color:var(--sol)}
+.chip[aria-pressed="true"]{background:var(--sol);border-color:var(--sol);color:var(--volcan)}
+.ask .hint{font-size:.88rem;color:#A9B6C4;margin-top:12px}
+@media(min-width:900px){
+  .hero-grid{grid-template-columns:1.02fr 1fr;min-height:min(calc(100vh - 64px),820px)}
+  .hero-text{padding:clamp(48px,7vh,88px) 56px 56px max(20px,calc((100vw - var(--wrap))/2));display:flex;flex-direction:column;justify-content:center}
+  .hero-photo{order:2}
+}
+
+/* chapa de puerta: la firma tipográfica */
+.plate{display:inline-flex;align-items:center;justify-content:center;min-width:3.1em;height:2.4em;padding:0 .45em;background:var(--volcan);color:var(--sol);font-family:var(--display);font-weight:900;font-size:1.5rem;letter-spacing:.02em;border-radius:4px;box-shadow:0 0 0 2px var(--volcan),0 0 0 4px var(--sol);line-height:1;white-space:nowrap}
+.plate small{font-family:var(--mono);font-weight:500;font-size:.5em;color:#C9D3DD;margin-left:.6em;letter-spacing:.04em}
+.plate.c{color:#F6C9A9;box-shadow:0 0 0 2px var(--volcan),0 0 0 4px var(--manio)}
+
+/* ---------- tarifario ---------- */
+.deptos{padding:84px 0 40px}
+.deptos-head{display:grid;gap:18px;margin-bottom:28px}
+@media(min-width:900px){.deptos-head{grid-template-columns:1.1fr 1fr;align-items:end}}
+.bar{position:sticky;top:64px;z-index:30;background:var(--papel);border:1px solid var(--linea);border-radius:var(--r);padding:12px 14px;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;box-shadow:0 8px 24px -18px rgba(19,35,59,.45);margin-bottom:28px}
+.bar .grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bar .grp > span{font-size:.86rem;font-weight:600;color:var(--pizarra)}
+.bar .chip{min-width:40px;height:40px;font-size:1.2rem;border-color:var(--linea);color:var(--volcan)}
+.bar .chip:hover{border-color:var(--volcan)}
+.seg{display:inline-flex;border:2px solid var(--linea);border-radius:var(--r);overflow:hidden}
+.seg button{border:0;background:transparent;padding:0 12px;height:36px;font-size:.88rem;font-weight:600;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--volcan);color:var(--niebla)}
+.bar .result{margin-left:auto;font-family:var(--mono);font-size:.82rem;color:var(--pizarra)}
+@media(max-width:620px){.bar .result{margin-left:0;width:100%}}
+
+.grid{display:grid;gap:22px}
+@media(min-width:680px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1060px){.grid{grid-template-columns:repeat(3,1fr)}}
+.u{background:var(--papel);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--linea);animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.u-media{position:relative;aspect-ratio:4/3;background:var(--volcan-2)}
+.u-media > .u-clip{position:absolute;inset:0;overflow:hidden}
+.u-strip{display:flex;position:absolute;inset:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.u-strip::-webkit-scrollbar{display:none}
+.u-strip img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.u-count{position:absolute;right:10px;top:10px;font-family:var(--mono);font-size:.72rem;background:rgba(19,35,59,.75);color:#fff;padding:3px 8px;border-radius:20px;pointer-events:none}
+.u-media .plate{position:absolute;left:16px;bottom:-22px;z-index:2}
+.u-nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:rgba(247,248,248,.9);color:var(--volcan);cursor:pointer;display:none;align-items:center;justify-content:center;font-size:1.1rem}
+.u-nav.prev{left:8px}.u-nav.next{right:8px}
+@media(hover:hover){.u-media:hover .u-nav{display:flex}}
+.u-body{padding:36px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.u-where{font-family:var(--mono);font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--pizarra)}
+.u h3{font-family:var(--body);font-weight:700;font-size:1.12rem;line-height:1.25;letter-spacing:0}
+.u-beds{list-style:none;font-size:.92rem;display:grid;gap:3px}
+.u-beds li{padding-left:16px;position:relative}
+.u-beds li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--sol)}
+.u-extras{font-size:.84rem;color:var(--pizarra)}
+.u-price{margin-top:auto;padding-top:14px;border-top:1px dashed var(--linea);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.amt{font-family:var(--mono);font-weight:500;font-size:1.6rem;letter-spacing:-.02em}
+.per{font-size:.86rem;color:var(--pizarra)}
+.season{width:100%;font-size:.76rem;color:var(--pizarra);font-family:var(--mono)}
+.season b{font-weight:500;color:var(--manio)}
+.u-cta{margin-top:12px;width:100%;justify-content:center;background:var(--volcan);color:var(--niebla)}
+
+.small{margin-top:26px;padding:18px;border:1px dashed var(--linea);border-radius:var(--r);display:none}
+.small.on{display:block}
+.small p{font-size:.92rem;color:var(--pizarra);margin-bottom:12px}
+.small .row{display:flex;flex-wrap:wrap;gap:16px 18px}
+.small button{border:0;background:none;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--pizarra);padding:4px}
+.small .plate{font-size:1.05rem}
+
+.conds{margin-top:44px;display:grid;gap:12px 32px;font-size:.92rem;color:var(--pizarra)}
+@media(min-width:760px){.conds{grid-template-columns:repeat(3,1fr)}}
+.conds div{border-top:2px solid var(--volcan);padding-top:10px}
+.conds b{display:block;color:var(--volcan);font-size:.98rem;margin-bottom:2px}
+
+/* ---------- reseñas ---------- */
+.resenas{padding:72px 0}
+.quotes{display:grid;gap:18px;margin-top:30px}
+@media(min-width:760px){.quotes{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1060px){.quotes{grid-template-columns:repeat(4,1fr)}}
+.q{background:var(--volcan);color:var(--niebla);padding:24px 22px;border-radius:var(--r);display:flex;flex-direction:column;gap:16px}
+.q .stars{color:var(--sol);letter-spacing:3px;font-size:.95rem}
+.q blockquote{font-size:1rem;line-height:1.5}
+.q cite{margin-top:auto;font-style:normal;font-family:var(--mono);font-size:.76rem;color:#A9B6C4;letter-spacing:.04em}
+
+/* ---------- ubicación ---------- */
+.ubic{padding:84px 0;background:var(--papel);border-block:1px solid var(--linea)}
+.ruler{margin:40px 0 56px;position:relative;height:120px}
+.ruler .track{position:absolute;left:0;right:0;top:58px;height:4px;background:var(--volcan);border-radius:2px}
+.ruler .tick{position:absolute;top:52px;width:2px;height:16px;background:var(--volcan);transform:translateX(-1px)}
+.ruler .mk{position:absolute;transform:translateX(-50%);text-align:center;width:120px}
+.ruler .mk.up{bottom:72px}.ruler .mk.dn{top:76px}
+.ruler .mk.start{transform:none;text-align:left}
+.ruler .mk.end{transform:translateX(-100%);text-align:right}
+.ruler .mk b{display:block;font-family:var(--display);font-weight:800;font-size:1.45rem;line-height:1}
+.ruler .mk span{font-size:.8rem;color:var(--pizarra);line-height:1.2;display:block}
+.ruler .dot{position:absolute;top:50px;width:20px;height:20px;border-radius:50%;background:var(--sol);border:4px solid var(--volcan);transform:translateX(-50%)}
+.ruler .dot.home{background:var(--volcan)}
+@media(max-width:600px){.ruler .mk{width:86px}.ruler .mk span{font-size:.72rem}.ruler .mk.start span{display:none}.brand small{display:none}}
+.ruler-cap{font-family:var(--mono);font-size:.76rem;color:var(--pizarra);margin-top:-36px;margin-bottom:40px}
+.edif{display:grid;gap:22px}
+@media(min-width:820px){.edif{grid-template-columns:1fr 1fr}}
+.ed{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:start}
+@media(min-width:520px){.ed{grid-template-columns:170px 1fr}}
+.ed img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r)}
+.ed h3{font-size:2rem;text-transform:uppercase;margin:6px 0 8px}
+.ed p{font-size:.93rem;color:var(--pizarra);margin-bottom:8px}
+.ed a.map{font-weight:600;font-size:.92rem}
+.recep{margin-top:6px;font-size:.9rem;background:var(--niebla);border-radius:var(--r);padding:12px 14px}
+.recep b{display:block}
+
+/* ---------- nosotras ---------- */
+.nos{padding:88px 0}
+.nos-grid{display:grid;gap:34px;align-items:center}
+@media(min-width:860px){.nos-grid{grid-template-columns:.8fr 1.2fr;gap:64px}}
+.nos figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;border-radius:var(--r)}
+.year{font-family:var(--display);font-weight:900;font-size:clamp(5rem,16vw,9.5rem);line-height:.8;color:var(--volcan);display:block;margin:10px 0 18px}
+.year span{color:var(--sol);-webkit-text-stroke:2px var(--volcan);color:transparent}
+.nos p{margin-bottom:14px;max-width:58ch}
+.firma{font-family:var(--display);font-weight:700;font-size:1.5rem;text-transform:uppercase;margin-top:18px}
+.creds{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.creds span{font-family:var(--mono);font-size:.76rem;border:1.5px solid var(--volcan);border-radius:30px;padding:6px 12px}
+
+/* ---------- alrededores ---------- */
+.alr{padding:84px 0;background:var(--volcan);color:var(--niebla)}
+.alr .eyebrow{color:#A9B6C4}
+.alr .lead{color:#C9D3DD}
+.trips{margin-top:36px;display:grid;gap:0}
+.trip{display:grid;grid-template-columns:92px 1fr;gap:18px;padding:22px 0;border-top:1px solid rgba(232,236,238,.18);align-items:start}
+.trip .km{font-family:var(--mono);font-size:1.6rem;color:var(--sol);line-height:1}
+.trip .km small{display:block;font-size:.7rem;color:#A9B6C4;margin-top:4px}
+.trip h3{font-size:1.9rem;text-transform:uppercase;margin-bottom:6px}
+.trip p{color:#C9D3DD;font-size:.95rem;max-width:62ch}
+.trip img{margin-top:14px;width:100%;max-width:520px;aspect-ratio:16/8;object-fit:cover;border-radius:var(--r)}
+@media(min-width:900px){.trip{grid-template-columns:140px 1fr 420px}.trip img{margin-top:0}.trip .km{font-size:2rem}}
+
+/* ---------- reserva ---------- */
+.reserva{padding:88px 0}
+.res-grid{display:grid;gap:36px}
+@media(min-width:900px){.res-grid{grid-template-columns:.9fr 1.1fr;gap:64px}}
+form{background:var(--papel);border:1px solid var(--linea);border-radius:var(--r);padding:26px 22px;display:grid;gap:16px}
+@media(min-width:560px){form{grid-template-columns:1fr 1fr;padding:32px}}
+.f{display:grid;gap:6px}
+.f.full{grid-column:1/-1}
+.f label{font-weight:600;font-size:.9rem}
+.f input,.f select{height:50px;border:1.5px solid var(--linea);border-radius:var(--r);background:#fff;padding:0 14px;width:100%}
+.f input:focus,.f select:focus{border-color:var(--volcan);outline:none;box-shadow:0 0 0 3px rgba(242,179,61,.45)}
+form .btn{grid-column:1/-1;justify-content:center;height:54px;font-size:1rem;border:0}
+.form-msg{grid-column:1/-1;font-size:.88rem;color:var(--manio);min-height:1.2em}
+.contact-list{margin-top:26px;display:grid;gap:14px;font-size:.95rem}
+.contact-list a{font-weight:600}
+.contact-list span{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--pizarra)}
+
+/* ---------- autor ---------- */
+.autor{background:var(--sol);color:var(--volcan);padding:64px 0}
+.autor .wrap{display:grid;gap:18px}
+@media(min-width:860px){.autor .wrap{grid-template-columns:1.4fr auto;align-items:end;gap:40px}}
+.autor .eyebrow{color:var(--volcan);opacity:.75}
+.autor h2{font-size:clamp(2.2rem,5.4vw,3.6rem);margin:8px 0 12px}
+.autor p{max-width:56ch}
+.autor .btn{background:var(--volcan);color:var(--sol)}
+
+/* ---------- footer ---------- */
+footer{background:var(--volcan);color:#C9D3DD;padding:48px 0 30px;font-size:.9rem}
+.f-grid{display:grid;gap:26px}
+@media(min-width:760px){.f-grid{grid-template-columns:1.3fr 1fr 1fr}}
+footer .brand b{color:var(--niebla)}
+footer .brand small{color:#A9B6C4}
+footer h4{font-family:var(--mono);font-weight:500;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#A9B6C4;margin-bottom:8px}
+footer a{color:var(--niebla)}
+.f-bottom{margin-top:34px;padding-top:18px;border-top:1px solid rgba(232,236,238,.15);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:.82rem}
+.f-bottom a{color:var(--sol)}
+
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:50;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 22px -8px rgba(0,0,0,.45)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Departamentos Climent, inicio">
+      <img src="img/logo.png" alt="">
+      <span><b>Climent</b><small>Departamentos turísticos · Osorno</small></span>
+    </a>
+    <ul>
+      <li><a href="#deptos">Departamentos y precios</a></li>
+      <li><a href="#ubicacion">Ubicación</a></li>
+      <li><a href="#nosotras">Quiénes somos</a></li>
+      <li><a href="#alrededores">Alrededores</a></li>
+    </ul>
+    <a class="btn btn-sol" href="#reserva">Reservar</a>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-photo">
+      <img src="img/hero-8a.jpg" alt="Living comedor del departamento 8A, con vigas de madera, sofá y comedor para cuatro">
+      <span class="plate">8A<small>Errázuriz 1487</small></span>
+    </div>
+    <div class="hero-text">
+      <p class="eyebrow">Departamentos turísticos · Centro de Osorno, Chile</p>
+      <h1>Deja el auto guardado. Osorno se recorre <em>a pie.</em></h1>
+      <p class="sub">Departamentos con cocina equipada, wifi y estacionamiento cerrado, en Errázuriz y en Cochrane, a pocas cuadras de la Plaza de Armas.</p>
+      <div class="ask">
+        <label id="ask-l">¿Cuántos viajan?</label>
+        <div class="chips" role="group" aria-labelledby="ask-l" data-chips="hero"></div>
+        <p class="hint">Te mostramos los departamentos donde entran y el precio por noche para tu grupo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="deptos" id="deptos">
+  <div class="wrap">
+    <div class="deptos-head">
+      <div>
+        <p class="eyebrow">Departamentos y precios</p>
+        <h2>Todos los departamentos en una sola vista</h2>
+      </div>
+      <p class="lead">Elige cuántos son y cómo pagas. Cada ficha muestra el valor por noche para tu grupo; los que no alcanzan quedan abajo.</p>
+    </div>
+
+    <div class="bar" aria-label="Filtro de departamentos">
+      <div class="grp"><span id="bar-p">Personas</span><div class="chips" role="group" aria-labelledby="bar-p" data-chips="bar"></div></div>
+      <div class="grp"><span id="bar-o">Pago como</span>
+        <div class="seg" role="group" aria-labelledby="bar-o">
+          <button type="button" data-origin="cl" aria-pressed="true">Chileno</button>
+          <button type="button" data-origin="ex" aria-pressed="false">Extranjero</button>
+        </div>
+      </div>
+      <p class="result" aria-live="polite" id="result"></p>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <div class="small" id="small"><p id="small-t"></p><div class="row" id="small-row"></div></div>
+
+    <div class="conds">
+      <div><b>Menores de 6 años no pagan</b>Usan la cama supletoria del departamento o comparten con un adulto; no se agrega cama.</div>
+      <div><b>Persona adicional: $10.000 por noche</b>Todos los valores son por noche y por departamento.</div>
+      <div><b>Cuna sin costo</b>En los departamentos 6 y 7, 8A y 8B, avisando al reservar.</div>
+    </div>
+  </div>
+</section>
+
+<section class="resenas" aria-labelledby="res-h">
+  <div class="wrap">
+    <p class="eyebrow">Reseñas en Google</p>
+    <h2 id="res-h">Lo que dicen los huéspedes</h2>
+    <div class="quotes">
+      <figure class="q"><span class="stars" aria-label="5 estrellas">★★★★★</span><blockquote>Muy lindo depto, muy cómodo. Hacía mucho frío y estaba hermoso calefaccionado. Pleno centro de Osorno, estacionamiento muy seguro. Más que recomendable.</blockquote><cite>María Miranda</cite></figure>
+      <figure class="q"><span class="stars" aria-label="5 estrellas">★★★★★</span><blockquote>Excelente atención, muy buena ubicación. Podés llegar, dejar tu auto guardado y hacer todo a pie, ya que está solo a 3 cuadras de la plaza de armas. Lo elijo cada vez que puedo ir.</blockquote><cite>Jorgelina Restagno</cite></figure>
+      <figure class="q"><span class="stars" aria-label="5 estrellas">★★★★★</span><blockquote>Lo mejor en Osorno. Excelente atención.</blockquote><cite>Sebastián Wodicka</cite></figure>
+      <figure class="q"><span class="stars" aria-label="5 estrellas">★★★★★</span><blockquote>Excelente lugar. Limpio. Muy buena atención.</blockquote><cite>Marcelo Lavín</cite></figure>
+    </div>
+  </div>
+</section>
+
+<section class="ubic" id="ubicacion">
+  <div class="wrap">
+    <p class="eyebrow">Ubicación</p>
+    <h2>Dos edificios en el centro</h2>
+    <div class="ruler" role="img" aria-label="Distancias a pie desde los departamentos: mall a 3 cuadras, Plaza de Armas a 6 cuadras, casino a 13 cuadras">
+      <div class="track"></div>
+      <div id="ticks"></div>
+      <span class="dot home" style="left:0%"></span>
+      <span class="dot" style="left:23.08%"></span>
+      <span class="dot" style="left:46.15%"></span>
+      <span class="dot" style="left:100%"></span>
+      <div class="mk up start" style="left:0%"><b>Climent</b><span>tu auto queda acá</span></div>
+      <div class="mk dn" style="left:23.08%"><b>3</b><span>cuadras al mall</span></div>
+      <div class="mk up" style="left:46.15%"><b>6</b><span>a la Plaza de Armas</span></div>
+      <div class="mk dn end" style="left:100%"><b>13</b><span>al casino y restaurantes</span></div>
+    </div>
+    <p class="ruler-cap">Distancias en cuadras, a pie. El terminal de buses también queda cerca.</p>
+
+    <div class="edif">
+      <article class="ed">
+        <img src="img/fachada.jpg" alt="Fachada de Errázuriz 1487 con el cartel de Departamentos Climent y el portón del estacionamiento" loading="lazy">
+        <div>
+          <span class="plate" style="font-size:1rem">1 – 10</span>
+          <h3>Errázuriz 1487</h3>
+          <p>Departamentos 1 al 10, 8A y 8B. Estacionamiento privado y cerrado, un vehículo por departamento.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Err%C3%A1zuriz+1487%2C+Osorno%2C+Chile" target="_blank" rel="noopener">Abrir en Google Maps →</a>
+        </div>
+      </article>
+      <article class="ed">
+        <img src="img/cochrane.jpg" alt="Exterior del edificio de Cochrane con escalera metálica a los departamentos" loading="lazy">
+        <div>
+          <span class="plate c" style="font-size:1rem">6C – 8C</span>
+          <h3>Cochrane 954</h3>
+          <p>Departamentos 6C, 7C y 8C, con estacionamiento cerrado y techado.</p>
+          <div class="recep"><b>Recepción: Cochrane 954-956, planta baja</b>Lunes a viernes de 9:00 a 19:00 · sábado y domingo de 10:00 a 18:00. ¿Llegas más tarde? Coordínalo por WhatsApp y te enviamos un video explicativo y la clave de acceso.</div>
+          <p style="margin-top:10px"><a class="map" href="https://www.google.com/maps/search/?api=1&query=Cochrane+954%2C+Osorno%2C+Chile" target="_blank" rel="noopener">Abrir en Google Maps →</a></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="nos" id="nosotras">
+  <div class="wrap nos-grid">
+    <figure><img src="img/duenas.jpg" alt="Familia Climent en la costa de Osorno" loading="lazy"></figure>
+    <div>
+      <p class="eyebrow">Quiénes somos</p>
+      <span class="year" aria-hidden="true">19<span>60</span></span>
+      <p>Ese año llegó nuestro padre a Osorno desde España. Amante de la pesca y la caza, en los años 80 abrió junto a nuestra madre un local de pesca, caza y camping.</p>
+      <p>De esa vida nos quedó conocer el sur de Chile de punta a punta. Por eso armamos departamentos prácticos y bien equipados para quienes vienen a recorrerlo, y te recomendamos con gusto a dónde ir.</p>
+      <p class="firma">Sandra y Marisol Climent</p>
+      <div class="creds"><span>Certificación sanitaria N° O-R / 1002</span><span>Registradas en Sernatur</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="alr" id="alrededores">
+  <div class="wrap">
+    <p class="eyebrow">Alrededores</p>
+    <h2>Osorno como base</h2>
+    <p class="lead">Desde el centro de Osorno se llega en el día a la costa, a los lagos y a la cordillera.</p>
+    <div class="trips">
+      <article class="trip">
+        <p class="km">65<small>km</small></p>
+        <div><h3>La costa</h3><p>Cruzando la cordillera de la Costa hasta el Pacífico: playas de arena blanca entre acantilados con selva nativa, en los balnearios de Maicolpué, Bahía Mansa y Pucatrihue.</p></div>
+        <img src="img/costa.jpg" alt="Atardecer sobre la bahía de Maicolpué" loading="lazy">
+      </article>
+      <article class="trip">
+        <p class="km">107<small>km</small></p>
+        <div><h3>Puerto Montt</h3><p>La capital de la Región de Los Lagos, frente al Seno de Reloncaví. Para comer productos del mar en Angelmó.</p></div>
+      </article>
+      <article class="trip">
+        <p class="km">110<small>km</small></p>
+        <div><h3>Valdivia</h3><p>Naturaleza exuberante dentro y alrededor de la ciudad: Curiñanco, el Monumento Natural Alerce Costero, el Jardín Botánico, el Parque Saval y la Isla Huapi.</p></div>
+      </article>
+      <article class="trip">
+        <p class="km">145<small>km</small></p>
+        <div><h3>Saltos del Petrohué</h3><p>Las cascadas del río Petrohué, en el Parque Nacional Vicente Pérez Rosales, con vista al volcán Osorno.</p></div>
+        <img src="img/petrohue.jpg" alt="Saltos del Petrohué con el volcán Osorno de fondo" loading="lazy">
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="reserva" id="reserva">
+  <div class="wrap res-grid">
+    <div>
+      <p class="eyebrow">Reservas</p>
+      <h2>Consulta disponibilidad</h2>
+      <p class="lead">Completa tus datos y se abre WhatsApp con el mensaje listo para enviar. Te respondemos con la disponibilidad y el valor final.</p>
+      <div class="contact-list">
+        <div><span>WhatsApp</span><a href="https://wa.me/56941558387">+56 9 4155 8387</a></div>
+        <div><span>Correo</span><a href="mailto:departamentoscliment@hotmail.cl">departamentoscliment@hotmail.cl</a></div>
+        <div><span>Horarios</span>Check-in desde las 14:00 · check-out hasta las 10:00</div>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <div class="f full"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" autocomplete="name" required></div>
+      <div class="f"><label for="f-personas">Cantidad de personas</label>
+        <select id="f-personas" name="personas" required></select></div>
+      <div class="f"><label for="f-depto">Departamento</label>
+        <select id="f-depto" name="depto"></select></div>
+      <div class="f"><label for="f-in">Fecha de check in</label><input type="date" id="f-in" name="checkin" required></div>
+      <div class="f"><label for="f-out">Fecha de check out</label><input type="date" id="f-out" name="checkout" required></div>
+      <p class="form-msg" id="form-msg" role="alert"></p>
+      <button class="btn btn-sol" type="submit">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.7-.4ZM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>
+        Enviar consulta por WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<section class="autor" aria-labelledby="autor-h">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Diseño web</p>
+      <h2 id="autor-h">Este boceto lo diseñó Teo Cicciari</h2>
+      <p>¿Tienes un hospedaje y quieres una página así, hecha a medida para tu lugar? Mira otros trabajos y pide la tuya.</p>
+    </div>
+    <a class="btn" href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Ver referencias y precios →</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a class="brand" href="#inicio"><img src="img/logo.png" alt=""><span><b>Climent</b><small>Departamentos turísticos · Osorno</small></span></a>
+        <p style="margin-top:14px;max-width:34ch">Departamentos equipados en el centro de Osorno, Región de Los Lagos, Chile.</p>
+      </div>
+      <div><h4>Direcciones</h4>Errázuriz 1487, Osorno<br>Cochrane 954-958, Osorno</div>
+      <div><h4>Contacto</h4><a href="https://wa.me/56941558387">WhatsApp +56 9 4155 8387</a><br><a href="mailto:departamentoscliment@hotmail.cl">departamentoscliment@hotmail.cl</a><br><a href="https://www.facebook.com/departamentoscliment.cl/" target="_blank" rel="noopener">Facebook</a></div>
+    </div>
+    <div class="f-bottom">
+      <span>© <span id="year"></span> Departamentos Climent · <span id="today"></span></span>
+      <span>Boceto diseñado por Teo Cicciari — <a href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Mirá más referencias y precios</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/56941558387" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.7-.4ZM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></a>
+
+<script>
+const WA = '56941558387';
+const EXTRA = 10000;
+/* E = Errázuriz 1487 (tarifa publicada: temporada baja, mayo al 15 de diciembre; chilenos + IVA, extranjeros neto, mismo valor)
+   C = Cochrane 954 (temporada baja junio a octubre, alta el resto; valores distintos para chilenos y extranjeros) */
+const UNITS = [
+  {id:'1 y 2', label:'1·2', b:'E', cap:6, photos:4, img:'u12',
+   t:'Dos dormitorios y cama nido doble en el living',
+   beds:['Dormitorio con cama matrimonial','Dormitorio con 2 camas de 1½ plaza','Cama nido doble en el living'],
+   ex:'Aire acondicionado frío y calor · 2 TV, una Smart · Piso flotante',
+   p:{2:60000,3:65000,4:65000}},
+  {id:'3', label:'3', b:'E', cap:4, photos:3, img:'u3',
+   t:'Dormitorio con dos camas y cama nido en el living',
+   beds:['Dormitorio con 2 camas de 1½ plaza','Cama nido en el living'],
+   ex:'Aire acondicionado · Smart TV · Cocina americana',
+   p:{2:50000,3:55000}},
+  {id:'4 y 5', label:'4·5', b:'E', cap:4, photos:3, img:'u45',
+   t:'Un dormitorio y diván en el salón',
+   beds:['Dormitorio con cama de 2 plazas','Diván de 1½ plaza y cama supletoria de 1 plaza en el salón'],
+   ex:'Aire acondicionado · 2 TV · El 4 está recién remodelado',
+   p:{2:50000,3:55000}},
+  {id:'6 y 7', label:'6·7', b:'E', cap:2, photos:4, img:'u67', min:1,
+   t:'Monoambientes para una o dos personas',
+   beds:['El 6, con cama matrimonial','El 7, con cama king'],
+   ex:'Smart TV · Cocina americana · Cuna sin costo',
+   p:{1:40000,2:45000}},
+  {id:'8A', label:'8A', b:'E', cap:5, photos:4, img:'u8a',
+   t:'Bañera doble, lavadora y living amplio',
+   beds:['Dormitorio con cama matrimonial','Diván de 1½ plaza, supletoria y sofá cama en el living'],
+   ex:'Aire acondicionado · Lavadora · 2 TV · Cuna sin costo',
+   p:{2:55000,3:65000,4:65000}},
+  {id:'8B', label:'8B', b:'E', cap:4, photos:3, img:'u8b',
+   t:'Dos habitaciones, recién remodelado',
+   beds:['Habitación con 2 camas de 1½ plaza','Habitación con 2 camas de 1 plaza','Comedor para 4, sin living'],
+   ex:'Microondas y cocina a gas · Estacionamiento según disponibilidad',
+   p:{2:40000,3:50000,4:60000}},
+  {id:'9', label:'9', b:'E', cap:6, photos:4, img:'u9',
+   t:'Dos dormitorios, para grupos de hasta seis',
+   beds:['Dormitorio con 2 camas de 1 plaza','Dormitorio con 2 camas de 1½ plaza','Cama de 1½ plaza en el salón'],
+   ex:'Living comedor · 2 TV, una Smart · Cocina americana',
+   p:{2:55000,3:65000,4:65000}},
+  {id:'10', label:'10', b:'E', cap:4, photos:3, img:'u10',
+   t:'Dormitorio en suite y living con dos camas',
+   beds:['Dormitorio con cama matrimonial y baño en suite','2 camas de 1 plaza en el living'],
+   ex:'Aire acondicionado · 2 Smart TV · Piso flotante',
+   p:{2:55000,3:65000,4:65000}},
+  {id:'6C y 7C', label:'6C·7C', b:'C', cap:4, photos:3, img:'u6c',
+   t:'Cocina completa y lavadora, en Cochrane',
+   beds:['Habitación con cama de 2 plazas y Smart TV 42"','Diván de 1½ plaza y supletoria en el salón'],
+   ex:'Aire acondicionado · Estufa a gas · Comedor para 4',
+   baja:{cl:{2:60000,3:65000,4:75000}, ex:{2:50000,3:55000,4:65000}},
+   alta:{cl:{2:75000,3:75000,4:85000}, ex:{2:65000,3:65000,4:75000}}},
+  {id:'8C', label:'8C', b:'C', cap:2, photos:2, img:'u8c', min:1,
+   t:'Monoambiente en Cochrane',
+   beds:['Monoambiente con cama matrimonial'],
+   ex:'Smart TV · Cocina americana · Estacionamiento cerrado',
+   baja:{cl:{1:40000,2:50000}, ex:{1:35000,2:40000}},
+   alta:{cl:{1:45000,2:60000}, ex:{1:40000,2:50000}}, ivaAltaCl:true},
+];
+
+const state = {n:2, origin:'cl'};
+const today = new Date();
+const m = today.getMonth()+1, d = today.getDate();
+const cochraneSeason = (m>=6 && m<=10) ? 'baja' : 'alta';
+const errazurizBaja = (m>=5 && (m<12 || d<=15));
+const fmt = v => '$' + v.toLocaleString('es-CL');
+
+function priceFor(table, n){
+  const ks = Object.keys(table).map(Number).sort((a,b)=>a-b);
+  if (table[n]) return table[n];
+  if (n < ks[0]) return table[ks[0]];
+  const top = ks[ks.length-1];
+  return table[top] + (n-top)*EXTRA;
+}
+function quote(u){
+  if (u.b==='E'){
+    return {v:priceFor(u.p, state.n),
+      tax: state.origin==='cl' ? '+ IVA' : 'neto',
+      season: errazurizBaja ? 'Temporada baja (mayo al 15 de diciembre)'
+        : 'Valor de temporada baja · <b>temporada alta: confírmalo por WhatsApp</b>'};
+  }
+  const v = priceFor(u[cochraneSeason][state.origin], state.n);
+  const tax = (state.origin==='cl' && cochraneSeason==='alta' && u.ivaAltaCl) ? '+ IVA' : '';
+  return {v, tax, season: cochraneSeason==='alta' ? 'Temporada alta' : 'Temporada baja (junio a octubre)'};
+}
+
+const grid = document.getElementById('grid');
+function card(u){
+  const q = quote(u);
+  const imgs = Array.from({length:u.photos},(_,i)=>`<img src="img/${u.img}-${i+1}.jpg" alt="Departamento ${u.id}, foto ${i+1} de ${u.photos}" loading="lazy">`).join('');
+  const who = state.n===1 ? '1 persona' : state.n+' personas';
+  return `<article class="u">
+    <div class="u-media">
+      <div class="u-clip"><div class="u-strip" tabindex="0" aria-label="Fotos del departamento ${u.id}">${imgs}</div></div>
+      <span class="u-count">1/${u.photos}</span>
+      <button class="u-nav prev" type="button" aria-label="Foto anterior">‹</button>
+      <button class="u-nav next" type="button" aria-label="Foto siguiente">›</button>
+      <span class="plate ${u.b==='C'?'c':''}">${u.label}</span>
+    </div>
+    <div class="u-body">
+      <p class="u-where">${u.b==='E'?'Errázuriz 1487':'Cochrane 954'} · hasta ${u.cap} personas</p>
+      <h3>${u.t}</h3>
+      <ul class="u-beds">${u.beds.map(b=>`<li>${b}</li>`).join('')}</ul>
+      <p class="u-extras">${u.ex}. Wifi, cable, cocina equipada y baño privado.</p>
+      <div class="u-price"><span class="amt">${fmt(q.v)}</span><span class="per">por noche · ${who}${q.tax?' · '+q.tax:''}</span><span class="season">${q.season}</span></div>
+      <a class="btn u-cta" href="#reserva" data-unit="${u.id}">Consultar el ${u.id}</a>
+    </div>
+  </article>`;
+}
+function render(){
+  const fit = UNITS.filter(u=>u.cap>=state.n).sort((a,b)=>quote(a).v-quote(b).v);
+  const no = UNITS.filter(u=>u.cap<state.n);
+  grid.innerHTML = fit.map(card).join('');
+  const who = state.n===1 ? '1 persona' : state.n+' personas';
+  document.getElementById('result').textContent = `${fit.length} fichas para ${who} · de menor a mayor precio`;
+  const small = document.getElementById('small');
+  small.classList.toggle('on', no.length>0);
+  document.getElementById('small-t').textContent = `Para ${who} no alcanzan estos (toca uno para ver su capacidad):`;
+  document.getElementById('small-row').innerHTML = no.map(u=>`<button type="button" data-cap="${u.cap}"><span class="plate ${u.b==='C'?'c':''}">${u.label}</span>hasta ${u.cap}</button>`).join('');
+  document.querySelectorAll('[data-chips] .chip').forEach(c=>c.setAttribute('aria-pressed', String(+c.dataset.n===state.n)));
+  document.querySelectorAll('[data-origin]').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.origin===state.origin)));
+  bindStrips();
+}
+function bindStrips(){
+  grid.querySelectorAll('.u-media').forEach(md=>{
+    const s = md.querySelector('.u-strip'), c = md.querySelector('.u-count'), tot = s.children.length;
+    s.addEventListener('scroll',()=>{ c.textContent = (Math.round(s.scrollLeft/s.clientWidth)+1)+'/'+tot; },{passive:true});
+    md.querySelector('.prev').onclick=()=>s.scrollBy({left:-s.clientWidth,behavior:'smooth'});
+    md.querySelector('.next').onclick=()=>s.scrollBy({left:s.clientWidth,behavior:'smooth'});
+  });
+}
+document.querySelectorAll('[data-chips]').forEach(box=>{
+  for(let i=1;i<=6;i++){
+    const b=document.createElement('button'); b.type='button'; b.className='chip'; b.dataset.n=i; b.textContent=i;
+    b.setAttribute('aria-label', i===1?'1 persona':i+' personas');
+    b.onclick=()=>{ state.n=i; personasSel.value=i; render();
+      if(box.dataset.chips==='hero') document.getElementById('deptos').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); };
+    box.appendChild(b);
+  }
+});
+document.querySelectorAll('[data-origin]').forEach(b=>b.onclick=()=>{state.origin=b.dataset.origin; render();});
+document.getElementById('small-row').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return; state.n=+b.dataset.cap; personasSel.value=state.n; render();
+});
+
+/* ruler ticks: 13 cuadras */
+const ticks=document.getElementById('ticks');
+for(let i=1;i<13;i++){const t=document.createElement('span');t.className='tick';t.style.left=(i/13*100)+'%';ticks.appendChild(t);}
+
+/* formulario */
+const personasSel=document.getElementById('f-personas');
+for(let i=1;i<=8;i++) personasSel.add(new Option(i===1?'1 persona':i+' personas', i));
+personasSel.value=state.n;
+const deptoSel=document.getElementById('f-depto');
+deptoSel.add(new Option('Que me recomienden',''));
+UNITS.forEach(u=>deptoSel.add(new Option('Departamento '+u.id, u.id)));
+grid.addEventListener('click',e=>{const a=e.target.closest('[data-unit]'); if(a){deptoSel.value=a.dataset.unit; personasSel.value=state.n;}});
+personasSel.onchange=()=>{const v=+personasSel.value; if(v<=6){state.n=v; render();}};
+
+const iso = dt => new Date(dt.getTime()-dt.getTimezoneOffset()*60000).toISOString().slice(0,10);
+const fin=document.getElementById('f-in'), fout=document.getElementById('f-out');
+fin.min=iso(today); fout.min=iso(new Date(today.getTime()+864e5));
+fin.onchange=()=>{ if(fin.value){const n=new Date(fin.value+'T12:00'); n.setDate(n.getDate()+1); fout.min=iso(n); if(fout.value && fout.value<=fin.value) fout.value='';} };
+const dmy = v => v.split('-').reverse().join('/');
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const msg=document.getElementById('form-msg');
+  const nombre=document.getElementById('f-nombre').value.trim();
+  if(!nombre){msg.textContent='Escribe tu nombre para enviar la consulta.';return;}
+  if(!fin.value||!fout.value){msg.textContent='Elige las fechas de check in y check out.';return;}
+  if(fout.value<=fin.value){msg.textContent='El check out tiene que ser después del check in.';return;}
+  msg.textContent='';
+  const dep = deptoSel.value ? 'el departamento '+deptoSel.value : 'el departamento que me recomienden';
+  const txt=`Hola, soy ${nombre}. Quisiera consultar disponibilidad en Departamentos Climent para ${personasSel.value} ${personasSel.value==='1'?'persona':'personas'}, en ${dep}.\nCheck in: ${dmy(fin.value)}\nCheck out: ${dmy(fout.value)}`;
+  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(txt),'_blank','noopener');
+});
+
+/* footer: fecha dinámica */
+document.getElementById('year').textContent=today.getFullYear();
+document.getElementById('today').textContent=today.toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'});
+
+render();
+</script>
+</body>
+</html>
