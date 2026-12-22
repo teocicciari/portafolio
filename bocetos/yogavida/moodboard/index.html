@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>yogavida · moodboard de identidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --tinta:#0E0E0E;   /* negro principal */
+    --carbon:#262625;  /* fondos oscuros secundarios */
+    --grafito:#6A6A66; /* textos secundarios */
+    --bruma:#C8C8C3;   /* líneas y bordes */
+    --papel:#F3F3F0;   /* fondo claro */
+    --blanco:#FFFFFF;
+    --display:'Marcellus', Georgia, serif;
+    --texto:'Instrument Sans', 'Segoe UI', Arial, sans-serif;
+  }
+  /* Color de acento: uno solo, para los detalles */
+  html{--acento:#B05E1A;--acento-claro:#E39A52;--acento-suave:#F4E4D3;--sobre-acento:#FFFFFF}
+  html[data-acento="terracota"]{--acento:#A84A33;--acento-claro:#DC7D63;--acento-suave:#F2DFD8}
+  html[data-acento="indigo"]{--acento:#33438A;--acento-claro:#9AA7E2;--acento-suave:#E0E4F3}
+
+  /* Barra para probar opciones */
+  .control{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--bruma);display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:center;align-items:center;padding:10px 16px;font-size:13px}
+  .grupo{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .grupo > span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--grafito);margin-right:4px}
+  .control button{border:1px solid var(--bruma);background:var(--blanco);color:var(--tinta);border-radius:999px;padding:6px 13px;display:inline-flex;gap:7px;align-items:center;font:inherit;cursor:pointer}
+  .control button[aria-pressed="true"]{border-color:var(--tinta);background:var(--tinta);color:var(--blanco)}
+  .control button i{width:12px;height:12px;border-radius:50%;border:1px solid rgba(255,255,255,.5)}
+  .ac{color:var(--acento)}
+  .oscura .ac,.portada .ac{color:var(--acento-claro)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--texto);color:var(--tinta);background:var(--papel);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  .caps{font-family:var(--texto);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+
+  /* ---------- Portada ---------- */
+  .portada{background:var(--tinta);color:var(--blanco);padding:84px 0 92px;overflow:hidden;position:relative}
+  .portada .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+  .portada .caps{color:var(--acento-claro)}
+  .marca{display:flex;align-items:center;gap:22px;margin:22px 0 30px}
+  .marca img{width:74px}
+  .marca span{font-family:var(--display);font-size:clamp(64px,10vw,128px);line-height:.9;letter-spacing:-.01em}
+  .portada p{max-width:46ch;color:rgba(255,255,255,.78);font-size:17px}
+  .portada p + p{margin-top:12px}
+  .portada strong{color:var(--blanco);font-weight:500}
+  .portada figure{justify-self:end;width:min(380px,100%);aspect-ratio:1;border-radius:50%;overflow:hidden;border:1px solid var(--acento-claro);padding:10px}
+  .portada figure img{width:100%;height:100%;object-fit:cover;border-radius:50%;object-position:50% 30%}
+
+  /* ---------- Secciones ---------- */
+  section.ctx{padding:96px 0;border-top:1px solid var(--bruma)}
+  .ctx-head{display:grid;grid-template-columns:260px 1fr;gap:28px;margin-bottom:44px;align-items:baseline}
+  .ctx-head h2{font-family:var(--display);font-weight:400;font-size:38px;line-height:1.1;text-wrap:balance}
+  h2,h3{text-wrap:balance}
+  .ctx-head p{color:var(--grafito);max-width:58ch}
+  .ctx-head .caps{color:var(--grafito);display:block;margin-bottom:8px}
+  .oscura{background:var(--tinta);color:var(--blanco);border-top:0}
+  .oscura .ctx-head p,.oscura .ctx-head .caps{color:#A9A9A4}
+  .nota{font-size:13px;color:var(--grafito);margin-top:14px}
+  .oscura .nota{color:#9a9a95}
+
+  /* ---------- La base ---------- */
+  .base{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+  .tarjeta{background:var(--blanco);border:1px solid var(--bruma);padding:26px}
+  .tarjeta > .caps{color:var(--grafito);display:block;margin-bottom:18px}
+  .logos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .logos div{aspect-ratio:1;display:grid;place-items:center}
+  .logos .l1{grid-column:1/-1;aspect-ratio:auto;padding:18px;background:var(--papel)}
+  .logos .l1 img{width:150px}
+  .logos .l2{background:var(--tinta)} .logos .l3{background:var(--papel)}
+  .logos .l2 img,.logos .l3 img{width:44%}
+  .paleta{display:grid;gap:8px}
+  .sw{display:grid;grid-template-columns:58px 1fr;gap:14px;align-items:center}
+  .sw i{height:46px;border:1px solid var(--bruma)}
+  .sw b{display:block;font-weight:500;font-size:15px}
+  .sw small{color:var(--grafito);font-size:12.5px}
+  .tipo .muestra{font-family:var(--display);font-size:52px;line-height:1}
+  .tipo .muestra-sub{font-family:var(--display);font-size:22px;margin:10px 0 18px;color:var(--grafito)}
+  .tipo hr{border:0;border-top:1px solid var(--bruma);margin:18px 0}
+  .tipo .body-muestra{font-size:15px}
+  .tipo dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13px;color:var(--grafito);margin-top:14px}
+  .tipo dt{font-weight:600;color:var(--tinta)}
+  .reglas{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:4px}
+  .reglas div{border-top:2px solid var(--tinta);padding-top:14px}
+  .reglas b{font-family:var(--display);font-weight:400;font-size:21px;display:block;margin-bottom:4px}
+  .reglas p{color:var(--grafito);font-size:15px}
+
+  /* ---------- Web ---------- */
+  .navegador{background:var(--blanco);border:1px solid var(--bruma);border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.25)}
+  .nav-barra{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--bruma);background:#FAFAF8}
+  .nav-barra i{width:10px;height:10px;border-radius:50%;background:var(--bruma)}
+  .nav-barra span{margin-left:14px;background:var(--papel);border-radius:999px;padding:4px 16px;font-size:12px;color:var(--grafito)}
+  .web-menu{display:flex;align-items:center;justify-content:space-between;padding:22px 48px}
+  .web-logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:24px}
+  .web-logo img{width:26px}
+  .web-menu ul{display:flex;gap:28px;list-style:none;font-size:14px;color:var(--grafito)}
+  .btn{display:inline-block;background:var(--acento);color:var(--sobre-acento);padding:13px 24px;border-radius:999px;font-size:14px;font-weight:500;text-decoration:none}
+  .btn.borde{background:transparent;color:var(--tinta);border:1px solid var(--tinta)}
+  .web-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:40px 48px 64px}
+  .web-hero .caps{color:var(--grafito)}
+  .web-hero h3{font-family:var(--display);font-weight:400;font-size:clamp(34px,4.2vw,54px);line-height:1.05;margin:16px 0 14px}
+  .web-hero .sub{font-family:var(--display);font-size:22px;color:var(--grafito);margin-bottom:28px}
+  .web-hero .acciones{display:flex;gap:10px;flex-wrap:wrap}
+  .web-hero figure{aspect-ratio:1;border-radius:50%;overflow:hidden;width:88%;justify-self:center}
+  .web-hero figure img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+  .web-tira{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:0 6px 6px}
+  .web-tira img{aspect-ratio:4/3;object-fit:cover;width:100%}
+  .web-bloque{background:var(--tinta);color:var(--blanco);display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .web-bloque div{padding:34px 28px;border-right:1px solid rgba(255,255,255,.14)}
+  .web-bloque div:last-child{border-right:0}
+  .web-bloque b{font-family:var(--display);font-weight:400;font-size:22px;display:block;margin-bottom:6px}
+  .web-bloque b::before{content:"";display:block;width:22px;height:2px;background:var(--acento-claro);margin-bottom:14px}
+  .web-bloque p{font-size:14px;color:#B4B4AF}
+
+  /* ---------- YouTube ---------- */
+  .yt{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+  .mini{position:relative;aspect-ratio:16/9;background:var(--tinta);overflow:hidden;border-radius:10px}
+  .mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .mini::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,14,14,0) 30%,rgba(14,14,14,.92) 70%)}
+  .mini .txt{position:absolute;right:6%;top:50%;transform:translateY(-50%);z-index:1;width:44%;color:var(--blanco)}
+  .mini .txt .m{display:flex;align-items:center;gap:8px;font-family:var(--display);font-size:clamp(12px,1.5vw,19px);margin-bottom:14%}
+  .mini .txt .m img{position:static;width:clamp(14px,1.6vw,22px);height:auto}
+  .mini .txt h3{font-family:var(--display);font-weight:400;font-size:clamp(22px,3.4vw,46px);line-height:1}
+  .mini .txt h3 em{font-style:normal;color:var(--acento-claro);border-bottom:2px solid var(--acento-claro);padding-bottom:2px}
+  .mini .txt small{display:block;margin-top:9%;font-size:clamp(8px,.95vw,12px);letter-spacing:.24em;text-transform:uppercase;color:#CFCFCA}
+  .mini .dur{position:absolute;right:8px;bottom:8px;z-index:2;background:rgba(0,0,0,.85);color:#fff;font-size:12px;font-weight:600;padding:1px 5px;border-radius:4px}
+  .yt-info{display:flex;gap:12px;margin-top:14px}
+  .avatar{width:40px;height:40px;border-radius:50%;background:var(--tinta);display:grid;place-items:center;flex:none}
+  .avatar img{width:52%}
+  .yt-info b{display:block;font-weight:600;font-size:16px;line-height:1.3}
+  .oscura .yt-info small{color:#A9A9A4;font-size:13px}
+  .banner{height:clamp(100px,9vw,128px);background:var(--carbon);border-radius:10px;display:flex;align-items:center;justify-content:center;gap:18px;color:var(--blanco);position:relative;overflow:hidden}
+  .banner img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
+  .banner .in{position:relative;text-align:center}
+  .banner .in b{font-family:var(--display);font-weight:400;font-size:clamp(22px,2.6vw,34px);display:block}
+  .banner .in small{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#D6D6D1}
+  .yt-lado > .caps{color:#A9A9A4;display:block;margin:0 0 10px}
+  .yt-lista{display:grid;gap:12px;margin-top:22px}
+  .yt-item{display:grid;grid-template-columns:168px 1fr;gap:12px;align-items:start}
+  .yt-item .mini{border-radius:8px}
+  .yt-item b{font-size:14px;font-weight:500;line-height:1.35;display:block}
+  .yt-item small{color:#A9A9A4;font-size:12.5px}
+  .mini.chica .txt{width:46%;right:5%}
+  .mini.chica .txt h3{font-size:13px;line-height:1.1}
+  .mini.chica .txt .m{display:none}
+  .mini.chica .txt small{display:none}
+
+  /* ---------- Instagram ---------- */
+  .ig{display:grid;grid-template-columns:420px 1fr;gap:56px;align-items:start}
+  .tel{background:var(--blanco);border:1px solid var(--bruma);border-radius:34px;padding:14px;box-shadow:0 30px 60px -30px rgba(0,0,0,.3)}
+  .tel-in{border-radius:22px;overflow:hidden;background:var(--blanco)}
+  .ig-cab{display:flex;align-items:center;gap:20px;padding:22px 18px 10px}
+  .ig-cab .avatar{width:76px;height:76px}
+  .ig-num{display:flex;gap:18px;text-align:center;font-size:12px;color:var(--grafito)}
+  .ig-num b{display:block;color:var(--tinta);font-size:15px}
+  .ig-bio{padding:0 18px 14px;font-size:13px}
+  .ig-bio b{font-weight:600;display:block}
+  .ig-bio span{color:var(--grafito)}
+  .ig-dest{display:flex;gap:14px;padding:4px 18px 16px}
+  .ig-dest div{text-align:center;font-size:11px}
+  .ig-dest i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:1px solid var(--bruma);padding:3px;margin-bottom:4px}
+  .ig-dest i img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+  .ig-dest i.n{background:var(--tinta);border-color:var(--tinta)}
+  .ig-dest i.n img{width:50%;height:auto;border-radius:0}
+  .grilla{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+  .grilla > *{aspect-ratio:4/5;overflow:hidden;position:relative}
+  .grilla img{width:100%;height:100%;object-fit:cover}
+  .post-txt{display:flex;flex-direction:column;justify-content:center;padding:10px;font-family:var(--display);line-height:1.08}
+  .post-txt.n{background:var(--tinta);color:var(--blanco)}
+  .post-txt.b{background:var(--acento-suave);color:var(--tinta)}
+  .post-txt.a{background:var(--acento);color:var(--sobre-acento)}
+  .post-txt .g{font-size:17px}
+  .post-txt small{font-family:var(--texto);font-size:6.5px;letter-spacing:.2em;text-transform:uppercase;margin-top:8px;opacity:.7}
+  .post-txt img.es{width:20px;height:auto;margin-bottom:10px}
+  .ig-lado{display:grid;grid-template-columns:repeat(2,minmax(0,250px));gap:28px}
+  .ig-lado > div > .caps{color:var(--grafito);display:block;margin-bottom:12px}
+  .story{aspect-ratio:9/16;border-radius:16px;overflow:hidden;position:relative;background:var(--tinta);color:var(--blanco)}
+  .story img.f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+  .story::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 45%,rgba(0,0,0,.85) 80%)}
+  .story .top{position:absolute;top:14px;left:14px;right:14px;z-index:1}
+  .story .top i{display:block;height:2px;background:rgba(255,255,255,.9);border-radius:2px;margin-bottom:10px}
+  .story .top span{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600}
+  .story .top span em{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--tinta)}
+  .story .top span em img{width:12px}
+  .story .abajo{position:absolute;left:18px;right:18px;bottom:22px;z-index:1}
+  .story .abajo small{display:block;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:#D6D6D1}
+  .story .abajo b{display:block;font-family:var(--display);font-weight:400;font-size:30px;line-height:1.02;margin:8px 0 14px}
+  .story .abajo span{display:inline-block;background:var(--acento);color:var(--sobre-acento);font-size:12px;font-weight:600;padding:8px 14px;border-radius:999px}
+  .post{aspect-ratio:4/5;background:var(--tinta);color:var(--blanco);border-radius:6px;padding:26px 22px;display:flex;flex-direction:column;justify-content:space-between}
+  .post .caps{font-size:9.5px;color:var(--acento-claro)}
+  .post b{font-family:var(--display);font-weight:400;font-size:27px;line-height:1.1}
+  .post ul{list-style:none;font-size:12px;color:#DADAD5;display:grid;gap:5px;border-top:1px solid rgba(255,255,255,.2);padding-top:12px}
+  .post img{width:26px}
+
+  /* ---------- Meditación de regalo ---------- */
+  .med{display:grid;grid-template-columns:320px 1fr;gap:40px;align-items:center}
+  .tapa-audio{aspect-ratio:1;background:var(--acento);color:var(--sobre-acento);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;padding:30px;position:relative;overflow:hidden}
+  .tapa-audio .anillo{position:absolute;inset:12%;border:1px solid rgba(255,255,255,.3);border-radius:50%}
+  .tapa-audio .anillo.dos{inset:24%}
+  .tapa-audio img{width:54px;position:relative}
+  .tapa-audio b{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.05;position:relative}
+  .tapa-audio small{position:relative;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+  .reproductor{background:var(--blanco);border:1px solid var(--bruma);border-radius:14px;padding:20px 22px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;max-width:520px}
+  .play{width:46px;height:46px;border-radius:50%;background:var(--acento);position:relative}
+  .play::after{content:"";position:absolute;left:18px;top:14px;border-style:solid;border-width:9px 0 9px 14px;border-color:transparent transparent transparent #fff}
+  .onda{display:flex;align-items:center;gap:3px;height:34px}
+  .onda i{flex:1;background:var(--bruma);border-radius:2px}
+  .onda i.on{background:var(--acento)}
+  .reproductor small{grid-column:2;color:var(--grafito);font-size:12.5px;margin-top:-8px}
+  .form-regalo{margin-top:22px;max-width:520px;background:var(--blanco);border:1px solid var(--bruma);border-radius:14px;padding:24px}
+  .form-regalo b{font-family:var(--display);font-weight:400;font-size:24px;display:block;margin-bottom:4px}
+  .form-regalo p{color:var(--grafito);font-size:14px;margin-bottom:16px}
+  .campos{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
+  .campos span{border:1px solid var(--bruma);border-radius:999px;padding:11px 16px;font-size:14px;color:var(--grafito)}
+  .campos span.btn{color:var(--sobre-acento);border-color:var(--acento);text-align:center}
+
+  /* ---------- Impresos ---------- */
+  .impresos{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end}
+  .impresos > div > .caps{color:var(--grafito);display:block;margin-bottom:14px}
+  .flyer{background:var(--blanco);aspect-ratio:1/1.414;box-shadow:0 40px 70px -35px rgba(0,0,0,.35);display:grid;grid-template-rows:46% 1fr;max-width:440px}
+  .flyer > img{width:100%;height:100%;object-fit:cover}
+  .flyer-in{padding:26px 30px;display:flex;flex-direction:column}
+  .flyer-in .caps{font-size:9.5px;color:var(--grafito)}
+  .flyer-in b{font-family:var(--display);font-weight:400;font-size:40px;line-height:1;margin:8px 0 16px}
+  .flyer-in ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:13px;border-top:1px solid var(--tinta);padding-top:12px}
+  .flyer-in ul li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--acento);margin-right:8px;vertical-align:middle}
+  .flyer-pie{margin-top:auto;display:flex;justify-content:space-between;align-items:end;font-size:11.5px;color:var(--grafito)}
+  .flyer-pie img{width:30px}
+  .libro{display:flex;justify-content:center;perspective:1400px;padding-bottom:6px}
+  .libro-3d{display:flex;transform:rotateY(-18deg);transform-style:preserve-3d;box-shadow:30px 40px 60px -30px rgba(0,0,0,.5)}
+  .lomo{width:34px;background:var(--acento);color:var(--sobre-acento);writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:space-between;padding:20px 0;font-family:var(--display);font-size:13px;letter-spacing:.06em}
+  .lomo img{width:16px;transform:rotate(180deg)}
+  .tapa{width:300px;aspect-ratio:2/3;background:var(--tinta);color:var(--blanco);display:flex;flex-direction:column;align-items:center;text-align:center;padding:38px 30px 30px}
+  .tapa .caps{font-size:9px;color:#BDBDB8}
+  .tapa figure{width:62%;aspect-ratio:1;border-radius:50%;overflow:hidden;margin:26px 0 24px;border:1px solid rgba(255,255,255,.3);padding:6px}
+  .tapa figure img{width:100%;height:100%;object-fit:cover;border-radius:50%;object-position:50% 25%}
+  .tapa b{font-family:var(--display);font-weight:400;font-size:32px;line-height:1.05}
+  .tapa small{display:block;margin-top:10px;color:var(--acento-claro);font-size:13px}
+  .tapa .pie{margin-top:auto;display:flex;align-items:center;gap:8px;font-family:var(--display);font-size:16px}
+  .tapa .pie img{width:18px}
+
+  /* ---------- Cierre ---------- */
+  .cierre{background:var(--acento-suave);border-top:1px solid var(--bruma);padding:90px 0;text-align:center}
+  .cierre h2{font-family:var(--display);font-weight:400;font-size:40px;line-height:1.1;max-width:22ch;margin:14px auto 16px}
+  .cierre p{color:var(--grafito);max-width:56ch;margin:0 auto}
+  .cierre .caps{color:var(--grafito)}
+
+  /* Banner de autor */
+  .autor{background:var(--carbon);color:var(--blanco);text-align:center;padding:72px 24px}
+  .autor .caps{color:#BDBDB8}
+  .autor h2{font-family:var(--display);font-weight:400;font-size:34px;margin:12px 0}
+  .autor p{color:#BDBDB8;max-width:50ch;margin:0 auto 26px}
+  .autor a{display:inline-block;background:var(--blanco);color:var(--tinta);font-weight:600;padding:13px 26px;border-radius:999px;text-decoration:none}
+  footer{background:var(--tinta);color:#9a9a95;padding:22px 28px;font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+  footer a{color:var(--blanco)}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1000px){
+    .portada .wrap,.ctx-head,.base,.yt,.ig,.med,.impresos,.web-hero{grid-template-columns:1fr}
+    .portada figure{justify-self:start;width:260px}
+    .reglas{grid-template-columns:1fr}
+    .web-menu ul{display:none}
+    .web-menu,.web-hero{padding-left:24px;padding-right:24px}
+    .web-hero figure{width:70%;grid-row:1}
+    .web-bloque{grid-template-columns:1fr 1fr}
+    .web-bloque div:nth-child(2){border-right:0}
+    .ig .tel{max-width:420px}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 18px}
+    section.ctx{padding:70px 0}
+    .ig-lado{grid-template-columns:1fr 1fr;gap:14px}
+    .yt-item{grid-template-columns:130px 1fr}
+    .campos{grid-template-columns:1fr}
+    .web-bloque{grid-template-columns:1fr}
+    .web-bloque div{border-right:0;border-bottom:1px solid rgba(255,255,255,.14)}
+    .tapa{width:230px}
+    .post b{font-size:21px}
+    .story .abajo b{font-size:23px}
+  }
+</style>
+</head>
+<body>
+
+<div class="control" role="region" aria-label="Probar opciones">
+  <div class="grupo"><span>Color</span>
+    <button type="button" data-acento="azafran" data-nombre="Azafrán" data-hex="#B05E1A" aria-pressed="true"><i style="background:#B05E1A"></i>Azafrán</button>
+    <button type="button" data-acento="terracota" data-nombre="Terracota" data-hex="#A84A33" aria-pressed="false"><i style="background:#A84A33"></i>Terracota</button>
+    <button type="button" data-acento="indigo" data-nombre="Índigo" data-hex="#33438A" aria-pressed="false"><i style="background:#33438A"></i>Índigo</button>
+  </div>
+  <div class="grupo"><span>Fotos</span>
+    <button type="button" data-fotos="color" aria-pressed="true">En color</button>
+    <button type="button" data-fotos="bn" aria-pressed="false">Blanco y negro</button>
+  </div>
+</div>
+
+<!-- Portada -->
+<header class="portada">
+  <div class="wrap">
+    <div>
+      <span class="caps">Moodboard · identidad visual</span>
+      <div class="marca"><img src="img/espiral-blanca.png" alt=""><span>yogavida</span></div>
+      <p><strong>Naty, así se vería yogavida</strong> en cada lugar donde aparece: la web, YouTube, Instagram, la meditación de regalo, un flyer y un libro.</p>
+      <p>La base es blanco y negro, como tu logo, y un solo color para los detalles. Nada de verde. En la barra de arriba podés probar tres colores y ver las fotos en color o en blanco y negro.</p>
+    </div>
+    <figure><img src="img/color/naty.jpg" data-foto="naty" alt="Naty meditando al aire libre"></figure>
+  </div>
+</header>
+
+<main>
+
+<!-- La base -->
+<section class="ctx">
+  <div class="wrap">
+    <div class="ctx-head">
+      <div><span class="caps">La base</span><h2>Lo que se repite en todo</h2></div>
+      <p>Un logo, una base en blanco y negro, un color de acento y dos tipografías. Si todo sale de acá, una persona reconoce yogavida aunque te encuentre en un video, en una historia o en un papel pegado en la sala.</p>
+    </div>
+    <div class="base">
+      <div class="tarjeta">
+        <span class="caps">Logo</span>
+        <div class="logos">
+          <div class="l1"><img src="img/logo-circulo.png" alt="Logo de yogavida: espiral blanca en círculo negro"></div>
+          <div class="l2"><img src="img/espiral-blanca.png" alt="Espiral blanca sobre negro"></div>
+          <div class="l3"><img src="img/espiral-negra.png" alt="Espiral negra sobre blanco"></div>
+        </div>
+        <p class="nota">Tu logo ya es blanco y negro. La espiral sola funciona como sello: en avatares, tapas y pies de página.</p>
+      </div>
+      <div class="tarjeta">
+        <span class="caps">Paleta</span>
+        <div class="paleta">
+          <div class="sw"><i style="background:#0E0E0E"></i><div><b>Tinta</b><small>#0E0E0E · fondos, títulos, botones</small></div></div>
+          <div class="sw"><i style="background:#262625"></i><div><b>Carbón</b><small>#262625 · fondos oscuros secundarios</small></div></div>
+          <div class="sw"><i style="background:#6A6A66"></i><div><b>Grafito</b><small>#6A6A66 · textos secundarios</small></div></div>
+          <div class="sw"><i style="background:#C8C8C3"></i><div><b>Bruma</b><small>#C8C8C3 · líneas y bordes</small></div></div>
+          <div class="sw"><i style="background:#F3F3F0"></i><div><b>Papel</b><small>#F3F3F0 · fondo claro</small></div></div>
+          <div class="sw"><i style="background:#FFFFFF"></i><div><b>Blanco</b><small>#FFFFFF · texto sobre negro</small></div></div>
+          <div class="sw"><i style="background:var(--acento)"></i><div><b>Acento · <span class="ac-nombre">Azafrán</span></b><small><span class="ac-hex">#B05E1A</span> · botones, palabras clave, detalles</small></div></div>
+          <div class="sw"><i style="background:var(--acento-suave)"></i><div><b>Acento suave</b><small>fondos de bloques destacados</small></div></div>
+        </div>
+      </div>
+      <div class="tarjeta tipo">
+        <span class="caps">Tipografías</span>
+        <div class="muestra">yogavida</div>
+        <div class="muestra-sub">Yoga tradicional</div>
+        <hr>
+        <p class="body-muestra">Clases presenciales en El Bolsón y Lago Puelo, y online en vivo los jueves a las 10 hs. Con cupo e inscripción previa.</p>
+        <dl><dt>Títulos</dt><dd>Marcellus</dd><dt>Textos</dt><dd>Instrument Sans</dd></dl>
+      </div>
+      <div class="reglas">
+        <div><b>Un color, con medida</b><p>El blanco y negro es la base. El color aparece en detalles: un botón, una palabra, un posteo, la tapa del audio. Las fotos pasan todas por el mismo filtro suave.</p></div>
+        <div><b>El círculo como marco</b><p>Viene de tu logo: las fotos de retrato van recortadas en círculo, en la web, el avatar y la tapa.</p></div>
+        <div><b>yogavida, todo junto</b><p>El nombre siempre en minúscula y todo junto. Las mayúsculas espaciadas quedan solo para etiquetas chicas.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Web -->
+<section class="ctx">
+  <div class="wrap">
+    <div class="ctx-head">
+      <div><span class="caps">Web</span><h2>yogavida.com.ar</h2></div>
+      <p>Fondo blanco, títulos en negro y tu foto en el círculo. El color va en los botones y en alguna palabra clave. Los bloques oscuros separan las partes importantes, como la propuesta de clases.</p>
+    </div>
+    <div class="navegador">
+      <div class="nav-barra"><i></i><i></i><i></i><span>yogavida.com.ar</span></div>
+      <div class="web-menu">
+        <div class="web-logo"><img src="img/espiral-negra.png" alt="">yogavida</div>
+        <ul><li>Clases</li><li>Temporada 2027</li><li>Retiros</li><li>Sobre Naty</li></ul>
+        <span class="btn">Inscribirme</span>
+      </div>
+      <div class="web-hero">
+        <div>
+          <span class="caps">Escuela de yoga · El Bolsón y Lago Puelo</span>
+          <h3>yogavida es una escuela de yoga para practicar con <span class="ac">compromiso</span></h3>
+          <p class="sub">Yoga tradicional</p>
+          <div class="acciones"><span class="btn">Quiero inscribirme</span><span class="btn borde">Ver las clases</span></div>
+        </div>
+        <figure><img src="img/color/naty.jpg" data-foto="naty" alt=""></figure>
+      </div>
+      <div class="web-tira">
+        <img src="img/color/salon.jpg" data-foto="salon" alt="Clase en la sala">
+        <img src="img/color/perro.jpg" data-foto="perro" alt="Perro boca abajo">
+        <img src="img/color/casa.jpg" data-foto="casa" alt="La casa en otoño">
+      </div>
+      <div class="web-bloque">
+        <div><b>Clases en sala</b><p>El Bolsón y Lago Puelo, con cupo.</p></div>
+        <div><b>Clases online</b><p>En vivo, los jueves a las 10 hs.</p></div>
+        <div><b>Temporada 2027</b><p>Talleres, cursos y formaciones.</p></div>
+        <div><b>Retiros</b><p>Avisame del próximo.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- YouTube -->
+<section class="ctx oscura">
+  <div class="wrap">
+    <div class="ctx-head">
+      <div><span class="caps">YouTube</span><h2>El canal y las miniaturas</h2></div>
+      <p>Todas las miniaturas con la misma receta: la foto a un lado, el título grande al otro, y la espiral arriba. En la lista de videos, el canal se reconoce de un vistazo.</p>
+    </div>
+    <div class="yt">
+      <div>
+        <div class="mini">
+          <img src="img/color/paloma.jpg" data-foto="paloma" alt="Naty en la postura de la paloma">
+          <div class="txt"><span class="m"><img src="img/espiral-blanca.png" alt="">yogavida</span><h3>Yoga para antes de <em>meditar</em></h3><small>Columna · hombros · caderas</small></div>
+          <span class="dur">8:50</span>
+        </div>
+        <div class="yt-info">
+          <div class="avatar"><img src="img/espiral-blanca.png" alt=""></div>
+          <div><b>Yoga para antes de meditar: columna, hombros y caderas | yogavida</b><small>yogavida · Nuevo</small></div>
+        </div>
+      </div>
+      <div class="yt-lado">
+        <span class="caps">Portada del canal</span>
+        <div class="banner">
+          <img class="bg" src="img/color/salon.jpg" data-foto="salon" alt="">
+          <div class="in"><b>yogavida</b><small>Yoga tradicional · El Bolsón · online</small></div>
+        </div>
+        <div class="yt-lista">
+          <div class="yt-item">
+            <div class="mini chica"><img src="img/color/perro.jpg" data-foto="perro" alt=""><div class="txt"><h3>Perro boca abajo</h3></div><span class="dur">12:04</span></div>
+            <div><b>Perro boca abajo, paso a paso</b><small>yogavida</small></div>
+          </div>
+          <div class="yt-item">
+            <div class="mini chica"><img src="img/color/feliz.jpg" data-foto="feliz" alt=""><div class="txt"><h3>Caderas libres</h3></div><span class="dur">15:30</span></div>
+            <div><b>Caderas libres: práctica de 15 minutos</b><small>yogavida</small></div>
+          </div>
+        </div>
+        <p class="nota">Los otros dos videos son ejemplos para ver cómo se ve una lista con la misma receta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Instagram -->
+<section class="ctx">
+  <div class="wrap">
+    <div class="ctx-head">
+      <div><span class="caps">Instagram</span><h2>Perfil, historias y posteos</h2></div>
+      <p>La grilla alterna fotos de práctica con piezas de texto en negro o en el color de acento. No hace falta subir todos los días: con pocas publicaciones bien hechas, el perfil ya se ve ordenado.</p>
+    </div>
+    <div class="ig">
+      <div class="tel"><div class="tel-in">
+        <div class="ig-cab">
+          <div class="avatar"><img src="img/espiral-blanca.png" alt=""></div>
+          <div class="ig-num"><div><b>48</b>publicaciones</div><div><b>1.240</b>seguidores</div><div><b>310</b>seguidos</div></div>
+        </div>
+        <div class="ig-bio"><b>yogavida</b><span>Escuela de yoga tradicional</span><br>Clases en El Bolsón, Lago Puelo y online<br>Inscripciones 👇 yogavida.com.ar</div>
+        <div class="ig-dest">
+          <div><i class="n"><img src="img/espiral-blanca.png" alt=""></i>Clases</div>
+          <div><i><img src="img/color/salon.jpg" data-foto="salon" alt=""></i>Salas</div>
+          <div><i><img src="img/color/casa.jpg" data-foto="casa" alt=""></i>Retiros</div>
+          <div><i><img src="img/color/sonrisa.jpg" data-foto="sonrisa" alt=""></i>Naty</div>
+        </div>
+        <div class="grilla">
+          <div class="post-txt n"><img class="es" src="img/espiral-blanca.png" alt=""><span class="g">Temporada 2027</span><small>Inscripciones abiertas</small></div>
+          <img src="img/color/sonrisa.jpg" data-foto="sonrisa" alt="">
+          <img src="img/color/salon.jpg" data-foto="salon" alt="">
+          <img src="img/color/cobra.jpg" data-foto="cobra" alt="">
+          <div class="post-txt b"><span class="g">Cupos limitados. Inscripción previa.</span><small>Clases en sala</small></div>
+          <img src="img/color/casa.jpg" data-foto="casa" alt="">
+          <img src="img/color/naty.jpg" data-foto="naty" alt="">
+          <img src="img/color/perro.jpg" data-foto="perro" alt="">
+          <div class="post-txt a"><span class="g">Meditación de regalo</span><small>Link en la bio</small></div>
+        </div>
+      </div></div>
+
+      <div class="ig-lado">
+        <div>
+          <span class="caps">Historia</span>
+          <div class="story">
+            <img class="f" src="img/color/sonrisa.jpg" data-foto="sonrisa" alt="">
+            <div class="top"><i></i><span><em><img src="img/espiral-blanca.png" alt=""></em>yogavida</span></div>
+            <div class="abajo"><small>Clases online en vivo</small><b>Jueves<br>10 hs</b><span>Quiero anotarme</span></div>
+          </div>
+        </div>
+        <div>
+          <span class="caps">Posteo</span>
+          <div class="post">
+            <span class="caps">Temporada 2027</span>
+            <div><b>Practicar con compromiso cambia la práctica.</b></div>
+            <ul><li>Clases en sala con cupo</li><li>Online en vivo, jueves 10 hs</li><li>Inscripción previa</li></ul>
+            <img src="img/espiral-blanca.png" alt="">
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="nota">Los números del perfil y los textos de los posteos son de ejemplo.</p>
+  </div>
+</section>
+
+<!-- Meditación de regalo -->
+<section class="ctx">
+  <div class="wrap">
+    <div class="ctx-head">
+      <div><span class="caps">Meditación de regalo</span><h2>El audio y cómo se pide</h2></div>
+      <p>Cada audio lleva una tapa con la espiral, para que cuando alguien lo escuche en el celular sepa de dónde viene. Se pide desde la web dejando el nombre y el WhatsApp.</p>
+    </div>
+    <div class="med">
+      <div class="tapa-audio">
+        <span class="anillo"></span><span class="anillo dos"></span>
+        <img src="img/espiral-blanca.png" alt="">
+        <b>Meditación<br>guiada</b>
+        <small>yogavida · audio de regalo</small>
+      </div>
+      <div>
+        <div class="reproductor">
+          <span class="play" aria-hidden="true"></span>
+          <div class="onda" id="onda" aria-hidden="true"></div>
+          <small>Meditación guiada · yogavida</small>
+        </div>
+        <div class="form-regalo">
+          <b>Recibí una meditación de regalo</b>
+          <p>Dejame tu nombre y tu WhatsApp y te mando el audio.</p>
+          <div class="campos"><span>Tu nombre</span><span>Tu WhatsApp</span><span class="btn">Quiero el audio</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Impresos -->
+<section class="ctx">
+  <div class="wrap">
+    <div class="ctx-head">
+      <div><span class="caps">Impresos</span><h2>Flyer y libro</h2></div>
+      <p>En papel, la base en blanco y negro se imprime barato y se fotocopia sin perder nada; el color va solo en los detalles. El libro queda para más adelante, pero así se vería con la misma identidad.</p>
+    </div>
+    <div class="impresos">
+      <div>
+        <span class="caps">Flyer A5 · Temporada 2027</span>
+        <div class="flyer">
+          <img src="img/color/salon.jpg" data-foto="salon" alt="">
+          <div class="flyer-in">
+            <span class="caps">Escuela de yoga · El Bolsón y Lago Puelo</span>
+            <b>Temporada 2027</b>
+            <ul><li>Clases en sala</li><li>Clases online</li><li>Talleres</li><li>Cursos</li><li>Formaciones</li><li>Retiros</li></ul>
+            <div class="flyer-pie"><div>Inscripciones por WhatsApp<br>+54 9 2944 62-5201 · yogavida.com.ar</div><img src="img/espiral-negra.png" alt=""></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <span class="caps">Libro · tapa</span>
+        <div class="libro">
+          <div class="libro-3d">
+            <div class="lomo"><span>Natalia Blandini · Título del libro</span><img src="img/espiral-blanca.png" alt=""></div>
+            <div class="tapa">
+              <span class="caps">Natalia Blandini</span>
+              <figure><img src="img/color/naty.jpg" data-foto="naty" alt=""></figure>
+              <b>Título<br>del libro</b>
+              <small>Subtítulo o bajada</small>
+              <div class="pie"><img src="img/espiral-blanca.png" alt="">yogavida</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cierre">
+  <div class="wrap">
+    <span class="caps">¿Te gusta esta línea?</span>
+    <h2>Si es por acá, paso la web a esta línea</h2>
+    <p>Contame qué color te gusta más, si preferís las fotos en color o en blanco y negro, y qué cambiarías. Con eso aplico esta identidad a la web y a todo lo que hagamos después.</p>
+  </div>
+</section>
+
+</main>
+
+<section class="autor">
+  <span class="caps">Diseño web</span>
+  <h2>Este boceto lo diseñó Teo Cicciari</h2>
+  <p>Si querés que tu web, tus redes y tus videos hablen con la misma voz, pedí el tuyo.</p>
+  <a href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Ver referencias y precios</a>
+</section>
+<footer>
+  <span>© <span id="anio"></span> yogavida · moodboard del <span id="fecha"></span></span>
+  <span>Boceto diseñado por Teo Cicciari — <a href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Mirá más referencias y precios</a></span>
+</footer>
+
+<script>
+  // Forma de onda del reproductor
+  const onda = document.getElementById('onda');
+  for (let i = 0; i < 46; i++) {
+    const b = document.createElement('i');
+    b.style.height = (20 + Math.abs(Math.sin(i * 0.55)) * 60 + (i % 3) * 7) + '%';
+    if (i < 14) b.className = 'on';
+    onda.appendChild(b);
+  }
+  // Probar color de acento
+  document.querySelectorAll('[data-acento]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-acento]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    document.documentElement.dataset.acento = b.dataset.acento;
+    document.querySelectorAll('.ac-nombre').forEach(e => e.textContent = b.dataset.nombre);
+    document.querySelectorAll('.ac-hex').forEach(e => e.textContent = b.dataset.hex);
+  }));
+  // Fotos en color o en blanco y negro
+  document.querySelectorAll('[data-fotos]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-fotos]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    const dir = b.dataset.fotos === 'color' ? 'img/color/' : 'img/';
+    document.querySelectorAll('img[data-foto]').forEach(img => img.src = dir + img.dataset.foto + '.jpg');
+  }));
+
+  // Abrir con una opción elegida: ?color=indigo&fotos=bn
+  const q = new URLSearchParams(location.search);
+  document.querySelector(`[data-acento="${q.get('color')}"]`)?.click();
+  document.querySelector(`[data-fotos="${q.get('fotos')}"]`)?.click();
+
+  // Fecha dinámica
+  const hoy = new Date();
+  document.getElementById('anio').textContent = hoy.getFullYear();
+  document.getElementById('fecha').textContent = hoy.toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' });
+</script>
+</body>
+</html>
