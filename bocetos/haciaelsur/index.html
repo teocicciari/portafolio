@@ -1,905 +1,640 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Las cabañas de campo Hacia el Sur en El Hoyo, Patagonia Argentina, te reciben en familia con mucha calidez.">
-    <title>Hacia el Sur - Cabañas de Campo | El Hoyo, Patagonia</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Work+Sans:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --patagonia-sky: #3a7ca5;
-            --earth: #8b7355;
-            --moss: #5a9e6f;
-            --stone-light: #e8e6e1;
-            --text-dark: #2f2e2e;
-            --text-light: #a0a09f;
-            --white: #ffffff;
-            --accent: #5a9e6f;
-        }
-
-        body {
-            font-family: 'Work Sans', sans-serif;
-            color: var(--text-dark);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* Header */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
-            z-index: 1000;
-            padding: 1rem 0;
-        }
-
-        nav {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 2rem;
-        }
-
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--patagonia-sky);
-            font-family: 'Merriweather', serif;
-            letter-spacing: 0.05em;
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 2rem;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: var(--text-dark);
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: color 0.3s;
-        }
-
-        nav a:hover {
-            color: var(--patagonia-sky);
-        }
-
-        .cta-btn {
-            background: var(--patagonia-sky);
-            color: var(--white);
-            padding: 0.7rem 1.5rem;
-            border-radius: 5px;
-            border: none;
-            cursor: pointer;
-            font-weight: 600;
-            transition: background 0.3s;
-            font-family: 'Work Sans', sans-serif;
-        }
-
-        .cta-btn:hover {
-            background: var(--earth);
-        }
-
-        /* Hero Section */
-        .hero {
-            height: 100vh;
-            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)),
-                        url('El Hoyo _ Hacia el Sur, cabañas de campo_files/019b2c_3823fc3324d646f78d51913cd4c7c667~mv2_d_5464_3070_s_4.avif') center/cover;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            color: var(--white);
-            padding: 0 2rem;
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
-            font-family: 'Merriweather', serif;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-        }
-
-        .hero p {
-            font-size: 1.3rem;
-            max-width: 800px;
-            margin-bottom: 2rem;
-            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
-            font-weight: 300;
-        }
-
-        /* Sections */
-        section {
-            padding: 5rem 2rem;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        h2 {
-            font-size: 2.5rem;
-            text-align: center;
-            margin-bottom: 3rem;
-            color: var(--patagonia-sky);
-            font-family: 'Merriweather', serif;
-            font-weight: 700;
-        }
-
-        .section-divider {
-            width: 100%;
-            max-width: 200px;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--patagonia-sky) 20%, var(--patagonia-sky) 80%, transparent);
-            margin: 0 auto 3rem;
-        }
-
-        /* Bienvenida */
-        .bienvenida {
-            background: var(--white);
-        }
-
-        .bienvenida-content {
-            text-align: center;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .bienvenida p {
-            font-size: 1.2rem;
-            line-height: 1.8;
-            color: var(--text-dark);
-            font-weight: 300;
-        }
-
-        /* Cabañas Grid */
-        .cabanas {
-            background: var(--stone-light);
-        }
-
-        .cabanas-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .cabana-card {
-            background: var(--white);
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid #d4d0cc;
-            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
-        }
-
-        .cabana-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 8px 25px rgba(58, 124, 165, 0.12);
-            border-color: var(--patagonia-sky);
-        }
-
-        .cabana-card img {
-            width: 100%;
-            height: 250px;
-            object-fit: cover;
-        }
-
-        .cabana-info {
-            padding: 1.5rem;
-        }
-
-        .cabana-info h3 {
-            color: var(--patagonia-sky);
-            margin-bottom: 1rem;
-            font-family: 'Merriweather', serif;
-            font-size: 1.3rem;
-        }
-
-        .cabana-info p {
-            color: var(--text-light);
-            margin-bottom: 1rem;
-        }
-
-        .cabana-info ul {
-            list-style: none;
-            margin-bottom: 1rem;
-        }
-
-        .cabana-info li {
-            padding: 0.3rem 0;
-            color: var(--text-dark);
-        }
-
-        .cabana-info li::before {
-            content: "✓ ";
-            color: var(--accent);
-            font-weight: bold;
-        }
-
-        /* Video Section */
-        .video-section {
-            background: var(--white);
-            text-align: center;
-        }
-
-        .video-container {
-            max-width: 900px;
-            margin: 0 auto;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 30px rgba(0,0,0,0.2);
-        }
-
-        .video-container iframe {
-            width: 100%;
-            height: 500px;
-            border: none;
-        }
-
-        /* Actividades */
-        .actividades {
-            background: var(--stone-light);
-        }
-
-        .actividades-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-
-        .actividad-card {
-            background: var(--white);
-            padding: 2rem;
-            border-radius: 10px;
-            text-align: center;
-            border: 1px solid #d4d0cc;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .actividad-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 6px 20px rgba(90, 158, 111, 0.1);
-        }
-
-        .actividad-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-
-        .actividad-card h3 {
-            color: var(--patagonia-sky);
-            margin-bottom: 1rem;
-            font-family: 'Merriweather', serif;
-            font-weight: 700;
-        }
-
-        /* Nosotros */
-        .nosotros {
-            background: var(--white);
-        }
-
-        .nosotros-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .nosotros-text h3 {
-            color: var(--patagonia-sky);
-            margin-bottom: 1rem;
-            font-size: 1.8rem;
-            font-family: 'Merriweather', serif;
-            font-weight: 700;
-        }
-
-        .nosotros-text p {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            margin-bottom: 1rem;
-            font-weight: 300;
-        }
-
-        .nosotros-image {
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 30px rgba(0,0,0,0.15);
-            border: 1px solid #d4d0cc;
-        }
-
-        .nosotros-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        /* Retiros */
-        .retiros {
-            background: var(--stone-light);
-        }
-
-        .retiros-content {
-            text-align: center;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .retiros-features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .retiros-feature {
-            background: var(--white);
-            padding: 1.5rem;
-            border-radius: 10px;
-            border: 1px solid #d4d0cc;
-        }
-
-        .retiros-feature h3 {
-            color: var(--patagonia-sky);
-            font-family: 'Merriweather', serif;
-            margin-bottom: 0.5rem;
-        }
-
-        /* Contacto */
-        .contacto {
-            background: var(--white);
-        }
-
-        .contacto-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-        }
-
-        .contacto-form input,
-        .contacto-form textarea {
-            width: 100%;
-            padding: 1rem;
-            margin-bottom: 1rem;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-family: inherit;
-        }
-
-        .contacto-form textarea {
-            min-height: 150px;
-            resize: vertical;
-        }
-
-        .contacto-info {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .contacto-item {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .contacto-item-icon {
-            font-size: 1.5rem;
-            color: var(--patagonia-sky);
-        }
-
-        .contacto-form h3 {
-            color: var(--patagonia-sky);
-            font-family: 'Merriweather', serif;
-            margin-bottom: 1.5rem;
-        }
-
-        .contacto-info h3 {
-            color: var(--patagonia-sky);
-            font-family: 'Merriweather', serif;
-            margin-bottom: 1.5rem;
-        }
-
-        /* Banner de autoría */
-        .author-banner {
-            background: var(--patagonia-sky);
-            color: var(--white);
-            padding: 0.8rem 2rem;
-            text-align: center;
-            font-size: 0.85rem;
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            z-index: 999;
-            font-weight: 500;
-        }
-
-        .author-banner a {
-            color: var(--white);
-            text-decoration: none;
-            border-bottom: 1px solid rgba(255,255,255,0.5);
-            transition: border-color 0.3s;
-        }
-
-        .author-banner a:hover {
-            border-bottom-color: var(--white);
-        }
-
-        body {
-            padding-bottom: 50px;
-        }
-
-        /* Footer */
-        footer {
-            background: var(--text-dark);
-            color: var(--white);
-            padding: 3rem 2rem 1rem;
-        }
-
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            margin-bottom: 2rem;
-        }
-
-        .social-links a {
-            color: var(--white);
-            font-size: 1.5rem;
-            transition: color 0.3s;
-        }
-
-        .social-links a:hover {
-            color: var(--patagonia-sky);
-        }
-
-        /* Formulario de reserva */
-        .reserva-section {
-            background: linear-gradient(135deg, rgba(58, 124, 165, 0.03) 0%, rgba(90, 158, 111, 0.03) 100%);
-        }
-
-        .reserva-card {
-            background: var(--white);
-            border: 1px solid #e0dcd8;
-            border-radius: 15px;
-            padding: 3rem;
-            max-width: 900px;
-            margin: 0 auto;
-            box-shadow: 0 8px 40px rgba(58, 124, 165, 0.08);
-        }
-
-        .reserva-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-        }
-
-        .reserva-group {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .reserva-group label {
-            font-weight: 600;
-            margin-bottom: 0.7rem;
-            color: var(--patagonia-sky);
-            font-size: 0.9rem;
-            letter-spacing: 0.02em;
-        }
-
-        .reserva-group input {
-            padding: 0.95rem 1rem;
-            border: 2px solid #e8e6e1;
-            border-radius: 8px;
-            font-family: inherit;
-            font-size: 0.95rem;
-            transition: all 0.3s;
-            background: var(--white);
-        }
-
-        .reserva-group input:focus {
-            outline: none;
-            border-color: var(--patagonia-sky);
-            box-shadow: 0 0 0 4px rgba(58, 124, 165, 0.08);
-        }
-
-        .reserva-group input::placeholder {
-            color: #b8b6b3;
-        }
-
-        .reserva-button-wrapper {
-            grid-column: 1 / -1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin-top: 1rem;
-            gap: 1rem;
-        }
-
-        .reserva-btn {
-            background: linear-gradient(135deg, var(--patagonia-sky) 0%, #2a5c7e 100%);
-            color: var(--white);
-            padding: 1.1rem 3rem;
-            border-radius: 8px;
-            border: none;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 1rem;
-            font-family: 'Work Sans', sans-serif;
-            transition: all 0.3s;
-            letter-spacing: 0.01em;
-            box-shadow: 0 4px 15px rgba(58, 124, 165, 0.3);
-        }
-
-        .reserva-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 25px rgba(58, 124, 165, 0.4);
-        }
-
-        .reserva-btn:active {
-            transform: translateY(0);
-        }
-
-        /* Mobile Menu */
-        .mobile-menu-btn {
-            display: none;
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .hero p {
-                font-size: 1rem;
-            }
-
-            nav ul {
-                position: fixed;
-                top: 70px;
-                left: -100%;
-                flex-direction: column;
-                background: var(--white);
-                width: 100%;
-                padding: 2rem;
-                box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-                transition: left 0.3s;
-            }
-
-            nav ul.active {
-                left: 0;
-            }
-
-            .mobile-menu-btn {
-                display: block;
-            }
-
-            .nosotros-content,
-            .contacto-content {
-                grid-template-columns: 1fr;
-            }
-
-            .video-container iframe {
-                height: 300px;
-            }
-
-            section {
-                padding: 3rem 1rem;
-            }
-
-            h2 {
-                font-size: 2rem;
-            }
-        }
-
-        /* Smooth Scroll */
-        html {
-            scroll-behavior: smooth;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hacia el Sur · Cabañas de campo en El Hoyo, Patagonia</title>
+<meta name="description" content="Tres casas de campo en una chacra orgánica en lo más alto del valle de El Hoyo, al pie del Piltriquitrón: construcción natural, huerta, laguna y caballos.">
+<meta property="og:title" content="Hacia el Sur · Cabañas de campo en El Hoyo">
+<meta property="og:description" content="Una chacra en lo más alto del valle de El Hoyo. Casas de campo, huerta orgánica, laguna y bienestar.">
+<meta property="og:image" content="img/hero-techo-vivo.webp">
+<meta name="theme-color" content="#1B3326">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kale:#1B3326;
+  --kale-2:#24402F;
+  --niebla:#EEF1EA;
+  --niebla-2:#E1E7DA;
+  --fardo:#E2C26B;
+  --mosqueta:#C8354E;
+  --mosqueta-osc:#A8283F;
+  --tinta:#16201A;
+  --piedra:#5E6B60;
+  --display:'Caprasimo', Georgia, serif;
+  --texto:'Hanken Grotesk', system-ui, sans-serif;
+  --mono:'IBM Plex Mono', ui-monospace, monospace;
+  --ancho:1240px;
+  --pad:clamp(20px,5vw,56px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;overflow-x:clip;background:var(--niebla);color:var(--tinta);font:400 17px/1.65 var(--texto);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.02;margin:0;letter-spacing:-.01em}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--fardo);outline-offset:3px;border-radius:2px}
+.envoltura{max-width:var(--ancho);margin:0 auto;padding:0 var(--pad)}
+.etiqueta{font:500 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.sello{display:inline-block;font:500 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;background:var(--fardo);color:var(--kale);padding:7px 10px 6px;border-radius:3px}
+.boton{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--texto);text-decoration:none;padding:15px 24px;border-radius:999px;border:0;cursor:pointer;transition:background .25s,transform .25s,color .25s}
+.boton--mosqueta{background:var(--mosqueta);color:#fff}
+.boton--mosqueta:hover{background:var(--mosqueta-osc);transform:translateY(-2px)}
+.boton--claro{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+.boton--claro:hover{background:rgba(255,255,255,.12)}
+
+/* ---------- Nav ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-shadow .35s}
+.nav__fila{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:var(--ancho);margin:0 auto;padding:0 var(--pad);gap:20px}
+.nav__marca{font-family:var(--display);font-size:24px;color:#fff;text-decoration:none;white-space:nowrap;transition:color .35s}
+.nav__links{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.nav__links a{color:#fff;text-decoration:none;font-weight:500;font-size:15px;opacity:.9;transition:color .35s}
+.nav__links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.nav__cta{padding:11px 18px;font-size:14px}
+.nav__menu{display:none;background:none;border:0;color:#fff;font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:10px 4px}
+.nav.solida{background:rgba(238,241,234,.96);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(27,51,38,.12)}
+.nav.solida .nav__marca,.nav.solida .nav__links a,.nav.solida .nav__menu{color:var(--kale)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--kale)}
+.hero__foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;animation:acercar 2.4s cubic-bezier(.2,.7,.2,1) both}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,28,20,.45) 0%,rgba(14,28,20,0) 28%,rgba(14,28,20,0) 45%,rgba(14,28,20,.82) 100%)}
+.hero__contenido{position:relative;z-index:2;width:100%;max-width:var(--ancho);margin:0 auto;padding:0 var(--pad) clamp(40px,8vh,84px)}
+.hero__ubicacion{margin-bottom:18px;opacity:.9}
+.hero h1{font-size:clamp(64px,13.5vw,196px);line-height:.86;margin-left:-.04em}
+.hero__bajada{font-size:clamp(18px,2.1vw,23px);max-width:34ch;margin:22px 0 30px;line-height:1.45}
+.hero__acciones{display:flex;flex-wrap:wrap;gap:12px}
+@keyframes acercar{from{transform:scale(1.08)}to{transform:scale(1)}}
+
+/* ---------- Bienvenida ---------- */
+.bienvenida{padding:clamp(80px,12vw,150px) 0 clamp(60px,8vw,100px)}
+.bienvenida__grilla{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(32px,6vw,90px);align-items:end}
+.bienvenida__cita{font-family:var(--display);font-size:clamp(32px,4.3vw,58px);line-height:1.06;color:var(--kale);margin:0}
+.bienvenida__cita em{font-style:normal;color:var(--mosqueta)}
+.bienvenida__texto{color:var(--piedra);font-size:18px}
+.bienvenida__texto .etiqueta{color:var(--kale);display:block;margin-bottom:14px}
+.valle{margin:clamp(50px,7vw,90px) 0 0;position:relative}
+.valle img{width:100%;aspect-ratio:21/8;object-fit:cover;border-radius:6px}
+.valle figcaption{margin-top:12px;color:var(--piedra);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* ---------- Casas ---------- */
+.casas{padding:clamp(60px,8vw,110px) 0}
+.encabezado{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(40px,6vw,70px)}
+.encabezado h2{font-size:clamp(44px,6.5vw,88px);color:var(--kale)}
+.encabezado p{max-width:40ch;color:var(--piedra);margin:0}
+.casa{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(28px,4.5vw,64px);align-items:start;padding:clamp(36px,5vw,60px) 0;border-top:1.5px solid rgba(27,51,38,.18)}
+.casa:nth-of-type(even){grid-template-columns:1fr 1.35fr}
+.casa:nth-of-type(even) .casa__fotos{order:2}
+.casa__fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.casa__fotos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.casa__fotos img:first-child{grid-column:1/-1;aspect-ratio:3/2;border-radius:6px}
+.casa__info .sello{margin-bottom:18px}
+.casa__info h3{font-size:clamp(36px,4.2vw,56px);color:var(--kale);margin-bottom:16px}
+.casa__info>p{color:#2F3A33}
+.ficha{margin:26px 0 0;border-top:1px dashed rgba(27,51,38,.35)}
+.ficha div{display:grid;grid-template-columns:130px 1fr;gap:14px;padding:12px 0;border-bottom:1px dashed rgba(27,51,38,.35)}
+.ficha dt{font:500 11.5px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--piedra);padding-top:2px}
+.ficha dd{margin:0;font-size:15.5px;line-height:1.5}
+.casa__consultar{margin-top:26px;font:600 15px var(--texto);color:var(--mosqueta);text-decoration:none;display:inline-flex;gap:8px;border-bottom:1.5px solid currentColor;padding-bottom:3px}
+.casa__consultar:hover{color:var(--mosqueta-osc)}
+
+/* ---------- La chacra + almanaque (firma) ---------- */
+.chacra{background:var(--kale);color:var(--niebla);padding:clamp(80px,11vw,140px) 0 clamp(70px,9vw,110px);overflow:hidden}
+.chacra__grilla{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,90px)}
+.chacra h2{font-size:clamp(44px,6.5vw,88px);color:var(--fardo);margin-bottom:28px}
+.chacra__lead{font-size:clamp(19px,1.7vw,22px);line-height:1.55}
+.chacra .etiqueta{color:var(--fardo);margin:0 0 14px}
+.lista{list-style:none;margin:0 0 34px;padding:0}
+.lista li{padding:11px 0;border-bottom:1px solid rgba(238,241,234,.16);font-size:16px;line-height:1.45}
+.lista li span{display:block;color:rgba(238,241,234,.6);font-size:14px}
+
+.almanaque{margin-top:clamp(64px,8vw,100px)}
+.almanaque__cabeza{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.almanaque__cabeza h3{font-size:clamp(28px,3vw,40px);color:var(--niebla)}
+.almanaque__cabeza p{margin:0;color:rgba(238,241,234,.65);font:400 13px/1.4 var(--mono);letter-spacing:.06em}
+.almanaque__tira{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(220px,24vw,300px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px var(--pad) 26px;margin:0 calc(var(--pad)*-1);scrollbar-width:thin;scrollbar-color:var(--fardo) transparent}
+.especimen{scroll-snap-align:start;background:var(--niebla);color:var(--tinta);border-radius:6px;padding:12px 12px 16px;position:relative;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.especimen:nth-child(odd){transform:rotate(-1.2deg)}
+.especimen:nth-child(even){transform:rotate(1deg) translateY(10px)}
+.especimen:hover{transform:rotate(0) translateY(-6px)}
+.especimen img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
+.especimen__n{position:absolute;top:22px;left:22px;font:500 11px var(--mono);letter-spacing:.12em;background:var(--fardo);color:var(--kale);padding:5px 7px 4px;border-radius:2px}
+.especimen h4{font-family:var(--display);font-weight:400;font-size:25px;margin:14px 2px 4px;color:var(--kale);line-height:1.05}
+.especimen p{margin:0 2px;font:400 12px/1.5 var(--mono);letter-spacing:.04em;color:var(--piedra);text-transform:uppercase}
+
+/* ---------- Laguna ---------- */
+.laguna{position:relative;min-height:78vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.laguna img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.laguna::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,28,20,.75),rgba(14,28,20,0) 55%)}
+.laguna__texto{position:relative;z-index:2;max-width:var(--ancho);margin:0 auto;width:100%;padding:0 var(--pad) clamp(40px,6vw,70px)}
+.laguna__texto p{font-family:var(--display);font-size:clamp(30px,4.4vw,60px);line-height:1.04;max-width:16ch;margin:12px 0 0}
+
+/* ---------- Bienestar ---------- */
+.bienestar{padding:clamp(80px,11vw,140px) 0}
+.bienestar__grilla{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,6vw,90px);align-items:start}
+.bienestar h2{font-size:clamp(44px,6vw,80px);color:var(--kale);margin-bottom:24px}
+.bienestar__foto{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-top:30px}
+.bienestar__columnas{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.bienestar__columnas h3{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mosqueta);margin-bottom:12px;padding-bottom:12px;border-bottom:1.5px solid var(--kale)}
+.practicas{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.practicas li{background:var(--niebla-2);border-radius:999px;padding:7px 13px;font-size:14.5px;line-height:1.2}
+.bienestar__nota{margin-top:28px;color:var(--piedra);font-size:15.5px;max-width:52ch}
+
+/* ---------- Grupos ---------- */
+.grupos{background:var(--niebla-2);padding:clamp(80px,11vw,140px) 0}
+.grupos__mosaico{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:auto auto;gap:10px;margin-bottom:clamp(40px,6vw,70px)}
+.grupos__mosaico img{width:100%;height:100%;object-fit:cover;border-radius:5px}
+.grupos__mosaico img:first-child{grid-row:1/3;aspect-ratio:16/10}
+.grupos__grilla{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,90px)}
+.grupos h2{font-size:clamp(40px,5.5vw,76px);color:var(--kale);margin-bottom:22px}
+.grupos .lista li{border-bottom-color:rgba(27,51,38,.16)}
+.grupos .lista li span{color:var(--piedra)}
+.grupos .etiqueta{color:var(--mosqueta);margin-bottom:12px}
+
+/* ---------- Nosotros ---------- */
+.nosotros{padding:clamp(80px,11vw,140px) 0}
+.nosotros__grilla{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,6vw,90px);align-items:center}
+.nosotros__foto{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px}
+.nosotros h2{font-size:clamp(44px,6vw,84px);color:var(--kale);margin:14px 0 26px}
+.nosotros .etiqueta{color:var(--mosqueta)}
+.nosotros p{font-size:18px;color:#2F3A33}
+
+/* ---------- Consultar ---------- */
+.consultar{background:var(--kale);color:var(--niebla);padding:clamp(80px,11vw,140px) 0}
+.consultar__grilla{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(32px,6vw,90px);align-items:start}
+.consultar h2{font-size:clamp(44px,6vw,84px);color:var(--fardo);margin-bottom:22px}
+.consultar__intro{font-size:18px;color:rgba(238,241,234,.85);max-width:40ch}
+.datos{margin-top:34px;display:grid;gap:18px}
+.datos .etiqueta{color:var(--fardo);display:block;margin-bottom:4px}
+.datos a{text-decoration:none;border-bottom:1px solid rgba(238,241,234,.35)}
+.datos a:hover{border-color:var(--fardo)}
+.formulario{background:var(--niebla);color:var(--tinta);border-radius:8px;padding:clamp(24px,4vw,40px)}
+.formulario__fila{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.campo{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+.campo label{font:500 11.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--piedra)}
+.campo input,.campo select{font:400 16px var(--texto);color:var(--tinta);background:#fff;border:1.5px solid #CBD3C6;border-radius:5px;padding:13px 14px;width:100%;min-height:50px}
+.campo input:focus,.campo select:focus{outline:none;border-color:var(--kale);box-shadow:0 0 0 3px rgba(226,194,107,.55)}
+.formulario .boton{width:100%;justify-content:center;margin-top:6px;font-size:16px;padding:17px}
+.formulario__aviso{font-size:13.5px;color:var(--piedra);margin:14px 0 0;text-align:center}
+.formulario__error{color:var(--mosqueta-osc);font-size:14px;margin:0 0 10px;min-height:1em}
+
+/* ---------- Banner de autor ---------- */
+.autor{background:var(--fardo);color:var(--kale);padding:clamp(60px,8vw,96px) 0}
+.autor__grilla{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.autor .etiqueta{display:block;margin-bottom:12px}
+.autor h2{font-size:clamp(32px,4.4vw,56px);max-width:18ch}
+.autor p{margin:16px 0 0;max-width:48ch;font-size:17px}
+.autor .boton{background:var(--kale);color:var(--niebla)}
+.autor .boton:hover{background:var(--tinta);transform:translateY(-2px)}
+
+/* ---------- Footer ---------- */
+.pie{background:var(--tinta);color:rgba(238,241,234,.75);padding:56px 0 40px;font-size:14.5px}
+.pie__grilla{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+.pie__marca{font-family:var(--display);font-size:34px;color:var(--niebla);line-height:1;margin-bottom:10px}
+.pie a{color:var(--niebla);text-decoration:none}
+.pie a:hover{color:var(--fardo)}
+.pie .etiqueta{color:var(--fardo);margin-bottom:10px;display:block}
+.pie__base{margin-top:44px;padding-top:22px;border-top:1px solid rgba(238,241,234,.14);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px}
+.pie__base a{border-bottom:1px solid rgba(238,241,234,.35)}
+
+/* ---------- WhatsApp flotante ---------- */
+.wa{position:fixed;right:18px;bottom:18px;z-index:40;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .25s}
+.wa:hover{transform:scale(1.07)}
+.wa svg{width:30px;height:30px;fill:#fff}
+
+/* ---------- Aparición ---------- */
+.aparece{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.aparece.visible{opacity:1;transform:none}
+
+/* ---------- Responsive ---------- */
+@media (max-width:960px){
+  .nav__links{display:none}
+  .nav__menu{display:block}
+  .nav.abierta{background:var(--niebla)}
+  .nav.abierta .nav__marca,.nav.abierta .nav__menu{color:var(--kale)}
+  .nav.abierta .nav__links{display:flex;flex-direction:column;gap:0;position:absolute;top:68px;left:0;right:0;background:var(--niebla);padding:8px var(--pad) 22px;box-shadow:0 12px 24px rgba(0,0,0,.12)}
+  .nav.abierta .nav__links a{color:var(--kale);display:block;padding:13px 0;font-size:17px;border-bottom:1px solid rgba(27,51,38,.12)}
+  .bienvenida__grilla,.casa,.casa:nth-of-type(even),.chacra__grilla,.bienestar__grilla,.grupos__grilla,.nosotros__grilla,.consultar__grilla{grid-template-columns:1fr}
+  .casa:nth-of-type(even) .casa__fotos{order:0}
+  .pie__grilla{grid-template-columns:1fr 1fr}
+  .pie__grilla>div:first-child{grid-column:1/-1}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .nav__cta{display:none}
+  .hero__foto{object-position:18% 50%}
+  .valle img{aspect-ratio:4/3}
+  .ficha div{grid-template-columns:1fr;gap:2px}
+  .bienestar__columnas,.formulario__fila{grid-template-columns:1fr}
+  .grupos__mosaico{grid-template-columns:1fr}
+  .grupos__mosaico img:first-child{grid-row:auto}
+  .grupos__mosaico img:not(:first-child){aspect-ratio:16/10}
+  .pie__grilla{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .aparece{opacity:1;transform:none}
+}
+</style>
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <nav>
-            <div class="logo">HACIA EL SUR</div>
-            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
-            <ul id="menu">
-                <li><a href="#home">HOME</a></li>
-                <li><a href="#cabanas">CABAÑAS</a></li>
-                <li><a href="#retiros">RETIROS</a></li>
-                <li><a href="#actividades">NUESTRA CHACRA</a></li>
-                <li><a href="#reserva">RESERVA</a></li>
-            </ul>
-            <a href="tel:+5492944603166"><button class="cta-btn">RESERVAR</button></a>
-        </nav>
-    </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <h1 style="font-family: 'Merriweather', serif;">HACIA EL SUR</h1>
-        <p>Te recibimos en familia con mucha calidez con ganas de que aprendas y compartas con nosotros nuestra experiencia de vida.</p>
-        <a href="#reserva"><button class="cta-btn">Reservar Ahora</button></a>
-    </section>
+<header class="nav" id="nav">
+  <div class="nav__fila">
+    <a class="nav__marca" href="#inicio">Hacia el Sur</a>
+    <ul class="nav__links" id="menu">
+      <li><a href="#casas">Las casas</a></li>
+      <li><a href="#chacra">La chacra</a></li>
+      <li><a href="#bienestar">Bienestar</a></li>
+      <li><a href="#grupos">Grupos y retiros</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+    </ul>
+    <a class="boton boton--mosqueta nav__cta" href="#consultar">Consultar fechas</a>
+    <button class="nav__menu" id="botonMenu" aria-expanded="false" aria-controls="menu">Menú</button>
+  </div>
+</header>
 
-    <!-- Bienvenida -->
-    <section id="bienvenida" class="bienvenida">
-        <div class="container">
-            <h2>BIENVENIDOS</h2>
-            <div class="section-divider"></div>
-            <div class="bienvenida-content">
-                <p>Una combinación de construcción natural, diseño y modernidad. Con una imponente vista y comodidad. Esperamos que nuestro espacio se convierta en tu opción preferida para disfrutar de un momento de descanso y conexión con el entorno natural.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Video Section -->
-    <section class="video-section">
-        <div class="container">
-            <h2>DESCUBRE NUESTRA EXPERIENCIA</h2>
-            <div class="section-divider"></div>
-            <div class="video-container">
-                <iframe src="https://www.youtube.com/embed/IKicmGpfbm0" allowfullscreen></iframe>
-            </div>
-        </div>
-    </section>
-
-    <!-- Cabañas -->
-    <section id="cabanas" class="cabanas">
-        <div class="container">
-            <h2>NUESTRAS CABAÑAS</h2>
-            <div class="section-divider"></div>
-            <p style="text-align: center; font-size: 1.1rem; margin-bottom: 2rem;">Más que una cabaña, un espacio multiuso con el que podes contar para tus vacaciones y momentos especiales de relajación y disfrute.</p>
-
-            <div class="cabanas-grid">
-                <!-- Casa de Campo / Deluxe -->
-                <div class="cabana-card">
-                    <img src="El Hoyo _ Hacia el Sur, cabañas de campo_files/019b2c_26cbbf68d8f041018dcc993579e147fa~mv2_d_5616_3744_002.avif" alt="Casa de Campo Deluxe">
-                    <div class="cabana-info">
-                        <h3>CASA DE CAMPO DELUXE</h3>
-                        <p>La cabaña más espaciosa con todas las comodidades para una experiencia premium.</p>
-                        <ul>
-                            <li>Construcción natural</li>
-                            <li>Vista panorámica</li>
-                            <li>Equipamiento completo</li>
-                            <li>Diseño moderno</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Cabaña Clásica / Simple -->
-                <div class="cabana-card">
-                    <img src="El Hoyo _ Hacia el Sur, cabañas de campo_files/019b2c_26cbbf68d8f041018dcc993579e147fa~mv2_d_5616_3744_s_4.avif" alt="Cabaña Clásica">
-                    <div class="cabana-info">
-                        <h3>CABAÑA CLÁSICA</h3>
-                        <p>Acogedora y funcional, perfecta para disfrutar de la naturaleza con comodidad.</p>
-                        <ul>
-                            <li>Ambiente cálido</li>
-                            <li>Cocina equipada</li>
-                            <li>Rodeada de naturaleza</li>
-                            <li>Ideal para parejas o familias</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Loft -->
-                <div class="cabana-card">
-                    <img src="El Hoyo _ Hacia el Sur, cabañas de campo_files/019b2c_f4567aa815ca4b638fb42d5bdf10f847~mv2_d_4433_2955_s_4.avif" alt="Loft">
-                    <div class="cabana-info">
-                        <h3>LOFT</h3>
-                        <p>Espacio moderno con diseño contemporáneo en el corazón de la Patagonia.</p>
-                        <ul>
-                            <li>Diseño minimalista</li>
-                            <li>Iluminación natural</li>
-                            <li>Espacios amplios</li>
-                            <li>Perfecto para desconectar</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Actividades -->
-    <section id="actividades" class="actividades">
-        <div class="container">
-            <h2>NUESTRA CHACRA</h2>
-            <div class="section-divider"></div>
-            <p style="text-align: center; font-size: 1.1rem; margin-bottom: 2rem;">Cabañas Hacia el Sur te ofrece un abanico de actividades dentro y fuera de la chacra en conjunto con el espacio Holístico Lumina.</p>
-
-            <div class="actividades-grid">
-                <div class="actividad-card">
-                    <div class="actividad-icon"><i class="fas fa-leaf"></i></div>
-                    <h3>Huerta Orgánica</h3>
-                    <p>Aprende y participa en el cultivo de vegetales y hierbas orgánicas.</p>
-                </div>
-                <div class="actividad-card">
-                    <div class="actividad-icon"><i class="fas fa-jar"></i></div>
-                    <h3>Elaboración de Alimentos</h3>
-                    <p>Descubre cómo elaborar alimentos con frutos de la chacra.</p>
-                </div>
-                <div class="actividad-card">
-                    <div class="actividad-icon"><i class="fas fa-mountain"></i></div>
-                    <h3>Naturaleza</h3>
-                    <p>Conexión profunda con el entorno natural de la Patagonia.</p>
-                </div>
-                <div class="actividad-card">
-                    <div class="actividad-icon"><i class="fas fa-spa"></i></div>
-                    <h3>Espacio Holístico</h3>
-                    <p>Yoga, meditación y actividades de bienestar.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Retiros -->
-    <section id="retiros" class="retiros">
-        <div class="container">
-            <h2>RETIROS Y EVENTOS</h2>
-            <div class="section-divider"></div>
-            <div class="retiros-content">
-                <p style="font-size: 1.1rem; margin-bottom: 2rem;">Utilizá nuestro espacio para retiros, talleres, eventos corporativos y encuentros especiales.</p>
-
-                <div class="retiros-features">
-                    <div class="retiros-feature">
-                        <h3>Nuestro Espacio</h3>
-                        <p>Áreas versátiles para grupos</p>
-                    </div>
-                    <div class="retiros-feature">
-                        <h3>Comedor</h3>
-                        <p>Espacio amplio para comidas grupales</p>
-                    </div>
-                    <div class="retiros-feature">
-                        <h3>Cuarto Staff</h3>
-                        <p>Alojamiento para organizadores</p>
-                    </div>
-                    <div class="retiros-feature">
-                        <h3>Agencias</h3>
-                        <p>Trabajamos con agencias especializadas</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Nosotros -->
-    <section id="nosotros" class="nosotros">
-        <div class="container">
-            <h2>NOSOTROS</h2>
-            <div class="section-divider"></div>
-            <div class="nosotros-content">
-                <div class="nosotros-text">
-                    <h3>Alumine y Diego</h3>
-                    <p>Nacimos en la comarca, ambos compartimos el arte y la cultura de lo que es cultivar la huerta, elaborar alimentos con frutos de la chacra.</p>
-                    <p>Nos apasiona recibir a viajeros de todo el mundo y compartir nuestra experiencia de vida en la Patagonia. Creemos en el turismo sustentable y en la conexión genuina con la naturaleza.</p>
-                    <p>Esperamos recibirte pronto en Hacia el Sur.</p>
-                </div>
-                <div class="nosotros-image">
-                    <img src="El Hoyo _ Hacia el Sur, cabañas de campo_files/019b2c_e77bd30926614831b07b964531032d74~mv2_d_7069_4101_002.avif" alt="Hacia el Sur">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Reserva -->
-    <section id="reserva" class="reserva-section">
-        <div class="container">
-            <h2>RESERVA TU EXPERIENCIA</h2>
-            <div class="section-divider"></div>
-            <p style="text-align: center; font-size: 1.1rem; margin-bottom: 3rem; color: var(--text-light); max-width: 700px; margin-left: auto; margin-right: auto;">Completa los detalles de tu estadía y nos contactaremos pronto para confirmar tu reserva</p>
-
-            <div class="reserva-card">
-                <form action="https://formspree.io/f/your-form-id" method="POST">
-                    <div class="reserva-grid">
-                        <div class="reserva-group">
-                            <label for="reserva-nombre">Nombre *</label>
-                            <input type="text" id="reserva-nombre" name="nombre" placeholder="Tu nombre completo" required>
-                        </div>
-                        <div class="reserva-group">
-                            <label for="reserva-personas">Personas *</label>
-                            <input type="number" id="reserva-personas" name="personas" min="1" max="20" placeholder="¿Cuántos son?" required>
-                        </div>
-                        <div class="reserva-group">
-                            <label for="reserva-checkin">Llegada *</label>
-                            <input type="date" id="reserva-checkin" name="checkin" required>
-                        </div>
-                        <div class="reserva-group">
-                            <label for="reserva-checkout">Partida *</label>
-                            <input type="date" id="reserva-checkout" name="checkout" required>
-                        </div>
-                        <div class="reserva-group">
-                            <label for="reserva-telefono">Teléfono *</label>
-                            <input type="tel" id="reserva-telefono" name="telefono" placeholder="+54 9 294 ..." required>
-                        </div>
-                        <div class="reserva-button-wrapper">
-                            <button type="submit" class="reserva-btn">Solicitar Reserva</button>
-                            <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 1rem;">Nos contactaremos para confirmar tu disponibilidad</p>
-                        </div>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </section>
-
-<!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <div class="social-links">
-                <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
-                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                <a href="https://wa.me/5492944603166" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-            </div>
-            <p>&copy; <span id="year"></span> Hacia el Sur - Cabañas de Campo. Todos los derechos reservados.</p>
-            <p>El Hoyo, Chubut - Patagonia Argentina</p>
-        </div>
-    </footer>
-
-    <!-- Banner de autoría -->
-    <div class="author-banner">
-        Sitio diseñado por <a href="https://teocicciari.com" target="_blank">Teo Cicciari</a> 🌿
+<main>
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <img class="hero__foto" src="img/hero-techo-vivo.webp" alt="La casa de campo con techo vivo, sobre la ladera, con el valle de El Hoyo de fondo" fetchpriority="high">
+    <div class="hero__contenido">
+      <p class="etiqueta hero__ubicacion">Paraje Catarata Sur · El Hoyo · Chubut</p>
+      <h1>Hacia<br>el Sur</h1>
+      <p class="hero__bajada">Cabañas de campo en una chacra orgánica, en lo más alto del valle de El Hoyo.</p>
+      <div class="hero__acciones">
+        <a class="boton boton--mosqueta" href="#consultar">Consultar fechas</a>
+        <a class="boton boton--claro" href="#casas">Ver las casas</a>
+      </div>
     </div>
+  </section>
 
-    <script>
-        // Dynamic year in footer
-        document.getElementById('year').textContent = new Date().getFullYear();
+  <!-- BIENVENIDA -->
+  <section class="bienvenida">
+    <div class="envoltura">
+      <div class="bienvenida__grilla">
+        <p class="bienvenida__cita aparece">Te recibimos en familia, con ganas de que <em>compartas</em> nuestra experiencia de vida.</p>
+        <div class="bienvenida__texto aparece">
+          <span class="etiqueta">Bienvenidos</span>
+          <p>Construcción natural, diseño y comodidad, con una vista imponente. La chacra está al pie de la montaña, rodeada de bosques, arroyos, vertientes y una gran laguna con muelle.</p>
+          <p>Un lugar para descansar y conectar con el entorno natural.</p>
+        </div>
+      </div>
+      <figure class="valle aparece">
+        <img src="img/valle-el-hoyo.webp" alt="Vista panorámica del valle de El Hoyo desde la chacra" loading="lazy">
+        <figcaption class="etiqueta"><span>El valle de El Hoyo desde nuestros miradores</span><span>Comarca Andina · Patagonia</span></figcaption>
+      </figure>
+    </div>
+  </section>
 
-        // Mobile Menu Toggle
-        function toggleMenu() {
-            const menu = document.getElementById('menu');
-            menu.classList.toggle('active');
-        }
+  <!-- CASAS -->
+  <section class="casas" id="casas">
+    <div class="envoltura">
+      <div class="encabezado">
+        <h2 class="aparece">Tres casas</h2>
+        <p class="aparece">Más que una cabaña, un espacio para tus vacaciones y tus momentos de descanso. Cada casa tiene su propia historia.</p>
+      </div>
 
-        // Close menu when clicking on a link
-        document.querySelectorAll('nav ul a').forEach(link => {
-            link.addEventListener('click', () => {
-                document.getElementById('menu').classList.remove('active');
-            });
-        });
+      <article class="casa aparece">
+        <div class="casa__fotos">
+          <img src="img/casa-deck.webp" alt="Deck suspendido de la Casa de Campo con vista al valle" loading="lazy">
+          <img src="img/casa-living.webp" alt="Living de la Casa de Campo con ventanales" loading="lazy">
+          <img src="img/casa-cocina.webp" alt="Cocina y mesa larga de madera" loading="lazy">
+          <img src="img/casa-techo-vivo-aereo.webp" alt="Vista aérea del techo vivo" loading="lazy">
+        </div>
+        <div class="casa__info">
+          <span class="sello">Construcción natural · Techo vivo</span>
+          <h3>Casa de Campo</h3>
+          <p>Anclada sobre el cordón rocoso del Piltriquitrón, con un deck de madera suspendido en el aire de 6 × 18 m. Está construida con fardos de pasto y techo vivo, y diseñada para aprovechar el sol y su calor. Tiene termotanque solar y calefacción central a leña con fogón.</p>
+          <dl class="ficha">
+            <div><dt>Capacidad</dt><dd>Hasta 12 personas</dd></div>
+            <div><dt>Camas</dt><dd>Matrimonial con cama king y 2 marineras · 2 camas en el living · Cuarto norte con litera de pared (6 camas). Colchones La Cardeuse.</dd></div>
+            <div><dt>Equipada con</dt><dd>2 baños con ducha · Cocina completa con lavavajillas y lavarropas · Parrilla tipo quincho · Amplio deck · Wifi · Caja de seguridad · Cochera para 2 autos</dd></div>
+          </dl>
+          <a class="casa__consultar" href="#consultar" data-casa="Casa de Campo">Consultar por la Casa de Campo →</a>
+        </div>
+      </article>
 
-        // Add scroll effect to header
-        window.addEventListener('scroll', () => {
-            const header = document.querySelector('header');
-            if (window.scrollY > 100) {
-                header.style.boxShadow = '0 2px 30px rgba(0,0,0,0.15)';
-            } else {
-                header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
-            }
-        });
-    </script>
+      <article class="casa aparece">
+        <div class="casa__fotos">
+          <img src="img/clasica-frente.webp" alt="La Cabaña Clásica de 1906 entre árboles y flores" loading="lazy">
+          <img src="img/clasica-interior.webp" alt="Interior de la Cabaña Clásica" loading="lazy">
+          <img src="img/clasica-dormitorio.webp" alt="Dormitorio con un caballo asomado a la puerta" loading="lazy">
+          <img src="img/clasica-entorno.webp" alt="La cabaña en el entorno de montaña" loading="lazy">
+        </div>
+        <div class="casa__info">
+          <span class="sello">Cabaña de 1906</span>
+          <h3>Cabaña Clásica</h3>
+          <p>Una cabaña de 1906, restaurada por completo respetando su estética original. Adobe y madera la hacen cálida e íntima, con vista a la cara este del Pirque. Parte de la calefacción es a leña: un viaje en el tiempo.</p>
+          <dl class="ficha">
+            <div><dt>Capacidad</dt><dd>6 personas (máximo 7)</dd></div>
+            <div><dt>Camas</dt><dd>Habitación matrimonial · Altillo con 4 camas · Sofá cama en el living</dd></div>
+            <div><dt>Equipada con</dt><dd>Cocina completa · Baño amplio · Parrilla exterior · Wifi</dd></div>
+          </dl>
+          <a class="casa__consultar" href="#consultar" data-casa="Cabaña Clásica">Consultar por la Cabaña Clásica →</a>
+        </div>
+      </article>
+
+      <article class="casa aparece">
+        <div class="casa__fotos">
+          <img src="img/loft-frente.webp" alt="El Loft entre árboles, con deck" loading="lazy">
+          <img src="img/loft-dormitorio.webp" alt="Dormitorio del Loft" loading="lazy">
+          <img src="img/loft-deck-huerta.webp" alt="Vista del deck hacia la huerta y el invernáculo" loading="lazy">
+          <img src="img/loft-laguna.webp" alt="La laguna, a 20 metros del Loft" loading="lazy">
+        </div>
+        <div class="casa__info">
+          <span class="sello">A 20 m de la laguna</span>
+          <h3>Loft</h3>
+          <p>Un monoambiente entre árboles, con vista a la laguna y a la huerta. Queda a 20 metros de la laguna, del invernáculo y del corral de las gallinas. Ideal para amigos o para una pareja con chicos.</p>
+          <dl class="ficha">
+            <div><dt>Capacidad</dt><dd>Hasta 4 personas</dd></div>
+            <div><dt>Camas</dt><dd>1 cama doble y 1 matrimonial que se puede dividir en dos. Colchones La Cardeuse Oro y plumones.</dd></div>
+            <div><dt>Equipado con</dt><dd>Cocina con 2 hornallas y heladera · 1 baño con ducha · Calefacción a pellets · Termotanque solar · DirecTV · Wifi · Parrilla · Amplio deck · Cochera bajo techo</dd></div>
+          </dl>
+          <a class="casa__consultar" href="#consultar" data-casa="Loft">Consultar por el Loft →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- LA CHACRA -->
+  <section class="chacra" id="chacra">
+    <div class="envoltura">
+      <div class="chacra__grilla">
+        <div class="aparece">
+          <h2>La chacra</h2>
+          <p class="chacra__lead">Vivimos de forma saludable y sustentable. Las comidas se hacen con productos orgánicos de nuestra huerta, y producimos nuestros propios huevos, dulces, jugos y carnes.</p>
+          <p class="chacra__lead">Te invitamos a disfrutar del espacio y a vivir nuestra experiencia de vida.</p>
+        </div>
+        <div class="aparece">
+          <p class="etiqueta">Para hacer en la chacra</p>
+          <ul class="lista">
+            <li>Senderos de trekking y caminatas guiadas</li>
+            <li>Cabalgatas<span>Con corral redondo para tus primeros pasos en la equitación. Sujeto a disponibilidad.</span></li>
+            <li>Talleres de alimentación</li>
+            <li>Venta de productos orgánicos<span>Panes, huevos, carne, envasados y más.</span></li>
+            <li>Servicio de cocina para grupos<span>Con acuerdo previo con la administración.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="almanaque">
+        <div class="almanaque__cabeza aparece">
+          <h3>Lo que da la chacra</h3>
+          <p>Deslizá →</p>
+        </div>
+        <div class="almanaque__tira" tabindex="0" aria-label="Productos y animales de la chacra">
+          <figure class="especimen"><span class="especimen__n">N.º 01</span><img src="img/frutillas.webp" alt="Frutillas de la huerta" loading="lazy"><h4>Frutillas</h4><p>De la huerta orgánica</p></figure>
+          <figure class="especimen"><span class="especimen__n">N.º 02</span><img src="img/gallinas.webp" alt="Gallinas sueltas en el pasto" loading="lazy"><h4>Huevos</h4><p>De nuestras gallinas</p></figure>
+          <figure class="especimen"><span class="especimen__n">N.º 03</span><img src="img/zanahoria.webp" alt="Zanahoria recién cosechada" loading="lazy"><h4>Verduras</h4><p>Huerta e invernáculo</p></figure>
+          <figure class="especimen"><span class="especimen__n">N.º 04</span><img src="img/conservas.webp" alt="Estante con frascos de dulces y conservas" loading="lazy"><h4>Dulces y envasados</h4><p>Elaboración propia</p></figure>
+          <figure class="especimen"><span class="especimen__n">N.º 05</span><img src="img/caballo.webp" alt="Caballo pastando al atardecer" loading="lazy"><h4>Caballos</h4><p>Cabalgatas y corral redondo</p></figure>
+          <figure class="especimen"><span class="especimen__n">N.º 06</span><img src="img/alcaucil.webp" alt="Alcaucil en la huerta" loading="lazy"><h4>Alcauciles</h4><p>De la huerta orgánica</p></figure>
+          <figure class="especimen"><span class="especimen__n">N.º 07</span><img src="img/grosellas.webp" alt="Racimo de grosellas" loading="lazy"><h4>Frutos rojos</h4><p>Para dulces y jugos</p></figure>
+          <figure class="especimen"><span class="especimen__n">N.º 08</span><img src="img/kale.webp" alt="Hojas de kale" loading="lazy"><h4>Hojas verdes</h4><p>De la huerta orgánica</p></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAGUNA -->
+  <section class="laguna" aria-label="La laguna">
+    <img src="img/laguna.webp" alt="La laguna de la chacra rodeada de vegetación" loading="lazy">
+    <div class="laguna__texto aparece">
+      <span class="etiqueta">La laguna</span>
+      <p>Una gran laguna con muelle para bañarse.</p>
+    </div>
+  </section>
+
+  <!-- BIENESTAR -->
+  <section class="bienestar" id="bienestar">
+    <div class="envoltura bienestar__grilla">
+      <div class="aparece">
+        <span class="etiqueta" style="color:var(--mosqueta)">Junto a Lumina Espacio Holístico</span>
+        <h2 style="margin-top:14px">Bienestar</h2>
+        <p>Actividades y terapias en conjunto con Lumina Espacio Holístico. Los programas se arman a medida, según lo que necesite cada persona, y se hacen en la chacra o en Lumina según la terapia.</p>
+        <img class="bienestar__foto" src="img/yoga-parque.webp" alt="Clase de yoga al aire libre en el parque de la chacra" loading="lazy">
+      </div>
+      <div class="aparece">
+        <div class="bienestar__columnas">
+          <div>
+            <h3>En la chacra</h3>
+            <ul class="practicas">
+              <li>Cursos de alimentación</li><li>Huerta</li><li>Permacultura</li><li>Yoga</li><li>Meditación</li><li>Aprendizaje asistido con caballos</li>
+            </ul>
+          </div>
+          <div>
+            <h3>En Lumina</h3>
+            <ul class="practicas">
+              <li>Procesos depurativos</li><li>Asesoramiento nutricional</li><li>Masajes</li><li>Reflexología</li><li>Reiki</li><li>Acupuntura</li><li>Baño de gong</li><li>Terapia vibracional</li><li>Cartas natales</li><li>Lectura de aura</li><li>Registros akáshicos</li><li>Chamanismo</li><li>Decodificación</li><li>Bioneurodesprogramación</li><li>Psicografía fractal</li>
+            </ul>
+          </div>
+        </div>
+        <p class="bienestar__nota">¿Querés sumar una terapia o una actividad a tu estadía? Contanos al consultar y armamos el programa.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRUPOS -->
+  <section class="grupos" id="grupos">
+    <div class="envoltura">
+      <div class="grupos__mosaico aparece">
+        <img src="img/comedor-grupos.webp" alt="Comedor con mesa larga preparada para un grupo" loading="lazy">
+        <img src="img/grupo-living.webp" alt="Grupo reunido en el living con vista a la montaña" loading="lazy">
+        <img src="img/terraza-grupo.webp" alt="Grupo en la terraza mirando el valle" loading="lazy">
+      </div>
+      <div class="grupos__grilla">
+        <div class="aparece">
+          <h2>Grupos, retiros y eventos</h2>
+          <p>Tenemos la infraestructura para retiros, casamientos, jornadas de trabajo, coaching terapéutico con caballos y cualquier encuentro que necesite un espacio amplio en la naturaleza, con o sin catering.</p>
+          <p class="etiqueta" style="margin-top:28px">Tres espacios para comer, de hasta 30 personas cada uno</p>
+          <ul class="lista">
+            <li>Semicubierto con horno de barro</li>
+            <li>Interior de la Casa de Campo<span>Ambiente con calefacción.</span></li>
+            <li>Quincho exterior con mesada y parrilla</li>
+          </ul>
+        </div>
+        <div class="aparece">
+          <p class="etiqueta">Para agencias</p>
+          <ul class="lista">
+            <li>Paquetes de 2 a 19 personas<span>Desde una escapada de 3 días hasta una semana. Algunos armados y otros a combinar con la agencia.</span></li>
+            <li>Retiros depurativos de 3 a 5 días</li>
+            <li>Retiros detox y yoga</li>
+            <li>Días de campo guiados</li>
+            <li>Paquetes de 8 a 15 personas<span>Con visita a la chacra, almuerzo y coaching terapéutico con caballos.</span></li>
+            <li>Excursiones por la zona y talleres al aire libre</li>
+            <li>Comidas con productos orgánicos y regionales</li>
+          </ul>
+          <a class="boton boton--mosqueta" href="#consultar" data-casa="Grupo o retiro">Consultar por un grupo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOSOTROS -->
+  <section class="nosotros" id="nosotros">
+    <div class="envoltura nosotros__grilla">
+      <img class="nosotros__foto aparece" src="img/huerta-montana.webp" alt="La huerta de la chacra con el invernáculo y la montaña de fondo" loading="lazy">
+      <div class="aparece">
+        <span class="etiqueta">Nosotros</span>
+        <h2>Aluminé y Diego</h2>
+        <p>Nacimos en la comarca. Los dos compartimos el arte y la cultura de cultivar la huerta y elaborar alimentos con los frutos de la chacra.</p>
+        <p>El turismo llegó de forma natural: recomendaciones de boca en boca, amigos que invitaban a otros amigos, pacientes atendidos por Aluminé. Con el tiempo tomó forma esta idea de turismo rural y consciente.</p>
+        <p>Hoy recibimos visitantes de todo el país y de todas partes del mundo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSULTAR -->
+  <section class="consultar" id="consultar">
+    <div class="envoltura consultar__grilla">
+      <div class="aparece">
+        <h2>Consultá tus fechas</h2>
+        <p class="consultar__intro">Contanos cuántos son, qué casa te interesa y cuándo querés venir. Te respondemos por WhatsApp.</p>
+        <div class="datos">
+          <div><span class="etiqueta">WhatsApp y teléfono</span><a href="https://wa.me/5492944603166" target="_blank" rel="noopener">+54 9 294 460-3166</a></div>
+          <div><span class="etiqueta">Email</span><a href="mailto:aluminehonik@gmail.com">aluminehonik@gmail.com</a></div>
+          <div><span class="etiqueta">Dónde estamos</span><a href="https://www.google.com/maps/search/?api=1&query=Paraje+Catarata+Sur+El+Hoyo+Chubut" target="_blank" rel="noopener">Lote 1-174, Chacra 24, Paraje Catarata Sur, El Hoyo, Chubut</a></div>
+          <div><span class="etiqueta">Instagram</span><a href="https://www.instagram.com/cabanashaciaelsur/" target="_blank" rel="noopener">@cabanashaciaelsur</a></div>
+        </div>
+      </div>
+
+      <form class="formulario aparece" id="formulario" novalidate>
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" type="text" autocomplete="name" required placeholder="Tu nombre">
+        </div>
+        <div class="formulario__fila">
+          <div class="campo">
+            <label for="personas">Cantidad de personas</label>
+            <input id="personas" name="personas" type="number" min="1" max="40" inputmode="numeric" required placeholder="Ej: 4">
+          </div>
+          <div class="campo">
+            <label for="casa">Casa</label>
+            <select id="casa" name="casa">
+              <option value="">Todavía no sé</option>
+              <option>Casa de Campo</option>
+              <option>Cabaña Clásica</option>
+              <option>Loft</option>
+              <option>Grupo o retiro</option>
+            </select>
+          </div>
+        </div>
+        <div class="formulario__fila">
+          <div class="campo">
+            <label for="checkin">Check in</label>
+            <input id="checkin" name="checkin" type="date" required>
+          </div>
+          <div class="campo">
+            <label for="checkout">Check out</label>
+            <input id="checkout" name="checkout" type="date" required>
+          </div>
+        </div>
+        <p class="formulario__error" id="error" role="alert"></p>
+        <button class="boton boton--mosqueta" type="submit">Enviar consulta por WhatsApp</button>
+        <p class="formulario__aviso">Se abre WhatsApp con tu consulta lista para enviar.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- BANNER DE AUTOR -->
+  <section class="autor">
+    <div class="envoltura autor__grilla">
+      <div>
+        <span class="etiqueta">Diseño web</span>
+        <h2>Este boceto lo diseñó Teo Cicciari</h2>
+        <p>Diseño páginas a medida para hospedajes de la Patagonia. Si querés una para tu lugar, pedí la tuya.</p>
+      </div>
+      <a class="boton" href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Ver referencias y precios</a>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="envoltura">
+    <div class="pie__grilla">
+      <div>
+        <div class="pie__marca">Hacia el Sur</div>
+        <p>Cabañas de campo · El Hoyo, Chubut<br>Patagonia Argentina</p>
+      </div>
+      <div>
+        <span class="etiqueta">Contacto</span>
+        <p><a href="https://wa.me/5492944603166" target="_blank" rel="noopener">+54 9 294 460-3166</a><br><a href="mailto:aluminehonik@gmail.com">aluminehonik@gmail.com</a></p>
+      </div>
+      <div>
+        <span class="etiqueta">Seguinos</span>
+        <p><a href="https://www.instagram.com/cabanashaciaelsur/" target="_blank" rel="noopener">Instagram</a></p>
+      </div>
+    </div>
+    <div class="pie__base">
+      <span>© <span id="anio"></span> Hacia el Sur · Cabañas de campo</span>
+      <span>Boceto diseñado por Teo Cicciari — <a href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Mirá más referencias y precios</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/5492944603166?text=Hola%2C%20les%20escribo%20desde%20la%20web%20de%20Hacia%20el%20Sur." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3.2 29l7.3-1.9c1.8 1 3.9 1.5 5.9 1.5h.1c7 0 12.7-5.7 12.7-12.6 0-3.4-1.3-6.6-3.7-9A12.6 12.6 0 0 0 16 3Zm0 23.4c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.3 9.8 10.1 5.1 16 5.1c2.8 0 5.5 1.1 7.5 3.1a10.4 10.4 0 0 1 3.1 7.4c0 5.9-4.8 10.8-10.6 10.8Zm5.8-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
+</a>
+
+<script>
+  // Año dinámico en el footer
+  document.getElementById('anio').textContent = new Date().getFullYear();
+
+  // Nav: sólida al hacer scroll + menú en celular
+  const nav = document.getElementById('nav');
+  const botonMenu = document.getElementById('botonMenu');
+  const actualizarNav = () => nav.classList.toggle('solida', window.scrollY > 40 || nav.classList.contains('abierta'));
+  window.addEventListener('scroll', actualizarNav, {passive:true});
+  actualizarNav();
+  botonMenu.addEventListener('click', () => {
+    const abierta = nav.classList.toggle('abierta');
+    botonMenu.setAttribute('aria-expanded', abierta);
+    botonMenu.textContent = abierta ? 'Cerrar' : 'Menú';
+    actualizarNav();
+  });
+  document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('abierta'); botonMenu.setAttribute('aria-expanded', false); botonMenu.textContent = 'Menú'; actualizarNav();
+  }));
+
+  // Aparición suave al hacer scroll
+  const obs = new IntersectionObserver(entradas => entradas.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+  }), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.aparece').forEach(el => obs.observe(el));
+
+  // Los links "Consultar por..." preseleccionan la casa
+  const selectCasa = document.getElementById('casa');
+  document.querySelectorAll('[data-casa]').forEach(a => a.addEventListener('click', () => { selectCasa.value = a.dataset.casa; }));
+
+  // Fechas: no permitir pasadas y check out después del check in
+  const hoy = new Date(); hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset());
+  const checkin = document.getElementById('checkin'), checkout = document.getElementById('checkout');
+  checkin.min = hoy.toISOString().slice(0,10);
+  checkout.min = checkin.min;
+  checkin.addEventListener('change', () => {
+    if (!checkin.value) return;
+    const d = new Date(checkin.value); d.setDate(d.getDate() + 1);
+    checkout.min = d.toISOString().slice(0,10);
+    if (checkout.value && checkout.value < checkout.min) checkout.value = '';
+  });
+
+  // Formulario → WhatsApp
+  const formatear = v => v.split('-').reverse().join('/');
+  document.getElementById('formulario').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target, error = document.getElementById('error');
+    const nombre = f.nombre.value.trim(), personas = f.personas.value;
+    if (!nombre || !personas || !checkin.value || !checkout.value) { error.textContent = 'Completá nombre, cantidad de personas y las dos fechas.'; return; }
+    if (checkout.value <= checkin.value) { error.textContent = 'El check out tiene que ser después del check in.'; return; }
+    error.textContent = '';
+    const casa = f.casa.value || 'Todavía no sé';
+    const msg = `Hola, les escribo desde la web de Hacia el Sur.\n\nNombre: ${nombre}\nPersonas: ${personas}\nCasa: ${casa}\nCheck in: ${formatear(checkin.value)}\nCheck out: ${formatear(checkout.value)}\n\n¿Tienen disponibilidad?`;
+    window.open('https://wa.me/5492944603166?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  });
+</script>
 </body>
 </html>
