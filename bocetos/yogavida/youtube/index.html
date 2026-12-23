@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
-<title>Vista previa en YouTube · yogavida</title>
+<title>Vista previa en YouTube · YOGAVIDA</title>
 <style>
   :root{
     --fondo:#ffffff; --tinta:#0f0f0f; --gris:#606060; --caja:#f2f2f2; --link:#065fd4;
@@ -121,11 +121,11 @@
       <span class="dur">8:50</span>
     </div>
     <p class="hashtags"><a href="#">#yoga</a><a href="#">#meditación</a><a href="#">#yogaencasa</a></p>
-    <h1 id="titulo">Yoga para antes de meditar: columna, hombros y caderas | yogavida</h1>
+    <h1 id="titulo">Yoga para antes de meditar: columna, hombros y caderas | YOGAVIDA</h1>
 
     <div class="canal">
       <div class="avatar"><img src="../img/logo-espiral.png" alt=""></div>
-      <div class="canal-txt"><b>yogavida</b><small>Canal de Naty Blandini</small></div>
+      <div class="canal-txt"><b>YOGAVIDA</b><small>Canal de Naty Blandini</small></div>
       <button class="suscribir" type="button">Suscribirse</button>
       <div class="acciones" aria-hidden="true"><span>👍 Me gusta</span><span>Compartir</span></div>
     </div>
@@ -147,7 +147,7 @@
     <div class="item relleno"><div class="mini"></div><div><b>Otro video sugerido de ejemplo con título largo</b><small>Otro canal</small></div></div>
     <div class="item">
       <div class="mini"><img class="thumb" src="miniatura-opcion-paloma.jpg" alt=""><span class="dur">8:50</span></div>
-      <div><b class="t-corto"></b><small>yogavida<br>Nuevo</small></div>
+      <div><b class="t-corto"></b><small>YOGAVIDA<br>Nuevo</small></div>
     </div>
     <div class="item relleno"><div class="mini"></div><div><b>Otro video sugerido de ejemplo con título largo</b><small>Otro canal</small></div></div>
 
@@ -156,7 +156,7 @@
       <div class="mini"><img class="thumb" src="miniatura-opcion-paloma.jpg" alt=""><span class="dur">8:50</span></div>
       <div class="inicio-txt">
         <div class="avatar"><img src="../img/logo-espiral.png" alt=""></div>
-        <div><b class="t-corto"></b><small>yogavida · Nuevo</small></div>
+        <div><b class="t-corto"></b><small>YOGAVIDA · Nuevo</small></div>
       </div>
     </div>
 
@@ -175,7 +175,7 @@
   <a href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Ver referencias y precios</a>
 </section>
 <footer>
-  <span>© <span id="anio"></span> yogavida · vista previa del <span id="fecha"></span></span>
+  <span>© <span id="anio"></span> YOGAVIDA · vista previa del <span id="fecha"></span></span>
   <span>Boceto diseñado por Teo Cicciari — <a href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Mirá más referencias y precios</a></span>
 </footer>
 
@@ -184,7 +184,7 @@
 
 En esta práctica de yoga tradicional, Naty Blandini muestra movimientos de columna, cómo abrir los hombros sin cargar el cuello, el perro boca abajo, la cobra, la paloma y el bebé feliz. Da indicaciones simples y precisas para practicar en casa.
 
-🧘 Practicá con yogavida
+🧘 Practicá con YOGAVIDA
 Clases presenciales en El Bolsón y Lago Puelo, y clases online en vivo los jueves a las 10 hs (hora de Argentina).
 Inscripciones por WhatsApp: +54 9 2944 62-5201
 Instagram: @yogavida.comarca
@@ -202,7 +202,7 @@ Capítulos
 6:06 Torsión acostada
 6:29 Ananda Balasana (bebé feliz)
 6:46 Un perro boca abajo saludable
-8:35 Practicá con yogavida
+8:35 Practicá con YOGAVIDA
 
 #yoga #meditación #yogaencasa`;
 
@@ -214,7 +214,7 @@ Capítulos
   document.getElementById('texto').innerHTML = esc(DESCRIPCION)
     .replace(/^(\d+:\d\d)/gm, '<a href="#" data-t="$1">$1</a>')
     .replace(/(#[\wáéíóúñ]+)/g, '<a href="#">$1</a>')
-    .replace(/(yogavida\.com\.ar)/g, '<a href="#">$1</a>')
+    .replace(/(YOGAVIDA\.com\.ar)/g, '<a href="#">$1</a>')
     .replace(/(@yogavida\.comarca)/g, '<a href="#">$1</a>');
   document.querySelectorAll('[data-t]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); ir(a.dataset.t); }));
 
