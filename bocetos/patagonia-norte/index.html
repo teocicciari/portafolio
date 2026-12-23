@@ -218,7 +218,15 @@
   .cuarto ul{list-style:none;margin:.8rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
   .cuarto li{background:var(--nieve);border-radius:999px;padding:.4rem .85rem;font-size:.88rem;font-weight:500}
   .cuarto p{margin:.6rem 0 0;max-width:40ch}
-  @media (min-width:900px){.cuartos{grid-template-columns:repeat(3,1fr);gap:2.4rem}.cuarto:nth-child(2){margin-top:4rem}}
+  .cuarto__precio{margin:.7rem 0 0;font-size:.95rem}
+  .cuarto__precio b{font-family:var(--display);font-size:1.3rem;font-weight:600;color:var(--volcan-hondo)}
+  .cuarto__vacio{border-radius:var(--r);aspect-ratio:4/4.4;background:var(--volcan);display:grid;place-items:center;align-content:center;gap:1.2rem;color:var(--nieve);text-align:center;padding:1.5rem}
+  .cuarto__vacio svg{width:62%;max-width:220px}
+  @media (max-width:699px){.cuarto__vacio{aspect-ratio:16/9}.cuarto__vacio svg{width:42%}}
+  .cuarto__vacio path,.cuarto__vacio line{fill:none;stroke:var(--nieve);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+  .cuarto__vacio span{font-size:.9rem;opacity:.9}
+  @media (min-width:700px){.cuartos{grid-template-columns:repeat(2,1fr);gap:2.4rem}.cuarto:nth-child(even){margin-top:4rem}}
+  @media (min-width:1100px){.cuartos{grid-template-columns:repeat(4,1fr);gap:1.8rem}.cuarto__nombre{font-size:2.1rem}}
 
   /* jardín */
   .jardin{padding:0 0 5.5rem}
@@ -347,9 +355,9 @@
         <div>
           <svg class="lineas" viewBox="0 0 260 30" aria-hidden="true"><line x1="2" y1="4" x2="120" y2="4"/><line x1="146" y1="4" x2="200" y2="4"/><line x1="60" y1="16" x2="236" y2="16"/><line x1="20" y1="28" x2="90" y2="28"/></svg>
           <p class="eyebrow">Habitaciones</p>
-          <h2>Tres habitaciones, <em>cada una con su nombre.</em></h2>
+          <h2>Cada habitación <em>tiene su nombre.</em></h2>
         </div>
-        <p>Todas privadas, con ropa de cama y toallas. Elige según cómo viajas: en pareja con baño propio, o en familia.</p>
+        <p>Todas privadas, con ropa de cama y toallas. Elige según cómo viajas: en pareja con baño propio, o de a tres.</p>
       </div>
 
       <div class="cuartos">
@@ -378,7 +386,17 @@
           </div>
           <h3 class="cuarto__nombre"><small>Familiar</small>Raúl</h3>
           <ul><li>Matrimonial + cama alta</li><li>Baño compartido</li></ul>
-          <p>Pensada para viajar con niños.</p>
+          <p class="cuarto__precio"><b>CLP 59.000</b> la noche, para 3</p>
+        </article>
+
+        <article class="cuarto aparece">
+          <div class="cuarto__vacio" aria-hidden="true">
+            <svg viewBox="0 0 600 340"><path d="M24 262 L262 52 Q280 36 298 52 L578 262"/><path d="M150 196 L176 180 L190 160 L204 182 L224 150 L240 184 L262 168 L280 146 L298 176 L318 160 L336 190 L356 166 L376 196 L398 186"/><line x1="30" y1="292" x2="126" y2="292"/><line x1="160" y1="292" x2="420" y2="292"/><line x1="212" y1="326" x2="298" y2="326"/><line x1="440" y1="322" x2="576" y2="322"/></svg>
+            <span>Fotos de esta habitación, muy pronto</span>
+          </div>
+          <h3 class="cuarto__nombre"><small>Triple</small>Martín Pescador</h3>
+          <ul><li>Para 3 personas</li></ul>
+          <p class="cuarto__precio"><b>CLP 69.000</b> la noche</p>
         </article>
       </div>
     </div>
@@ -454,6 +472,7 @@
           <ul class="renglones">
             <li><b>Transfers</b><span>Con costo, a coordinar</span></li>
             <li class="no"><b>Mascotas</b><span>No se admiten</span></li>
+            <li class="no"><b>Cocina</b><span>No disponible para huéspedes</span></li>
           </ul>
         </div>
       </div>
@@ -536,6 +555,7 @@
             <option>Mailén (suite, baño privado)</option>
             <option>Florencia (baño privado o compartido)</option>
             <option>Raúl (familiar, matrimonial + cama alta)</option>
+            <option>Martín Pescador (triple)</option>
           </select>
         </div>
         <div class="fila">
