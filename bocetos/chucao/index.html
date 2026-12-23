@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabañas Los Cantos del Chucao · Puerto Varas</title>
+<meta name="description" content="Cabañas de madera en el bosque nativo, junto al río, con tinajas a leña. Colonia Tres Puentes, a 14 km de Puerto Varas. Reserva directo por WhatsApp.">
+<meta name="theme-color" content="#1E3226">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E3226'/%3E%3Ccircle cx='16' cy='17' r='8' fill='%23B4532A'/%3E%3Ccircle cx='19' cy='13' r='1.6' fill='%23E4E8DA'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --liquen:#E4E8DA;
+    --liquen-2:#D6DCC8;
+    --corteza:#2B2119;
+    --helecho:#1E3226;
+    --noche:#111C15;
+    --chucao:#B4532A;
+    --chucao-claro:#D9784B;
+    --musgo:#7E8C55;
+    --display:"Gloock", Georgia, serif;
+    --body:"Hanken Grotesk", system-ui, sans-serif;
+    --mono:"IBM Plex Mono", ui-monospace, monospace;
+    --wrap:1180px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--liquen);color:var(--corteza);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--chucao);outline-offset:3px}
+  .wrap{width:min(100% - 2.5rem, var(--wrap));margin-inline:auto}
+  .mono{font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
+  h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;letter-spacing:-.01em}
+  h2{font-size:clamp(2rem, 5.5vw, 3.4rem)}
+  p{margin:0 0 1em}
+  .eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--chucao);margin:0 0 1rem}
+
+  /* ---------- nav ---------- */
+  .nav{position:sticky;top:0;z-index:20;background:rgba(228,232,218,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(43,33,25,.12)}
+  .nav__in{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:60px}
+  .marca{font-family:var(--display);font-size:1.15rem;text-decoration:none;line-height:1}
+  .marca small{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--musgo);margin-top:.25rem}
+  .nav__links{display:none;gap:1.6rem;font-size:.92rem}
+  .nav__links a{text-decoration:none;opacity:.8}
+  .nav__links a:hover{opacity:1;color:var(--chucao)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font:600 .95rem/1 var(--body);padding:.95rem 1.4rem;border-radius:999px;border:0;cursor:pointer;text-decoration:none;transition:transform .2s, background .2s}
+  .btn--chucao{background:var(--chucao);color:#fff}
+  .btn--chucao:hover{background:#9c4522;transform:translateY(-1px)}
+  .btn--chico{padding:.65rem 1rem;font-size:.85rem}
+  .btn--liquen{background:var(--liquen);color:var(--helecho)}
+  .btn--liquen:hover{background:#fff}
+  @media (min-width:860px){.nav__links{display:flex}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:2.2rem 0 0}
+  .hero__grid{display:grid;gap:2rem}
+  .hero h1{font-size:clamp(2.6rem, 10vw, 5.4rem);max-width:12ch}
+  .hero h1 em{font-style:normal;color:var(--chucao)}
+  .hero__bajada{font-size:1.1rem;max-width:36ch;margin-top:1.2rem}
+  .hero__acciones{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-top:1.4rem}
+  .hero__nota{font-size:.88rem;opacity:.75}
+  .hero__foto{position:relative;margin:0 -1.25rem}
+  .hero__foto img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  @media (min-width:900px){
+    .hero{padding-top:4rem}
+    .hero__grid{grid-template-columns:1fr 1.05fr;align-items:end;gap:3.5rem}
+    .hero__foto{margin:0}
+    .hero__foto img{aspect-ratio:4/4.4;border-radius:2px}
+  }
+
+  /* ---------- sonograma (firma) ---------- */
+  .canto{background:var(--noche);color:var(--liquen);margin-top:0}
+  .canto__in{display:grid;gap:1.4rem;padding:1.8rem 0 2rem}
+  .canto__cabecera{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+  .canto__nombre{font-family:var(--display);font-size:1.35rem;line-height:1.15}
+  .canto__nombre i{display:block;font-family:var(--mono);font-style:normal;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--musgo);margin-top:.35rem}
+  .escuchar{flex:none;display:inline-flex;align-items:center;gap:.55rem;background:transparent;color:var(--liquen);border:1px solid rgba(228,232,218,.35);border-radius:999px;padding:.6rem 1rem;font:500 .85rem/1 var(--body);cursor:pointer}
+  .escuchar:hover{border-color:var(--chucao-claro);color:#fff}
+  .escuchar svg{width:14px;height:14px}
+  .sono{width:100%;height:auto;display:block}
+  .sono .grilla line{stroke:rgba(228,232,218,.1)}
+  .sono .eje{font-family:var(--mono);font-size:9px;fill:rgba(228,232,218,.45)}
+  .sono .nota{fill:none;stroke:rgba(228,232,218,.55);stroke-linecap:round;transition:stroke .15s}
+  .sono .armonico{fill:none;stroke:rgba(228,232,218,.14);stroke-linecap:round}
+  .sono .nota.on{stroke:var(--chucao-claro)}
+  .sono .cabezal{stroke:var(--chucao-claro);stroke-width:1.2;opacity:0}
+  .canto__leyenda{font-size:.95rem;color:rgba(228,232,218,.78);max-width:62ch;margin:0}
+  .canto__leyenda strong{color:#fff;font-weight:500}
+  @media (min-width:900px){.canto__in{grid-template-columns:260px 1fr;align-items:center;gap:2.5rem;padding:2.2rem 0}.canto__cabecera{flex-direction:column}.canto__leyenda{grid-column:1/-1}}
+
+  /* ---------- secciones ---------- */
+  section{scroll-margin-top:70px}
+  .bloque{padding:5rem 0}
+  .bloque--oscuro{background:var(--helecho);color:var(--liquen)}
+  .bloque--oscuro .eyebrow{color:var(--chucao-claro)}
+
+  /* ficha de campo */
+  .ficha{display:grid;gap:2.5rem}
+  .ficha__texto p{max-width:52ch}
+  .ficha__lede{font-size:1.2rem}
+  .ficha__datos{border-top:1px solid rgba(43,33,25,.25);margin:2rem 0 0;padding:0;list-style:none}
+  .ficha__datos li{display:grid;grid-template-columns:8.5rem 1fr;gap:1rem;padding:.8rem 0;border-bottom:1px solid rgba(43,33,25,.15);font-size:.98rem}
+  .ficha__datos .mono{color:var(--musgo);padding-top:.2rem}
+  .ficha__fotos{display:grid;grid-template-columns:1.4fr 1fr;gap:.8rem;align-items:start}
+  .ficha__fotos figure{margin:0}
+  .ficha__fotos img{width:100%;object-fit:cover}
+  .ficha__fotos .f1 img{aspect-ratio:4/5}
+  .ficha__fotos .f2{margin-top:3rem}
+  .ficha__fotos .f2 img{aspect-ratio:3/4.4}
+  figcaption{font-family:var(--mono);font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;opacity:.65;margin-top:.5rem}
+  @media (min-width:900px){.ficha{grid-template-columns:1fr 1fr;gap:4.5rem;align-items:center}}
+
+  /* cabañas por dentro */
+  .cab__cabecera{display:grid;gap:1rem;margin-bottom:2.5rem}
+  .cab__cabecera p{max-width:56ch;margin:0;color:rgba(228,232,218,.82)}
+  @media (min-width:900px){.cab__cabecera{grid-template-columns:1fr 1fr;align-items:end;gap:4rem}}
+  .tira{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem;margin-right:-1.25rem;scrollbar-width:thin;scrollbar-color:var(--musgo) transparent}
+  .tira figure{margin:0;scroll-snap-align:start}
+  .tira img{width:100%;aspect-ratio:3/4;object-fit:cover}
+  .tira figcaption{color:var(--liquen)}
+  @media (min-width:700px){.tira{grid-auto-columns:42%}}
+  @media (min-width:1000px){.tira{grid-auto-columns:calc((100% - 2.4rem)/3.4);margin-right:0}}
+  .tira__ayuda{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--musgo);margin-top:.6rem}
+  .incluye{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin-top:3rem;border-top:1px solid rgba(228,232,218,.2)}
+  .incluye div{padding:1.1rem 1rem 1.1rem 0;border-bottom:1px solid rgba(228,232,218,.2)}
+  .incluye strong{display:block;font-family:var(--display);font-weight:400;font-size:1.25rem;margin-bottom:.2rem}
+  .incluye span{font-size:.92rem;color:rgba(228,232,218,.72)}
+
+  /* afuera */
+  .afuera{display:grid;gap:.8rem;grid-template-columns:1fr 1fr}
+  .afuera figure{margin:0;position:relative;overflow:hidden}
+  .afuera img{width:100%;height:100%;object-fit:cover}
+  .afuera figcaption{position:absolute;left:0;bottom:0;margin:0;padding:1.6rem .8rem .7rem;width:100%;color:#fff;opacity:1;background:linear-gradient(transparent, rgba(17,28,21,.75))}
+  .afuera .a-tinaja{grid-column:1/-1;aspect-ratio:4/3}
+  .afuera .a-rio,.afuera .a-quincho{aspect-ratio:3/4.2}
+  .afuera .a-terraza{grid-column:1/-1;aspect-ratio:16/10}
+  .afuera__texto{margin-bottom:2.5rem;display:grid;gap:1rem}
+  .afuera__texto p{max-width:54ch;margin:0}
+  @media (min-width:900px){
+    .afuera{grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto}
+    .afuera .a-tinaja{grid-column:1;grid-row:1/3;aspect-ratio:auto}
+    .afuera .a-rio,.afuera .a-quincho{aspect-ratio:3/4}
+    .afuera .a-terraza{grid-column:2/4;aspect-ratio:16/8}
+    .afuera__texto{grid-template-columns:1fr 1fr;gap:4rem;align-items:end}
+  }
+
+  /* servicios */
+  .servicios{columns:1;column-gap:3rem;margin:2rem 0 0;padding:0;list-style:none}
+  .servicios li{break-inside:avoid;display:flex;gap:.8rem;padding:.65rem 0;border-bottom:1px dashed rgba(43,33,25,.22)}
+  .servicios li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--chucao);margin-top:.6rem}
+  @media (min-width:700px){.servicios{columns:2}}
+  @media (min-width:1000px){.servicios{columns:3}}
+
+  /* reseñas */
+  .resenas__top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.5rem;margin-bottom:2.5rem}
+  .nota-booking{display:flex;align-items:baseline;gap:.7rem}
+  .nota-booking b{font-family:var(--display);font-weight:400;font-size:3.6rem;line-height:1;color:var(--chucao)}
+  .nota-booking span{font-size:.92rem;max-width:16ch;line-height:1.35}
+  .resenas{display:grid;gap:1.2rem}
+  .resena{margin:0;background:#EEF1E6;padding:1.6rem;border-left:3px solid var(--musgo)}
+  .resena p{font-size:1.02rem}
+  .resena footer{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--musgo)}
+  @media (min-width:900px){.resenas{grid-template-columns:repeat(3,1fr)}}
+
+  /* cómo llegar */
+  .llegar{display:grid;gap:2.5rem}
+  .distancias{list-style:none;margin:1.5rem 0;padding:0}
+  .distancias li{display:flex;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px solid rgba(43,33,25,.15)}
+  .distancias b{font-family:var(--mono);font-weight:500;font-size:.9rem;white-space:nowrap}
+  .cerca{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0;padding:0;list-style:none}
+  .cerca li{border:1px solid rgba(43,33,25,.25);border-radius:999px;padding:.4rem .85rem;font-size:.88rem}
+  .llegar__foto img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  @media (min-width:900px){.llegar{grid-template-columns:1fr 1fr;gap:4.5rem;align-items:center}}
+
+  /* reserva */
+  .reserva{display:grid;gap:2.5rem}
+  .reserva__info p{color:rgba(228,232,218,.82);max-width:44ch}
+  .reglas{list-style:none;margin:1.5rem 0 0;padding:0;font-size:.95rem}
+  .reglas li{padding:.6rem 0;border-bottom:1px solid rgba(228,232,218,.18);display:flex;justify-content:space-between;gap:1rem}
+  .reglas span:first-child{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--musgo);padding-top:.15rem}
+  .form{background:var(--liquen);color:var(--corteza);padding:1.6rem;display:grid;gap:1rem;border-radius:2px}
+  .form h3{font-size:1.7rem}
+  .campo{display:grid;gap:.35rem}
+  .campo label{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#5b6542}
+  .campo input,.campo select{font:inherit;font-size:1rem;color:var(--corteza);background:#F3F5EE;border:1px solid rgba(43,33,25,.25);border-radius:2px;padding:.8rem .85rem;width:100%;min-height:48px}
+  .campo input:focus,.campo select:focus{outline:2px solid var(--chucao);outline-offset:0;border-color:transparent}
+  .fila{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+  .check{display:flex;gap:.6rem;align-items:center;font-size:.95rem}
+  .check input{width:20px;height:20px;accent-color:var(--chucao)}
+  .form__error{color:#9c2f12;font-size:.9rem;margin:0;min-height:1.2em}
+  .form .btn{width:100%;padding:1.1rem}
+  .form__pie{font-size:.82rem;opacity:.7;margin:0;text-align:center}
+  @media (min-width:900px){.reserva{grid-template-columns:1fr 1fr;gap:4.5rem;align-items:start}.form{padding:2.2rem}}
+
+  /* autor */
+  .autor{background:var(--chucao);color:#fff;padding:3.5rem 0}
+  .autor__in{display:grid;gap:1.6rem;align-items:center}
+  .autor .eyebrow{color:var(--liquen);opacity:.85}
+  .autor h2{font-size:clamp(1.8rem,4.5vw,2.6rem);margin-bottom:.8rem}
+  .autor p{max-width:52ch;margin:0;opacity:.92}
+  @media (min-width:900px){.autor__in{grid-template-columns:1fr auto;gap:3rem}}
+
+  /* footer */
+  .pie{background:var(--noche);color:rgba(228,232,218,.75);padding:3rem 0 6rem;font-size:.92rem}
+  .pie__in{display:grid;gap:2rem}
+  .pie .marca{color:var(--liquen)}
+  .pie p{margin:.3rem 0}
+  .pie a{color:var(--liquen)}
+  .pie__base{border-top:1px solid rgba(228,232,218,.15);margin-top:2rem;padding-top:1.4rem;display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between;font-size:.82rem}
+  @media (min-width:800px){.pie__in{grid-template-columns:1.2fr 1fr 1fr}.pie{padding-bottom:3rem}}
+
+  /* whatsapp flotante */
+  .wa{position:fixed;right:1rem;bottom:1rem;z-index:30;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+  .wa svg{width:30px;height:30px;fill:#fff}
+
+  /* entrada */
+  .aparece{opacity:0;transform:translateY(18px);transition:opacity .8s ease, transform .8s ease}
+  .aparece.visto{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .aparece{opacity:1;transform:none;transition:none}
+    .btn{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="marca" href="#inicio">Los Cantos del Chucao<small>Cabañas · Puerto Varas</small></a>
+    <nav class="nav__links" aria-label="Secciones">
+      <a href="#lugar">El lugar</a>
+      <a href="#cabanas">Cabañas</a>
+      <a href="#afuera">Tinajas y río</a>
+      <a href="#llegar">Cómo llegar</a>
+    </nav>
+    <a class="btn btn--chucao btn--chico" href="#reservar">Reservar</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="eyebrow">Colonia Tres Puentes · Puerto Varas, Chile</p>
+        <h1>Cabañas en el bosque, a la orilla <em>del río.</em></h1>
+        <p class="hero__bajada">Renzo las construyó a mano entre helechos y árboles nativos. Tienen salamandra, ventanales al bosque y tinajas a leña. Se escucha el río y, si tienes suerte, el chucao.</p>
+        <div class="hero__acciones">
+          <a class="btn btn--chucao" href="#reservar">Consultar fechas</a>
+          <span class="hero__nota">8,8 en Booking · Mascotas bienvenidas</span>
+        </div>
+      </div>
+      <figure class="hero__foto">
+        <img src="img/cabanas-bosque.jpg" alt="Las cabañas de madera entre árboles nativos y helechos, con terrazas en distintos niveles" width="1200" height="900" fetchpriority="high">
+      </figure>
+    </div>
+  </section>
+
+  <!-- FIRMA: el canto -->
+  <section class="canto" aria-label="El canto del chucao">
+    <div class="wrap canto__in">
+      <div class="canto__cabecera">
+        <p class="canto__nombre">El canto que le da nombre<i>Chucao · Scelorchilus rubecula</i></p>
+        <button class="escuchar" type="button" id="escuchar" aria-describedby="leyenda">
+          <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>
+          <span>Escuchar</span>
+        </button>
+      </div>
+      <svg class="sono" id="sono" viewBox="0 0 640 150" role="img" aria-label="Sonograma del canto del chucao: una serie de notas graves que bajan y se aceleran, y cierran con dos notas más largas">
+        <g class="grilla"></g>
+        <g class="notas"></g>
+        <line class="cabezal" x1="40" y1="8" x2="40" y2="128"/>
+      </svg>
+      <p class="canto__leyenda" id="leyenda">El chucao es un pájaro chico, de pecho color óxido, que vive escondido en el sotobosque del sur. Casi nunca se lo ve, pero se lo escucha. <strong>Dicen que si canta a tu derecha, el viaje va a salir bien.</strong></p>
+    </div>
+  </section>
+
+  <!-- EL LUGAR -->
+  <section class="bloque" id="lugar">
+    <div class="wrap ficha">
+      <div class="ficha__texto aparece">
+        <p class="eyebrow">El lugar</p>
+        <h2>Bosque nativo, un río y nadie alrededor.</h2>
+        <p class="ficha__lede" style="margin-top:1.4rem">Las cabañas están en un terreno de bosque en Colonia Tres Puentes, a unos 20 minutos de Puerto Varas. Sirven de base para recorrer el lago y los volcanes, y para volver de noche a la salamandra.</p>
+        <p>El chucao vive en el terreno, escondido entre los helechos. De noche solo se escucha el río.</p>
+        <ul class="ficha__datos">
+          <li><span class="mono">Entorno</span><span>Bosque nativo junto al río</span></li>
+          <li><span class="mono">Dónde</span><span>Colonia Tres Puentes, Puente Los Troncos</span></li>
+          <li><span class="mono">Centro</span><span>14 km de Puerto Varas</span></li>
+          <li><span class="mono">Anfitrión</span><span>Renzo, el dueño, que te recibe y te orienta en la zona</span></li>
+          <li><span class="mono">Mascotas</span><span>Bienvenidas, sin costo extra</span></li>
+        </ul>
+      </div>
+      <div class="ficha__fotos aparece">
+        <figure class="f1">
+          <img src="img/chucao.jpg" alt="Un chucao, pájaro pequeño de pecho anaranjado, entre ramas y hojas del sotobosque" loading="lazy" width="1280" height="900">
+          <figcaption>Un vecino, entre los helechos</figcaption>
+        </figure>
+        <figure class="f2">
+          <img src="img/helechos.jpg" alt="Helechos arborescentes a contraluz en el bosque del terreno" loading="lazy" width="634" height="900">
+          <figcaption>Helechos del terreno</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CABAÑAS -->
+  <section class="bloque bloque--oscuro" id="cabanas">
+    <div class="wrap">
+      <div class="cab__cabecera aparece">
+        <div>
+          <p class="eyebrow">Las cabañas</p>
+          <h2>Madera, ventanales y salamandra.</h2>
+        </div>
+        <p>Cada cabaña es distinta: las construyó Renzo, y se nota en cada detalle. Todas tienen cocina equipada, baño privado y calefacción, con ventanales que dan al bosque. Algunas tienen terraza o balcón con vista al río.</p>
+      </div>
+      <div class="tira" tabindex="0" aria-label="Fotos del interior de las cabañas">
+        <figure><img src="img/salamandra.jpg" alt="Living con salamandra encendida, puffs y ventanales al bosque" loading="lazy" width="675" height="900"><figcaption>Living con salamandra</figcaption></figure>
+        <figure><img src="img/cocina-comedor.jpg" alt="Cocina comedor con mesa larga de madera maciza y ventanal al bosque" loading="lazy" width="675" height="900"><figcaption>Cocina comedor</figcaption></figure>
+        <figure><img src="img/cama-ventanal.jpg" alt="Cama junto a un ventanal de esquina que da al bosque" loading="lazy" width="1200" height="900"><figcaption>Dormir mirando el bosque</figcaption></figure>
+        <figure><img src="img/dormitorio.jpg" alt="Dormitorio de madera con cama matrimonial y ventana grande" loading="lazy" width="675" height="900"><figcaption>Dormitorio</figcaption></figure>
+        <figure><img src="img/dormitorio-madera.jpg" alt="Dormitorio con paredes de madera, cama matrimonial y ventanas altas" loading="lazy" width="901" height="1280"><figcaption>Otra cabaña, otro dormitorio</figcaption></figure>
+        <figure><img src="img/dormitorio-salamandra.jpg" alt="Dormitorio con dos camas, cojines verdes y estufa a leña" loading="lazy" width="1200" height="844"><figcaption>Con estufa a leña</figcaption></figure>
+      </div>
+      <p class="tira__ayuda">Desliza para ver más →</p>
+
+      <div class="incluye">
+        <div><strong>Cocina equipada</strong><span>Horno, refrigerador, anafe, cafetera y vajilla</span></div>
+        <div><strong>Baño privado</strong><span>Con ducha, secador de pelo y artículos de aseo</span></div>
+        <div><strong>Calefacción</strong><span>Salamandra o estufa a leña, además de la calefacción</span></div>
+        <div><strong>Conexión</strong><span>WiFi gratis y TV</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AFUERA -->
+  <section class="bloque" id="afuera">
+    <div class="wrap">
+      <div class="afuera__texto aparece">
+        <div>
+          <p class="eyebrow">Afuera</p>
+          <h2>Tinaja a leña entre los árboles.</h2>
+        </div>
+        <p>Las tinajas son privadas y están en decks dentro del bosque. Hay quincho con parrilla, terrazas, jardín y, en temporada, piscina al aire libre.</p>
+      </div>
+      <div class="afuera aparece">
+        <figure class="a-tinaja"><img src="img/tinaja-humo.jpg" alt="Tinaja de madera humeando sobre un deck rodeado de vegetación" loading="lazy" width="901" height="1280"><figcaption>Tinaja privada a leña</figcaption></figure>
+        <figure class="a-rio"><img src="img/rio.jpg" alt="El río que pasa junto al terreno, con árboles a ambos lados" loading="lazy" width="900" height="1280"><figcaption>El río</figcaption></figure>
+        <figure class="a-quincho"><img src="img/quincho.jpg" alt="Quincho con sombrillas, mesa y parrilla sobre un deck entre helechos" loading="lazy" width="902" height="1280"><figcaption>Quincho y parrilla</figcaption></figure>
+        <figure class="a-terraza"><img src="img/terraza-living.jpg" alt="Terraza con sillones y mesa baja bajo los árboles" loading="lazy" width="1200" height="900"><figcaption>Terraza en el bosque</figcaption></figure>
+      </div>
+
+      <ul class="servicios">
+        <li>Tinajas privadas a leña</li>
+        <li>Piscina al aire libre, en temporada</li>
+        <li>Quincho con parrilla</li>
+        <li>Terrazas y jardín</li>
+        <li>WiFi gratis</li>
+        <li>Estacionamiento privado gratis</li>
+        <li>Servicio de lavandería</li>
+        <li>Guarda de bicicletas</li>
+        <li>Mascotas bienvenidas, sin costo</li>
+        <li>Cuna gratis a pedido (0 a 2 años)</li>
+        <li>Senderos en los alrededores</li>
+        <li>Juegos de mesa</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- RESEÑAS -->
+  <section class="bloque" style="padding-top:0">
+    <div class="wrap">
+      <div class="resenas__top">
+        <div>
+          <p class="eyebrow">Lo que cuentan los huéspedes</p>
+          <h2>“Solo el sonido del río<br>y la lluvia.”</h2>
+        </div>
+        <div class="nota-booking"><b>8,8</b><span>en Booking, con más de 200 opiniones</span></div>
+      </div>
+      <div class="resenas">
+        <blockquote class="resena aparece">
+          <p>“Bellísimas cabañas y todo el espacio. Todo construido y atendido con mucho amor por su dueño, Renzo. Por las noches disfrutamos de la cocina y el living maravillosos, sus ventanales, vistas y la salamandra. ¡Sin duda volveremos!”</p>
+          <footer>Olivia P. · diciembre 2025</footer>
+        </blockquote>
+        <blockquote class="resena aparece">
+          <p>“Las instalaciones estaban limpias, el lugar es hermoso y está inmerso en la naturaleza. No sentimos ruido de nadie a nuestro alrededor, solo el sonido del río y la lluvia.”</p>
+          <footer>Daniela G. · noviembre 2025</footer>
+        </blockquote>
+        <blockquote class="resena aparece">
+          <p>“Excelente atención. Las cabañas son cómodas y especiales para desconectarse. Lindos entornos. Los dueños muy amables y atentos. Nos dejaron un lindo recuerdo.”</p>
+          <footer>Felipe A. · marzo 2026</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO LLEGAR -->
+  <section class="bloque" id="llegar" style="background:var(--liquen-2)">
+    <div class="wrap llegar">
+      <div class="aparece">
+        <p class="eyebrow">Cómo llegar</p>
+        <h2>Cerca de Puerto Varas, lejos del ruido.</h2>
+        <ul class="distancias">
+          <li><span>Centro de Puerto Varas</span><b>14 km</b></li>
+          <li><span>Aeropuerto El Tepual (Puerto Montt)</span><b>26 km</b></li>
+        </ul>
+        <p style="margin:0">Dirección: Colonia Tres Puentes, Lote 1.8, Puente Los Troncos, Puerto Varas.</p>
+        <p style="margin-top:1.2rem"><a class="btn btn--chucao btn--chico" href="https://www.google.com/maps/search/?api=1&query=Los+Cantos+del+Chucao+Puerto+Varas" target="_blank" rel="noopener">Abrir en Google Maps</a></p>
+        <p class="mono" style="margin:2rem 0 0;color:var(--musgo)">Para recorrer desde acá</p>
+        <ul class="cerca">
+          <li>Lago Llanquihue</li>
+          <li>Volcán Calbuco</li>
+          <li>Volcán Osorno</li>
+          <li>Saltos del Petrohué</li>
+          <li>Museo Pablo Fierro</li>
+        </ul>
+      </div>
+      <figure class="llegar__foto aparece" style="margin:0">
+        <img src="img/jardin.jpg" alt="Camino de piedra entre el jardín y los árboles, con cielo azul" loading="lazy" width="901" height="1280" style="aspect-ratio:4/4.6">
+        <figcaption>El jardín</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- RESERVA -->
+  <section class="bloque bloque--oscuro" id="reservar">
+    <div class="wrap reserva">
+      <div class="reserva__info">
+        <p class="eyebrow">Reservar</p>
+        <h2>Escríbele directo a Renzo.</h2>
+        <p style="margin-top:1.2rem">Completa tus fechas y te abrimos WhatsApp con el mensaje listo. Te responde él, sin intermediarios.</p>
+        <ul class="reglas">
+          <li><span>Ingreso</span><span>Desde las 15:00</span></li>
+          <li><span>Salida</span><span>Hasta las 12:00</span></li>
+          <li><span>Mascotas</span><span>Bienvenidas</span></li>
+          <li><span>Fiestas</span><span>No se permiten</span></li>
+        </ul>
+      </div>
+      <form class="form" id="form-reserva" novalidate>
+        <h3>Consultar disponibilidad</h3>
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" type="text" autocomplete="name" required placeholder="Tu nombre">
+        </div>
+        <div class="campo">
+          <label for="personas">Cantidad de personas</label>
+          <input id="personas" name="personas" type="number" min="1" max="12" inputmode="numeric" required placeholder="2">
+        </div>
+        <div class="fila">
+          <div class="campo">
+            <label for="checkin">Check in</label>
+            <input id="checkin" name="checkin" type="date" required>
+          </div>
+          <div class="campo">
+            <label for="checkout">Check out</label>
+            <input id="checkout" name="checkout" type="date" required>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="mascota" name="mascota"> Viajo con mascota</label>
+        <p class="form__error" id="form-error" role="alert"></p>
+        <button class="btn btn--chucao" type="submit">Enviar por WhatsApp</button>
+        <p class="form__pie">Se abre WhatsApp con tu consulta. No se cobra nada hasta confirmar.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- AUTOR -->
+  <section class="autor">
+    <div class="wrap autor__in">
+      <div>
+        <p class="eyebrow">Diseño web</p>
+        <h2>Este boceto lo diseñó Teo Cicciari</h2>
+        <p>¿Tienes un hospedaje y quieres una página propia, para que te reserven directo y no solo por Booking? Pide la tuya.</p>
+      </div>
+      <a class="btn btn--liquen" href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Ver referencias y precios</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <div class="pie__in">
+      <div>
+        <a class="marca" href="#inicio">Los Cantos del Chucao<small>Cabañas · Puerto Varas</small></a>
+        <p style="margin-top:1rem">Cabañas en el bosque nativo, junto al río.</p>
+      </div>
+      <div>
+        <p class="mono" style="color:var(--musgo)">Contacto</p>
+        <p><a href="https://wa.me/56983244111" target="_blank" rel="noopener">WhatsApp +56 9 8324 4111</a></p>
+      </div>
+      <div>
+        <p class="mono" style="color:var(--musgo)">Dónde</p>
+        <p>Colonia Tres Puentes, Lote 1.8<br>Puente Los Troncos, Puerto Varas<br>Región de Los Lagos, Chile</p>
+      </div>
+    </div>
+    <div class="pie__base">
+      <span>© <span id="anio"></span> Cabañas Los Cantos del Chucao · <span id="hoy"></span></span>
+      <span>Boceto diseñado por Teo Cicciari — <a href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Mirá más referencias y precios</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/56983244111?text=Hola%20Renzo%2C%20quiero%20consultar%20disponibilidad%20en%20Los%20Cantos%20del%20Chucao" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.3.6 4.5 1.8 6.4L3 29l7.2-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.7 12.7-12.6C28.7 8.6 23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.1-4.2-.2-.4c-1-1.6-1.6-3.5-1.6-5.4 0-5.8 4.8-10.5 10.6-10.5s10.6 4.7 10.6 10.5S21.8 26.1 16 26.1zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.7 5.8 5.1 2.9 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg>
+</a>
+
+<script>
+(function(){
+  /* ---------- fecha dinámica ---------- */
+  var ahora = new Date();
+  document.getElementById("anio").textContent = ahora.getFullYear();
+  document.getElementById("hoy").textContent = ahora.toLocaleDateString("es-CL", {day:"numeric", month:"long", year:"numeric"});
+
+  /* ---------- sonograma del chucao ---------- */
+  var NS = "http://www.w3.org/2000/svg";
+  var svg = document.getElementById("sono");
+  var X0 = 40, X1 = 625, Y0 = 128, TOP = 8, DUR = 2.6, KHZ = 4;
+  function x(t){ return X0 + (t / DUR) * (X1 - X0); }
+  function y(f){ return Y0 - (f / KHZ) * (Y0 - TOP); }
+  // [inicio s, duración s, kHz inicial, kHz final]: notas graves que bajan y se aceleran, y un cierre "chu-cao"
+  var NOTAS = [[0,.11,1.55,1.1],[.27,.11,1.5,1.08],[.51,.1,1.48,1.05],[.72,.09,1.45,1.02],[.9,.09,1.42,1],[1.06,.08,1.4,.98],[1.2,.08,1.36,.96],[1.33,.07,1.33,.94],[1.45,.07,1.3,.92],[1.7,.15,1.2,.85],[2.02,.26,1.05,.72]];
+  var grilla = svg.querySelector(".grilla"), gNotas = svg.querySelector(".notas"), cabezal = svg.querySelector(".cabezal");
+  for (var k = 0; k <= KHZ; k++){
+    var l = document.createElementNS(NS, "line");
+    l.setAttribute("x1", X0); l.setAttribute("x2", X1); l.setAttribute("y1", y(k)); l.setAttribute("y2", y(k));
+    grilla.appendChild(l);
+    var tx = document.createElementNS(NS, "text");
+    tx.setAttribute("x", 4); tx.setAttribute("y", y(k) + 3); tx.setAttribute("class", "eje"); tx.textContent = k + " kHz";
+    grilla.appendChild(tx);
+  }
+  for (var s = 0; s <= 2.5; s += .5){
+    var ts = document.createElementNS(NS, "text");
+    ts.setAttribute("x", x(s) - 6); ts.setAttribute("y", 145); ts.setAttribute("class", "eje"); ts.textContent = s.toFixed(1) + " s";
+    grilla.appendChild(ts);
+  }
+  function trazo(n, mult, clase, ancho){
+    var p = document.createElementNS(NS, "path");
+    var xa = x(n[0]), xb = x(n[0] + n[1]), ya = y(n[2] * mult), yb = y(n[3] * mult);
+    p.setAttribute("d", "M" + xa + " " + ya + " Q" + (xa + (xb - xa) * .35) + " " + (ya - 4) + " " + xb + " " + yb);
+    p.setAttribute("class", clase); p.setAttribute("stroke-width", ancho);
+    gNotas.appendChild(p); return p;
+  }
+  var trazos = NOTAS.map(function(n){ trazo(n, 2, "armonico", 3); return trazo(n, 1, "nota", 6); });
+
+  var reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var corriendo = false;
+  function recorrer(conSonido){
+    if (corriendo) return; corriendo = true;
+    var ctx = null;
+    if (conSonido){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC){
+        ctx = new AC();
+        var t0 = ctx.currentTime + .05;
+        NOTAS.forEach(function(n){
+          var o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = "sine";
+          o.frequency.setValueAtTime(n[2] * 1000, t0 + n[0]);
+          o.frequency.exponentialRampToValueAtTime(n[3] * 1000, t0 + n[0] + n[1]);
+          g.gain.setValueAtTime(0, t0 + n[0]);
+          g.gain.linearRampToValueAtTime(.18, t0 + n[0] + .015);
+          g.gain.exponentialRampToValueAtTime(.001, t0 + n[0] + n[1] + .04);
+          o.connect(g).connect(ctx.destination);
+          o.start(t0 + n[0]); o.stop(t0 + n[0] + n[1] + .06);
+        });
+      }
+    }
+    trazos.forEach(function(p){ p.classList.remove("on"); });
+    if (reducir){
+      trazos.forEach(function(p){ p.classList.add("on"); });
+      setTimeout(function(){ trazos.forEach(function(p){ p.classList.remove("on"); }); corriendo = false; if (ctx) ctx.close(); }, (DUR + .3) * 1000);
+      return;
+    }
+    cabezal.style.opacity = 1;
+    var inicio = performance.now();
+    (function paso(ahora){
+      var t = (ahora - inicio) / 1000;
+      var cx = x(Math.min(t, DUR));
+      cabezal.setAttribute("x1", cx); cabezal.setAttribute("x2", cx);
+      NOTAS.forEach(function(n, i){ if (t >= n[0]) trazos[i].classList.add("on"); });
+      if (t < DUR) requestAnimationFrame(paso);
+      else setTimeout(function(){
+        cabezal.style.opacity = 0;
+        trazos.forEach(function(p){ p.classList.remove("on"); });
+        corriendo = false; if (ctx) ctx.close();
+      }, 600);
+    })(inicio);
+  }
+  document.getElementById("escuchar").addEventListener("click", function(){ recorrer(true); });
+  // un recorrido silencioso cuando el sonograma entra en pantalla
+  if (!reducir && "IntersectionObserver" in window){
+    var visto = false;
+    new IntersectionObserver(function(e, obs){
+      if (e[0].isIntersecting && !visto){ visto = true; setTimeout(function(){ recorrer(false); }, 400); obs.disconnect(); }
+    }, {threshold:.6}).observe(svg);
+  }
+
+  /* ---------- aparición al hacer scroll ---------- */
+  var items = document.querySelectorAll(".aparece");
+  if ("IntersectionObserver" in window && !reducir){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("visto"); io.unobserve(e.target); } });
+    }, {threshold:.15});
+    items.forEach(function(el){ io.observe(el); });
+  } else items.forEach(function(el){ el.classList.add("visto"); });
+
+  /* ---------- formulario de reserva → WhatsApp ---------- */
+  var WA = "56983244111";
+  var form = document.getElementById("form-reserva");
+  var cin = document.getElementById("checkin"), cout = document.getElementById("checkout"), err = document.getElementById("form-error");
+  function iso(d){ return d.toISOString().slice(0, 10); }
+  var hoyISO = iso(new Date(Date.now() - new Date().getTimezoneOffset() * 60000));
+  cin.min = hoyISO; cout.min = hoyISO;
+  cin.addEventListener("change", function(){
+    if (!cin.value) return;
+    var sig = new Date(cin.value + "T12:00:00"); sig.setDate(sig.getDate() + 1);
+    cout.min = iso(sig);
+    if (!cout.value || cout.value <= cin.value) cout.value = iso(sig);
+  });
+  function lindo(v){ return new Date(v + "T12:00:00").toLocaleDateString("es-CL", {weekday:"short", day:"numeric", month:"long"}); }
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var nombre = form.nombre.value.trim(), personas = parseInt(form.personas.value, 10);
+    if (!nombre){ err.textContent = "Escribe tu nombre."; form.nombre.focus(); return; }
+    if (!personas || personas < 1){ err.textContent = "Indica cuántas personas viajan."; form.personas.focus(); return; }
+    if (!cin.value){ err.textContent = "Elige la fecha de check in."; cin.focus(); return; }
+    if (!cout.value || cout.value <= cin.value){ err.textContent = "El check out tiene que ser después del check in."; cout.focus(); return; }
+    err.textContent = "";
+    var noches = Math.round((new Date(cout.value) - new Date(cin.value)) / 86400000);
+    var msg = "Hola Renzo, soy " + nombre + ". Quiero consultar disponibilidad en Los Cantos del Chucao:\n" +
+      "• Personas: " + personas + "\n" +
+      "• Check in: " + lindo(cin.value) + "\n" +
+      "• Check out: " + lindo(cout.value) + " (" + noches + (noches === 1 ? " noche" : " noches") + ")" +
+      (form.mascota.checked ? "\n• Viajo con mascota" : "") + "\n¡Gracias!";
+    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  });
+})();
+</script>
+</body>
+</html>
