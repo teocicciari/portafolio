@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patagonia Norte · Bed &amp; breakfast en Puerto Varas</title>
+<meta name="description" content="Bed & breakfast en una casa de familia de Puerto Varas, Chile. Habitaciones privadas, desayuno continental o a la carta, wifi y estacionamiento. Parque Central 1460.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,500;0,600;1,500;1,600&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --volcan:#E15D14;       /* naranja del logo */
+    --volcan-hondo:#A9430C; /* naranja legible sobre claro */
+    --niebla:#EAEFF0;       /* bruma del Llanquihue */
+    --lago:#1E3B45;         /* agua profunda, texto */
+    --tejuela:#6F858D;      /* gris de las casas de madera */
+    --nieve:#FFFFFF;
+    --display:"Brygada 1918", Georgia, serif;
+    --texto:"Onest", system-ui, sans-serif;
+    --r:14px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{margin:0;background:var(--niebla);color:var(--lago);font-family:var(--texto);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.08;margin:0;letter-spacing:-.01em}
+  h2{font-size:clamp(2rem,6vw,3.3rem)}
+  em{font-style:italic;font-weight:500}
+  p{margin:0 0 1rem}
+  .wrap{width:min(1160px,100% - 2.5rem);margin-inline:auto}
+  .eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin:0 0 1rem;color:var(--volcan-hondo)}
+  :focus-visible{outline:3px solid var(--lago);outline-offset:3px;border-radius:4px}
+  .hero :focus-visible,.reserva :focus-visible{outline-color:var(--nieve)}
+
+  /* botones */
+  .btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.5rem;border-radius:999px;font:600 1rem/1 var(--texto);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s, background .2s, color .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn--nieve{background:var(--nieve);color:var(--volcan-hondo)}
+  .btn--linea{border-color:rgba(255,255,255,.75);color:var(--nieve)}
+  .btn--linea:hover{background:rgba(255,255,255,.12)}
+  .btn--volcan{background:var(--volcan);color:var(--nieve)}
+  .btn--volcan:hover{background:var(--volcan-hondo)}
+  .btn--lago{background:var(--lago);color:var(--nieve)}
+
+  /* líneas del lago: el separador sale del logo */
+  .lineas{display:block;width:min(260px,60%);height:auto;margin:0 0 1.6rem}
+  .lineas line{stroke:var(--volcan);stroke-width:3;stroke-linecap:round}
+
+  /* NAV */
+  .nav{position:sticky;top:0;z-index:20;background:rgba(234,239,240,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(30,59,69,.08)}
+  .nav__in{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .marca{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+  .marca img{width:40px;height:40px;border-radius:9px}
+  .marca span{font-family:var(--display);font-weight:600;font-size:1.15rem;line-height:1}
+  .marca small{display:block;font-family:var(--texto);font-weight:500;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--tejuela);margin-top:.25rem}
+  .nav ul{display:none;list-style:none;margin:0;padding:0;gap:1.8rem}
+  .nav ul a{text-decoration:none;font-weight:500;font-size:.95rem}
+  .nav ul a:hover{color:var(--volcan-hondo)}
+  .nav .btn{padding:.7rem 1.15rem;font-size:.92rem}
+  @media (min-width:900px){.nav ul{display:flex}}
+
+  /* HERO */
+  .hero{background:var(--volcan);color:var(--nieve);overflow:hidden;position:relative}
+  .hero__in{display:grid;gap:1rem;padding:2.5rem 0 7.5rem}
+  .hero .eyebrow{color:var(--nieve);opacity:.9}
+  .hero h1{font-size:clamp(2.5rem,9.5vw,4.6rem);max-width:13ch}
+  .hero h1 em{display:block}
+  .hero p.bajada{font-size:1.12rem;max-width:40ch;margin:1.4rem 0 2rem;opacity:.95}
+  .hero__acciones{display:flex;flex-wrap:wrap;gap:.8rem}
+  .dibujo{width:100%;max-width:560px;justify-self:center;order:-1}
+  .dibujo path,.dibujo line{fill:none;stroke:var(--nieve);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+  .dibujo .trazo{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:dibujar 1.8s cubic-bezier(.6,.1,.3,1) forwards;animation-delay:var(--d,0s)}
+  @keyframes dibujar{to{stroke-dashoffset:0}}
+  @media (min-width:900px){
+    .hero__in{grid-template-columns:1.05fr 1fr;align-items:center;padding:4.5rem 0 9rem}
+    .dibujo{order:0;max-width:none}
+  }
+
+  /* LA CASA */
+  .casa{padding:0 0 5rem}
+  .casa__in{display:grid;gap:2.5rem}
+  .fachada{position:relative;margin-top:-5rem}
+  .fachada img{border-radius:var(--r);aspect-ratio:4/4.6;object-fit:cover;width:100%;box-shadow:0 30px 60px -30px rgba(30,59,69,.45)}
+  .placa{position:absolute;right:-.4rem;bottom:-1.4rem;background:var(--lago);color:var(--nieve);border-radius:10px;padding:.8rem 1.1rem;text-align:center;box-shadow:0 12px 30px -12px rgba(30,59,69,.6)}
+  .placa b{display:block;font-family:var(--display);font-size:2.4rem;line-height:1;font-weight:600}
+  .placa span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+  .casa__texto{padding-top:1rem}
+  .casa__texto h2{margin-bottom:1.3rem}
+  .casa__texto p{max-width:52ch}
+  .datos{list-style:none;padding:0;margin:1.8rem 0 0;display:flex;flex-wrap:wrap;gap:.6rem}
+  .datos li{border:1.5px solid rgba(30,59,69,.2);border-radius:999px;padding:.5rem 1rem;font-size:.92rem;font-weight:500}
+  @media (min-width:900px){
+    .casa__in{grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+    .fachada{margin-top:-7rem}
+    .casa__texto{padding-top:4rem}
+  }
+
+  /* DESAYUNO */
+  .desayuno{background:var(--lago);color:var(--nieve);padding:5rem 0}
+  .desayuno .eyebrow{color:#F4A06E}
+  .desayuno h2{font-size:clamp(2.4rem,8vw,4.6rem);max-width:14ch}
+  .desayuno h2 em{color:#F4A06E}
+  .desayuno p{max-width:46ch;opacity:.9;font-size:1.1rem;margin-top:1.4rem}
+  .reloj{margin-top:3rem;max-width:760px}
+  .reloj__barra{position:relative;height:56px}
+  .reloj__eje{position:absolute;left:0;right:0;top:27px;height:2px;background:rgba(255,255,255,.25)}
+  .reloj__franja{position:absolute;top:21px;height:14px;border-radius:999px;background:var(--volcan);left:14.2857%;width:0;transition:width 1.6s cubic-bezier(.6,.1,.3,1)}
+  .reloj.visto .reloj__franja{width:64.2857%}
+  .reloj__marcas{display:flex;justify-content:space-between;font-size:.82rem;font-variant-numeric:tabular-nums;opacity:.85}
+  .reloj__marcas span{position:relative;padding-top:.3rem}
+  .reloj__marcas span{width:0;display:flex;justify-content:center;white-space:nowrap}
+  .reloj__marcas .fuera{opacity:.45}
+  .reloj figcaption{margin-top:1.1rem;font-size:.92rem;opacity:.75}
+
+  /* HABITACIONES */
+  .habitaciones{padding:3rem 0 4.5rem}
+  @media (min-width:900px){.habitaciones{padding-top:5.5rem}}
+  .habitaciones__cab{display:grid;gap:1rem;margin-bottom:2.5rem}
+  .habitaciones__cab p{max-width:50ch;margin:0}
+  .tira{display:grid;grid-auto-flow:column;grid-auto-columns:82%;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 1.25rem 1rem;margin:0 -1.25rem;scrollbar-width:thin}
+  .foto{margin:0;scroll-snap-align:start}
+  .foto img{border-radius:var(--r);aspect-ratio:4/3;object-fit:cover;width:100%}
+  .foto figcaption{display:flex;justify-content:space-between;gap:1rem;padding:.8rem .2rem 0;font-size:.95rem}
+  .foto figcaption b{font-family:var(--display);font-weight:600;font-size:1.15rem}
+  .foto figcaption span{color:var(--tejuela);text-align:right}
+  @media (min-width:900px){
+    .habitaciones__cab{grid-template-columns:1fr 1fr;align-items:end;gap:4rem}
+    .tira{grid-auto-flow:row;grid-template-columns:repeat(6,1fr);overflow:visible;padding:0;margin:0;gap:2.2rem 1.6rem}
+    .foto{grid-column:span 2}
+    .foto--grande{grid-column:span 4;grid-row:span 2}
+    .foto--grande img{aspect-ratio:auto;height:calc(100% - 3rem)}
+    .foto--ancha{grid-column:span 3}
+  }
+
+  /* FICHA */
+  .ficha{padding:0 0 5.5rem}
+  .ficha__in{background:var(--nieve);border-radius:22px;padding:2.4rem 1.4rem;display:grid;gap:2.5rem}
+  .ficha h3{font-size:1.5rem;margin-bottom:1rem}
+  .renglones{list-style:none;padding:0;margin:0}
+  .renglones li{display:flex;align-items:baseline;gap:.6rem;padding:.75rem 0;border-bottom:1.5px dashed rgba(30,59,69,.16)}
+  .renglones li:last-child{border-bottom:0}
+  .renglones li::after{content:"";order:1;flex:1}
+  .renglones b{font-weight:500}
+  .renglones span{order:2;color:var(--tejuela);font-size:.92rem;text-align:right}
+  .renglones .no span{color:var(--volcan-hondo)}
+  @media (min-width:900px){.ficha__in{grid-template-columns:1fr 1fr 1fr;padding:3.5rem;gap:3.5rem}}
+
+  /* UBICACIÓN */
+  .ubicacion{background:var(--nieve);padding:5.5rem 0}
+  .ubicacion__in{display:grid;gap:2.5rem}
+  .direccion{font-family:var(--display);font-size:clamp(2rem,6vw,3.3rem);line-height:1.05;margin:0 0 1.5rem}
+  .direccion small{display:block;font-family:var(--texto);font-size:1rem;color:var(--tejuela);margin-top:.6rem;letter-spacing:0}
+  .cerca{list-style:none;padding:0;margin:0 0 2rem}
+  .cerca li{padding:.55rem 0 .55rem 1.6rem;position:relative}
+  .cerca li::before{content:"";position:absolute;left:0;top:1.15rem;width:1rem;height:2.5px;border-radius:2px;background:var(--volcan)}
+  .mapa{border-radius:var(--r);overflow:hidden;min-height:340px;background:var(--niebla)}
+  .mapa iframe{width:100%;height:100%;min-height:340px;border:0;display:block;filter:saturate(.75)}
+  @media (min-width:900px){.ubicacion__in{grid-template-columns:1fr 1.25fr;gap:4.5rem;align-items:center}.mapa,.mapa iframe{min-height:440px}}
+
+  /* RESERVA */
+  .reserva{background:var(--volcan);color:var(--nieve);padding:5.5rem 0;position:relative;overflow:hidden}
+  .reserva__in{display:grid;gap:2.5rem;position:relative}
+  .reserva .eyebrow{color:var(--nieve);opacity:.9}
+  .reserva h2{max-width:12ch}
+  .reserva__intro p{max-width:40ch;margin-top:1.2rem;opacity:.95}
+  .reserva .lineas line{stroke:var(--nieve)}
+  .form{background:var(--nieve);color:var(--lago);border-radius:22px;padding:1.8rem 1.4rem;display:grid;gap:1.1rem;box-shadow:0 30px 60px -30px rgba(80,25,0,.5)}
+  .campo{display:grid;gap:.4rem}
+  .campo label{font-weight:600;font-size:.9rem}
+  .campo input,.campo select{font:inherit;font-size:1rem;color:var(--lago);background:var(--niebla);border:1.5px solid transparent;border-radius:10px;padding:.85rem .9rem;width:100%;min-height:50px}
+  .campo input:focus,.campo select:focus{outline:none;border-color:var(--volcan);background:var(--nieve)}
+  .fila{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+  .form .btn{justify-content:center;margin-top:.4rem;width:100%}
+  .form__error{color:var(--volcan-hondo);font-size:.9rem;font-weight:500;margin:0;min-height:1.2em}
+  .confirmacion{display:none;text-align:left}
+  .confirmacion h3{font-size:1.8rem;margin-bottom:.8rem}
+  .form.listo > :not(.confirmacion){display:none}
+  .form.listo .confirmacion{display:block}
+  @media (min-width:900px){.reserva__in{grid-template-columns:1fr 1fr;gap:5rem;align-items:center}.form{padding:2.4rem}}
+
+  /* AUTOR */
+  .autor{background:var(--lago);color:var(--nieve);padding:4rem 0}
+  .autor__in{display:grid;gap:1.6rem;align-items:center}
+  .autor .eyebrow{color:#F4A06E}
+  .autor h2{font-size:clamp(1.8rem,4.5vw,2.5rem);margin-bottom:.8rem}
+  .autor p{max-width:54ch;margin:0;opacity:.9}
+  @media (min-width:900px){.autor__in{grid-template-columns:1fr auto;gap:3rem}}
+
+  /* FOOTER */
+  .pie{background:#152B33;color:rgba(255,255,255,.78);padding:3.5rem 0 2rem;font-size:.95rem}
+  .pie__in{display:grid;gap:2rem}
+  .pie .marca span{color:var(--nieve)}
+  .pie .marca small{color:rgba(255,255,255,.55)}
+  .pie h4{font:600 .78rem/1 var(--texto);letter-spacing:.16em;text-transform:uppercase;color:var(--nieve);margin:0 0 1rem}
+  .pie ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+  .pie a{text-decoration:none}
+  .pie a:hover{color:var(--nieve);text-decoration:underline}
+  .pie__base{margin-top:3rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.12);display:grid;gap:.6rem;font-size:.88rem}
+  .pie__base a{color:#F4A06E;text-decoration:underline}
+  @media (min-width:800px){.pie__in{grid-template-columns:1.4fr 1fr 1fr}.pie__base{grid-template-columns:1fr auto}}
+
+
+  /* desayuno con foto */
+  .desayuno__in{display:grid;gap:1rem}
+  @media (min-width:900px){.desayuno__in{grid-template-columns:1fr 1fr;gap:5rem;align-items:end}.desayuno__in p{margin-top:0}}
+
+  /* habitaciones con nombre */
+  .cuartos{display:grid;gap:3rem}
+  .cuarto{margin:0}
+  .cuarto__foto{position:relative}
+  .cuarto__foto > img:first-child{border-radius:var(--r);aspect-ratio:4/4.4;object-fit:cover;width:100%}
+  .cuarto__detalle{position:absolute;right:-.5rem;bottom:-1.6rem;width:118px;height:118px;border-radius:50%;object-fit:cover;border:5px solid var(--niebla);box-shadow:0 10px 24px -10px rgba(30,59,69,.5)}
+  .cuarto__nombre{font-family:var(--display);font-style:italic;font-weight:500;font-size:2.4rem;line-height:1;margin:1.4rem 0 .5rem}
+  .cuarto__nombre small{display:block;font:600 .74rem/1 var(--texto);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--volcan-hondo);margin-bottom:.55rem}
+  .cuarto ul{list-style:none;margin:.8rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+  .cuarto li{background:var(--nieve);border-radius:999px;padding:.4rem .85rem;font-size:.88rem;font-weight:500}
+  .cuarto p{margin:.6rem 0 0;max-width:40ch}
+  @media (min-width:900px){.cuartos{grid-template-columns:repeat(3,1fr);gap:2.4rem}.cuarto:nth-child(2){margin-top:4rem}}
+
+  /* jardín */
+  .jardin{padding:0 0 5.5rem}
+  .jardin__in{display:grid;gap:2.5rem}
+  .jardin__fotos{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:170px;gap:.8rem}
+  .jardin__fotos img{border-radius:var(--r);object-fit:cover;width:100%;height:100%}
+  .jardin__fotos img:first-child{grid-row:span 2}
+  .jardin__fotos img:last-child{grid-column:span 2}
+  @media (min-width:900px){.jardin__in{grid-template-columns:1fr 1.4fr;gap:5rem;align-items:center}.jardin__fotos{grid-template-columns:1.2fr 1fr 1fr;grid-auto-rows:220px;gap:1rem}}
+
+  /* alrededores */
+  .alrededores{background:var(--lago);color:var(--nieve);padding:5.5rem 0}
+  .alrededores .eyebrow{color:#F4A06E}
+  .alrededores h2 em{color:#F4A06E}
+  .alrededores__cab{display:grid;gap:1rem;margin-bottom:2.5rem}
+  .alrededores__cab p{max-width:48ch;opacity:.88;margin:0}
+  .postales{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:190px;grid-auto-flow:dense;gap:.8rem}
+  .postal{margin:0;position:relative;overflow:hidden;border-radius:var(--r)}
+  .postal img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+  .postal:hover img{transform:scale(1.04)}
+  .postal figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.2rem .9rem .8rem;font-size:.86rem;font-weight:500;background:linear-gradient(transparent,rgba(16,32,38,.85))}
+  .postal--alta{grid-row:span 2}
+  .postal--ancha{grid-column:span 2}
+  @media (min-width:900px){
+    .alrededores__cab{grid-template-columns:1fr 1fr;align-items:end;gap:4rem}
+    .postales{grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:1rem}
+    .postal--ancha-d{grid-column:span 2}
+  }
+
+  /* whatsapp flotante */
+  .wa{position:fixed;right:1rem;bottom:1rem;z-index:30;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);transition:transform .2s}
+  .wa:hover{transform:scale(1.07)}
+  .wa svg{width:30px;height:30px;fill:#fff}
+
+  /* aparición suave */
+  .aparece{opacity:0;transform:translateY(18px);transition:opacity .8s ease, transform .8s ease}
+  .aparece.visto{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    .reloj__franja{width:64.2857%}
+    html{scroll-behavior:auto}
+    .dibujo .trazo{animation:none;stroke-dashoffset:0}
+    .aparece{opacity:1;transform:none;transition:none}
+    .reloj__franja{transition:none}
+    .btn{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="marca" href="#inicio" aria-label="Patagonia Norte, inicio">
+      <img src="img/logo.jpg" alt="" width="40" height="40">
+      <span>Patagonia Norte<small>B&amp;B · Puerto Varas</small></span>
+    </a>
+    <nav aria-label="Secciones">
+      <ul>
+        <li><a href="#casa">La casa</a></li>
+        <li><a href="#habitaciones">Habitaciones</a></li>
+        <li><a href="#desayuno">Desayuno</a></li>
+        <li><a href="#alrededores">Alrededores</a></li>
+        <li><a href="#ubicacion">Ubicación</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--volcan" href="#reserva">Reservar</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero__in">
+      <div>
+        <p class="eyebrow">Bed &amp; breakfast · Puerto Varas, Chile</p>
+        <h1>Una casa en Puerto Varas, <em>con el desayuno servido.</em></h1>
+        <p class="bajada">Habitaciones privadas en una casa de familia del barrio Parque Central, a un kilómetro del centro y a pasos de la iglesia del Sagrado Corazón.</p>
+        <div class="hero__acciones">
+          <a class="btn btn--nieve" href="#reserva">Consultar fechas</a>
+          <a class="btn btn--linea" href="#habitaciones">Ver habitaciones</a>
+        </div>
+      </div>
+
+      <!-- el volcán del logo, dibujado en trazo -->
+      <svg class="dibujo" viewBox="0 0 600 340" role="img" aria-label="Dibujo del volcán Osorno sobre el lago, como en el logo">
+        <path class="trazo" style="--l:760;--d:.1s" d="M24 262 L262 52 Q280 36 298 52 L578 262"/>
+        <path class="trazo" style="--l:330;--d:.8s" d="M150 196 L176 180 L190 160 L204 182 L224 150 L240 184 L262 168 L280 146 L298 176 L318 160 L336 190 L356 166 L376 196 L398 186"/>
+        <path class="trazo" style="--l:220;--d:1.3s" d="M398 104 Q396 86 414 84 Q420 66 440 70 Q452 58 468 68 Q488 66 488 86 Q504 90 500 104 Z"/>
+        <line class="trazo" style="--l:100;--d:1.5s" x1="30" y1="282" x2="126" y2="282"/>
+        <line class="trazo" style="--l:140;--d:1.6s" x1="110" y1="304" x2="246" y2="304"/>
+        <line class="trazo" style="--l:250;--d:1.65s" x1="300" y1="296" x2="546" y2="296"/>
+        <line class="trazo" style="--l:90;--d:1.75s" x1="212" y1="326" x2="298" y2="326"/>
+        <line class="trazo" style="--l:140;--d:1.8s" x1="440" y1="322" x2="576" y2="322"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- LA CASA -->
+  <section class="casa" id="casa">
+    <div class="wrap casa__in">
+      <figure class="fachada aparece" style="margin-inline:0">
+        <img src="img/casa-jardin.webp" alt="La casa de Patagonia Norte desde la vereda, con el jardín florecido y la reja negra" width="1101" height="1400">
+        <figcaption class="placa"><b>1460</b><span>Parque Central</span></figcaption>
+      </figure>
+      <div class="casa__texto aparece">
+        <svg class="lineas" viewBox="0 0 260 30" aria-hidden="true"><line x1="2" y1="4" x2="70" y2="4"/><line x1="96" y1="4" x2="250" y2="4"/><line x1="40" y1="16" x2="150" y2="16"/><line x1="176" y1="16" x2="220" y2="16"/><line x1="70" y1="28" x2="120" y2="28"/></svg>
+        <p class="eyebrow">La casa</p>
+        <h2>Alojamiento familiar, <em>cerca de todo.</em></h2>
+        <p style="margin-top:1.3rem">Patagonia Norte es un homestay: te alojas en una casa de familia, en un barrio tranquilo de Puerto Varas. Cada huésped tiene su habitación privada, y se comparten la sala de estar, el comedor y la mesa del desayuno.</p>
+        <p>Hay alguien en la recepción a cualquier hora, así que llegar tarde de una excursión o salir temprano hacia el volcán no es problema.</p>
+        <ul class="datos" aria-label="Lo principal">
+          <li>Recepción 24 horas</li>
+          <li>Wifi sin costo</li>
+          <li>Estacionamiento sin costo</li>
+          <li>Desayuno incluido</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- HABITACIONES -->
+  <section class="habitaciones" id="habitaciones">
+    <div class="wrap">
+      <div class="habitaciones__cab aparece">
+        <div>
+          <svg class="lineas" viewBox="0 0 260 30" aria-hidden="true"><line x1="2" y1="4" x2="120" y2="4"/><line x1="146" y1="4" x2="200" y2="4"/><line x1="60" y1="16" x2="236" y2="16"/><line x1="20" y1="28" x2="90" y2="28"/></svg>
+          <p class="eyebrow">Habitaciones</p>
+          <h2>Tres habitaciones, <em>cada una con su nombre.</em></h2>
+        </div>
+        <p>Todas privadas, con ropa de cama y toallas. Elige según cómo viajas: en pareja con baño propio, o en familia.</p>
+      </div>
+
+      <div class="cuartos">
+        <article class="cuarto aparece">
+          <div class="cuarto__foto">
+            <img src="img/habitacion-ventana.webp" alt="Habitación Mailén: cama matrimonial con cubrecama gris, ventana y cuadros de flores" width="1024" height="768" loading="lazy">
+            <img class="cuarto__detalle" src="img/mailen-bano.webp" alt="Baño privado de la habitación Mailén, con ducha de hidromasaje" width="420" height="417" loading="lazy">
+          </div>
+          <h3 class="cuarto__nombre"><small>Suite</small>Mailén</h3>
+          <ul><li>Cama matrimonial</li><li>Baño privado</li></ul>
+        </article>
+
+        <article class="cuarto aparece">
+          <div class="cuarto__foto">
+            <img src="img/florencia.webp" alt="Habitación Florencia: cama matrimonial con almohadones azules y amarillos, ventana alta y ventana al jardín" width="1076" height="1400" loading="lazy">
+            <img class="cuarto__detalle" src="img/habitacion-almohadones.webp" alt="Habitación Florencia vista desde la puerta, con la ventana al jardín" width="1024" height="768" loading="lazy">
+          </div>
+          <h3 class="cuarto__nombre"><small>Habitación</small>Florencia</h3>
+          <ul><li>Cama matrimonial</li><li>Baño privado o compartido</li></ul>
+        </article>
+
+        <article class="cuarto aparece">
+          <div class="cuarto__foto">
+            <img src="img/habitacion-familiar.webp" alt="Habitación Raúl: cama matrimonial abajo y cama alta arriba" width="1024" height="768" loading="lazy">
+            <img class="cuarto__detalle" src="img/toallas.webp" alt="Toallas blancas dobladas en el estante de la habitación" width="1024" height="768" loading="lazy">
+          </div>
+          <h3 class="cuarto__nombre"><small>Familiar</small>Raúl</h3>
+          <ul><li>Matrimonial + cama alta</li><li>Baño compartido</li></ul>
+          <p>Pensada para viajar con niños.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESAYUNO -->
+  <section class="desayuno" id="desayuno">
+    <div class="wrap desayuno__in">
+      <div>
+        <p class="eyebrow">El desayuno</p>
+        <h2>Continental <em>o a la carta.</em></h2>
+      </div>
+      <div>
+        <p>Lo servimos cada mañana con ingredientes frescos y de la zona. Eliges lo de siempre o lo pides a tu gusto.</p>
+        <figure class="reloj" style="margin-inline:0" aria-label="Horario del desayuno: de 6:00 a 10:30">
+          <div class="reloj__barra" aria-hidden="true">
+            <div class="reloj__eje"></div>
+            <div class="reloj__franja"></div>
+          </div>
+          <div class="reloj__marcas" aria-hidden="true">
+            <span class="fuera">5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span class="fuera">11</span><span class="fuera">12 h</span>
+          </div>
+          <figcaption>Todas las mañanas, de 6:00 a 10:30.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- JARDÍN -->
+  <section class="jardin" style="padding-top:5.5rem">
+    <div class="wrap jardin__in">
+      <div class="aparece">
+        <svg class="lineas" viewBox="0 0 260 30" aria-hidden="true"><line x1="30" y1="4" x2="130" y2="4"/><line x1="2" y1="16" x2="60" y2="16"/><line x1="86" y1="16" x2="250" y2="16"/><line x1="120" y1="28" x2="190" y2="28"/></svg>
+        <p class="eyebrow">El jardín</p>
+        <h2>En la ciudad de las rosas, <em>la casa también florece.</em></h2>
+        <p style="margin-top:1.3rem;max-width:44ch">El frente y los costados de la casa son un jardín cuidado a mano: geranios, flores silvestres y macetas en cada rincón.</p>
+      </div>
+      <div class="jardin__fotos aparece">
+        <img src="img/jardin-casa.webp" alt="Costado de la casa con un cantero de flores rojas" width="1050" height="1400" loading="lazy">
+        <img src="img/jardin-geranios.webp" alt="Geranios rojos en una maceta" width="1050" height="1400" loading="lazy">
+        <img src="img/jardin-flores.webp" alt="Flores rosadas y amarillas en el jardín" width="1050" height="1400" loading="lazy">
+        <img src="img/jardin-campanas.webp" alt="Flores rojas colgantes en una maceta de madera" width="1050" height="1400" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- FICHA -->
+  <section class="ficha" aria-labelledby="ficha-titulo">
+    <div class="wrap">
+      <h2 id="ficha-titulo" class="aparece" style="margin-bottom:2rem;font-size:clamp(1.8rem,5vw,2.6rem)">Antes de llegar</h2>
+      <div class="ficha__in aparece">
+        <div>
+          <h3>Incluido</h3>
+          <ul class="renglones">
+            <li><b>Desayuno</b><span>Todas las mañanas</span></li>
+            <li><b>Wifi</b><span>Sin costo</span></li>
+            <li><b>Estacionamiento</b><span>Sin costo</span></li>
+            <li><b>Ropa de cama</b><span>Y toallas</span></li>
+            <li><b>Té y café</b><span>Hervidor y cafetera</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Horarios</h3>
+          <ul class="renglones">
+            <li><b>Check-in</b><span>16:00 a 21:30</span></li>
+            <li><b>Check-out</b><span>Hasta las 11:00</span></li>
+            <li><b>Desayuno</b><span>6:00 a 10:30</span></li>
+            <li><b>Recepción</b><span>Las 24 horas</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Para saber</h3>
+          <ul class="renglones">
+            <li><b>Transfers</b><span>Con costo, a coordinar</span></li>
+            <li class="no"><b>Mascotas</b><span>No se admiten</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALREDEDORES -->
+  <section class="alrededores" id="alrededores">
+    <div class="wrap">
+      <div class="alrededores__cab aparece">
+        <div>
+          <p class="eyebrow">Alrededores</p>
+          <h2>El Osorno, el lago <em>y los saltos, a mano.</em></h2>
+        </div>
+        <p>Desde la casa sales caminando al centro y a la costanera del Llanquihue. En auto o en excursión, el volcán Osorno y los Saltos del Petrohué quedan para el día.</p>
+      </div>
+      <div class="postales">
+        <figure class="postal postal--alta aparece"><img src="img/osorno-pueblo.webp" alt="El volcán Osorno nevado sobre el lago Llanquihue y los techos de Puerto Varas" width="1050" height="1400" loading="lazy"><figcaption>El Osorno sobre el Llanquihue</figcaption></figure>
+        <figure class="postal aparece"><img src="img/lago-iglesia.webp" alt="La costanera de Puerto Varas con la iglesia del Sagrado Corazón de fondo" width="1050" height="1400" loading="lazy"><figcaption>La costanera</figcaption></figure>
+        <figure class="postal aparece"><img src="img/iglesia-noche.webp" alt="La iglesia del Sagrado Corazón iluminada de noche" width="1050" height="1400" loading="lazy"><figcaption>El Sagrado Corazón, de noche</figcaption></figure>
+        <figure class="postal postal--alta aparece"><img src="img/petrohue-rio.webp" alt="Aguas turquesa del río Petrohué entre cerros con bosque" width="1050" height="1400" loading="lazy"><figcaption>Río Petrohué</figcaption></figure>
+        <figure class="postal postal--ancha aparece"><img src="img/petrohue-osorno.webp" alt="Saltos del Petrohué con el volcán Osorno de fondo" width="612" height="406" loading="lazy"><figcaption>Saltos del Petrohué</figcaption></figure>
+        <figure class="postal postal--ancha-d aparece"><img src="img/bosque.webp" alt="Árbol nativo gigante visto desde abajo" width="1050" height="1400" loading="lazy"><figcaption>Bosque nativo</figcaption></figure>
+        <figure class="postal postal--ancha-d aparece"><img src="img/atardecer-lago.webp" alt="Atardecer sobre el lago Llanquihue" width="1400" height="1050" loading="lazy"><figcaption>Atardecer en el lago</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- UBICACIÓN -->
+  <section class="ubicacion" id="ubicacion">
+    <div class="wrap ubicacion__in">
+      <div class="aparece">
+        <svg class="lineas" viewBox="0 0 260 30" aria-hidden="true"><line x1="30" y1="4" x2="130" y2="4"/><line x1="2" y1="16" x2="60" y2="16"/><line x1="86" y1="16" x2="250" y2="16"/><line x1="120" y1="28" x2="190" y2="28"/></svg>
+        <p class="eyebrow">Ubicación</p>
+        <p class="direccion">Parque Central 1460<small>Prados del Llanquihue · Puerto Varas, Región de Los Lagos</small></p>
+        <ul class="cerca">
+          <li>A pasos de la iglesia del Sagrado Corazón de Jesús</li>
+          <li>A pasos de la Casa Yunge</li>
+          <li>A un kilómetro del centro de Puerto Varas</li>
+        </ul>
+        <a class="btn btn--lago" href="https://www.google.com/maps/search/?api=1&amp;query=-41.3248457,-72.9907980" target="_blank" rel="noopener">Cómo llegar en Google Maps</a>
+      </div>
+      <div class="mapa aparece">
+        <iframe title="Mapa: Parque Central 1460, Puerto Varas" src="https://maps.google.com/maps?q=-41.3248457,-72.9907980&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVA -->
+  <section class="reserva" id="reserva">
+    <div class="wrap reserva__in">
+      <div class="reserva__intro">
+        <svg class="lineas" viewBox="0 0 260 30" aria-hidden="true"><line x1="2" y1="4" x2="70" y2="4"/><line x1="96" y1="4" x2="250" y2="4"/><line x1="40" y1="16" x2="150" y2="16"/><line x1="176" y1="16" x2="220" y2="16"/><line x1="70" y1="28" x2="120" y2="28"/></svg>
+        <p class="eyebrow">Reservas</p>
+        <h2>¿Cuándo vienes <em>a Puerto Varas?</em></h2>
+        <p>Cuéntanos las fechas y cuántos son. La consulta llega directo a nuestro WhatsApp y te respondemos con la disponibilidad y la tarifa, sin intermediarios ni comisiones.</p>
+        <p style="margin-top:1.4rem"><a class="btn btn--linea" href="https://wa.me/56996969009" target="_blank" rel="noopener">+56 9 9696 9009</a></p>
+      </div>
+
+      <form class="form" id="form-reserva" novalidate>
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" type="text" autocomplete="name" required placeholder="Tu nombre">
+        </div>
+        <div class="campo">
+          <label for="personas">Cantidad de personas</label>
+          <select id="personas" name="personas" required>
+            <option value="1">1 persona</option>
+            <option value="2" selected>2 personas</option>
+            <option value="3">3 personas</option>
+            <option value="4">4 personas</option>
+            <option value="5">5 personas</option>
+            <option value="6">6 o más</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="habitacion">Habitación</label>
+          <select id="habitacion" name="habitacion">
+            <option value="">La que esté disponible</option>
+            <option>Mailén (suite, baño privado)</option>
+            <option>Florencia (baño privado o compartido)</option>
+            <option>Raúl (familiar, matrimonial + cama alta)</option>
+          </select>
+        </div>
+        <div class="fila">
+          <div class="campo">
+            <label for="checkin">Check-in</label>
+            <input id="checkin" name="checkin" type="date" required>
+          </div>
+          <div class="campo">
+            <label for="checkout">Check-out</label>
+            <input id="checkout" name="checkout" type="date" required>
+          </div>
+        </div>
+        <p class="form__error" id="form-error" role="alert"></p>
+        <button class="btn btn--volcan" type="submit">Consultar por WhatsApp</button>
+
+        <div class="confirmacion" aria-live="polite">
+          <h3 id="conf-titulo">¡Gracias!</h3>
+          <p id="conf-texto"></p>
+          <p><a id="conf-wa" href="https://wa.me/56996969009" target="_blank" rel="noopener" style="color:var(--volcan-hondo);font-weight:600">¿No se abrió WhatsApp? Toca acá.</a></p>
+          <button class="btn btn--lago" type="button" id="conf-otra">Hacer otra consulta</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- AUTOR -->
+  <section class="autor">
+    <div class="wrap autor__in">
+      <div>
+        <p class="eyebrow">Diseño web</p>
+        <h2>Este boceto lo diseñó Teo Cicciari</h2>
+        <p>¿Tienes un hospedaje y quieres una página propia, para que te reserven directo y no solo por las plataformas? Pide la tuya.</p>
+      </div>
+      <a class="btn btn--volcan" href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Ver referencias y precios</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <div class="pie__in">
+      <div>
+        <a class="marca" href="#inicio"><img src="img/logo.jpg" alt="" width="40" height="40"><span>Patagonia Norte<small>Puerto Varas Homestay</small></span></a>
+        <p style="margin-top:1rem;max-width:34ch">Bed &amp; breakfast en una casa de familia de Puerto Varas.</p>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="https://wa.me/56996969009" target="_blank" rel="noopener">WhatsApp +56 9 9696 9009</a></li>
+          <li><a href="https://www.instagram.com/patagonianorte_ptovaras/" target="_blank" rel="noopener">Instagram @patagonianorte_ptovaras</a></li>
+          <li>Parque Central 1460</li>
+          <li>Puerto Varas, Los Lagos, Chile</li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=-41.3248457,-72.9907980" target="_blank" rel="noopener">Ver en el mapa</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>La página</h4>
+        <ul>
+          <li><a href="#casa">La casa</a></li>
+          <li><a href="#habitaciones">Habitaciones</a></li>
+          <li><a href="#alrededores">Alrededores</a></li>
+          <li><a href="#reserva">Reservar</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie__base">
+      <p style="margin:0">© <span id="anio"></span> Patagonia Norte · Puerto Varas · <span id="hoy"></span></p>
+      <p style="margin:0">Boceto diseñado por Teo Cicciari — <a href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Mirá más referencias y precios</a></p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/56996969009" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.5.7 4.8 1.9 6.8L3 29l6.8-2.1c1.9 1 4 1.6 6.2 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-2 0-3.9-.6-5.5-1.6l-.4-.2-4 1.2 1.3-3.9-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.2 5.1 16 5.1s10.6 4.7 10.6 10.5S21.8 26.1 16 26.1zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.6 8.6 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<script>
+  // fecha dinámica del footer
+  const ahora = new Date();
+  document.getElementById('anio').textContent = ahora.getFullYear();
+  document.getElementById('hoy').textContent = ahora.toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' });
+
+  // aparición al hacer scroll
+  const observador = new IntersectionObserver((entradas) => {
+    entradas.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); observador.unobserve(e.target); } });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.aparece, .reloj').forEach(el => observador.observe(el));
+
+  // formulario de reserva (boceto: confirmación local, no envía nada)
+  const form = document.getElementById('form-reserva');
+  const inEntrada = document.getElementById('checkin');
+  const inSalida = document.getElementById('checkout');
+  const error = document.getElementById('form-error');
+  const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  inEntrada.min = iso(ahora);
+  inSalida.min = iso(new Date(ahora.getTime() + 864e5));
+  inEntrada.addEventListener('change', () => {
+    if (!inEntrada.value) return;
+    const sig = new Date(inEntrada.value + 'T12:00'); sig.setDate(sig.getDate() + 1);
+    inSalida.min = iso(sig);
+    if (!inSalida.value || inSalida.value <= inEntrada.value) inSalida.value = iso(sig);
+  });
+
+  const largo = v => new Date(v + 'T12:00').toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' });
+
+  form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const nombre = form.nombre.value.trim();
+    if (!nombre) { error.textContent = 'Escribe tu nombre para que sepamos a quién responder.'; form.nombre.focus(); return; }
+    if (!inEntrada.value || !inSalida.value) { error.textContent = 'Elige las fechas de check-in y check-out.'; (inEntrada.value ? inSalida : inEntrada).focus(); return; }
+    if (inSalida.value <= inEntrada.value) { error.textContent = 'El check-out tiene que ser después del check-in.'; inSalida.focus(); return; }
+    error.textContent = '';
+    const noches = Math.round((new Date(inSalida.value) - new Date(inEntrada.value)) / 864e5);
+    const personas = form.personas.options[form.personas.selectedIndex].text;
+    const hab = form.habitacion.value;
+    const msj = 'Hola, soy ' + nombre + '. Quiero consultar disponibilidad en Patagonia Norte:\n' +
+      '• Personas: ' + personas + '\n' +
+      '• Check-in: ' + largo(inEntrada.value) + '\n' +
+      '• Check-out: ' + largo(inSalida.value) + ' (' + noches + (noches === 1 ? ' noche' : ' noches') + ')\n' +
+      '• Habitación: ' + (hab || 'la que esté disponible');
+    const url = 'https://wa.me/56996969009?text=' + encodeURIComponent(msj);
+    document.getElementById('conf-wa').href = url;
+    document.getElementById('conf-titulo').textContent = '¡Listo, ' + nombre.split(' ')[0] + '!';
+    document.getElementById('conf-texto').textContent =
+      'Te abrimos WhatsApp con tu consulta armada: ' + personas + ', del ' + largo(inEntrada.value) + ' al ' + largo(inSalida.value) +
+      '. Solo falta tocar enviar.';
+    form.classList.add('listo');
+    window.open(url, '_blank', 'noopener');
+  });
+  document.getElementById('conf-otra').addEventListener('click', () => { form.reset(); form.classList.remove('listo'); form.nombre.focus(); });
+</script>
+</body>
+</html>
