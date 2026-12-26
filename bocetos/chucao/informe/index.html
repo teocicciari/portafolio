@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tu página, vista por un huésped · Los Cantos del Chucao</title>
-<meta name="description" content="Revisión de loscantosdelchucao.cl y de lo que aparece de las cabañas en internet: qué no coincide y qué conviene corregir.">
+<title>Tus cabañas en internet · Los Cantos del Chucao</title>
+<meta name="description" content="Revisión de Google Maps, WhatsApp, Instagram y loscantosdelchucao.cl: qué no coincide y qué conviene cambiar.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1E2B24">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -158,6 +158,63 @@
   .lista li{display:flex;gap:.8rem;align-items:flex-start;padding:.55rem 0;border-top:1px solid var(--linea)}
   .lista .caja{flex:none;width:1.5rem;height:1.5rem;border:2.5px solid var(--tinta);border-radius:5px;margin-top:.15rem}
 
+  /* Puertas */
+  .puertas{list-style:none;padding:0;margin:1.5rem 0}
+  .puerta{background:var(--hoja);border:1px solid var(--linea);border-radius:18px;padding:1.1rem 1.25rem;margin-bottom:1rem;display:grid;gap:.6rem}
+  .puerta .lugar{font-family:var(--display);font-weight:700;font-size:1.5rem;line-height:1.1}
+  .puerta .va{display:flex;gap:.6rem;align-items:baseline;margin:0}
+  .puerta .va small{flex:none;width:4.2rem;font-size:.95rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--tinta-suave)}
+  .puerta .mal{color:var(--rojo);font-weight:600}
+  .puerta .bien-va{color:var(--verde);font-weight:600}
+  @media (min-width:44rem){ .puerta{grid-template-columns:11rem 1fr 1fr;align-items:center} }
+  .centro{background:var(--bosque);color:#F4F6F1;border-radius:18px;padding:1.2rem 1.3rem;text-align:center;margin:1rem 0 1.5rem}
+  .centro p{margin:0}
+  .centro .web{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,6vw,2.1rem)}
+
+  /* Fichas (perfil / Google) */
+  .ficha{background:var(--hoja);border:1px solid var(--linea);border-radius:18px;overflow:hidden;margin:1.5rem 0}
+  .ficha .encabezado{padding:1.1rem 1.25rem;border-bottom:1px solid var(--linea)}
+  .ficha .encabezado .titulo{font-family:var(--display);font-weight:700;font-size:1.55rem;margin:0}
+  .ficha .encabezado .sub{margin:.2rem 0 0;color:var(--tinta-suave);font-size:1.05rem}
+  .ficha ul{list-style:none;margin:0;padding:0}
+  .ficha li{display:grid;grid-template-columns:2rem 1fr;gap:.2rem .7rem;padding:.9rem 1.25rem;border-top:1px solid var(--linea)}
+  .ficha li:first-child{border-top:0}
+  .ficha .marca{grid-row:span 2;width:1.7rem;height:1.7rem;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:1rem;margin-top:.15rem}
+  .marca--mal{background:var(--rojo)}
+  .marca--ok{background:var(--verde)}
+  .marca--ojo{background:#B07A12}
+  .ficha .campo{font-size:.95rem;letter-spacing:.04em;text-transform:uppercase;color:var(--tinta-suave);font-weight:600}
+  .ficha .valor{font-weight:600}
+  .ficha .valor .hoy{color:var(--rojo);text-decoration:line-through;text-decoration-thickness:2px;font-weight:600}
+  .ficha .valor .flecha{color:var(--tinta-suave);margin:0 .35rem}
+  .ficha .valor .nuevo{color:var(--verde)}
+  .ficha .porque{grid-column:2;font-size:1.05rem;color:var(--tinta-suave);margin:.15rem 0 0;font-weight:400}
+  .anillo{border:3px solid var(--rojo);border-radius:999px;padding:0 .45rem;margin:0 -.1rem}
+
+  /* Barras */
+  .barras{background:var(--hoja);border:1px solid var(--linea);border-radius:18px;padding:1.2rem 1.25rem .6rem;margin:1.5rem 0}
+  .barras h3{font-size:1.35rem;margin-bottom:1rem}
+  .barra{margin-bottom:.9rem}
+  .barra .rot{display:flex;justify-content:space-between;gap:1rem;font-size:1.05rem;margin-bottom:.25rem}
+  .barra .rot b{font-family:var(--display);font-size:1.25rem}
+  .barra .pista{height:14px;background:var(--papel);border-radius:999px;overflow:hidden}
+  .barra .relleno{height:100%;border-radius:999px;background:var(--verde)}
+  .barra--placa .relleno{background:var(--rojo)}
+  .barras .nota-chica,.nota-chica{font-size:1rem;color:var(--tinta-suave)}
+
+  /* Mensajes para copiar */
+  .mensaje{background:var(--hoja);border:1px solid var(--linea);border-radius:18px;padding:1.1rem 1.25rem;margin:1rem 0}
+  .mensaje h3{font-family:var(--body);font-size:1.05rem;letter-spacing:.05em;text-transform:uppercase;color:var(--verde);margin-bottom:.5rem}
+  .mensaje .texto{background:#E7F3EA;border-radius:14px 14px 14px 4px;padding:.9rem 1rem;margin:0 0 .8rem;white-space:pre-line}
+  .copiar{font:inherit;font-size:1rem;font-weight:600;background:var(--bosque);color:#fff;border:0;border-radius:999px;padding:.55rem 1.2rem;cursor:pointer}
+  .copiar:hover{background:var(--verde)}
+
+  .enlace-plan{display:block;background:var(--bosque);color:#F4F6F1;text-decoration:none;border-radius:18px;padding:1.3rem 1.4rem;margin:1.5rem 0}
+  .enlace-plan b{display:block;font-family:var(--display);font-size:1.6rem;margin-bottom:.25rem}
+  .enlace-plan:hover{background:#2C3D33}
+
+  .parte{font-family:var(--body);font-size:1rem;letter-spacing:.12em;text-transform:uppercase;color:var(--verde);font-weight:600;margin:0 0 .3rem}
+
   /* Banner de autor */
   .autor{background:var(--bosque);color:#F4F6F1;padding:3.5rem 0;margin-top:3rem}
   .autor .ceja{font-size:1rem;letter-spacing:.14em;text-transform:uppercase;color:#9FC2A9;margin-bottom:.6rem;font-weight:700}
@@ -176,7 +233,8 @@
     .cabecera{background:#fff;color:#000;padding:0 0 1rem}
     .cabecera .para,.cabecera .firma{color:#333}
     section{break-inside:avoid-page;padding-top:1.5rem}
-    .captura,.cabana,.regla,.lista{break-inside:avoid}
+    .captura,.cabana,.regla,.lista,.ficha,.puerta,.barras,.mensaje{break-inside:avoid}
+    .copiar,.enlace-plan{display:none}
     .pie{background:#fff;color:#333}
     .pie a{color:#000}
   }
@@ -194,9 +252,9 @@
 <header class="cabecera">
   <div class="envoltura">
     <p class="para">Para Renzo · Los Cantos del Chucao</p>
-    <h1>Tu página, vista por un huésped</h1>
-    <p class="bajada">Revisé loscantosdelchucao.cl y lo que aparece de las cabañas en otras páginas de internet. Tu página está muy bien hecha. Encontré algunas cosas que <mark>no coinciden entre sí</mark>, y cuando un huésped ve dos datos distintos, duda. El que duda reserva en otro lado o vuelve a Booking.</p>
-    <p class="firma">Revisado el 25 de diciembre de 2026 · Teo Cicciari</p>
+    <h1>Tus cabañas en internet, vistas por un huésped</h1>
+    <p class="bajada">Revisé los cuatro lugares donde te encuentra un huésped: <strong>Google Maps, WhatsApp, Instagram y tu página web</strong>. Hay mucho muy bien hecho. Pero cada lugar dice algo un poco distinto y <mark>manda a la gente a un lugar diferente</mark>. El que duda reserva en otro lado o termina en Booking, que te cobra comisión.</p>
+    <p class="firma">Revisado el 26 de diciembre de 2026 · Teo Cicciari</p>
     <button class="imprimir" type="button" onclick="window.print()">Imprimir esta hoja</button>
   </div>
 </header>
@@ -205,34 +263,201 @@
 
   <div class="leyenda">
     <svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><ellipse cx="32" cy="20" rx="29" ry="16" fill="none" stroke="#C93A24" stroke-width="3.5" transform="rotate(-4 32 20)"/></svg>
-    <p>Las imágenes son capturas de tu página. <strong>Lo que está marcado en rojo es lo que hay que mirar.</strong></p>
+    <p><strong>Lo marcado en rojo es lo que hay que mirar.</strong> En verde, cómo conviene que quede.</p>
   </div>
 
   <div class="bien">
     <h2>Lo que ya está muy bien</h2>
     <ul class="tildes">
-      <li><svg width="28" height="28" aria-hidden="true"><use href="#tilde"/></svg><span>Fotos reales y lindas de cada cabaña.</span></li>
-      <li><svg width="28" height="28" aria-hidden="true"><use href="#tilde"/></svg><span>Los precios están a la vista, sin tener que preguntar.</span></li>
-      <li><svg width="28" height="28" aria-hidden="true"><use href="#tilde"/></svg><span>Está en inglés para los turistas extranjeros.</span></li>
-      <li><svg width="28" height="28" aria-hidden="true"><use href="#tilde"/></svg><span>Tiene mapa, cómo llegar y botón de WhatsApp.</span></li>
+      <li><svg width="28" height="28" aria-hidden="true"><use href="#tilde"/></svg><span><strong>8,8 en Booking</strong> con unas 220 opiniones. Es una nota muy buena.</span></li>
+      <li><svg width="28" height="28" aria-hidden="true"><use href="#tilde"/></svg><span><strong>8.458 seguidores en Instagram.</strong> Mucha gente ya te conoce.</span></li>
+      <li><svg width="28" height="28" aria-hidden="true"><use href="#tilde"/></svg><span><strong>Tu descripción de WhatsApp</strong> explica la tinaja mejor que ningún otro lado.</span></li>
+      <li><svg width="28" height="28" aria-hidden="true"><use href="#tilde"/></svg><span><strong>Tu página web</strong> tiene fotos reales, precios a la vista, inglés y mapa.</span></li>
     </ul>
   </div>
 
   <section aria-labelledby="t-resumen">
-    <h2 id="t-resumen">Las cinco cosas más importantes</h2>
-    <p>Están ordenadas de la que más importa a la que menos. Toca cada una para ir directo.</p>
+    <h2 id="t-resumen">Qué hay en este informe</h2>
+    <p>Ordenado de lo que más importa a lo que menos. Toca cada parte para ir directo.</p>
     <ol class="indice">
-      <li><a href="#precios">Hay tres precios distintos</a></li>
-      <li><a href="#tinaja">La tinaja parece incluida</a></li>
-      <li><a href="#personas">Las personas por cabaña no coinciden</a></li>
-      <li><a href="#opiniones">No se ven tus opiniones de Booking</a></li>
-      <li><a href="#otras">Otras páginas dicen cosas distintas de ti</a></li>
+      <li><a href="#puertas">Todas las puertas, a tu página</a></li>
+      <li><a href="#maps">Google Maps</a></li>
+      <li><a href="#whatsapp">WhatsApp</a></li>
+      <li><a href="#instagram">Instagram</a></li>
+      <li><a href="#web">Tu página web</a></li>
+      <li><a href="#otras">Otras páginas que hablan de ti</a></li>
     </ol>
+  </section>
+
+  <!-- Puertas -->
+  <section id="puertas" aria-labelledby="t-puertas">
+    <p class="parte">Parte 1 de 6</p>
+    <h2 id="t-puertas">Todas las puertas, a tu página</h2>
+    <p>Un huésped te puede encontrar por cuatro lados. Hoy cada uno lo manda a un lugar distinto:</p>
+    <ul class="puertas">
+      <li class="puerta"><span class="lugar">Google Maps</span><p class="va"><small>Hoy</small><span class="bien-va">✓ Tu página web</span></p><p class="va"><small>Mejor</small><span>Así está bien</span></p></li>
+      <li class="puerta"><span class="lugar">WhatsApp</span><p class="va"><small>Hoy</small><span class="mal">✗ Booking</span></p><p class="va"><small>Mejor</small><span class="bien-va">Tu página web</span></p></li>
+      <li class="puerta"><span class="lugar">Instagram</span><p class="va"><small>Hoy</small><span class="mal">✗ WhatsApp</span></p><p class="va"><small>Mejor</small><span class="bien-va">Tu página web</span></p></li>
+      <li class="puerta"><span class="lugar">Booking</span><p class="va"><small>Hoy</small><span>Reserva ahí, con comisión</span></p><p class="va"><small>Mejor</small><span>Que siga, para los que llegan de afuera</span></p></li>
+    </ul>
+    <div class="centro">
+      <p>Todo tendría que llevar a un solo lugar:</p>
+      <p class="web">loscantosdelchucao.cl</p>
+    </div>
+    <div class="pasa">
+      <h3>Qué le pasa al huésped</h3>
+      <p>El que ya te estaba escribiendo por WhatsApp toca el link de tu perfil y termina en Booking. Reserva ahí y <strong>tú pagas la comisión</strong> por alguien que ya era tuyo.</p>
+    </div>
+    <div class="conviene">
+      <h3>Qué conviene</h3>
+      <p>Cambiar el link de WhatsApp y el de Instagram por tu página. Son dos cambios desde el celular, de cinco minutos cada uno, y es lo que más plata te ahorra de todo este informe.</p>
+    </div>
+  </section>
+
+  <!-- Maps -->
+  <section id="maps" aria-labelledby="t-maps">
+    <p class="parte">Parte 2 de 6</p>
+    <h2 id="t-maps">Google Maps</h2>
+    <p>Es lo primero que aparece cuando alguien busca "cabañas Puerto Varas". Y hoy es lo más flojo. Así se ve tu ficha:</p>
+    <div class="ficha">
+      <div class="encabezado">
+        <p class="titulo">Los Cantos del Chucao</p>
+        <p class="sub">★ 4,1 (76 opiniones) · <span class="anillo">Hotel de 3 estrellas</span></p>
+      </div>
+      <ul>
+        <li><span class="marca marca--mal" aria-hidden="true">✗</span><span class="campo">Puntaje</span><span class="valor">4,1 estrellas</span><span class="porque">En Booking tienes 8,8. En Google pareces peor de lo que eres.</span></li>
+        <li><span class="marca marca--mal" aria-hidden="true">✗</span><span class="campo">Tipo de lugar</span><span class="valor"><span class="hoy">Hotel de 3 estrellas</span><span class="flecha">→</span><span class="nuevo">Cabañas</span></span><span class="porque">Quien busca cabañas puede no encontrarte, y quien busca hotel espera recepción y servicio de hotel.</span></li>
+        <li><span class="marca marca--mal" aria-hidden="true">✗</span><span class="campo">Servicios</span><span class="valor">Dice <span class="anillo">Desayuno</span></span><span class="porque">Si no das desayuno, hay que sacarlo. El que llega esperándolo deja una mala opinión.</span></li>
+        <li><span class="marca marca--ojo" aria-hidden="true">!</span><span class="campo">Ubicación</span><span class="valor">Dice Puerto Varas, pero el punto del mapa dice "Arrayán, Puerto Montt"</span><span class="porque">Revisa que el punto quede justo sobre la entrada.</span></li>
+        <li><span class="marca marca--ok" aria-hidden="true">✓</span><span class="campo">Sitio web</span><span class="valor">loscantosdelchucao.cl</span><span class="porque">Bien cargado.</span></li>
+      </ul>
+    </div>
+
+    <p>Google resume así lo que dicen tus opiniones:</p>
+    <blockquote class="cita">
+      <p>"Algunas opiniones dicen que la ubicación puede ser engañosa y que las cabañas pueden estar mal mantenidas."</p>
+      <footer>Resumen automático de Google</footer>
+    </blockquote>
+
+    <div class="barras">
+      <h3>La misma noche, en distintas páginas</h3>
+      <div class="barra barra--placa"><div class="rot"><span>Booking</span><b>+50%</b></div><div class="pista"><div class="relleno" style="width:100%"></div></div></div>
+      <div class="barra"><div class="rot"><span>Expedia y Trip.com</span><b>más barato</b></div><div class="pista"><div class="relleno" style="width:67%"></div></div></div>
+      <div class="barra barra--placa"><div class="rot"><span>Tu página</span><b>no aparece</b></div><div class="pista"><div class="relleno" style="width:0"></div></div></div>
+      <p class="nota-chica">Google muestra estos precios al lado de tu ficha. Lo miramos para el 7 de enero, 2 personas.</p>
+    </div>
+
+    <div class="pasa">
+      <h3>Qué le pasa al huésped</h3>
+      <p>Ve 4,1 estrellas y lee que "la ubicación es engañosa". Si sigue igual, compara precios y reserva por la página más barata, que no es la tuya.</p>
+    </div>
+    <div class="conviene">
+      <h3>Qué conviene</h3>
+      <p>1. <strong>Responder todas las opiniones</strong>: a las buenas, un gracias; a las malas, con calma, contando qué se arregló. Los que leen se fijan en cómo respondes.<br>
+      2. Cambiar el tipo de lugar a cabañas y sacar el desayuno si no lo das.<br>
+      3. Agregar en la ficha cómo llegar por la Ruta V-605, que es lo que confunde.<br>
+      4. <strong>Pedirle a cada huésped contento que opine en Google</strong>, no en Booking (ahí ya estás bien). Con 20 o 30 opiniones nuevas, el 4,1 sube rápido. Más abajo te dejo el mensaje listo.<br>
+      5. Preguntar al sistema de reservas de tu página si se puede conectar a Google, para que aparezcas como "Sitio oficial" con tu precio.</p>
+    </div>
+  </section>
+
+  <!-- WhatsApp -->
+  <section id="whatsapp" aria-labelledby="t-whatsapp">
+    <p class="parte">Parte 3 de 6</p>
+    <h2 id="t-whatsapp">WhatsApp</h2>
+    <p>Es por donde te escribe la mayoría. Así se ve tu perfil de empresa, y cómo conviene que quede:</p>
+    <div class="ficha">
+      <div class="encabezado">
+        <p class="titulo">Tu perfil de WhatsApp Business</p>
+        <p class="sub">Se cambia en Herramientas para la empresa → Perfil de la empresa</p>
+      </div>
+      <ul>
+        <li><span class="marca marca--mal" aria-hidden="true">✗</span><span class="campo">Link</span><span class="valor"><span class="hoy">booking.com</span><span class="flecha">→</span><span class="nuevo">loscantosdelchucao.cl</span></span><span class="porque">Es lo más importante. Y en el segundo link, tu Instagram.</span></li>
+        <li><span class="marca marca--mal" aria-hidden="true">✗</span><span class="campo">Nombre</span><span class="valor"><span class="hoy">Desconocido</span><span class="flecha">→</span><span class="nuevo">Los Cantos del Chucao</span></span><span class="porque">Así lo ve quien no te tiene agendado, que es justo el huésped nuevo.</span></li>
+        <li><span class="marca marca--mal" aria-hidden="true">✗</span><span class="campo">Foto de portada</span><span class="valor"><span class="hoy">Nubes</span><span class="flecha">→</span><span class="nuevo">Tu foto de los dos volcanes</span></span></li>
+        <li><span class="marca marca--ojo" aria-hidden="true">!</span><span class="campo">Horario</span><span class="valor"><span class="hoy">Abierto 24 horas</span><span class="flecha">→</span><span class="nuevo">Tu horario real</span></span><span class="porque">Quien escribe a las 11 de la noche espera respuesta. Mejor un mensaje automático que avise.</span></li>
+        <li><span class="marca marca--ojo" aria-hidden="true">!</span><span class="campo">Catálogo</span><span class="valor">Las 6 cabañas, con los mismos precios que tu página</span><span class="porque">Y la tinaja como algo aparte.</span></li>
+        <li><span class="marca marca--ok" aria-hidden="true">✓</span><span class="campo">Descripción, dirección y correo</span><span class="valor">Están bien</span><span class="porque">La descripción explica muy bien por qué la tinaja se paga aparte.</span></li>
+      </ul>
+    </div>
+
+    <p>WhatsApp Business puede contestar solo y guardar respuestas que se usan seguido. Te dejo los textos listos: toca <strong>Copiar</strong> y pégalos en Herramientas para la empresa.</p>
+
+    <div class="mensaje">
+      <h3>Mensaje de bienvenida</h3>
+      <p class="texto" id="m1">¡Hola! Gracias por escribir a Los Cantos del Chucao 🌿 Para ayudarte rápido, cuéntanos tus fechas de llegada y salida, cuántas personas son y si vienen con mascota. Fotos y precios de las 6 cabañas en loscantosdelchucao.cl</p>
+      <button class="copiar" type="button" data-copiar="m1">Copiar</button>
+    </div>
+    <div class="mensaje">
+      <h3>Mensaje de ausencia</h3>
+      <p class="texto" id="m2">¡Hola! Ahora no podemos responder, pero te escribimos apenas podamos. Mientras, puedes ver las cabañas y sus precios en loscantosdelchucao.cl 🌲</p>
+      <button class="copiar" type="button" data-copiar="m2">Copiar</button>
+    </div>
+    <div class="mensaje">
+      <h3>Respuesta rápida /tinaja</h3>
+      <p class="texto" id="m3">Cada cabaña tiene su tinaja privada a leña, a orillas del río. Se paga aparte: $60.000 la primera noche y $35.000 la segunda (con la misma agua). Hay que pedirla con 7 horas de anticipación, que es lo que tarda en calentarse.</p>
+      <button class="copiar" type="button" data-copiar="m3">Copiar</button>
+    </div>
+    <div class="mensaje">
+      <h3>Respuesta rápida /llegar</h3>
+      <p class="texto" id="m4">Desde Puerto Varas: Ruta 225 hacia Ensenada y, a unos 10 km, a la derecha por la Ruta V-605; sigues unos 9 km. Desde Puerto Montt: por Alerce y la Ruta V-615. Check-in desde las 15:00 y check-out hasta las 12:00.</p>
+      <button class="copiar" type="button" data-copiar="m4">Copiar</button>
+    </div>
+    <div class="mensaje">
+      <h3>Respuesta rápida /gracias (después de la estadía)</h3>
+      <p class="texto" id="m5">¡Gracias por venir a Los Cantos del Chucao! Si lo pasaron bien, nos ayudaría mucho que dejen su opinión en Google: [aquí va tu link para opinar]. ¡Los esperamos de vuelta! 🐦</p>
+      <button class="copiar" type="button" data-copiar="m5">Copiar</button>
+      <p class="nota-chica" style="margin:.8rem 0 0">El link para opinar se saca de tu ficha de Google, en "Pedir opiniones". Te ayudamos a sacarlo.</p>
+    </div>
+    <div class="conviene">
+      <h3>Una idea más</h3>
+      <p>Sube a tus <strong>estados de WhatsApp</strong> los mismos videos de Instagram. Los ven tus contactos, que son justo los que ya vinieron o te preguntaron.</p>
+    </div>
+  </section>
+
+  <!-- Instagram -->
+  <section id="instagram" aria-labelledby="t-instagram">
+    <p class="parte">Parte 4 de 6</p>
+    <h2 id="t-instagram">Instagram</h2>
+    <div class="ficha">
+      <div class="encabezado">
+        <p class="titulo">@cantosdelchucao</p>
+        <p class="sub">8.458 seguidores · 133 publicaciones</p>
+      </div>
+      <ul>
+        <li><span class="marca marca--mal" aria-hidden="true">✗</span><span class="campo">Link de la biografía</span><span class="valor"><span class="hoy">WhatsApp</span><span class="flecha">→</span><span class="nuevo">loscantosdelchucao.cl</span></span><span class="porque">Instagram deja poner más de un link: tu página primero y WhatsApp segundo.</span></li>
+        <li><span class="marca marca--mal" aria-hidden="true">✗</span><span class="campo">Última publicación</span><span class="valor">22 de octubre</span><span class="porque">Dos meses sin publicar, y tu página nueva todavía no se anunció.</span></li>
+        <li><span class="marca marca--ojo" aria-hidden="true">!</span><span class="campo">Textos</span><span class="valor">Quedaron asteriscos ** en la última</span><span class="porque">Instagram no los convierte en negrita: se ven tal cual. Conviene borrarlos.</span></li>
+        <li><span class="marca marca--ojo" aria-hidden="true">!</span><span class="campo">Historias destacadas</span><span class="valor">Solo 3 de las 6 cabañas tienen la suya</span></li>
+      </ul>
+    </div>
+
+    <div class="barras">
+      <h3>Qué le gustó más a la gente (me gusta)</h3>
+      <div class="barra"><div class="rot"><span>Video de un visitante caminando por el bosque</span><b>3.204</b></div><div class="pista"><div class="relleno" style="width:100%"></div></div></div>
+      <div class="barra"><div class="rot"><span>Video de amigas por la pasarela</span><b>249</b></div><div class="pista"><div class="relleno" style="width:7.8%"></div></div></div>
+      <div class="barra"><div class="rot"><span>Tu video de la tinaja en el bosque</span><b>117</b></div><div class="pista"><div class="relleno" style="width:3.7%"></div></div></div>
+      <div class="barra"><div class="rot"><span>Tu video con huéspedes</span><b>109</b></div><div class="pista"><div class="relleno" style="width:3.4%"></div></div></div>
+      <div class="barra barra--placa"><div class="rot"><span>Tus placas con letras</span><b>17 a 44</b></div><div class="pista"><div class="relleno" style="width:1.4%"></div></div></div>
+      <p class="nota-chica">En verde, los videos. En rojo, las placas de diseño con letras.</p>
+    </div>
+    <div class="conviene">
+      <h3>Qué conviene</h3>
+      <p>Lo que mejor funciona son <strong>videos de gente caminando el bosque</strong>, con datos concretos en el texto: dónde queda, cuánto sale y cómo reservar. Las placas con letras casi no se miran.</p>
+    </div>
+    <a class="enlace-plan" href="../contenido-ig/"><b>Preparamos 10 publicaciones →</b>Con qué filmar, el texto de cada una y qué día publicarla, para enero y febrero.</a>
+  </section>
+
+  <!-- Web -->
+  <section id="web" aria-labelledby="t-web" style="padding-bottom:0">
+    <p class="parte">Parte 5 de 6</p>
+    <h2 id="t-web">Tu página web</h2>
+    <p>Está muy bien hecha. Son cuatro cosas para pedirle a quien te la hizo. Las imágenes son capturas de tu página.</p>
   </section>
 
   <!-- 1 -->
   <section id="precios" aria-labelledby="t-precios">
-    <span class="numero">1 de 5</span>
+    <span class="numero">Tu página · 1 de 4</span>
     <h2 id="t-precios">Hay tres precios distintos</h2>
     <p>Un huésped que mira la Cabaña Orilla de Río se encuentra con tres respuestas en la misma página:</p>
     <div class="precios">
@@ -274,7 +499,7 @@
 
   <!-- 2 -->
   <section id="tinaja" aria-labelledby="t-tinaja">
-    <span class="numero">2 de 5</span>
+    <span class="numero">Tu página · 2 de 4</span>
     <h2 id="t-tinaja">La tinaja parece incluida</h2>
     <p>Arriba de todo, en la portada, la tinaja aparece como algo que viene con la cabaña:</p>
     <figure class="captura">
@@ -309,7 +534,7 @@
 
   <!-- 3 -->
   <section id="personas" aria-labelledby="t-personas">
-    <span class="numero">3 de 5</span>
+    <span class="numero">Tu página · 3 de 4</span>
     <h2 id="t-personas">Las personas por cabaña no coinciden</h2>
 
     <div class="cabana">
@@ -352,7 +577,7 @@
 
   <!-- 4 -->
   <section id="opiniones" aria-labelledby="t-opiniones">
-    <span class="numero">4 de 5</span>
+    <span class="numero">Tu página · 4 de 4</span>
     <h2 id="t-opiniones">No se ven tus opiniones de Booking</h2>
     <div class="notas">
       <div class="nota">
@@ -379,8 +604,8 @@
 
   <!-- 5 -->
   <section id="otras" aria-labelledby="t-otras">
-    <span class="numero">5 de 5</span>
-    <h2 id="t-otras">Otras páginas dicen cosas distintas de ti</h2>
+    <p class="parte">Parte 6 de 6</p>
+    <h2 id="t-otras">Otras páginas que hablan de ti</h2>
     <p>Antes de reservar, mucha gente busca el nombre en Google y encuentra otras páginas que hablan de las cabañas. Esas páginas no las controlas tú, y se contradicen.</p>
 
     <div class="regla">
@@ -438,6 +663,7 @@
       <li><b>"Piscina en temporada" no tiene ninguna foto</b>Está en la lista de lo que ofreces, pero nadie puede verla. Esta la resolvemos con Lu estos días.</li>
       <li><b>No aparece tu logo en la pestaña</b>Cuando alguien abre tu página o la guarda en el celular, en lugar del chucao sale un ícono en blanco.</li>
       <li><b>El botón azul de la reserva en línea</b>Es de otro color que el resto de tu página y se nota que es un agregado.</li>
+      <li><b>Tres logos distintos</b>La página usa el chucao blanco, Instagram el de acuarela y las placas uno terracota. Conviene elegir uno.</li>
     </ul>
   </section>
 
@@ -447,26 +673,31 @@
     <p>Para tachar a medida que se resuelve.</p>
 
     <div class="lista">
+      <h3>Desde tu celular, cuando puedas</h3>
+      <ul>
+        <li><span class="caja" aria-hidden="true"></span>WhatsApp: cambiar el link de Booking por tu página.</li>
+        <li><span class="caja" aria-hidden="true"></span>WhatsApp: nombre, foto de portada y horario.</li>
+        <li><span class="caja" aria-hidden="true"></span>WhatsApp: cargar los mensajes automáticos y las respuestas rápidas.</li>
+        <li><span class="caja" aria-hidden="true"></span>Instagram: poner tu página como primer link.</li>
+        <li><span class="caja" aria-hidden="true"></span>Google Maps: tipo de lugar "cabañas" y sacar el desayuno si no lo das.</li>
+        <li><span class="caja" aria-hidden="true"></span>Google Maps: revisar el punto del mapa y agregar cómo llegar.</li>
+        <li><span class="caja" aria-hidden="true"></span>Google Maps: responder las opiniones, empezando por las malas.</li>
+        <li><span class="caja" aria-hidden="true"></span>Booking: revisar la hora de salida y los nombres de las cabañas.</li>
+        <li><span class="caja" aria-hidden="true"></span>Pedirle a Interpatagonia que ponga tu página web.</li>
+      </ul>
       <h3>Para pedirle a quien te hizo la página</h3>
       <ul>
         <li><span class="caja" aria-hidden="true"></span>Un solo precio claro, o pesos y dólares juntos.</li>
         <li><span class="caja" aria-hidden="true"></span>"Se paga aparte" al lado de la tinaja, en la portada y en cada cabaña.</li>
         <li><span class="caja" aria-hidden="true"></span>Corregir las personas de Orilla de Río, Aventura y La Bodeguita.</li>
         <li><span class="caja" aria-hidden="true"></span>Agregar la nota de Booking y algunas opiniones.</li>
-        <li><span class="caja" aria-hidden="true"></span>Nombrar el volcán Calbuco.</li>
-        <li><span class="caja" aria-hidden="true"></span>Poner tu logo en la pestaña.</li>
-      </ul>
-      <h3>Lo que puedes hacer tú</h3>
-      <ul>
-        <li><span class="caja" aria-hidden="true"></span>Pedirle a Interpatagonia que ponga tu página web.</li>
-        <li><span class="caja" aria-hidden="true"></span>Revisar en Booking la hora de salida y los nombres de las cabañas.</li>
-        <li><span class="caja" aria-hidden="true"></span>Si apareces en Google Maps, agregar ahí tu página web.</li>
+        <li><span class="caja" aria-hidden="true"></span>Nombrar el volcán Calbuco y poner tu logo en la pestaña.</li>
       </ul>
       <h3>Lo que hacemos Lu y yo estos días</h3>
       <ul>
-        <li><span class="caja" aria-hidden="true"></span>Fotos de las seis cabañas, cada una con su tinaja.</li>
-        <li><span class="caja" aria-hidden="true"></span>Fotos de la piscina, el río y el Calbuco desde el terreno.</li>
-        <li><span class="caja" aria-hidden="true"></span>Publicaciones para Instagram que lleven a reservar en tu página.</li>
+        <li><span class="caja" aria-hidden="true"></span>Fotos y videos de las cabañas, los ventanales y el bosque.</li>
+        <li><span class="caja" aria-hidden="true"></span>Fotos de la piscina, el sendero y el camino de llegada.</li>
+        <li><span class="caja" aria-hidden="true"></span>Las 10 publicaciones para Instagram, que lleven a reservar en tu página.</li>
       </ul>
     </div>
   </section>
@@ -489,6 +720,14 @@
 
 <script>
   document.getElementById("anio").textContent = new Date().getFullYear();
+  document.querySelectorAll("[data-copiar]").forEach(function(boton){
+    boton.addEventListener("click", function(){
+      var texto = document.getElementById(boton.dataset.copiar).innerText;
+      var listo = function(){ boton.textContent = "¡Copiado!"; setTimeout(function(){ boton.textContent = "Copiar"; }, 1800); };
+      if (navigator.clipboard) { navigator.clipboard.writeText(texto).then(listo); }
+      else { var a = document.createElement("textarea"); a.value = texto; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); listo(); }
+    });
+  });
 </script>
 </body>
 </html>
