@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 publicaciones para el verano · Los Cantos del Chucao</title>
+<meta name="description" content="Bosquejos de 10 publicaciones de Instagram para Los Cantos del Chucao: qué filmar, qué texto poner y cuándo publicar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#23352A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&family=Mona+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --fondo:#EEF2EC;
+    --hoja:#FFFFFF;
+    --bosque:#23352A;
+    --bosque-2:#33493B;
+    --tinta:#1D2620;
+    --suave:#56655B;
+    --linea:#D6DED3;
+    --teja:#B5522B;
+    --teja-lavado:#F6E5DC;
+    --musgo:#3F7A55;
+    --musgo-lavado:#E0EEE4;
+    --ambar:#C98A1B;
+    --ambar-lavado:#F8EDD5;
+    --display:"Hahmlet", Georgia, serif;
+    --body:"Mona Sans", "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--fondo);color:var(--tinta);font-family:var(--body);font-size:1.05rem;line-height:1.6}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--teja);outline-offset:3px;border-radius:4px}
+  h1,h2,h3,h4{font-family:var(--display);line-height:1.12;margin:0;font-weight:700}
+  p{margin:0 0 .9rem}
+  .envoltura{width:min(100% - 2.5rem, 68rem);margin-inline:auto}
+
+  /* Encabezado */
+  .cabecera{background:var(--bosque);color:#EEF2EC;padding:3rem 0 3.5rem}
+  .cabecera .ceja{font-size:.95rem;letter-spacing:.12em;text-transform:uppercase;color:#A9C2B0;font-weight:700;margin-bottom:1rem}
+  .cabecera h1{font-size:clamp(2.3rem,7vw,4.2rem);font-weight:800;letter-spacing:-.01em;max-width:16ch;margin-bottom:1.2rem}
+  .cabecera .bajada{font-size:1.2rem;max-width:42rem;color:#DCE6DE}
+  .mezcla{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem;padding:0;list-style:none}
+  .mezcla li{background:var(--bosque-2);border-radius:999px;padding:.4rem 1rem;font-weight:500}
+  .mezcla b{font-family:var(--display);font-size:1.15rem;margin-right:.2rem}
+
+  section{padding:3rem 0 0}
+  .titulo-seccion{font-size:clamp(1.8rem,4.5vw,2.6rem);margin-bottom:1rem}
+
+  /* Lo que aprendimos */
+  .aprendido{display:grid;gap:1rem;margin-top:1.25rem}
+  @media (min-width:52rem){ .aprendido{grid-template-columns:1.1fr .9fr} }
+  .caja{background:var(--hoja);border:1px solid var(--linea);border-radius:18px;padding:1.4rem 1.4rem .6rem}
+  .caja h3{font-size:1.3rem;margin-bottom:.9rem}
+  .barras{list-style:none;margin:0 0 1rem;padding:0}
+  .barras li{display:grid;grid-template-columns:8.5rem 1fr 3.5rem;gap:.6rem;align-items:center;padding:.35rem 0;font-size:.95rem}
+  .barras .barra{height:.85rem;background:var(--musgo);border-radius:999px;min-width:3px}
+  .barras .barra--placa{background:var(--teja)}
+  .barras .num{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+  .barras .corte{font-size:.8rem;color:var(--suave);grid-column:1/-1;margin-top:-.2rem}
+  .nota-chica{font-size:.9rem;color:var(--suave)}
+  .claves{list-style:none;margin:0;padding:0}
+  .claves li{padding:.65rem 0;border-top:1px solid var(--linea)}
+  .claves li:first-child{border-top:0;padding-top:0}
+  .claves b{display:block}
+
+  /* Calendario */
+  .calendario{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:.7rem;margin-top:1.25rem;padding:0;list-style:none}
+  .calendario a{display:block;text-decoration:none;background:var(--hoja);border:1px solid var(--linea);border-radius:14px;padding:.8rem .9rem;height:100%}
+  .calendario a:hover{border-color:var(--bosque)}
+  .calendario .dia{font-size:.85rem;color:var(--suave)}
+  .calendario .n{font-family:var(--display);font-weight:800;font-size:1.6rem;line-height:1;margin:.2rem 0}
+  .calendario .t{font-weight:500;font-size:.95rem;line-height:1.35}
+
+  .etiqueta{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:.2rem .65rem;margin-bottom:.35rem}
+  .etiqueta--reel{background:var(--teja-lavado);color:var(--teja)}
+  .etiqueta--carrusel{background:var(--musgo-lavado);color:var(--musgo)}
+  .etiqueta--foto{background:var(--ambar-lavado);color:#8A5D0C}
+
+  /* Posteos */
+  .posteo{background:var(--hoja);border:1px solid var(--linea);border-radius:24px;padding:1.5rem;margin-top:1.5rem;display:grid;gap:1.75rem;scroll-margin-top:1rem}
+  @media (min-width:56rem){ .posteo{grid-template-columns:19rem 1fr;padding:2rem;gap:2.5rem} }
+  .posteo__cabeza{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem;border-bottom:1px solid var(--linea);padding-bottom:1rem}
+  .posteo__cabeza .n{font-family:var(--display);font-weight:800;font-size:2.6rem;line-height:1;color:var(--teja)}
+  .posteo__cabeza h3{font-size:clamp(1.5rem,3.5vw,2rem);flex:1 1 14rem}
+  .posteo__cabeza .cuando{font-weight:500;color:var(--suave)}
+
+  /* Celular */
+  .movil{position:relative;width:100%;max-width:19rem;margin-inline:auto;border-radius:26px;overflow:hidden;background:#111 center/cover no-repeat;box-shadow:0 0 0 7px #111, 0 14px 30px rgba(20,30,25,.25);color:#fff;isolation:isolate}
+  .movil--reel{aspect-ratio:9/16}
+  .movil--cuadro{aspect-ratio:4/5}
+  .movil--apaisado{aspect-ratio:1.91/1;border-radius:16px}
+  .movil--apaisado .movil__cuenta{display:none}
+  .movil::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 32%, rgba(0,0,0,0) 62%, rgba(0,0,0,.65) 100%);z-index:-1}
+  .movil__gancho{position:absolute;left:1.1rem;right:1.1rem;top:2.6rem;font-family:var(--display);font-weight:800;font-size:1.55rem;line-height:1.1;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+  .movil__cuenta{position:absolute;left:1rem;bottom:1rem;right:3.2rem;font-size:.82rem;line-height:1.35}
+  .movil__cuenta b{display:block;font-size:.9rem}
+  .movil__lado{position:absolute;right:.8rem;bottom:1rem;display:grid;gap:.9rem;font-size:1.1rem;text-align:center}
+  .movil__puntos{position:absolute;left:0;right:0;bottom:.7rem;display:flex;justify-content:center;gap:.3rem}
+  .movil__puntos i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5)}
+  .movil__puntos i:first-child{background:#fff}
+  .movil__pagina{position:absolute;top:.8rem;right:.8rem;background:rgba(0,0,0,.55);font-size:.75rem;border-radius:999px;padding:.1rem .55rem}
+  .movil__mosaico{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:3px;z-index:-2}
+  .movil__mosaico span{background:center/cover no-repeat}
+  .movil--falta{background:repeating-linear-gradient(135deg,#2D3F33 0 14px,#33493B 14px 28px)}
+  .movil__falta{position:absolute;left:1.1rem;right:1.1rem;top:50%;transform:translateY(-50%);border:2px dashed rgba(255,255,255,.7);border-radius:14px;padding:1rem;text-align:center;font-weight:500;font-size:.95rem}
+  .movil__falta b{display:block;font-family:var(--display);font-size:1.1rem;margin-bottom:.3rem}
+  .referencia{font-size:.85rem;color:var(--suave);text-align:center;margin:.9rem 0 0}
+
+  /* Datos del posteo */
+  .bloque{margin-bottom:1.3rem}
+  .bloque:last-child{margin-bottom:0}
+  .bloque h4{font-family:var(--body);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--suave);margin-bottom:.45rem}
+  .gancho{font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,3vw,1.75rem);line-height:1.15;margin:0}
+  .otra{color:var(--suave);margin:.35rem 0 0}
+  .porque{background:var(--musgo-lavado);border-radius:12px;padding:.8rem 1rem;font-size:.98rem}
+  .porque b{color:var(--musgo)}
+  .tomas{margin:0;padding-left:1.3rem}
+  .tomas li{margin-bottom:.3rem}
+  .tomas li::marker{font-weight:700;color:var(--teja)}
+  .diapos{list-style:none;margin:0;padding:0;counter-reset:d;display:grid;gap:.35rem}
+  .diapos li{counter-increment:d;display:flex;gap:.7rem;align-items:baseline;background:var(--fondo);border-radius:10px;padding:.45rem .8rem}
+  .diapos li::before{content:counter(d);font-family:var(--display);font-weight:800;color:var(--musgo);min-width:1.2rem}
+  .texto{position:relative;background:#FBFBF8;border:1px solid var(--linea);border-radius:14px;padding:1rem 1.1rem 1rem;white-space:pre-line;font-size:.98rem;margin:0}
+  .copiar{font:inherit;font-size:.85rem;font-weight:700;background:var(--bosque);color:#fff;border:0;border-radius:999px;padding:.4rem .9rem;cursor:pointer;margin-top:.5rem}
+  .copiar:hover{background:var(--bosque-2)}
+  .pregunta{font-family:var(--display);font-weight:700;font-size:1.2rem;color:var(--teja);margin:0}
+  .dos{display:grid;gap:1.3rem}
+  @media (min-width:44rem){ .dos{grid-template-columns:1fr 1fr} }
+
+  /* Listas finales */
+  .momentos{display:grid;gap:1rem;margin-top:1.25rem}
+  @media (min-width:48rem){ .momentos{grid-template-columns:repeat(2,1fr)} }
+  .momento h3{font-size:1.3rem;margin-bottom:.2rem}
+  .momento .hora{color:var(--suave);font-size:.95rem;margin-bottom:.8rem}
+  .chequeo{list-style:none;margin:0;padding:0}
+  .chequeo li{display:flex;gap:.7rem;align-items:flex-start;padding:.5rem 0;border-top:1px solid var(--linea)}
+  .chequeo li::before{content:"";flex:none;width:1.15rem;height:1.15rem;border:2px solid var(--tinta);border-radius:4px;margin-top:.25rem}
+  .chequeo small{color:var(--suave)}
+  .ganchos{columns:2 18rem;column-gap:2rem;padding-left:1.3rem;margin:0}
+  .ganchos li{break-inside:avoid;margin-bottom:.5rem;font-weight:500}
+  .mensajes{display:grid;gap:1rem;margin-top:1rem}
+  @media (min-width:52rem){ .mensajes{grid-template-columns:repeat(3,1fr)} }
+  .burbuja{background:#DCF3D7;border-radius:16px 16px 16px 4px;padding:1rem 1.1rem;margin:0}
+  .burbuja-tipo{font-size:.85rem;font-weight:700;color:var(--suave);margin:0 0 .4rem}
+
+  /* Autor */
+  .autor{background:var(--teja);color:#fff;padding:3.5rem 0;margin-top:4rem}
+  .autor .ceja{font-size:.9rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#FBE3D6;margin-bottom:.6rem}
+  .autor h2{font-size:clamp(1.9rem,5vw,2.8rem);margin-bottom:1rem;max-width:20ch}
+  .autor p{max-width:36rem;font-size:1.1rem}
+  .autor .boton{display:inline-block;background:#fff;color:var(--teja);font-weight:700;text-decoration:none;padding:.85rem 1.5rem;border-radius:999px;margin-top:.4rem}
+  .autor .boton:hover{background:var(--bosque);color:#fff}
+  .pie{background:var(--bosque);color:#B8C8BC;text-align:center;padding:1.75rem 0;font-size:.95rem}
+  .pie p{margin:.25rem 0}
+  .pie a{color:#fff}
+
+  @media print{
+    body{background:#fff}
+    .copiar,.autor{display:none}
+    .posteo{break-inside:avoid;box-shadow:none}
+    .cabecera{background:#fff;color:#000}
+    .cabecera .bajada,.cabecera .ceja{color:#333}
+    .mezcla li{background:#eee;color:#000}
+  }
+</style>
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="envoltura">
+    <p class="ceja">Los Cantos del Chucao · Instagram · Verano 2027</p>
+    <h1>10 publicaciones para que reserven directo</h1>
+    <p class="bajada">Bosquejos para filmar y fotografiar del 25 al 28 de diciembre y publicar en enero y febrero. Cada uno dice qué filmar, qué texto poner y por qué, a partir de lo que mejor funcionó en la cuenta.</p>
+    <ul class="mezcla">
+      <li><b>6</b> reels</li>
+      <li><b>3</b> carruseles</li>
+      <li><b>1</b> foto</li>
+      <li><b>2</b> por semana: martes y viernes</li>
+    </ul>
+  </div>
+</header>
+
+<main class="envoltura">
+
+  <!-- Lo que aprendimos -->
+  <section aria-labelledby="t-aprendido">
+    <h2 class="titulo-seccion" id="t-aprendido">Lo que nos dice su Instagram</h2>
+    <p>@cantosdelchucao tiene <strong>8.458 seguidores</strong> y 133 publicaciones. Revisamos las últimas doce, con sus "me gusta":</p>
+    <div class="aprendido">
+      <div class="caja">
+        <h3>Videos con gente contra placas de diseño</h3>
+        <ul class="barras" aria-label="Me gusta por publicación">
+          <li><span>@mauricio_.vargas</span><span class="barra" style="width:100%"></span><span class="num">3.204</span></li>
+          <li><span>@jani.asg</span><span class="barra" style="width:7.8%"></span><span class="num">249</span></li>
+          <li><span>Reel tinaja 3/8</span><span class="barra" style="width:3.7%"></span><span class="num">117</span></li>
+          <li><span>Reel con gente 8/9</span><span class="barra" style="width:3.4%"></span><span class="num">109</span></li>
+          <li><span>Reel noche 8/7</span><span class="barra" style="width:2.1%"></span><span class="num">66</span></li>
+          <li><span>Placa logo 13/8</span><span class="barra barra--placa" style="width:1.4%"></span><span class="num">44</span></li>
+          <li><span>Placa 6/5</span><span class="barra barra--placa" style="width:1.2%"></span><span class="num">39</span></li>
+          <li><span>Placa promo 18</span><span class="barra barra--placa" style="width:.7%"></span><span class="num">21</span></li>
+          <li><span>Placa 13/5</span><span class="barra barra--placa" style="width:.5%"></span><span class="num">17</span></li>
+        </ul>
+        <p class="nota-chica">En verde, los videos; en teja, las placas con letras sobre una banda naranja. El de Mauricio Vargas, un creador de la zona, es un video caminando hasta la tinaja.</p>
+      </div>
+      <div class="caja">
+        <h3>Qué tomamos de eso</h3>
+        <ul class="claves">
+          <li><b>Video recorriendo el bosque, con gente.</b>Es lo que mejor funcionó, lejos. Nada de placas.</li>
+          <li><b>Datos concretos en el texto.</b>El video de Mauricio decía dónde queda, el contacto y "desde $80.000 para dos (tinaja aparte)".</li>
+          <li><b>La cuenta lleva dos meses callada.</b>El último posteo es del 22 de octubre y nunca contó que tiene página web.</li>
+          <li><b>El link de la bio va a WhatsApp.</b>Para que reserven en la web, el link tiene que ir a loscantosdelchucao.cl.</li>
+          <li><b>Tono cercano y chileno.</b>Como su "regalonéate", sin textos de folleto.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calendario -->
+  <section aria-labelledby="t-calendario">
+    <h2 class="titulo-seccion" id="t-calendario">Calendario</h2>
+    <p>Arranca la primera semana de enero, cuando la gente ya decide adónde ir en febrero. Toca cada una para ver el bosquejo.</p>
+    <ol class="calendario">
+      <li><a href="#p1"><span class="etiqueta etiqueta--reel">Reel</span><div class="n">1</div><div class="dia">Martes 5 de enero</div><div class="t">Como dormir en medio del bosque</div></a></li>
+      <li><a href="#p2"><span class="etiqueta etiqueta--carrusel">Carrusel</span><div class="n">2</div><div class="dia">Viernes 8 de enero</div><div class="t">Seis cabañas, ¿cuál es la tuya?</div></a></li>
+      <li><a href="#p3"><span class="etiqueta etiqueta--reel">Reel</span><div class="n">3</div><div class="dia">Martes 12 de enero</div><div class="t">Despertar con el chucao</div></a></li>
+      <li><a href="#p4"><span class="etiqueta etiqueta--foto">Foto</span><div class="n">4</div><div class="dia">Viernes 15 de enero</div><div class="t">Dos volcanes sobre el bosque</div></a></li>
+      <li><a href="#p5"><span class="etiqueta etiqueta--reel">Reel</span><div class="n">5</div><div class="dia">Martes 19 de enero</div><div class="t">Las construyó Renzo</div></a></li>
+      <li><a href="#p6"><span class="etiqueta etiqueta--reel">Reel</span><div class="n">6</div><div class="dia">Viernes 22 de enero</div><div class="t">Cómo llegar sin perderte</div></a></li>
+      <li><a href="#p7"><span class="etiqueta etiqueta--reel">Reel</span><div class="n">7</div><div class="dia">Martes 26 de enero</div><div class="t">Un día en el bosque</div></a></li>
+      <li><a href="#p8"><span class="etiqueta etiqueta--carrusel">Carrusel</span><div class="n">8</div><div class="dia">Viernes 29 de enero</div><div class="t">Lo que dicen los huéspedes</div></a></li>
+      <li><a href="#p9"><span class="etiqueta etiqueta--carrusel">Carrusel</span><div class="n">9</div><div class="dia">Martes 2 de febrero</div><div class="t">El paseo por el bosque</div></a></li>
+      <li><a href="#p10"><span class="etiqueta etiqueta--reel">Reel</span><div class="n">10</div><div class="dia">Viernes 5 de febrero</div><div class="t">Noche en el bosque</div></a></li>
+    </ol>
+  </section>
+
+  <!-- Posteos -->
+  <section aria-labelledby="t-posteos">
+    <h2 class="titulo-seccion" id="t-posteos">Los bosquejos</h2>
+    <p>La foto de cada celular es una referencia sacada de su web. La de verdad la saca Lu estos días. Donde todavía no hay foto, está marcado.</p>
+
+    <!-- 1 -->
+    <article class="posteo" id="p1">
+      <div class="posteo__cabeza"><span class="n">1</span><h3>Como dormir en medio del bosque</h3><span class="cuando"><span class="etiqueta etiqueta--reel">Reel</span> · martes 5 de enero · 15 a 20 segundos</span></div>
+      <div>
+        <div class="movil movil--reel" style="background-image:url(img/delbosque-1.jpg)">
+          <p class="movil__gancho">Aquí el bosque entra por la ventana.</p>
+          <div class="movil__lado" aria-hidden="true"><span>♡</span><span>💬</span><span>➤</span></div>
+          <p class="movil__cuenta"><b>cantosdelchucao</b>Aquí el bosque entra por la ventana 🌿</p>
+        </div>
+        <p class="referencia">Referencia: ventanales de la Cabaña del Bosque, de su web</p>
+      </div>
+      <div>
+        <div class="bloque"><h4>Gancho (primeros 2 segundos)</h4><p class="gancho">Aquí el bosque entra por la ventana.</p><p class="otra">Otra opción: "¿Dónde termina la cabaña y empieza el bosque?"</p></div>
+        <div class="bloque porque"><b>Por qué:</b> lo que más funcionó en la cuenta fueron videos recorriendo el bosque (Mauricio Vargas, 3.204 me gusta; Jani, 249). Y es lo que Renzo quiere mostrar: ventanales por todos lados y la vegetación pegada al vidrio.</div>
+        <div class="bloque"><h4>Qué filmar (vertical)</h4>
+          <ol class="tomas">
+            <li>Despertar: desde la cama hacia el ventanal, con los helechos del otro lado.</li>
+            <li>Un paneo lento recorriendo los ventanales de lado a lado.</li>
+            <li>Detalle: hojas y helechos contra el vidrio, o gotas si llovió.</li>
+            <li>Time-lapse del amanecer con el celular quieto frente al ventanal: no hay cortinas, así que la luz entra con el bosque.</li>
+            <li>Desde afuera: la cabaña entre los árboles, con la luz de adentro encendida.</li>
+            <li>Desde la pasarela o un punto alto del terreno: los techos perdidos en la vegetación.</li>
+            <li>Cierre: alguien de espaldas, con un café, mirando por el ventanal.</li>
+          </ol>
+        </div>
+        <div class="dos">
+          <div class="bloque"><h4>Texto en pantalla</h4><ul class="diapos"><li>Ventanales por todos lados</li><li>El bosque al otro lado del vidrio</li><li>Y el río de fondo</li><li>A 19 km de Puerto Varas</li></ul></div>
+          <div class="bloque"><h4>Audio</h4><p>Sonido real: los pájaros y el río. Sin música de moda.</p></div>
+        </div>
+        <div class="bloque"><h4>Texto del posteo</h4>
+<p class="texto" id="c1">Aquí el bosque entra por la ventana 🌿
+
+Las cabañas tienen ventanales por todos lados: te despiertas mirando helechos y árboles nativos, con el río Pato de fondo. Es como dormir en medio del bosque.
+
+📍 Colonia Tres Puentes, a 19 km de Puerto Varas
+💬 Reservas en loscantosdelchucao.cl o al WhatsApp +56 9 8324 4111
+
+¿Con quién te despertarías aquí? Etiquétalo 👇
+
+#PuertoVaras #SurDeChile #CabañasEnElBosque #BosqueNativo #RegionDeLosLagos</p>
+          <button class="copiar" type="button" data-copiar="c1">Copiar texto</button>
+        </div>
+        <div class="bloque"><h4>Pregunta para comentarios</h4><p class="pregunta">¿Con quién te despertarías aquí?</p></div>
+      </div>
+    </article>
+
+    <!-- 2 -->
+    <article class="posteo" id="p2">
+      <div class="posteo__cabeza"><span class="n">2</span><h3>Seis cabañas, ¿cuál es la tuya?</h3><span class="cuando"><span class="etiqueta etiqueta--carrusel">Carrusel</span> · viernes 8 de enero · 9 diapositivas</span></div>
+      <div>
+        <div class="movil movil--cuadro">
+          <div class="movil__mosaico" aria-hidden="true">
+            <span style="background-image:url(img/delbosque-1.jpg)"></span><span style="background-image:url(img/limonera-1.jpg)"></span>
+            <span style="background-image:url(img/refugio-1.jpg)"></span><span style="background-image:url(img/delrio-1.jpg)"></span>
+            <span style="background-image:url(img/aventura-1.jpg)"></span><span style="background-image:url(img/bodeguita-1.jpg)"></span>
+          </div>
+          <span class="movil__pagina">1/9</span>
+          <p class="movil__gancho">Seis cabañas.<br>¿Cuál es la tuya?</p>
+          <div class="movil__puntos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <p class="referencia">Referencia: una foto de cada cabaña, de su web</p>
+      </div>
+      <div>
+        <div class="bloque"><h4>Gancho (portada)</h4><p class="gancho">Seis cabañas. ¿Cuál es la tuya?</p><p class="otra">Otra opción: "Una para dos, otra para ocho."</p></div>
+        <div class="bloque porque"><b>Por qué:</b> las destacadas muestran solo 3 cabañas y ningún posteo presenta las seis con su nombre. Es también el momento de contar que hay página web.</div>
+        <div class="dos">
+          <div class="bloque"><h4>Diapositivas</h4>
+            <ol class="diapos">
+              <li>Portada: mosaico de las seis</li>
+              <li>Del Bosque · para 2 · cama king</li>
+              <li>Limonera · para 3 · junto al río</li>
+              <li>El Refugio · 2 a 4 · dos pisos</li>
+              <li>Orilla de Río · tinaja sobre el río</li>
+              <li>Aventura · grupos · vista al río</li>
+              <li>La Bodeguita del Dueño · chimenea y fogón</li>
+              <li>Todas: quincho, cocina y tinaja privada (aparte) · mascotas 🐾</li>
+              <li>Fotos y precios en loscantosdelchucao.cl</li>
+            </ol>
+          </div>
+          <div class="bloque"><h4>Qué fotografiar</h4>
+            <ol class="tomas">
+              <li>Exterior e interior de cada cabaña, con la misma luz de la mañana.</li>
+              <li>El mismo encuadre en las seis, para que el carrusel se vea parejo.</li>
+              <li>Fotos verticales (4:5).</li>
+            </ol>
+          </div>
+        </div>
+        <div class="bloque"><h4>Texto del posteo</h4>
+<p class="texto" id="c2">Una para dos, otra para ocho: las seis cabañas son distintas.
+
+Desliza y elige la tuya 👉
+· Del Bosque: para 2, con cama king
+· Limonera: para 3, junto al río
+· El Refugio: de 2 a 4, en dos pisos
+· Orilla de Río: con tinaja sobre el río
+· Aventura: para grupos, con vista al río
+· La Bodeguita del Dueño: para grupos, con chimenea y fogón
+
+Todas tienen cocina equipada, quincho techado y tinaja privada (se paga aparte). Y se aceptan mascotas 🐾
+
+Ahora puedes ver fotos y precios de cada una en nuestra página: loscantosdelchucao.cl
+
+¿Cuál elegirías, y con quién irías?</p>
+          <button class="copiar" type="button" data-copiar="c2">Copiar texto</button>
+        </div>
+        <div class="bloque"><h4>Pregunta para comentarios</h4><p class="pregunta">¿Cuál elegirías, y con quién irías?</p></div>
+      </div>
+    </article>
+
+    <!-- 3 -->
+    <article class="posteo" id="p3">
+      <div class="posteo__cabeza"><span class="n">3</span><h3>Despertar con el chucao</h3><span class="cuando"><span class="etiqueta etiqueta--reel">Reel</span> · martes 12 de enero · 10 a 15 segundos</span></div>
+      <div>
+        <div class="movil movil--reel" style="background-image:url(img/delrio-2.jpg)">
+          <p class="movil__gancho">Este canto le dio nombre al lugar.</p>
+          <div class="movil__lado" aria-hidden="true"><span>♡</span><span>💬</span><span>➤</span></div>
+          <p class="movil__cuenta"><b>cantosdelchucao</b>En el sur dicen que si el chucao canta a tu derecha…</p>
+        </div>
+        <p class="referencia">Referencia: cabaña entre helechos, de su web</p>
+      </div>
+      <div>
+        <div class="bloque"><h4>Gancho</h4><p class="gancho">Este canto le dio nombre al lugar.</p><p class="otra">Otra opción: "¿Reconoces este canto?"</p></div>
+        <div class="bloque porque"><b>Por qué:</b> el lugar se llama así por este pájaro y nunca lo mostraron. Es una historia propia del lugar, que nadie más puede contar.</div>
+        <div class="bloque"><h4>Qué filmar</h4>
+          <ol class="tomas">
+            <li>El canto del chucao: celular quieto entre los helechos, de 6 a 8 de la mañana.</li>
+            <li>La niebla en el bosque.</li>
+            <li>La ventana con helechos, vista desde la cama.</li>
+            <li>Un café humeando en la terraza.</li>
+            <li>Si aparece el chucao, filmarlo de lejos, sin acercarse.</li>
+          </ol>
+          <p class="nota-chica">Si no se escucha el chucao, se usa el río y los pájaros, y se cambia el gancho por "Así suena la mañana aquí".</p>
+        </div>
+        <div class="bloque"><h4>Texto del posteo</h4>
+<p class="texto" id="c3">En el sur dicen que si el chucao canta a tu derecha, el viaje va a salir bien 🐦
+
+Este pajarito vive escondido entre los helechos del bosque nativo, y le dio nombre a este lugar. Sube el volumen: así suena la mañana aquí.
+
+📍 A 19 km de Puerto Varas · loscantosdelchucao.cl
+
+¿Dónde escuchaste un chucao por primera vez?</p>
+          <button class="copiar" type="button" data-copiar="c3">Copiar texto</button>
+        </div>
+        <div class="bloque"><h4>Pregunta para comentarios</h4><p class="pregunta">¿Dónde escuchaste un chucao por primera vez?</p></div>
+      </div>
+    </article>
+
+    <!-- 4 -->
+    <article class="posteo" id="p4">
+      <div class="posteo__cabeza"><span class="n">4</span><h3>Dos volcanes sobre el bosque</h3><span class="cuando"><span class="etiqueta etiqueta--foto">Foto</span> · viernes 15 de enero</span></div>
+      <div>
+        <div class="movil movil--apaisado" style="background-image:url(img/portada-panorama.jpg)">
+          <div class="movil__lado" aria-hidden="true"><span>♡</span><span>💬</span><span>➤</span></div>
+          <p class="movil__cuenta"><b>cantosdelchucao</b>El Osorno a la izquierda, el Calbuco a la derecha.</p>
+        </div>
+        <p class="referencia">La foto aérea que ya tiene Renzo (no hace falta dron)</p>
+      </div>
+      <div>
+        <div class="bloque"><h4>Primera línea</h4><p class="gancho">El Osorno a la izquierda, el Calbuco a la derecha.</p></div>
+        <div class="bloque porque"><b>Por qué:</b> es la mejor foto que tienen y no aparece en los posteos recientes. Además, el Calbuco no se nombra en ninguna parte.</div>
+        <div class="bloque"><h4>Qué fotografiar</h4>
+          <ol class="tomas">
+            <li>No hay que sacar nada: se usa la foto aérea que ya tiene Renzo, tal cual y sin letras encima.</li>
+            <li>Pedirle el archivo original (no la captura de la web) para que salga nítida, y preguntarle si tiene otras tomas desde arriba.</li>
+            <li>Publicarla horizontal, para que entren los dos volcanes: en vertical se pierde el Osorno.</li>
+          </ol>
+        </div>
+        <div class="bloque"><h4>Texto del posteo</h4>
+<p class="texto" id="c4">El Osorno a la izquierda, el Calbuco a la derecha. Y abajo, entre los árboles, nuestras cabañas 🌋🌲
+
+Así se ve Los Cantos del Chucao desde el aire, en Colonia Tres Puentes, a 19 km de Puerto Varas.
+
+Reservas en loscantosdelchucao.cl
+
+¿Cuál de los dos volcanes ya conoces de cerca?</p>
+          <button class="copiar" type="button" data-copiar="c4">Copiar texto</button>
+        </div>
+        <div class="bloque"><h4>Pregunta para comentarios</h4><p class="pregunta">¿Cuál de los dos volcanes ya conoces de cerca?</p></div>
+      </div>
+    </article>
+
+    <!-- 5 -->
+    <article class="posteo" id="p5">
+      <div class="posteo__cabeza"><span class="n">5</span><h3>Las construyó Renzo</h3><span class="cuando"><span class="etiqueta etiqueta--reel">Reel</span> · martes 19 de enero · 20 a 30 segundos</span></div>
+      <div>
+        <div class="movil movil--reel movil--falta">
+          <p class="movil__gancho">Estas cabañas las construyó una persona.</p>
+          <div class="movil__falta"><b>Foto por sacar</b>Las manos de Renzo trabajando la madera, sin mostrar la cara</div>
+          <p class="movil__cuenta"><b>cantosdelchucao</b>Cada cabaña de este bosque…</p>
+        </div>
+        <p class="referencia">Falta: todo se filma estos días</p>
+      </div>
+      <div>
+        <div class="bloque"><h4>Gancho</h4><p class="gancho">Estas cabañas las construyó una persona.</p><p class="otra">Otra opción: "¿Quién construyó todo esto?"</p></div>
+        <div class="bloque porque"><b>Por qué:</b> los videos con gente funcionan mejor que las placas (el reel con gente del 8/9 sacó 109 me gusta, y las placas entre 17 y 44). Y las opiniones lo nombran a él. Renzo prefiere no hablar a cámara, así que aparece trabajando y sus palabras van escritas.</div>
+        <div class="bloque"><h4>Qué filmar</h4>
+          <ol class="tomas">
+            <li>Las manos de Renzo con madera o herramientas.</li>
+            <li>Detalles de carpintería: ventanas, barandas, pasarelas.</li>
+            <li>Renzo caminando por la pasarela, de espaldas.</li>
+            <li>Renzo prendiendo la salamandra o entrando leña, sin mirar a cámara.</li>
+            <li>Un plano de él de lejos, en medio del bosque, para que se vea lo chico que es al lado de lo que construyó.</li>
+          </ol>
+          <p class="nota-chica">No habla a cámara. Fuera de cámara le preguntamos "¿cuál fue la primera cabaña?", "¿cuánto tardaste?" y "¿por qué el chucao?", y sus respuestas van como texto en pantalla, con sus palabras.</p>
+        </div>
+        <div class="bloque"><h4>Texto del posteo</h4>
+<p class="texto" id="c5">Cada cabaña de este bosque la construyó Renzo 🪵
+
+"Todo construido y atendido con mucho amor por su dueño, Renzo", escribió Olivia después de su estadía.
+
+Ventanales al bosque, pasarelas entre los helechos y terrazas a orillas del río, hechos uno por uno.
+
+📍 A 19 km de Puerto Varas · loscantosdelchucao.cl
+
+¿Qué le preguntarías a quien construyó estas cabañas?</p>
+          <button class="copiar" type="button" data-copiar="c5">Copiar texto</button>
+        </div>
+        <div class="bloque"><h4>Pregunta para comentarios</h4><p class="pregunta">¿Qué le preguntarías a quien construyó estas cabañas?</p></div>
+      </div>
+    </article>
+
+    <!-- 6 -->
+    <article class="posteo" id="p6">
+      <div class="posteo__cabeza"><span class="n">6</span><h3>Cómo llegar sin perderte</h3><span class="cuando"><span class="etiqueta etiqueta--reel">Reel</span> · viernes 22 de enero · 25 a 35 segundos</span></div>
+      <div>
+        <div class="movil movil--reel movil--falta">
+          <p class="movil__gancho">Cómo llegar sin perderte (guárdalo).</p>
+          <div class="movil__falta"><b>Video por grabar</b>El camino desde el auto, del desvío a la V-605 hasta la puerta de la cabaña</div>
+          <div class="movil__lado" aria-hidden="true"><span>♡</span><span>💬</span><span>➤</span></div>
+          <p class="movil__cuenta"><b>cantosdelchucao</b>Guárdalo para tu viaje 📌</p>
+        </div>
+        <p class="referencia">Falta: se graba estos días, al llegar o al salir</p>
+      </div>
+      <div>
+        <div class="bloque"><h4>Gancho (portada)</h4><p class="gancho">Cómo llegar sin perderte (guárdalo).</p><p class="otra">Otra opción: "19 km de Puerto Varas. Así se llega."</p></div>
+        <div class="bloque porque"><b>Por qué:</b> el video de Mauricio decía dónde está y cómo llegar. La información práctica se guarda, y lo que se guarda le llega a más gente. En video se ve el camino tal cual es, así el huésped reconoce el desvío y el cartel cuando llega. Y responde a lo que reclaman las opiniones de Google: que la ubicación confunde.</div>
+        <div class="dos">
+          <div class="bloque"><h4>Texto en pantalla (uno por toma)</h4>
+            <ol class="diapos">
+              <li>Desde Puerto Varas: Ruta 225 hacia Ensenada</li>
+              <li>A unos 10 km, a la derecha por la V-605</li>
+              <li>Unos 9 km más, entre campos y bosque</li>
+              <li>Este es el cartel: ya llegaste</li>
+              <li>Desde Puerto Montt: por Alerce y la V-615</li>
+              <li>Check-in desde las 15:00 · loscantosdelchucao.cl</li>
+            </ol>
+          </div>
+          <div class="bloque"><h4>Qué filmar (desde el auto, vertical)</h4>
+            <ol class="tomas">
+              <li>El celular fijo en el tablero o en manos del acompañante, nunca de quien maneja.</li>
+              <li>Dos o tres segundos de la Ruta 225 saliendo de Puerto Varas.</li>
+              <li>El desvío a la V-605, con el cartel de la ruta, sin cortar.</li>
+              <li>Un tramo del camino, y un punto de referencia que se reconozca.</li>
+              <li>El cartel de madera de la entrada, entrando despacio.</li>
+              <li>Cierre: bajar del auto y la primera vista de las cabañas entre los árboles.</li>
+            </ol>
+            <p class="nota-chica">Se edita acelerado, con cortes rápidos: el viaje entero en unos 30 segundos. Audio: el motor y la grava bajitos, o una música tranquila.</p>
+          </div>
+        </div>
+        <div class="bloque"><h4>Texto del posteo</h4>
+<p class="texto" id="c6">Guárdalo para tu viaje 📌
+
+Desde Puerto Varas: toma la Ruta 225 hacia Ensenada y, a unos 10 km, dobla a la derecha por la Ruta V-605. Sigue unos 9 km.
+Desde Puerto Montt: por Alerce y la Ruta V-615.
+
+Son unos 25 minutos desde Puerto Varas y 30 desde Puerto Montt. El check-in es desde las 15:00.
+
+Reservas en loscantosdelchucao.cl o al WhatsApp +56 9 8324 4111
+
+¿Vienes manejando desde el norte o llegas en avión a Puerto Montt?</p>
+          <button class="copiar" type="button" data-copiar="c6">Copiar texto</button>
+        </div>
+        <div class="bloque"><h4>Pregunta para comentarios</h4><p class="pregunta">¿Vienes manejando desde el norte o llegas en avión a Puerto Montt?</p></div>
+      </div>
+    </article>
+
+    <!-- 7 -->
+    <article class="posteo" id="p7">
+      <div class="posteo__cabeza"><span class="n">7</span><h3>Un día en el bosque</h3><span class="cuando"><span class="etiqueta etiqueta--reel">Reel</span> · martes 26 de enero · 16 segundos (8 tomas de 2)</span></div>
+      <div>
+        <div class="movil movil--reel" style="background-image:url(img/bodeguita-1.jpg)">
+          <p class="movil__gancho">Un día entero en el bosque.</p>
+          <div class="movil__lado" aria-hidden="true"><span>♡</span><span>💬</span><span>➤</span></div>
+          <p class="movil__cuenta"><b>cantosdelchucao</b>De la primera luz al último leño 🌿</p>
+        </div>
+        <p class="referencia">Referencia: terraza de La Bodeguita, de su web</p>
+      </div>
+      <div>
+        <div class="bloque"><h4>Gancho</h4><p class="gancho">Un día entero en el bosque.</p><p class="otra">Otra opción: "¿Qué se hace en una cabaña así?"</p></div>
+        <div class="bloque porque"><b>Por qué:</b> muestra todo en un solo video, incluida la piscina, que no tiene fotos en ningún lado.</div>
+        <div class="bloque"><h4>Qué filmar (2 segundos cada una, con la hora en pantalla)</h4>
+          <ol class="tomas">
+            <li>9:00 · café en la terraza</li>
+            <li>10:30 · sendero y pasarela</li>
+            <li>11:30 · el río</li>
+            <li>13:00 · la parrilla en el quincho</li>
+            <li>15:00 · la piscina</li>
+            <li>17:00 · siesta o lectura junto a la ventana</li>
+            <li>20:00 · el atardecer desde el ventanal</li>
+            <li>23:00 · la salamandra encendida</li>
+          </ol>
+        </div>
+        <div class="bloque"><h4>Texto del posteo</h4>
+<p class="texto" id="c7">De la primera luz al último leño 🌿
+
+Café en la terraza, el río, el quincho, la piscina (en temporada), una siesta junto al ventanal y, al final del día, la salamandra encendida.
+
+Así se pasa un día en Los Cantos del Chucao, a 19 km de Puerto Varas.
+
+Reservas en loscantosdelchucao.cl
+
+¿Cuál es tu momento favorito de un día de vacaciones?</p>
+          <button class="copiar" type="button" data-copiar="c7">Copiar texto</button>
+        </div>
+        <div class="bloque"><h4>Pregunta para comentarios</h4><p class="pregunta">¿Cuál es tu momento favorito de un día de vacaciones?</p></div>
+      </div>
+    </article>
+
+    <!-- 8 -->
+    <article class="posteo" id="p8">
+      <div class="posteo__cabeza"><span class="n">8</span><h3>Lo que dicen los huéspedes</h3><span class="cuando"><span class="etiqueta etiqueta--carrusel">Carrusel</span> · viernes 29 de enero · 5 diapositivas</span></div>
+      <div>
+        <div class="movil movil--cuadro" style="background-image:url(img/aventura-1.jpg)">
+          <span class="movil__pagina">1/5</span>
+          <p class="movil__gancho">8,8 en Booking.<br>Esto nos escriben.</p>
+          <div class="movil__puntos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <p class="referencia">Referencia: quincho de Aventura, de su web</p>
+      </div>
+      <div>
+        <div class="bloque"><h4>Gancho (portada)</h4><p class="gancho">8,8 en Booking. Esto nos escriben.</p><p class="otra">Otra opción: "Lo que nos dicen al irse."</p></div>
+        <div class="bloque porque"><b>Por qué:</b> tienen más de 200 opiniones buenas y nunca las mostraron, ni en Instagram ni en la web.</div>
+        <div class="dos">
+          <div class="bloque"><h4>Diapositivas</h4>
+            <ol class="diapos">
+              <li>8,8 en Booking, con más de 200 opiniones</li>
+              <li>"Todo construido y atendido con mucho amor por su dueño, Renzo." Olivia P.</li>
+              <li>"No sentimos ruido de nadie, solo el sonido del río y la lluvia." Daniela G.</li>
+              <li>"Las cabañas son cómodas y especiales para desconectarse." Felipe A.</li>
+              <li>Reserva la tuya: loscantosdelchucao.cl</li>
+            </ol>
+          </div>
+          <div class="bloque"><h4>Qué fotografiar</h4>
+            <ol class="tomas">
+              <li>Fondos tranquilos, sin gente: la cama, la terraza, la ventana.</li>
+              <li>Dejar aire arriba para poner la frase encima.</li>
+            </ol>
+            <p class="nota-chica">Revisar la nota de Booking el día que se publique.</p>
+          </div>
+        </div>
+        <div class="bloque"><h4>Texto del posteo</h4>
+<p class="texto" id="c8">Más de 200 huéspedes nos dejaron su opinión en Booking, y la nota es 8,8. Estas son tres de ellas ❤️
+
+Gracias a cada persona que se dio el tiempo de escribirnos. Las leemos todas.
+
+Reservas en loscantosdelchucao.cl
+
+Si ya viniste, ¿qué es lo que más recuerdas?</p>
+          <button class="copiar" type="button" data-copiar="c8">Copiar texto</button>
+        </div>
+        <div class="bloque"><h4>Pregunta para comentarios</h4><p class="pregunta">Si ya viniste, ¿qué es lo que más recuerdas?</p></div>
+      </div>
+    </article>
+
+    <!-- 9 -->
+    <article class="posteo" id="p9">
+      <div class="posteo__cabeza"><span class="n">9</span><h3>El paseo por el bosque</h3><span class="cuando"><span class="etiqueta etiqueta--carrusel">Carrusel</span> · martes 2 de febrero · 7 diapositivas</span></div>
+      <div>
+        <div class="movil movil--cuadro movil--falta">
+          <span class="movil__pagina">1/7</span>
+          <p class="movil__gancho">No hace falta salir para pasear.</p>
+          <div class="movil__falta"><b>Fotos por sacar</b>Una foto vertical en cada parada del sendero</div>
+          <div class="movil__puntos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <p class="referencia">Falta: fotos del sendero</p>
+      </div>
+      <div>
+        <div class="bloque"><h4>Gancho (portada)</h4><p class="gancho">No hace falta salir para pasear.</p><p class="otra">Otra opción: "El paseo empieza en la puerta de tu cabaña."</p></div>
+        <div class="bloque porque"><b>Por qué:</b> caminar el bosque es lo que mejor les funcionó (Jani por la pasarela, 249 me gusta; el café en el sendero de @vale.almica, 87). Y muestra algo propio que ningún otro lugar de la zona tiene: el paseo está adentro.</div>
+        <div class="dos">
+          <div class="bloque"><h4>Diapositivas</h4>
+            <ol class="diapos">
+              <li>Portada: no hace falta salir para pasear</li>
+              <li>La salida: el sendero desde la cabaña, entre helechos</li>
+              <li>Las pasarelas de madera, hechas por Renzo</li>
+              <li>Mirar para arriba: los árboles nativos</li>
+              <li>De cerca: musgo, hojas, lo que aparezca en el camino</li>
+              <li>La llegada al río Pato</li>
+              <li>Y de vuelta a la cabaña · loscantosdelchucao.cl</li>
+            </ol>
+          </div>
+          <div class="bloque"><h4>Qué fotografiar</h4>
+            <ol class="tomas">
+              <li>Hacer el paseo con Renzo una vez, y marcar las paradas.</li>
+              <li>Una foto vertical en cada parada, todas con la misma luz (mejor a media mañana).</li>
+              <li>En 2 o 3 fotos, alguien caminando de espaldas, para dar escala.</li>
+              <li>Grabar también el recorrido entero en video: sirve para un reel más adelante.</li>
+            </ol>
+            <p class="nota-chica">Confirmar con Renzo el recorrido: cuánto dura, por dónde pasa y si tiene nombre. Las paradas de la lista son una guía y se ajustan a lo que haya.</p>
+          </div>
+        </div>
+        <div class="bloque"><h4>Texto del posteo</h4>
+<p class="texto" id="c9">No hace falta salir para pasear 🌿
+
+Desde la cabaña sale un sendero entre helechos y árboles nativos, con pasarelas de madera hasta el río Pato. Se camina sin apuro, con un café en la mano, y se vuelve a la cabaña.
+
+Guárdalo para tu viaje 📌 Reservas en loscantosdelchucao.cl
+
+¿Lo harías temprano con un café, o al atardecer?</p>
+          <button class="copiar" type="button" data-copiar="c9">Copiar texto</button>
+        </div>
+        <div class="bloque"><h4>Pregunta para comentarios</h4><p class="pregunta">¿Lo harías temprano con un café, o al atardecer?</p></div>
+      </div>
+    </article>
+
+    <!-- 10 -->
+    <article class="posteo" id="p10">
+      <div class="posteo__cabeza"><span class="n">10</span><h3>Noche en el bosque</h3><span class="cuando"><span class="etiqueta etiqueta--reel">Reel</span> · viernes 5 de febrero · 10 a 15 segundos</span></div>
+      <div>
+        <div class="movil movil--reel" style="background-image:url(img/tinajas-tinaja2.jpg)">
+          <p class="movil__gancho">Sube el volumen.</p>
+          <div class="movil__lado" aria-hidden="true"><span>♡</span><span>💬</span><span>➤</span></div>
+          <p class="movil__cuenta"><b>cantosdelchucao</b>Fuego adentro, el río de fondo 🔥</p>
+        </div>
+        <p class="referencia">Referencia: la cabaña iluminada entre los árboles, de noche, de su web</p>
+      </div>
+      <div>
+        <div class="bloque"><h4>Gancho</h4><p class="gancho">Sube el volumen.</p><p class="otra">Otra opción: "Así suena una noche aquí."</p></div>
+        <div class="bloque porque"><b>Por qué:</b> un video corto, casi sin texto y con sonido real, se mira hasta el final y se repite. Su reel de noche con la tinaja humeando ya funcionó (66 me gusta, más que cualquier placa).</div>
+        <div class="bloque"><h4>Qué filmar</h4>
+          <ol class="tomas">
+            <li>La salamandra encendida, de cerca.</li>
+            <li>Lluvia en la ventana, si llueve.</li>
+            <li>Las luces de la cabaña desde afuera, de noche.</li>
+            <li>La lluvia o la noche vista desde adentro, a través del ventanal.</li>
+            <li>30 segundos de sonido del río, con el celular quieto.</li>
+          </ol>
+          <p class="nota-chica">Si no llueve, se hace igual con la noche despejada y se saca la lluvia del texto.</p>
+        </div>
+        <div class="bloque"><h4>Texto del posteo</h4>
+<p class="texto" id="c10">Sube el volumen 🔥🌧️
+
+Lluvia afuera, la salamandra encendida y el río de fondo. Así son las noches en Los Cantos del Chucao.
+
+Escríbenos con tus fechas: loscantosdelchucao.cl o WhatsApp +56 9 8324 4111
+
+¿Qué prefieres: lluvia en el ventanal o noche estrellada?</p>
+          <button class="copiar" type="button" data-copiar="c10">Copiar texto</button>
+        </div>
+        <div class="bloque"><h4>Pregunta para comentarios</h4><p class="pregunta">¿Qué prefieres: lluvia en el ventanal o noche estrellada?</p></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Tomas por momento -->
+  <section aria-labelledby="t-tomas">
+    <h2 class="titulo-seccion" id="t-tomas">Qué filmar cada momento del día</h2>
+    <p>Las tomas de los diez posteos, ordenadas por la luz, para aprovechar los tres días. Todo el video en vertical (9:16) y las fotos en vertical (4:5), salvo la de los volcanes.</p>
+    <div class="momentos">
+      <div class="caja momento">
+        <h3>Amanecer</h3><p class="hora">6:00 a 8:00</p>
+        <ul class="chequeo">
+          <li><span>El canto del chucao, con el celular quieto <small>(3)</small></span></li>
+          <li><span>La niebla en el bosque <small>(3)</small></span></li>
+          <li><span>Desde la cama hacia el ventanal, con los helechos <small>(1, 3)</small></span></li>
+          <li><span>Un café en la terraza <small>(3, 7)</small></span></li>
+        </ul>
+      </div>
+      <div class="caja momento">
+        <h3>Mañana</h3><p class="hora">9:00 a 12:00</p>
+        <ul class="chequeo">
+          <li><span>Exterior e interior de las seis cabañas, con la misma luz <small>(2, 8)</small></span></li>
+          <li><span>Paneo por los ventanales y detalles de hojas contra el vidrio <small>(1)</small></span></li>
+          <li><span>El sendero parada por parada, y el recorrido entero en video <small>(7, 9)</small></span></li>
+          <li><span>Detalles de carpintería y las manos de Renzo, sin la cara <small>(5)</small></span></li>
+          <li><span>Preguntas a Renzo fuera de cámara, para el texto en pantalla <small>(5)</small></span></li>
+        </ul>
+      </div>
+      <div class="caja momento">
+        <h3>Tarde</h3><p class="hora">13:00 a 18:00</p>
+        <ul class="chequeo">
+          <li><span>Parrilla en el quincho <small>(7)</small></span></li>
+          <li><span>La piscina <small>(7)</small></span></li>
+          <li><span>El camino en video desde el auto: desvío a la V-605, el cartel de la entrada y la llegada <small>(6)</small></span></li>
+        </ul>
+      </div>
+      <div class="caja momento">
+        <h3>Atardecer y noche</h3><p class="hora">19:00 en adelante</p>
+        <ul class="chequeo">
+          <li><span>La cabaña desde afuera con la luz encendida <small>(1)</small></span></li>
+          <li><span>Salamandra y luces de las cabañas de noche <small>(7, 10)</small></span></li>
+          <li><span>30 segundos de sonido del río de noche <small>(10)</small></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Confirmar -->
+  <section aria-labelledby="t-confirmar">
+    <h2 class="titulo-seccion" id="t-confirmar">Antes de publicar, confirmar con Renzo</h2>
+    <div class="caja">
+      <ul class="chequeo">
+        <li><span><strong>Cambiar el link de la bio</strong> de WhatsApp a loscantosdelchucao.cl. Si no, todos los "reserva en la web" llevan al chat.</span></li>
+        <li><span><strong>La tinaja: ¿siempre se paga aparte?</strong> En mayo la promo la incluía, en septiembre la regalaba y la web dice que es aparte. Los textos de arriba dicen "se paga aparte".</span></li>
+        <li><span><strong>Posteo 5:</strong> no habla a cámara. Confirmar que le parece bien aparecer de espaldas o trabajando, y si construyó todas las cabañas.</span></li>
+        <li><span><strong>Desde cuándo está abierta la piscina</strong>, para el posteo 7.</span></li>
+        <li><span><strong>El sendero del bosque</strong>, para el posteo 9: cuánto dura, por dónde pasa, si llega al río y si tiene nombre.</span></li>
+        <li><span><strong>Si se puede mostrar a huéspedes</strong> o a sus mascotas, siempre con su permiso.</span></li>
+        <li><span><strong>Quién publica</strong>: él desde su celular, o le dejamos todo programado.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Extras -->
+  <section aria-labelledby="t-extras">
+    <h2 class="titulo-seccion" id="t-extras">Para tener a mano</h2>
+    <div class="caja">
+      <h3>Diez ganchos más para reels</h3>
+      <ol class="ganchos">
+        <li>Aquí el despertador es un pájaro.</li>
+        <li>Helechos al otro lado del vidrio.</li>
+        <li>Dos volcanes sobre el mismo bosque.</li>
+        <li>Una cabaña para cada tipo de viaje.</li>
+        <li>Ventanales por todos lados.</li>
+        <li>¿Reconoces este canto?</li>
+        <li>¿Cuál de estas seis elegirías?</li>
+        <li>¿Lluvia afuera y fuego adentro?</li>
+        <li>¿Qué le preguntarías a quien hizo esto?</li>
+        <li>¿Te llevarías a tu perro de vacaciones?</li>
+      </ol>
+    </div>
+    <h3 style="font-size:1.4rem;margin:2rem 0 .3rem">Mensajes para los seguidores nuevos</h3>
+    <p>Para que Renzo responda por mensaje directo a quien empiece a seguir la cuenta después de un reel.</p>
+    <div class="mensajes">
+      <div><p class="burbuja-tipo">Cercano</p><p class="burbuja">¡Hola! Gracias por seguirnos 🌿 Si algún día vienes al sur, aquí te esperamos en el bosque, a 19 km de Puerto Varas.</p></div>
+      <div><p class="burbuja-tipo">Con un dato útil</p><p class="burbuja">¡Hola! Gracias por seguirnos. Un dato por si vienes: la tinaja se pide con 7 horas de anticipación, así que conviene avisar al reservar. Cualquier duda, escríbenos.</p></div>
+      <div><p class="burbuja-tipo">Con una pregunta</p><p class="burbuja">¡Hola! Gracias por seguirnos 🐦 ¿Estás armando un viaje al sur este verano? Cuéntanos tus fechas y cuántos son, y te decimos qué cabaña te conviene.</p></div>
+    </div>
+  </section>
+
+</main>
+
+<section class="autor" aria-labelledby="t-autor">
+  <div class="envoltura">
+    <p class="ceja">Diseño web</p>
+    <h2 id="t-autor">Este boceto lo diseñó Teo Cicciari</h2>
+    <p>Hago páginas web y contenido para cabañas, hosterías y hospedajes de la Patagonia. Si quieres algo así para tu negocio, mira mis trabajos.</p>
+    <a class="boton" href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Ver referencias y precios</a>
+  </div>
+</section>
+
+<footer class="pie">
+  <p>Plan de contenido para Los Cantos del Chucao · <span id="anio"></span></p>
+  <p>Boceto diseñado por Teo Cicciari — <a href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Mirá más referencias y precios</a></p>
+</footer>
+
+<script>
+  document.getElementById("anio").textContent = new Date().getFullYear();
+  document.querySelectorAll(".copiar").forEach(function(b){
+    b.addEventListener("click", function(){
+      var t = document.getElementById(b.dataset.copiar).innerText.trim();
+      var listo = function(){ b.textContent = "Copiado"; setTimeout(function(){ b.textContent = "Copiar texto"; }, 1800); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(listo, function(){ b.textContent = "Selecciona el texto y cópialo"; });
+      else b.textContent = "Selecciona el texto y cópialo";
+    });
+  });
+</script>
+</body>
+</html>

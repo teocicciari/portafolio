@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu página, vista por un huésped · Los Cantos del Chucao</title>
+<meta name="description" content="Revisión de loscantosdelchucao.cl y de lo que aparece de las cabañas en internet: qué no coincide y qué conviene corregir.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1E2B24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Petrona:ital,wght@0,500;0,700;1,500&family=Lexend:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --papel:#F4F6F1;
+    --hoja:#FFFFFF;
+    --tinta:#1E2B24;
+    --tinta-suave:#4A5A50;
+    --linea:#D9DFD6;
+    --rojo:#C93A24;
+    --rojo-lavado:#FBE9E5;
+    --verde:#2E7349;
+    --verde-lavado:#E4F1E8;
+    --marcador:#FFE58A;
+    --bosque:#1E2B24;
+    --display:"Petrona", Georgia, serif;
+    --body:"Lexend", Verdana, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--body);font-size:1.2rem;line-height:1.6}
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--rojo);outline-offset:3px;border-radius:4px}
+  .envoltura{width:min(100% - 2.5rem, 46rem);margin-inline:auto}
+  h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.15;margin:0;letter-spacing:-.005em}
+  p{margin:0 0 1rem}
+  strong,b{font-weight:600}
+  .cabecera mark{color:var(--tinta)}
+  mark{background:linear-gradient(transparent 12%, var(--marcador) 12%, var(--marcador) 88%, transparent 88%);color:inherit;padding:0 .15em}
+
+  /* Encabezado */
+  .cabecera{background:var(--bosque);color:#F4F6F1;padding:2.75rem 0 3rem}
+  .cabecera .para{font-size:1.05rem;letter-spacing:.02em;color:#C9D6CB;margin-bottom:1rem}
+  .cabecera h1{font-size:clamp(2.4rem, 8vw, 3.6rem);margin-bottom:1.25rem}
+  .cabecera .bajada{font-size:1.3rem;max-width:38rem}
+  .cabecera .firma{font-size:1.05rem;color:#C9D6CB;margin:1.5rem 0 0}
+  .imprimir{margin-top:1.5rem;font:inherit;font-size:1.05rem;font-weight:700;background:transparent;color:#F4F6F1;border:2px solid #8FA595;border-radius:999px;padding:.6rem 1.3rem;cursor:pointer}
+  .imprimir:hover{background:#2C3D33}
+
+  /* Cómo leer */
+  .leyenda{display:flex;gap:1rem;align-items:center;background:var(--hoja);border:1px solid var(--linea);border-radius:14px;padding:1rem 1.25rem;margin:-1.5rem 0 0;position:relative}
+  .leyenda svg{flex:none}
+  .leyenda p{margin:0}
+
+  section{padding:3rem 0 1rem}
+  .numero{font-family:var(--display);font-weight:700;font-size:1.1rem;color:var(--rojo);margin-bottom:.4rem;display:block}
+  section h2{font-size:clamp(1.9rem, 6vw, 2.5rem);margin-bottom:1.1rem}
+
+  /* Lo que está bien */
+  .bien{background:var(--verde-lavado);border-radius:18px;padding:1.5rem 1.5rem .75rem;margin-top:2.5rem}
+  .bien h2{font-size:1.7rem;margin-bottom:1rem;color:var(--verde)}
+  .tildes{list-style:none;margin:0;padding:0}
+  .tildes li{display:flex;gap:.75rem;align-items:flex-start;margin-bottom:.8rem}
+  .tildes svg{flex:none;margin-top:.2rem}
+
+  /* Índice */
+  .indice{list-style:none;padding:0;margin:0;counter-reset:n}
+  .indice li{counter-increment:n;border-top:1px solid var(--linea)}
+  .indice li:last-child{border-bottom:1px solid var(--linea)}
+  .indice a{display:flex;gap:1rem;align-items:baseline;padding:1rem .25rem;text-decoration:none;font-weight:700;font-size:1.3rem}
+  .indice a::before{content:counter(n);font-family:var(--display);color:var(--rojo);font-size:1.6rem;min-width:1.4rem}
+  .indice a:hover{background:var(--hoja)}
+
+  /* Capturas */
+  .captura{margin:1.5rem 0;background:var(--hoja);border:1px solid var(--linea);border-radius:14px;overflow:hidden}
+  .captura img{width:100%}
+  .captura figcaption{padding:.9rem 1.2rem 1rem;font-size:1.1rem;color:var(--tinta-suave);border-top:1px solid var(--linea)}
+  .captura figcaption b{color:var(--tinta)}
+  .captura--angosta{max-width:26rem}
+
+  /* Bloques de qué pasa / qué conviene */
+  .pasa,.conviene{border-radius:14px;padding:1.2rem 1.3rem .3rem;margin:1.25rem 0}
+  .pasa{background:var(--rojo-lavado);border-left:6px solid var(--rojo)}
+  .conviene{background:var(--verde-lavado);border-left:6px solid var(--verde)}
+  .pasa h3,.conviene h3{font-family:var(--body);font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.5rem}
+  .pasa h3{color:var(--rojo)}
+  .conviene h3{color:var(--verde)}
+
+  /* Tres precios */
+  .precios{display:grid;gap:1rem;margin:1.5rem 0}
+  .ticket{background:var(--hoja);border:2px dashed var(--tinta-suave);border-radius:14px;padding:1.1rem 1.25rem}
+  .ticket .donde{font-size:1.05rem;color:var(--tinta-suave);margin:0 0 .2rem}
+  .ticket .cifra{font-family:var(--display);font-weight:700;font-size:2.2rem;line-height:1.1;margin:0}
+  .ticket .moneda{margin:.2rem 0 0;font-weight:700}
+  .ticket--duda .cifra{color:var(--rojo)}
+  @media (min-width:44rem){ .precios{grid-template-columns:repeat(3,1fr)} }
+
+  /* Grande vs chico */
+  .contraste{display:grid;gap:1rem;margin:1.5rem 0}
+  .contraste .grande{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,6vw,2.3rem);line-height:1.15;margin:0}
+  .contraste .chica{font-size:.8rem;color:var(--tinta-suave);margin:0}
+  .contraste > div{background:var(--hoja);border:1px solid var(--linea);border-radius:14px;padding:1.1rem 1.25rem}
+  .contraste .rotulo{font-size:1.05rem;color:var(--tinta-suave);margin:0 0 .4rem}
+
+  /* Personas */
+  .cabana{background:var(--hoja);border:1px solid var(--linea);border-radius:18px;padding:1.4rem 1.3rem .6rem;margin:1.5rem 0}
+  .cabana h3{font-size:1.7rem;margin-bottom:1rem}
+  .fila{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;padding:.8rem 0;border-top:1px solid var(--linea)}
+  .fila:first-of-type{border-top:0}
+  .fila .que{flex:1 1 12rem;font-weight:700}
+  .gente{display:flex;gap:.15rem;color:var(--tinta)}
+  .gente .de-mas{color:var(--rojo)}
+  .camas{list-style:none;margin:.5rem 0 1rem;padding:0}
+  .camas li{display:flex;align-items:center;gap:.75rem;padding:.5rem 0}
+  .camas li span{flex:1}
+  .camas .suma{border-top:2px solid var(--tinta);margin-top:.25rem;padding-top:.75rem;font-weight:700}
+  .pregunta{font-family:var(--display);font-style:italic;font-weight:500;font-size:1.45rem;color:var(--rojo);margin:.5rem 0 1rem}
+
+  /* Opiniones */
+  .notas{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.5rem 0}
+  .nota{background:var(--hoja);border:1px solid var(--linea);border-radius:18px;padding:1.2rem;text-align:center}
+  .nota .cifra{font-family:var(--display);font-weight:700;font-size:clamp(3rem,13vw,4.5rem);line-height:1;margin:.2rem 0 .4rem}
+  .nota p{margin:0;font-size:1.05rem}
+  .nota--vacia .cifra{color:var(--rojo)}
+  .cita{margin:1.5rem 0;padding:1.3rem 1.4rem;background:var(--hoja);border-radius:18px;border:1px solid var(--linea)}
+  .cita p{font-family:var(--display);font-style:italic;font-weight:500;font-size:1.45rem;line-height:1.4;margin:0 0 .6rem}
+  .cita footer{font-size:1.05rem;color:var(--tinta-suave)}
+
+  /* Regla de distancias */
+  .regla{background:var(--hoja);border:1px solid var(--linea);border-radius:18px;padding:1.4rem 1.3rem 1rem;margin:1.5rem 0}
+  .regla svg{width:100%;height:auto;display:block}
+  .regla .explica{list-style:none;padding:0;margin:1rem 0 0}
+  .regla .explica li{padding:.45rem 0;border-top:1px solid var(--linea)}
+  .regla .explica b{display:inline-block;min-width:5.5rem}
+
+  /* Otras páginas */
+  .sitios{list-style:none;padding:0;margin:1.25rem 0}
+  .sitios li{background:var(--hoja);border:1px solid var(--linea);border-radius:14px;padding:1rem 1.2rem;margin-bottom:.8rem}
+  .sitios .nombre{display:block;font-weight:700;margin-bottom:.15rem}
+
+  /* Volcanes */
+  .volcanes{position:relative;margin:1.5rem 0;border-radius:18px;overflow:hidden}
+  .volcanes img{width:100%}
+  .volcanes .etiqueta{position:absolute;transform:translate(-50%,0);background:var(--hoja);color:var(--tinta);font-weight:700;font-size:clamp(.85rem,2.6vw,1.1rem);padding:.25rem .7rem;border-radius:999px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .volcanes .etiqueta--roja{background:var(--rojo);color:#fff}
+
+  .detalles{list-style:none;padding:0;margin:1.25rem 0}
+  .detalles li{padding:1rem 0;border-top:1px solid var(--linea)}
+  .detalles li:last-child{border-bottom:1px solid var(--linea)}
+  .detalles b{display:block;font-size:1.3rem;margin-bottom:.2rem}
+
+  /* Lista para hacer */
+  .lista{background:var(--hoja);border:1px solid var(--linea);border-radius:18px;padding:1.4rem 1.3rem .5rem;margin:1.5rem 0}
+  .lista h3{font-size:1.5rem;margin-bottom:.75rem}
+  .lista ul{list-style:none;padding:0;margin:0 0 1rem}
+  .lista li{display:flex;gap:.8rem;align-items:flex-start;padding:.55rem 0;border-top:1px solid var(--linea)}
+  .lista .caja{flex:none;width:1.5rem;height:1.5rem;border:2.5px solid var(--tinta);border-radius:5px;margin-top:.15rem}
+
+  /* Banner de autor */
+  .autor{background:var(--bosque);color:#F4F6F1;padding:3.5rem 0;margin-top:3rem}
+  .autor .ceja{font-size:1rem;letter-spacing:.14em;text-transform:uppercase;color:#9FC2A9;margin-bottom:.6rem;font-weight:700}
+  .autor h2{font-size:clamp(1.9rem,6vw,2.6rem);margin-bottom:1rem}
+  .autor p{max-width:36rem}
+  .autor .boton{display:inline-block;margin-top:.5rem;background:#F4F6F1;color:var(--bosque);font-weight:700;text-decoration:none;padding:.85rem 1.5rem;border-radius:999px}
+  .autor .boton:hover{background:var(--marcador)}
+
+  .pie{background:#141D18;color:#B9C6BC;font-size:1rem;padding:1.75rem 0;text-align:center}
+  .pie p{margin:.3rem 0}
+  .pie a{color:#F4F6F1}
+
+  @media print{
+    body{background:#fff;font-size:12pt}
+    .imprimir,.autor,.indice{display:none}
+    .cabecera{background:#fff;color:#000;padding:0 0 1rem}
+    .cabecera .para,.cabecera .firma{color:#333}
+    section{break-inside:avoid-page;padding-top:1.5rem}
+    .captura,.cabana,.regla,.lista{break-inside:avoid}
+    .pie{background:#fff;color:#333}
+    .pie a{color:#000}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="persona" viewBox="0 0 24 32"><circle cx="12" cy="7" r="5.5" fill="currentColor"/><path d="M2 31c0-8 4-14 10-14s10 6 10 14z" fill="currentColor"/></symbol>
+  <symbol id="tilde" viewBox="0 0 28 28"><circle cx="14" cy="14" r="13" fill="#2E7349"/><path d="M8 14.5l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="cama-doble" viewBox="0 0 48 32"><rect x="2" y="14" width="44" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="6" y="8" width="16" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="26" y="8" width="16" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M4 24v6M44 24v6" stroke="currentColor" stroke-width="2.5"/></symbol>
+  <symbol id="camarote" viewBox="0 0 48 32"><path d="M6 2v29M42 2v29" stroke="currentColor" stroke-width="2.5"/><rect x="6" y="6" width="36" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="6" y="20" width="36" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+</svg>
+
+<header class="cabecera">
+  <div class="envoltura">
+    <p class="para">Para Renzo · Los Cantos del Chucao</p>
+    <h1>Tu página, vista por un huésped</h1>
+    <p class="bajada">Revisé loscantosdelchucao.cl y lo que aparece de las cabañas en otras páginas de internet. Tu página está muy bien hecha. Encontré algunas cosas que <mark>no coinciden entre sí</mark>, y cuando un huésped ve dos datos distintos, duda. El que duda reserva en otro lado o vuelve a Booking.</p>
+    <p class="firma">Revisado el 25 de diciembre de 2026 · Teo Cicciari</p>
+    <button class="imprimir" type="button" onclick="window.print()">Imprimir esta hoja</button>
+  </div>
+</header>
+
+<main class="envoltura">
+
+  <div class="leyenda">
+    <svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><ellipse cx="32" cy="20" rx="29" ry="16" fill="none" stroke="#C93A24" stroke-width="3.5" transform="rotate(-4 32 20)"/></svg>
+    <p>Las imágenes son capturas de tu página. <strong>Lo que está marcado en rojo es lo que hay que mirar.</strong></p>
+  </div>
+
+  <div class="bien">
+    <h2>Lo que ya está muy bien</h2>
+    <ul class="tildes">
+      <li><svg width="28" height="28" aria-hidden="true"><use href="#tilde"/></svg><span>Fotos reales y lindas de cada cabaña.</span></li>
+      <li><svg width="28" height="28" aria-hidden="true"><use href="#tilde"/></svg><span>Los precios están a la vista, sin tener que preguntar.</span></li>
+      <li><svg width="28" height="28" aria-hidden="true"><use href="#tilde"/></svg><span>Está en inglés para los turistas extranjeros.</span></li>
+      <li><svg width="28" height="28" aria-hidden="true"><use href="#tilde"/></svg><span>Tiene mapa, cómo llegar y botón de WhatsApp.</span></li>
+    </ul>
+  </div>
+
+  <section aria-labelledby="t-resumen">
+    <h2 id="t-resumen">Las cinco cosas más importantes</h2>
+    <p>Están ordenadas de la que más importa a la que menos. Toca cada una para ir directo.</p>
+    <ol class="indice">
+      <li><a href="#precios">Hay tres precios distintos</a></li>
+      <li><a href="#tinaja">La tinaja parece incluida</a></li>
+      <li><a href="#personas">Las personas por cabaña no coinciden</a></li>
+      <li><a href="#opiniones">No se ven tus opiniones de Booking</a></li>
+      <li><a href="#otras">Otras páginas dicen cosas distintas de ti</a></li>
+    </ol>
+  </section>
+
+  <!-- 1 -->
+  <section id="precios" aria-labelledby="t-precios">
+    <span class="numero">1 de 5</span>
+    <h2 id="t-precios">Hay tres precios distintos</h2>
+    <p>Un huésped que mira la Cabaña Orilla de Río se encuentra con tres respuestas en la misma página:</p>
+    <div class="precios">
+      <div class="ticket">
+        <p class="donde">En la tarjeta de la cabaña</p>
+        <p class="cifra">$90.000</p>
+        <p class="moneda">en pesos chilenos</p>
+      </div>
+      <div class="ticket ticket--duda">
+        <p class="donde">En la reserva en línea</p>
+        <p class="cifra">US$ ?</p>
+        <p class="moneda">en dólares</p>
+      </div>
+      <div class="ticket ticket--duda">
+        <p class="donde">Por WhatsApp</p>
+        <p class="cifra">¿Más barato?</p>
+        <p class="moneda">"precio especial", sin número</p>
+      </div>
+    </div>
+
+    <figure class="captura">
+      <img src="img/usd.jpg" alt="Captura de tu página: 'Los valores de la reserva en línea están en dólares (USD)', marcado en rojo" width="1300" height="300" loading="lazy">
+      <figcaption>Tu página: <b>"Los valores de la reserva en línea están en dólares (USD)."</b></figcaption>
+    </figure>
+    <figure class="captura">
+      <img src="img/promo.jpg" alt="Captura de tu página: 'Precios especiales de lanzamiento' para las reservas por WhatsApp, marcado en rojo" width="1400" height="153" loading="lazy">
+      <figcaption>Y justo abajo: <b>"Precios especiales de lanzamiento"</b> para quien reserve por WhatsApp, sin decir cuánto.</figcaption>
+    </figure>
+
+    <div class="pasa">
+      <h3>Qué le pasa al huésped</h3>
+      <p>Ve un precio en pesos. Cuando va a reservar, le aparece en dólares. Y más abajo le dicen que por WhatsApp hay un precio mejor. No sabe cuál es el de verdad.</p>
+    </div>
+    <div class="conviene">
+      <h3>Qué conviene</h3>
+      <p>Que el precio se vea <strong>igual en todos lados</strong>. Si la reserva en línea tiene que ser en dólares, que diga al lado cuánto es en pesos. Y si por WhatsApp sale más barato, que diga cuánto, por ejemplo "10% menos reservando por WhatsApp".</p>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section id="tinaja" aria-labelledby="t-tinaja">
+    <span class="numero">2 de 5</span>
+    <h2 id="t-tinaja">La tinaja parece incluida</h2>
+    <p>Arriba de todo, en la portada, la tinaja aparece como algo que viene con la cabaña:</p>
+    <figure class="captura">
+      <img src="img/portada-tinaja.jpg" alt="Captura de la portada de tu página con 'Tinaja privada de agua caliente' marcado en rojo" width="1400" height="581" loading="lazy">
+      <figcaption>La portada: <b>"Tinaja privada de agua caliente"</b>, sin decir que se paga aparte.</figcaption>
+    </figure>
+
+    <div class="contraste">
+      <div>
+        <p class="rotulo">Así se lee que hay tinaja:</p>
+        <p class="grande">Tinaja privada de agua caliente</p>
+      </div>
+      <div>
+        <p class="rotulo">Y así se lee que tiene un costo, más abajo:</p>
+        <p class="chica">Todas las cabañas tienen tinaja privada, con valor adicional.</p>
+      </div>
+    </div>
+    <figure class="captura">
+      <img src="img/nota-tinaja.jpg" alt="Captura de la letra chica de tu página: 'con valor adicional', marcado en rojo" width="1120" height="140" loading="lazy">
+      <figcaption>La aclaración está en letra chica, debajo de las seis cabañas. El precio ($60.000 la primera noche) está recién en la sección de tinajas.</figcaption>
+    </figure>
+
+    <div class="pasa">
+      <h3>Qué le pasa al huésped</h3>
+      <p>Puede reservar creyendo que la tinaja viene incluida y enterarse al llegar de que son $60.000. Ese huésped molesto es el que después deja una mala opinión en Booking.</p>
+    </div>
+    <div class="conviene">
+      <h3>Qué conviene</h3>
+      <p>Decir <strong>"tinaja privada (se paga aparte)"</strong> en la portada y en cada cabaña. Y revisar la Cabaña del Bosque: ahí dice que la tinaja "queda muy cerca", pero en otra parte dice que cada cabaña tiene la suya.</p>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section id="personas" aria-labelledby="t-personas">
+    <span class="numero">3 de 5</span>
+    <h2 id="t-personas">Las personas por cabaña no coinciden</h2>
+
+    <div class="cabana">
+      <h3>Cabaña Orilla de Río</h3>
+      <div class="fila">
+        <span class="que">Dice que es para</span>
+        <span class="gente" aria-label="3 personas"><svg width="24" height="32"><use href="#persona"/></svg><svg width="24" height="32"><use href="#persona"/></svg><svg width="24" height="32"><use href="#persona"/></svg></span>
+      </div>
+      <div class="fila">
+        <span class="que">Pero cobra una 4ª persona</span>
+        <span class="gente" aria-label="4 personas, la cuarta marcada en rojo"><svg width="24" height="32"><use href="#persona"/></svg><svg width="24" height="32"><use href="#persona"/></svg><svg width="24" height="32"><use href="#persona"/></svg><svg width="24" height="32" class="de-mas"><use href="#persona"/></svg></span>
+      </div>
+      <p class="pregunta">¿Entran 3 o 4?</p>
+      <figure class="captura captura--angosta">
+        <img src="img/orilla.jpg" alt="Captura de la Cabaña Orilla de Río: '3 personas' y 'cuarta persona $15.000 por noche', marcados en rojo" width="668" height="592" loading="lazy">
+      </figure>
+    </div>
+
+    <div class="cabana">
+      <h3>Cabaña Aventura y La Bodeguita del Dueño</h3>
+      <div class="fila">
+        <span class="que">Dicen que son para</span>
+        <strong style="font-size:1.4rem">6 a 8 personas</strong>
+      </div>
+      <p style="margin-top:.5rem">Pero las camas que describe la página son estas:</p>
+      <ul class="camas">
+        <li><svg width="48" height="32" aria-hidden="true"><use href="#cama-doble"/></svg><span>1 cama king</span><b>2</b></li>
+        <li><svg width="48" height="32" aria-hidden="true"><use href="#camarote"/></svg><span>1 camarote</span><b>2</b></li>
+        <li><svg width="48" height="32" aria-hidden="true"><use href="#camarote"/></svg><span>1 camarote</span><b>2</b></li>
+        <li class="suma"><span>Lugares para dormir</span><b>6</b></li>
+      </ul>
+      <p class="pregunta">¿Dónde duermen la 7ª y la 8ª persona?</p>
+      <p>Si hay sofá cama o colchones extra, conviene decirlo. Además, la tabla de precios empieza en 2 personas: si se puede ir de a dos, que diga <strong>"2 a 8 personas"</strong>.</p>
+      <figure class="captura captura--angosta">
+        <img src="img/aventura.jpg" alt="Captura de la Cabaña Aventura: las camas subrayadas y '6 a 8 personas' marcado en rojo" width="668" height="900" loading="lazy">
+      </figure>
+      <p>Otra cosa: Aventura y La Bodeguita tienen <strong>exactamente los mismos precios</strong>. Si es así, perfecto. Si no, hay que corregir una de las dos.</p>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section id="opiniones" aria-labelledby="t-opiniones">
+    <span class="numero">4 de 5</span>
+    <h2 id="t-opiniones">No se ven tus opiniones de Booking</h2>
+    <div class="notas">
+      <div class="nota">
+        <p>En Booking</p>
+        <p class="cifra">8,8</p>
+        <p>con unas 220 opiniones</p>
+      </div>
+      <div class="nota nota--vacia">
+        <p>En tu página</p>
+        <p class="cifra">0</p>
+        <p>opiniones</p>
+      </div>
+    </div>
+    <p>Tienes más de 200 huéspedes contentos y tu página no muestra ninguno. Una opinión real es lo que más convence a alguien que no te conoce. Por ejemplo, esta:</p>
+    <blockquote class="cita">
+      <p>"Bellísimas cabañas y todo el espacio. Todo construido y atendido con mucho amor por su dueño, Renzo."</p>
+      <footer>Olivia P., diciembre de 2025</footer>
+    </blockquote>
+    <div class="conviene">
+      <h3>Qué conviene</h3>
+      <p>Poner la nota de Booking y tres o cuatro opiniones reales, con el nombre y el mes.</p>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section id="otras" aria-labelledby="t-otras">
+    <span class="numero">5 de 5</span>
+    <h2 id="t-otras">Otras páginas dicen cosas distintas de ti</h2>
+    <p>Antes de reservar, mucha gente busca el nombre en Google y encuentra otras páginas que hablan de las cabañas. Esas páginas no las controlas tú, y se contradicen.</p>
+
+    <div class="regla">
+      <h3 style="font-size:1.4rem;margin-bottom:1rem">¿A cuántos kilómetros está Puerto Varas?</h3>
+      <svg viewBox="0 0 640 170" role="img" aria-label="Regla de 0 a 20 kilómetros: otra página dice 1,8, Trivago dice 14,3 y tu página dice 19, que es la correcta">
+        <line x1="30" y1="90" x2="610" y2="90" stroke="#1E2B24" stroke-width="4"/>
+        <g stroke="#1E2B24" stroke-width="3">
+          <line x1="30" y1="80" x2="30" y2="100"/><line x1="175" y1="83" x2="175" y2="97"/><line x1="320" y1="80" x2="320" y2="100"/><line x1="465" y1="83" x2="465" y2="97"/><line x1="610" y1="80" x2="610" y2="100"/>
+        </g>
+        <g font-family="Lexend, Verdana, sans-serif" font-size="22" fill="#4A5A50" text-anchor="middle">
+          <text x="38" y="130">0 km</text><text x="320" y="130">10 km</text><text x="600" y="130">20 km</text>
+        </g>
+        <circle cx="82" cy="90" r="13" fill="#C93A24"/>
+        <text x="82" y="58" font-family="Petrona, Georgia, serif" font-weight="700" font-size="34" fill="#C93A24" text-anchor="middle">1,8</text>
+        <circle cx="445" cy="90" r="13" fill="#C93A24"/>
+        <text x="445" y="58" font-family="Petrona, Georgia, serif" font-weight="700" font-size="34" fill="#C93A24" text-anchor="middle">14,3</text>
+        <circle cx="581" cy="90" r="15" fill="#2E7349"/>
+        <path d="M574 90l5 5 9-10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="581" y="58" font-family="Petrona, Georgia, serif" font-weight="700" font-size="36" fill="#2E7349" text-anchor="middle">19</text>
+        <text x="30" y="162" font-family="Lexend, Verdana, sans-serif" font-size="20" fill="#4A5A50">↑ Centro de Puerto Varas</text>
+      </svg>
+      <ul class="explica">
+        <li><b style="color:#2E7349">19 km</b> Tu página. Es lo que se maneja por el camino: <strong>está bien</strong>.</li>
+        <li><b style="color:#C93A24">14,3 km</b> Trivago. Es la distancia en línea recta, como vuela un pájaro.</li>
+        <li><b style="color:#C93A24">1,8 km</b> Otra página de viajes. Está mal.</li>
+      </ul>
+    </div>
+
+    <ul class="sitios">
+      <li><span class="nombre">Interpatagonia</span>El lugar para poner tu página web está vacío, y las fotos tienen la marca de agua de ellos.</li>
+      <li><span class="nombre">Booking</span>Habla de un "bungalow de 1 dormitorio" y no usa los nombres de tus cabañas.</li>
+      <li><span class="nombre">Copias de Booking en otras páginas</span>Dicen que la salida es a las 12:30. Tu página dice 12:00.</li>
+      <li><span class="nombre">Aeropuerto El Tepual</span>Tu página dice 43 km, otras dicen 41 y Trivago 25,7.</li>
+      <li><span class="nombre">chilebesttravel.com</span>Muestra todo el lugar como una sola cabaña de 7 dormitorios para 24 personas.</li>
+      <li><span class="nombre">cabanaschilenas.com</span>Publica un texto que habla de un tal "Andrés". No es real.</li>
+    </ul>
+
+    <div class="conviene">
+      <h3>Qué conviene</h3>
+      <p>No hace falta arreglar todo. Lo que más sirve:</p>
+      <p>1. Pedirle a Interpatagonia que agregue tu página web.<br>2. Revisar en Booking la hora de salida y los nombres de las cabañas, que es de donde copian las demás.</p>
+    </div>
+  </section>
+
+  <!-- Detalles -->
+  <section aria-labelledby="t-detalles">
+    <h2 id="t-detalles">Y algunos detalles chicos</h2>
+    <figure class="volcanes">
+      <img src="img/panorama.jpg" alt="Foto aérea del bosque con el volcán Osorno a la izquierda y el volcán Calbuco a la derecha" width="1600" height="899" loading="lazy">
+      <span class="etiqueta" style="left:20%;top:14%">Volcán Osorno</span>
+      <span class="etiqueta etiqueta--roja" style="left:75%;top:9%">Volcán Calbuco</span>
+    </figure>
+    <ul class="detalles">
+      <li><b>El Calbuco no aparece nombrado</b>Tu mejor foto muestra dos volcanes. Al Osorno lo nombras, pero al Calbuco, que es el que tienes más cerca, no lo menciona ninguna parte de la página. Además, en la portada esta foto queda tapada por la del dormitorio.</li>
+      <li><b>"Piscina en temporada" no tiene ninguna foto</b>Está en la lista de lo que ofreces, pero nadie puede verla. Esta la resolvemos con Lu estos días.</li>
+      <li><b>No aparece tu logo en la pestaña</b>Cuando alguien abre tu página o la guarda en el celular, en lugar del chucao sale un ícono en blanco.</li>
+      <li><b>El botón azul de la reserva en línea</b>Es de otro color que el resto de tu página y se nota que es un agregado.</li>
+    </ul>
+  </section>
+
+  <!-- Lista -->
+  <section aria-labelledby="t-lista">
+    <h2 id="t-lista">Lista para hacer</h2>
+    <p>Para tachar a medida que se resuelve.</p>
+
+    <div class="lista">
+      <h3>Para pedirle a quien te hizo la página</h3>
+      <ul>
+        <li><span class="caja" aria-hidden="true"></span>Un solo precio claro, o pesos y dólares juntos.</li>
+        <li><span class="caja" aria-hidden="true"></span>"Se paga aparte" al lado de la tinaja, en la portada y en cada cabaña.</li>
+        <li><span class="caja" aria-hidden="true"></span>Corregir las personas de Orilla de Río, Aventura y La Bodeguita.</li>
+        <li><span class="caja" aria-hidden="true"></span>Agregar la nota de Booking y algunas opiniones.</li>
+        <li><span class="caja" aria-hidden="true"></span>Nombrar el volcán Calbuco.</li>
+        <li><span class="caja" aria-hidden="true"></span>Poner tu logo en la pestaña.</li>
+      </ul>
+      <h3>Lo que puedes hacer tú</h3>
+      <ul>
+        <li><span class="caja" aria-hidden="true"></span>Pedirle a Interpatagonia que ponga tu página web.</li>
+        <li><span class="caja" aria-hidden="true"></span>Revisar en Booking la hora de salida y los nombres de las cabañas.</li>
+        <li><span class="caja" aria-hidden="true"></span>Si apareces en Google Maps, agregar ahí tu página web.</li>
+      </ul>
+      <h3>Lo que hacemos Lu y yo estos días</h3>
+      <ul>
+        <li><span class="caja" aria-hidden="true"></span>Fotos de las seis cabañas, cada una con su tinaja.</li>
+        <li><span class="caja" aria-hidden="true"></span>Fotos de la piscina, el río y el Calbuco desde el terreno.</li>
+        <li><span class="caja" aria-hidden="true"></span>Publicaciones para Instagram que lleven a reservar en tu página.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<section class="autor" aria-labelledby="t-autor">
+  <div class="envoltura">
+    <p class="ceja">Diseño web</p>
+    <h2 id="t-autor">Este informe lo diseñó Teo Cicciari</h2>
+    <p>Hago páginas web y contenido para cabañas, hosterías y hospedajes de la Patagonia. Si conoces a alguien que necesite la suya, aquí están mis trabajos.</p>
+    <a class="boton" href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Ver referencias y precios</a>
+  </div>
+</section>
+
+<footer class="pie">
+  <p>Informe para Los Cantos del Chucao · <span id="anio"></span></p>
+  <p>Informe diseñado por Teo Cicciari — <a href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Mirá más referencias y precios</a></p>
+</footer>
+
+<script>
+  document.getElementById("anio").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
