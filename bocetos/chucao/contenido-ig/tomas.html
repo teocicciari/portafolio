@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista de tomas · Los Cantos del Chucao</title>
+<meta name="description" content="Todo lo que hay que grabar y fotografiar en Los Cantos del Chucao para las 10 publicaciones de Instagram, ordenado por la luz del día.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#23352A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&family=Mona+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --fondo:#EEF2EC;
+    --hoja:#FFFFFF;
+    --bosque:#23352A;
+    --tinta:#1D2620;
+    --suave:#56655B;
+    --linea:#D6DED3;
+    --teja:#B5522B;
+    --teja-lavado:#F6E5DC;
+    --musgo:#3F7A55;
+    --musgo-lavado:#E0EEE4;
+    --ambar:#C98A1B;
+    --ambar-lavado:#F8EDD5;
+    --display:"Hahmlet", Georgia, serif;
+    --body:"Mona Sans", "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fondo);color:var(--tinta);font-family:var(--body);font-size:1.05rem;line-height:1.5}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--teja);outline-offset:3px;border-radius:4px}
+  h1,h2,h3{font-family:var(--display);line-height:1.12;margin:0;font-weight:700}
+  p{margin:0 0 .8rem}
+  .envoltura{width:min(100% - 2rem, 44rem);margin-inline:auto}
+
+  .cabecera{background:var(--bosque);color:#EEF2EC;padding:2rem 0 1.5rem}
+  .cabecera .ceja{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:#A9C3B0;margin-bottom:.5rem;font-weight:700}
+  .cabecera h1{font-size:clamp(2rem,8vw,2.8rem);margin-bottom:.6rem}
+  .cabecera p{color:#D3DFD5;max-width:34rem}
+  .cabecera a{color:#fff}
+
+  /* Progreso fijo arriba */
+  .progreso{position:sticky;top:0;z-index:5;background:var(--bosque);color:#fff;padding:.6rem 0 .75rem;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+  .progreso .fila{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-weight:700}
+  .progreso .cuenta{font-family:var(--display);font-size:1.25rem}
+  .progreso .pista{height:8px;background:#3B5144;border-radius:999px;overflow:hidden;margin-top:.4rem}
+  .progreso .relleno{height:100%;width:0;background:#9CD3AE;border-radius:999px;transition:width .25s}
+  @media (prefers-reduced-motion: reduce){ .progreso .relleno{transition:none} }
+
+  .reglas{background:var(--ambar-lavado);border-left:5px solid var(--ambar);border-radius:12px;padding:1rem 1.1rem .4rem;margin:1.5rem 0 0}
+  .reglas h2{font-size:1.15rem;margin-bottom:.5rem}
+  .reglas ul{margin:0 0 .6rem;padding-left:1.1rem}
+  .reglas li{margin-bottom:.3rem}
+
+  .bloque{margin-top:2rem}
+  .bloque__cabeza{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;border-bottom:2px solid var(--tinta);padding-bottom:.4rem;margin-bottom:.3rem}
+  .bloque__cabeza h2{font-size:1.55rem}
+  .bloque__cabeza .hora{font-size:.95rem;color:var(--suave);font-weight:700;white-space:nowrap}
+  .bloque__cabeza .hechas{font-size:.9rem;color:var(--musgo);font-weight:700;white-space:nowrap}
+  .bloque > .intro{color:var(--suave);font-size:.98rem;margin:.5rem 0 .3rem}
+  .subtitulo{font-family:var(--display);font-size:1.1rem;margin:1rem 0 .1rem;color:var(--teja)}
+
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{border-bottom:1px solid var(--linea)}
+  .lista label{display:grid;grid-template-columns:2rem 1fr;gap:.2rem .7rem;padding:.75rem .2rem;cursor:pointer}
+  .lista input{appearance:none;-webkit-appearance:none;width:1.65rem;height:1.65rem;border:2.5px solid var(--tinta);border-radius:7px;margin:.05rem 0 0;background:var(--hoja);grid-row:span 2;cursor:pointer;display:grid;place-content:center}
+  .lista input::after{content:"";width:.55rem;height:.95rem;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px);opacity:0}
+  .lista input:checked{background:var(--musgo);border-color:var(--musgo)}
+  .lista input:checked::after{opacity:1}
+  .lista .que{font-weight:500}
+  .lista .detalle{grid-column:2;font-size:.92rem;color:var(--suave)}
+  .lista .post{display:inline-block;font-size:.78rem;font-weight:700;background:var(--musgo-lavado);color:var(--musgo);border-radius:999px;padding:.02rem .5rem;margin-left:.3rem;vertical-align:.1em;white-space:nowrap}
+  .lista input:checked ~ .que{text-decoration:line-through;text-decoration-thickness:2px;color:var(--suave)}
+  .lista input:checked ~ .detalle{opacity:.6}
+  .lista li.pedido .post{background:var(--teja-lavado);color:var(--teja)}
+
+  .ocultar{margin:1.5rem 0 0;display:flex;gap:.6rem;flex-wrap:wrap}
+  .ocultar button{font:inherit;font-size:.95rem;font-weight:700;border:2px solid var(--tinta);background:transparent;color:var(--tinta);border-radius:999px;padding:.45rem 1rem;cursor:pointer}
+  .ocultar button[aria-pressed="true"]{background:var(--tinta);color:#fff}
+  body.solo-faltan .lista li:has(input:checked){display:none}
+
+  .autor{background:var(--teja);color:#fff;padding:2.75rem 0;margin-top:3.5rem}
+  .autor .ceja{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#FBE3D6;margin-bottom:.5rem}
+  .autor h2{font-size:clamp(1.7rem,6vw,2.3rem);margin-bottom:.8rem}
+  .autor .boton{display:inline-block;background:#fff;color:var(--teja);font-weight:700;text-decoration:none;padding:.8rem 1.4rem;border-radius:999px}
+  .autor .boton:hover{background:var(--bosque);color:#fff}
+  .pie{background:#18241C;color:#B5C4B9;font-size:.92rem;text-align:center;padding:1.5rem 0}
+  .pie p{margin:.25rem 0}
+  .pie a{color:#fff}
+</style>
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="envoltura">
+    <p class="ceja">Los Cantos del Chucao · Lista de tomas</p>
+    <h1>Qué grabar, en orden de luz</h1>
+    <p>Todas las tomas de las 10 publicaciones, sin repetir, ordenadas por momento del día. El número verde dice para qué posteo es cada una. Lo que tildas queda guardado en este celular. <a href="./">Ver las 10 publicaciones</a>.</p>
+  </div>
+</header>
+
+<div class="progreso" aria-live="polite">
+  <div class="envoltura">
+    <div class="fila"><span>Hechas</span><span class="cuenta"><span id="hechas">0</span> de <span id="total">0</span></span></div>
+    <div class="pista"><div class="relleno" id="relleno"></div></div>
+  </div>
+</div>
+
+<main class="envoltura">
+
+  <div class="reglas">
+    <h2>Antes de empezar</h2>
+    <ul>
+      <li><strong>Todo en vertical</strong>, salvo que se diga otra cosa.</li>
+      <li>Limpiar la lente del celular antes de cada tanda.</li>
+      <li>Tomas quietas de <strong>8 a 10 segundos</strong>, aunque parezca mucho. Dos de cada cosa.</li>
+      <li>En las tomas de sonido, nadie habla y el celular no se mueve.</li>
+      <li>Nada de dron: lo de arriba se hace desde la pasarela o un punto alto.</li>
+    </ul>
+  </div>
+
+  <div class="ocultar">
+    <button type="button" id="filtro" aria-pressed="false">Mostrar solo lo que falta</button>
+  </div>
+
+  <!-- Pedidos -->
+  <section class="bloque" aria-labelledby="b0">
+    <div class="bloque__cabeza"><h2 id="b0">Pedirle a Renzo</h2><span class="hechas" data-cuenta="b0"></span></div>
+    <p class="intro">Mejor resolverlo a primera hora, porque varias tomas dependen de esto.</p>
+    <ul class="lista">
+      <li class="pedido"><label><input type="checkbox" data-id="r-cabanas"><span class="que">Entrar a 2 o 3 cabañas vacías <span class="post">1 · 2</span></span><span class="detalle">Para filmar desde adentro hacia los ventanales, temprano o al atardecer.</span></label></li>
+      <li class="pedido"><label><input type="checkbox" data-id="r-paseo"><span class="que">Hacer el paseo del bosque con él <span class="post">9</span></span><span class="detalle">Cuánto dura, por dónde pasa, si llega al río y si tiene nombre. Marcar las paradas.</span></label></li>
+      <li class="pedido"><label><input type="checkbox" data-id="r-preguntas"><span class="que">Las preguntas, fuera de cámara <span class="post">5</span></span><span class="detalle">¿Cuál fue la primera cabaña? ¿Cuánto tardaste? ¿Por qué el chucao? ¿Las construiste todas? Grabar el audio con la grabadora del celular para tener sus palabras exactas.</span></label></li>
+      <li class="pedido"><label><input type="checkbox" data-id="r-aerea"><span class="que">El archivo original de la foto aérea <span class="post">4</span></span><span class="detalle">No la de la web. Y si tiene otras desde arriba.</span></label></li>
+      <li class="pedido"><label><input type="checkbox" data-id="r-permiso"><span class="que">Si se puede mostrar huéspedes o sus mascotas</span><span class="detalle">Siempre preguntándoles a ellos también.</span></label></li>
+      <li class="pedido"><label><input type="checkbox" data-id="r-piscina"><span class="que">Si la piscina está abierta y desde cuándo <span class="post">7</span></span></label></li>
+    </ul>
+  </section>
+
+  <!-- Amanecer -->
+  <section class="bloque" aria-labelledby="b1">
+    <div class="bloque__cabeza"><h2 id="b1">Amanecer</h2><span class="hora">6:00 a 8:00</span></div>
+    <p class="hechas" data-cuenta="b1" style="margin:.3rem 0 0"></p>
+    <ul class="lista">
+      <li><label><input type="checkbox" data-id="a-canto"><span class="que">El canto del chucao <span class="post">3</span></span><span class="detalle">Celular quieto entre los helechos, 1 minuto como mínimo. Si no canta: el río y los pájaros.</span></label></li>
+      <li><label><input type="checkbox" data-id="a-chucao"><span class="que">El chucao, si aparece <span class="post">3</span></span><span class="detalle">De lejos, sin acercarse.</span></label></li>
+      <li><label><input type="checkbox" data-id="a-niebla"><span class="que">La niebla en el bosque <span class="post">3</span></span></label></li>
+      <li><label><input type="checkbox" data-id="a-cama"><span class="que">Desde la cama hacia el ventanal <span class="post">1 · 3</span></span><span class="detalle">Con los helechos del otro lado del vidrio.</span></label></li>
+      <li><label><input type="checkbox" data-id="a-timelapse"><span class="que">Time-lapse del amanecer frente al ventanal <span class="post">1</span></span><span class="detalle">Celular apoyado y quieto unos 10 minutos. Sin cortinas, se ve cómo entra la luz.</span></label></li>
+      <li><label><input type="checkbox" data-id="a-cafe"><span class="que">Café humeando en la terraza <span class="post">3 · 7</span></span><span class="detalle">Para el posteo 7 va con la hora en pantalla: 9:00.</span></label></li>
+      <li><label><input type="checkbox" data-id="a-espaldas"><span class="que">Alguien de espaldas con un café, mirando por el ventanal <span class="post">1</span></span><span class="detalle">Es el cierre del posteo 1.</span></label></li>
+    </ul>
+  </section>
+
+  <!-- Mañana -->
+  <section class="bloque" aria-labelledby="b2">
+    <div class="bloque__cabeza"><h2 id="b2">Mañana</h2><span class="hora">9:00 a 12:00</span></div>
+    <p class="hechas" data-cuenta="b2" style="margin:.3rem 0 0"></p>
+
+    <h3 class="subtitulo">Las seis cabañas <span style="font-family:var(--body);font-size:.85rem;color:var(--suave)">· foto 4:5, mismo encuadre y misma luz</span></h3>
+    <ul class="lista">
+      <li><label><input type="checkbox" data-id="c-bosque"><span class="que">Cabaña del Bosque: afuera y adentro <span class="post">2 · 8</span></span></label></li>
+      <li><label><input type="checkbox" data-id="c-limonera"><span class="que">La Limonera: afuera y adentro <span class="post">2 · 8</span></span></label></li>
+      <li><label><input type="checkbox" data-id="c-refugio"><span class="que">El Refugio: afuera y adentro <span class="post">2 · 8</span></span></label></li>
+      <li><label><input type="checkbox" data-id="c-orilla"><span class="que">Orilla de Río: afuera y adentro <span class="post">2 · 8</span></span></label></li>
+      <li><label><input type="checkbox" data-id="c-aventura"><span class="que">Aventura: afuera y adentro <span class="post">2 · 8</span></span></label></li>
+      <li><label><input type="checkbox" data-id="c-bodeguita"><span class="que">La Bodeguita del Dueño: afuera y adentro <span class="post">2 · 8</span></span></label></li>
+    </ul>
+
+    <h3 class="subtitulo">Ventanales y bosque</h3>
+    <ul class="lista">
+      <li><label><input type="checkbox" data-id="m-paneo"><span class="que">Paneo lento por los ventanales, de lado a lado <span class="post">1</span></span></label></li>
+      <li><label><input type="checkbox" data-id="m-hojas"><span class="que">Hojas y helechos contra el vidrio <span class="post">1</span></span><span class="detalle">O gotas, si llovió.</span></label></li>
+      <li><label><input type="checkbox" data-id="m-techos"><span class="que">Los techos perdidos en la vegetación <span class="post">1</span></span><span class="detalle">Desde la pasarela o el punto más alto del terreno.</span></label></li>
+      <li><label><input type="checkbox" data-id="m-fondos"><span class="que">Fondos tranquilos con aire arriba <span class="post">8</span></span><span class="detalle">La cama, la terraza, la ventana. Sin gente, para poner las frases de las opiniones encima.</span></label></li>
+    </ul>
+
+    <h3 class="subtitulo">El paseo por el bosque</h3>
+    <ul class="lista">
+      <li><label><input type="checkbox" data-id="p-salida"><span class="que">La salida: el sendero desde la cabaña, entre helechos <span class="post">9</span></span></label></li>
+      <li><label><input type="checkbox" data-id="p-pasarelas"><span class="que">Las pasarelas de madera <span class="post">7 · 9</span></span><span class="detalle">Para el posteo 7 va con la hora en pantalla: 10:30.</span></label></li>
+      <li><label><input type="checkbox" data-id="p-arriba"><span class="que">Mirando para arriba: los árboles nativos <span class="post">9</span></span></label></li>
+      <li><label><input type="checkbox" data-id="p-cerca"><span class="que">De cerca: musgo, hojas, lo que aparezca <span class="post">9</span></span></label></li>
+      <li><label><input type="checkbox" data-id="p-rio"><span class="que">El río Pato <span class="post">7 · 9</span></span><span class="detalle">Para el posteo 7: 11:30.</span></label></li>
+      <li><label><input type="checkbox" data-id="p-escala"><span class="que">Alguien caminando de espaldas, en 2 o 3 paradas <span class="post">9</span></span><span class="detalle">Para que se vea el tamaño de los árboles.</span></label></li>
+      <li><label><input type="checkbox" data-id="p-video"><span class="que">El recorrido entero en video <span class="post">extra</span></span><span class="detalle">Sirve para un reel más adelante.</span></label></li>
+    </ul>
+
+    <h3 class="subtitulo">Renzo, sin hablar a cámara</h3>
+    <ul class="lista">
+      <li><label><input type="checkbox" data-id="z-manos"><span class="que">Sus manos con madera o herramientas <span class="post">5</span></span><span class="detalle">Sin mostrar la cara.</span></label></li>
+      <li><label><input type="checkbox" data-id="z-carpinteria"><span class="que">Detalles de carpintería <span class="post">5</span></span><span class="detalle">Ventanas, barandas, pasarelas.</span></label></li>
+      <li><label><input type="checkbox" data-id="z-pasarela"><span class="que">Renzo caminando por la pasarela, de espaldas <span class="post">5</span></span></label></li>
+      <li><label><input type="checkbox" data-id="z-lejos"><span class="que">Renzo de lejos, chiquito en medio del bosque <span class="post">5</span></span></label></li>
+    </ul>
+  </section>
+
+  <!-- Tarde -->
+  <section class="bloque" aria-labelledby="b3">
+    <div class="bloque__cabeza"><h2 id="b3">Tarde</h2><span class="hora">13:00 a 18:00</span></div>
+    <p class="hechas" data-cuenta="b3" style="margin:.3rem 0 0"></p>
+    <ul class="lista">
+      <li><label><input type="checkbox" data-id="t-parrilla"><span class="que">La parrilla en el quincho <span class="post">7</span></span><span class="detalle">Hora en pantalla: 13:00.</span></label></li>
+      <li><label><input type="checkbox" data-id="t-piscina"><span class="que">La piscina <span class="post">7</span></span><span class="detalle">Hora en pantalla: 15:00. Es la que no tiene ninguna foto en ningún lado.</span></label></li>
+      <li><label><input type="checkbox" data-id="t-siesta"><span class="que">Siesta o lectura junto a la ventana <span class="post">7</span></span><span class="detalle">Hora en pantalla: 17:00.</span></label></li>
+    </ul>
+  </section>
+
+  <!-- Atardecer y noche -->
+  <section class="bloque" aria-labelledby="b4">
+    <div class="bloque__cabeza"><h2 id="b4">Atardecer y noche</h2><span class="hora">19:00 en adelante</span></div>
+    <p class="hechas" data-cuenta="b4" style="margin:.3rem 0 0"></p>
+    <ul class="lista">
+      <li><label><input type="checkbox" data-id="n-atardecer"><span class="que">El atardecer desde el ventanal <span class="post">7</span></span><span class="detalle">Hora en pantalla: 20:00.</span></label></li>
+      <li><label><input type="checkbox" data-id="n-luces"><span class="que">La cabaña desde afuera, con la luz de adentro encendida <span class="post">1 · 10</span></span><span class="detalle">Con el último resto de luz azul del cielo queda mejor que de noche cerrada.</span></label></li>
+      <li><label><input type="checkbox" data-id="n-lena"><span class="que">Renzo prendiendo la salamandra o entrando leña <span class="post">5</span></span><span class="detalle">Sin mirar a cámara.</span></label></li>
+      <li><label><input type="checkbox" data-id="n-salamandra"><span class="que">La salamandra encendida, de cerca <span class="post">7 · 10</span></span><span class="detalle">Para el posteo 7: 23:00.</span></label></li>
+      <li><label><input type="checkbox" data-id="n-ventanal"><span class="que">La noche vista desde adentro, a través del ventanal <span class="post">10</span></span></label></li>
+      <li><label><input type="checkbox" data-id="n-lluvia"><span class="que">Lluvia en la ventana, si llueve <span class="post">10</span></span><span class="detalle">Si no llueve, se tilda igual: el posteo se hace con la noche despejada.</span></label></li>
+      <li><label><input type="checkbox" data-id="n-rio"><span class="que">30 segundos de sonido del río <span class="post">10</span></span><span class="detalle">Celular quieto, nadie habla.</span></label></li>
+    </ul>
+  </section>
+
+  <!-- Camino -->
+  <section class="bloque" aria-labelledby="b5">
+    <div class="bloque__cabeza"><h2 id="b5">El camino, al irnos</h2><span class="hora">desde el auto</span></div>
+    <p class="intro">Para el posteo 6. El celular fijo en el tablero o en manos de quien acompaña, nunca de quien maneja. Al salir todo queda al revés, así que conviene <strong>salir del portón y volver a entrar despacio</strong> para tener la llegada.</p>
+    <p class="hechas" data-cuenta="b5" style="margin:.3rem 0 0"></p>
+    <ul class="lista">
+      <li><label><input type="checkbox" data-id="k-cartel"><span class="que">Entrando despacio por el cartel de madera <span class="post">6</span></span></label></li>
+      <li><label><input type="checkbox" data-id="k-llegada"><span class="que">Bajar del auto y la primera vista de las cabañas <span class="post">6</span></span><span class="detalle">Es el cierre del video.</span></label></li>
+      <li><label><input type="checkbox" data-id="k-tramo"><span class="que">Un tramo del camino, con un punto que se reconozca <span class="post">6</span></span></label></li>
+      <li><label><input type="checkbox" data-id="k-desvio"><span class="que">El desvío de la Ruta 225 a la V-605, sin cortar <span class="post">6</span></span><span class="detalle">Con el cartel de la ruta. Si vuelven a pasar viniendo desde Puerto Varas, mejor en ese sentido.</span></label></li>
+      <li><label><input type="checkbox" data-id="k-ruta"><span class="que">2 o 3 segundos de la Ruta 225 cerca de Puerto Varas <span class="post">6</span></span></label></li>
+    </ul>
+  </section>
+
+  <p style="margin-top:2rem;color:var(--suave);font-size:.95rem">El posteo 4 (los dos volcanes) no necesita tomas: se usa la foto aérea de Renzo.</p>
+
+</main>
+
+<section class="autor" aria-labelledby="t-autor">
+  <div class="envoltura">
+    <p class="ceja">Diseño web</p>
+    <h2 id="t-autor">Este boceto lo diseñó Teo Cicciari</h2>
+    <p>Hago páginas web y contenido para cabañas, hosterías y hospedajes de la Patagonia. Si quieres algo así para tu negocio, mira mis trabajos.</p>
+    <a class="boton" href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Ver referencias y precios</a>
+  </div>
+</section>
+
+<footer class="pie">
+  <div class="envoltura">
+    <p>Lista de tomas para Los Cantos del Chucao · <span id="anio"></span></p>
+    <p>Boceto diseñado por Teo Cicciari — <a href="https://teocicciari.com.ar/" target="_blank" rel="noopener">Mirá más referencias y precios</a></p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("anio").textContent = new Date().getFullYear();
+  (function(){
+    var CLAVE = "chucao-tomas-v1";
+    var guardado = {};
+    try { guardado = JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch (e) { guardado = {}; }
+    var cajas = Array.prototype.slice.call(document.querySelectorAll(".lista input[type=checkbox]"));
+    document.getElementById("total").textContent = cajas.length;
+
+    function actualizar(){
+      var hechas = cajas.filter(function(c){ return c.checked; }).length;
+      document.getElementById("hechas").textContent = hechas;
+      document.getElementById("relleno").style.width = (hechas / cajas.length * 100) + "%";
+      document.querySelectorAll("[data-cuenta]").forEach(function(el){
+        var seccion = document.getElementById(el.dataset.cuenta).closest("section");
+        var todas = seccion.querySelectorAll("input[type=checkbox]");
+        var listas = seccion.querySelectorAll("input[type=checkbox]:checked");
+        el.textContent = listas.length + " de " + todas.length;
+      });
+    }
+    cajas.forEach(function(c){
+      if (guardado[c.dataset.id]) c.checked = true;
+      c.addEventListener("change", function(){
+        guardado[c.dataset.id] = c.checked;
+        try { localStorage.setItem(CLAVE, JSON.stringify(guardado)); } catch (e) {}
+        actualizar();
+      });
+    });
+    var filtro = document.getElementById("filtro");
+    filtro.addEventListener("click", function(){
+      var activo = filtro.getAttribute("aria-pressed") !== "true";
+      filtro.setAttribute("aria-pressed", activo);
+      filtro.textContent = activo ? "Mostrar todo" : "Mostrar solo lo que falta";
+      document.body.classList.toggle("solo-faltan", activo);
+    });
+    actualizar();
+  })();
+</script>
+</body>
+</html>
