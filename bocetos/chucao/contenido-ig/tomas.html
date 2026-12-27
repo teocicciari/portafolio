@@ -91,7 +91,7 @@
   .pie a{color:#fff}
 </style>
 </head>
-<body>
+<body class="solo-faltan">
 
 <header class="cabecera">
   <div class="envoltura">
@@ -122,7 +122,7 @@
   </div>
 
   <div class="ocultar">
-    <button type="button" id="filtro" aria-pressed="false">Mostrar solo lo que falta</button>
+    <button type="button" id="filtro" aria-pressed="true">Mostrar todo</button>
   </div>
 
   <!-- Pedidos -->
@@ -130,8 +130,8 @@
     <div class="bloque__cabeza"><h2 id="b0">Pedirle a Renzo</h2><span class="hechas" data-cuenta="b0"></span></div>
     <p class="intro">Mejor resolverlo a primera hora, porque varias tomas dependen de esto.</p>
     <ul class="lista">
-      <li class="pedido"><label><input type="checkbox" data-id="r-cabanas"><span class="que">Entrar a 2 o 3 cabañas vacías <span class="post">1 · 2</span></span><span class="detalle">Para filmar desde adentro hacia los ventanales, temprano o al atardecer.</span></label></li>
-      <li class="pedido"><label><input type="checkbox" data-id="r-paseo"><span class="que">Hacer el paseo del bosque con él <span class="post">9</span></span><span class="detalle">Cuánto dura, por dónde pasa, si llega al río y si tiene nombre. Marcar las paradas.</span></label></li>
+      <li class="pedido"><label><input type="checkbox" data-id="r-cabanas" checked><span class="que">Entrar a 2 o 3 cabañas vacías <span class="post">1 · 2</span></span><span class="detalle">Para filmar desde adentro hacia los ventanales, temprano o al atardecer.</span><span class="detalle">Ya está: entraron a 5.</span></label></li>
+      <li class="pedido"><label><input type="checkbox" data-id="r-paseo" checked><span class="que">Hacer el paseo del bosque con él <span class="post">9</span></span><span class="detalle">Cuánto dura, por dónde pasa, si llega al río y si tiene nombre. Marcar las paradas.</span><span class="detalle">Ya está: IMG 0972 y 0973.</span></label></li>
       <li class="pedido"><label><input type="checkbox" data-id="r-preguntas"><span class="que">Las preguntas, fuera de cámara <span class="post">5</span></span><span class="detalle">¿Cuál fue la primera cabaña? ¿Cuánto tardaste? ¿Por qué el chucao? ¿Las construiste todas? Grabar el audio con la grabadora del celular para tener sus palabras exactas.</span></label></li>
       <li class="pedido"><label><input type="checkbox" data-id="r-aerea"><span class="que">El archivo original de la foto aérea <span class="post">4</span></span><span class="detalle">No la de la web. Y si tiene otras desde arriba.</span></label></li>
       <li class="pedido"><label><input type="checkbox" data-id="r-permiso"><span class="que">Si se puede mostrar huéspedes o sus mascotas</span><span class="detalle">Siempre preguntándoles a ellos también.</span></label></li>
@@ -147,9 +147,9 @@
       <li><label><input type="checkbox" data-id="a-canto"><span class="que">El canto del chucao <span class="post">3</span></span><span class="detalle">Celular quieto entre los helechos, 1 minuto como mínimo. Si no canta: el río y los pájaros.</span></label></li>
       <li><label><input type="checkbox" data-id="a-chucao"><span class="que">El chucao, si aparece <span class="post">3</span></span><span class="detalle">De lejos, sin acercarse.</span></label></li>
       <li><label><input type="checkbox" data-id="a-niebla"><span class="que">La niebla en el bosque <span class="post">3</span></span></label></li>
-      <li><label><input type="checkbox" data-id="a-cama"><span class="que">Desde la cama hacia el ventanal <span class="post">1 · 3</span></span><span class="detalle">Con los helechos del otro lado del vidrio.</span></label></li>
+      <li><label><input type="checkbox" data-id="a-cama" checked><span class="que">Desde la cama hacia el ventanal <span class="post">1 · 3</span></span><span class="detalle">Con los helechos del otro lado del vidrio.</span><span class="detalle">Ya está: IMG 1028, 1031 y 0935.</span></label></li>
       <li><label><input type="checkbox" data-id="a-timelapse"><span class="que">Time-lapse del amanecer frente al ventanal <span class="post">1</span></span><span class="detalle">Celular apoyado y quieto unos 10 minutos. Sin cortinas, se ve cómo entra la luz.</span></label></li>
-      <li><label><input type="checkbox" data-id="a-cafe"><span class="que">Café humeando en la terraza <span class="post">3 · 7</span></span><span class="detalle">Para el posteo 7 va con la hora en pantalla: 9:00.</span></label></li>
+      <li><label><input type="checkbox" data-id="a-cafe" checked><span class="que">Café humeando en la terraza <span class="post">3 · 7</span></span><span class="detalle">Para el posteo 7 va con la hora en pantalla: 9:00.</span><span class="detalle">Ya está: IMG 0928.</span></label></li>
       <li><label><input type="checkbox" data-id="a-espaldas"><span class="que">Alguien de espaldas con un café, mirando por el ventanal <span class="post">1</span></span><span class="detalle">Es el cierre del posteo 1.</span></label></li>
     </ul>
   </section>
@@ -161,38 +161,38 @@
 
     <h3 class="subtitulo">Las seis cabañas <span style="font-family:var(--body);font-size:.85rem;color:var(--suave)">· foto 4:5, mismo encuadre y misma luz</span></h3>
     <ul class="lista">
-      <li><label><input type="checkbox" data-id="c-bosque"><span class="que">Cabaña del Bosque: afuera y adentro <span class="post">2 · 8</span></span></label></li>
-      <li><label><input type="checkbox" data-id="c-limonera"><span class="que">La Limonera: afuera y adentro <span class="post">2 · 8</span></span></label></li>
-      <li><label><input type="checkbox" data-id="c-refugio"><span class="que">El Refugio: afuera y adentro <span class="post">2 · 8</span></span></label></li>
+      <li><label><input type="checkbox" data-id="c-bosque" checked><span class="que">Cabaña del Bosque: afuera y adentro <span class="post">2 · 8</span></span><span class="detalle">Ya está: IMG 1054 a 1060.</span></label></li>
+      <li><label><input type="checkbox" data-id="c-limonera" checked><span class="que">La Limonera: afuera y adentro <span class="post">2 · 8</span></span><span class="detalle">Ya está: IMG 0929 a 0953.</span></label></li>
+      <li><label><input type="checkbox" data-id="c-refugio" checked><span class="que">El Refugio: afuera y adentro <span class="post">2 · 8</span></span><span class="detalle">Ya está: IMG 1086 a 1092.</span></label></li>
       <li><label><input type="checkbox" data-id="c-orilla"><span class="que">Orilla de Río: afuera y adentro <span class="post">2 · 8</span></span></label></li>
-      <li><label><input type="checkbox" data-id="c-aventura"><span class="que">Aventura: afuera y adentro <span class="post">2 · 8</span></span></label></li>
-      <li><label><input type="checkbox" data-id="c-bodeguita"><span class="que">La Bodeguita del Dueño: afuera y adentro <span class="post">2 · 8</span></span></label></li>
+      <li><label><input type="checkbox" data-id="c-aventura" checked><span class="que">Aventura: afuera y adentro <span class="post">2 · 8</span></span><span class="detalle">Ya está: IMG 1067 a 1085.</span></label></li>
+      <li><label><input type="checkbox" data-id="c-bodeguita" checked><span class="que">La Bodeguita del Dueño: afuera y adentro <span class="post">2 · 8</span></span><span class="detalle">Ya está: IMG 1001 a 1045.</span></label></li>
     </ul>
 
     <h3 class="subtitulo">Ventanales y bosque</h3>
     <ul class="lista">
-      <li><label><input type="checkbox" data-id="m-paneo"><span class="que">Paneo lento por los ventanales, de lado a lado <span class="post">1</span></span></label></li>
-      <li><label><input type="checkbox" data-id="m-hojas"><span class="que">Hojas y helechos contra el vidrio <span class="post">1</span></span><span class="detalle">O gotas, si llovió.</span></label></li>
+      <li><label><input type="checkbox" data-id="m-paneo" checked><span class="que">Paneo lento por los ventanales, de lado a lado <span class="post">1</span></span><span class="detalle">Ya está: IMG 1024 a 1026, 1056.</span></label></li>
+      <li><label><input type="checkbox" data-id="m-hojas" checked><span class="que">Hojas y helechos contra el vidrio <span class="post">1</span></span><span class="detalle">O gotas, si llovió.</span><span class="detalle">Ya está: IMG 1024 y 0933.</span></label></li>
       <li><label><input type="checkbox" data-id="m-techos"><span class="que">Los techos perdidos en la vegetación <span class="post">1</span></span><span class="detalle">Desde la pasarela o el punto más alto del terreno.</span></label></li>
-      <li><label><input type="checkbox" data-id="m-fondos"><span class="que">Fondos tranquilos con aire arriba <span class="post">8</span></span><span class="detalle">La cama, la terraza, la ventana. Sin gente, para poner las frases de las opiniones encima.</span></label></li>
+      <li><label><input type="checkbox" data-id="m-fondos" checked><span class="que">Fondos tranquilos con aire arriba <span class="post">8</span></span><span class="detalle">La cama, la terraza, la ventana. Sin gente, para poner las frases de las opiniones encima.</span><span class="detalle">Ya está: IMG 1019, 1022 y 1023.</span></label></li>
     </ul>
 
     <h3 class="subtitulo">El paseo por el bosque</h3>
     <ul class="lista">
-      <li><label><input type="checkbox" data-id="p-salida"><span class="que">La salida: el sendero desde la cabaña, entre helechos <span class="post">9</span></span></label></li>
-      <li><label><input type="checkbox" data-id="p-pasarelas"><span class="que">Las pasarelas de madera <span class="post">7 · 9</span></span><span class="detalle">Para el posteo 7 va con la hora en pantalla: 10:30.</span></label></li>
+      <li><label><input type="checkbox" data-id="p-salida" checked><span class="que">La salida: el sendero desde la cabaña, entre helechos <span class="post">9</span></span><span class="detalle">Ya está: IMG 1053.</span></label></li>
+      <li><label><input type="checkbox" data-id="p-pasarelas" checked><span class="que">Las pasarelas de madera <span class="post">7 · 9</span></span><span class="detalle">Para el posteo 7 va con la hora en pantalla: 10:30.</span><span class="detalle">Ya está: IMG 1067 y 1077.</span></label></li>
       <li><label><input type="checkbox" data-id="p-arriba"><span class="que">Mirando para arriba: los árboles nativos <span class="post">9</span></span></label></li>
-      <li><label><input type="checkbox" data-id="p-cerca"><span class="que">De cerca: musgo, hojas, lo que aparezca <span class="post">9</span></span></label></li>
-      <li><label><input type="checkbox" data-id="p-rio"><span class="que">El río Pato <span class="post">7 · 9</span></span><span class="detalle">Para el posteo 7: 11:30.</span></label></li>
-      <li><label><input type="checkbox" data-id="p-escala"><span class="que">Alguien caminando de espaldas, en 2 o 3 paradas <span class="post">9</span></span><span class="detalle">Para que se vea el tamaño de los árboles.</span></label></li>
-      <li><label><input type="checkbox" data-id="p-video"><span class="que">El recorrido entero en video <span class="post">extra</span></span><span class="detalle">Sirve para un reel más adelante.</span></label></li>
+      <li><label><input type="checkbox" data-id="p-cerca" checked><span class="que">De cerca: musgo, hojas, lo que aparezca <span class="post">9</span></span><span class="detalle">Ya está: IMG 0923, 0924, 1015, 1046 a 1049.</span></label></li>
+      <li><label><input type="checkbox" data-id="p-rio" checked><span class="que">El río Pato <span class="post">7 · 9</span></span><span class="detalle">Para el posteo 7: 11:30.</span><span class="detalle">Ya está: IMG 1062 y 1076.</span></label></li>
+      <li><label><input type="checkbox" data-id="p-escala" checked><span class="que">Alguien caminando de espaldas, en 2 o 3 paradas <span class="post">9</span></span><span class="detalle">Para que se vea el tamaño de los árboles.</span><span class="detalle">Ya está: IMG 0969 y 0970.</span></label></li>
+      <li><label><input type="checkbox" data-id="p-video" checked><span class="que">El recorrido entero en video <span class="post">extra</span></span><span class="detalle">Sirve para un reel más adelante.</span><span class="detalle">Ya está: IMG 0972, 0973 y 1078.</span></label></li>
     </ul>
 
     <h3 class="subtitulo">Renzo, sin hablar a cámara</h3>
     <ul class="lista">
       <li><label><input type="checkbox" data-id="z-manos"><span class="que">Sus manos con madera o herramientas <span class="post">5</span></span><span class="detalle">Sin mostrar la cara.</span></label></li>
-      <li><label><input type="checkbox" data-id="z-carpinteria"><span class="que">Detalles de carpintería <span class="post">5</span></span><span class="detalle">Ventanas, barandas, pasarelas.</span></label></li>
-      <li><label><input type="checkbox" data-id="z-pasarela"><span class="que">Renzo caminando por la pasarela, de espaldas <span class="post">5</span></span></label></li>
+      <li><label><input type="checkbox" data-id="z-carpinteria" checked><span class="que">Detalles de carpintería <span class="post">5</span></span><span class="detalle">Ventanas, barandas, pasarelas.</span><span class="detalle">Ya está: IMG 1018, 1065 y 1067.</span></label></li>
+      <li><label><input type="checkbox" data-id="z-pasarela" checked><span class="que">Renzo caminando por la pasarela, de espaldas <span class="post">5</span></span><span class="detalle">Ya está: IMG 0970.</span></label></li>
       <li><label><input type="checkbox" data-id="z-lejos"><span class="que">Renzo de lejos, chiquito en medio del bosque <span class="post">5</span></span></label></li>
     </ul>
   </section>
@@ -202,7 +202,7 @@
     <div class="bloque__cabeza"><h2 id="b3">Tarde</h2><span class="hora">13:00 a 18:00</span></div>
     <p class="hechas" data-cuenta="b3" style="margin:.3rem 0 0"></p>
     <ul class="lista">
-      <li><label><input type="checkbox" data-id="t-parrilla"><span class="que">La parrilla en el quincho <span class="post">7</span></span><span class="detalle">Hora en pantalla: 13:00.</span></label></li>
+      <li><label><input type="checkbox" data-id="t-parrilla" checked><span class="que">La parrilla en el quincho <span class="post">7</span></span><span class="detalle">Hora en pantalla: 13:00.</span><span class="detalle">Ya está: IMG 0977 a 0992, de noche.</span></label></li>
       <li><label><input type="checkbox" data-id="t-piscina"><span class="que">La piscina <span class="post">7</span></span><span class="detalle">Hora en pantalla: 15:00. Es la que no tiene ninguna foto en ningún lado.</span></label></li>
       <li><label><input type="checkbox" data-id="t-siesta"><span class="que">Siesta o lectura junto a la ventana <span class="post">7</span></span><span class="detalle">Hora en pantalla: 17:00.</span></label></li>
     </ul>
@@ -216,7 +216,7 @@
       <li><label><input type="checkbox" data-id="n-atardecer"><span class="que">El atardecer desde el ventanal <span class="post">7</span></span><span class="detalle">Hora en pantalla: 20:00.</span></label></li>
       <li><label><input type="checkbox" data-id="n-luces"><span class="que">La cabaña desde afuera, con la luz de adentro encendida <span class="post">1 · 10</span></span><span class="detalle">Con el último resto de luz azul del cielo queda mejor que de noche cerrada.</span></label></li>
       <li><label><input type="checkbox" data-id="n-lena"><span class="que">Renzo prendiendo la salamandra o entrando leña <span class="post">5</span></span><span class="detalle">Sin mirar a cámara.</span></label></li>
-      <li><label><input type="checkbox" data-id="n-salamandra"><span class="que">La salamandra encendida, de cerca <span class="post">7 · 10</span></span><span class="detalle">Para el posteo 7: 23:00.</span></label></li>
+      <li><label><input type="checkbox" data-id="n-salamandra" checked><span class="que">La salamandra encendida, de cerca <span class="post">7 · 10</span></span><span class="detalle">Para el posteo 7: 23:00.</span><span class="detalle">Ya está: IMG 0941, 1071 y 1055.</span></label></li>
       <li><label><input type="checkbox" data-id="n-ventanal"><span class="que">La noche vista desde adentro, a través del ventanal <span class="post">10</span></span></label></li>
       <li><label><input type="checkbox" data-id="n-lluvia"><span class="que">Lluvia en la ventana, si llueve <span class="post">10</span></span><span class="detalle">Si no llueve, se tilda igual: el posteo se hace con la noche despejada.</span></label></li>
       <li><label><input type="checkbox" data-id="n-rio"><span class="que">30 segundos de sonido del río <span class="post">10</span></span><span class="detalle">Celular quieto, nadie habla.</span></label></li>
@@ -229,11 +229,11 @@
     <p class="intro">Para el posteo 6. El celular fijo en el tablero o en manos de quien acompaña, nunca de quien maneja. Al salir todo queda al revés, así que conviene <strong>salir del portón y volver a entrar despacio</strong> para tener la llegada.</p>
     <p class="hechas" data-cuenta="b5" style="margin:.3rem 0 0"></p>
     <ul class="lista">
-      <li><label><input type="checkbox" data-id="k-cartel"><span class="que">Entrando despacio por el cartel de madera <span class="post">6</span></span></label></li>
+      <li><label><input type="checkbox" data-id="k-cartel" checked><span class="que">Entrando despacio por el cartel de madera <span class="post">6</span></span><span class="detalle">Ya está: IMG 0964.</span></label></li>
       <li><label><input type="checkbox" data-id="k-llegada"><span class="que">Bajar del auto y la primera vista de las cabañas <span class="post">6</span></span><span class="detalle">Es el cierre del video.</span></label></li>
-      <li><label><input type="checkbox" data-id="k-tramo"><span class="que">Un tramo del camino, con un punto que se reconozca <span class="post">6</span></span></label></li>
-      <li><label><input type="checkbox" data-id="k-desvio"><span class="que">El desvío de la Ruta 225 a la V-605, sin cortar <span class="post">6</span></span><span class="detalle">Con el cartel de la ruta. Si vuelven a pasar viniendo desde Puerto Varas, mejor en ese sentido.</span></label></li>
-      <li><label><input type="checkbox" data-id="k-ruta"><span class="que">2 o 3 segundos de la Ruta 225 cerca de Puerto Varas <span class="post">6</span></span></label></li>
+      <li><label><input type="checkbox" data-id="k-tramo" checked><span class="que">Un tramo del camino, con un punto que se reconozca <span class="post">6</span></span><span class="detalle">Ya está: IMG 0963.</span></label></li>
+      <li><label><input type="checkbox" data-id="k-desvio" checked><span class="que">El desvío de la Ruta 225 a la V-605, sin cortar <span class="post">6</span></span><span class="detalle">Con el cartel de la ruta. Si vuelven a pasar viniendo desde Puerto Varas, mejor en ese sentido.</span><span class="detalle">Ya está: IMG 0963.</span></label></li>
+      <li><label><input type="checkbox" data-id="k-ruta" checked><span class="que">2 o 3 segundos de la Ruta 225 cerca de Puerto Varas <span class="post">6</span></span><span class="detalle">Ya está: IMG 0963.</span></label></li>
     </ul>
   </section>
 
@@ -278,7 +278,7 @@
       });
     }
     cajas.forEach(function(c){
-      if (guardado[c.dataset.id]) c.checked = true;
+      if (c.dataset.id in guardado) c.checked = guardado[c.dataset.id];
       c.addEventListener("change", function(){
         guardado[c.dataset.id] = c.checked;
         try { localStorage.setItem(CLAVE, JSON.stringify(guardado)); } catch (e) {}
